@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.25,<2.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "semstream"
+version = "0.1.0"
+description = "Constrain, Repair, or Learn? SHACL conformance and fidelity study for small language models annotating API streams."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "jsonschema>=4.23,<5.0",
+    "matplotlib>=3.9,<4.0",
+    "numpy>=2.0,<3.0",
+    "pandas>=2.2,<3.0",
+    "pydantic>=2.9,<3.0",
+    "pyshacl>=0.30,<0.33",
+    "PyYAML>=6.0,<7.0",
+    "rdflib>=7.1,<8.0",
+    "scipy>=1.14,<2.0",
+    "typer>=0.15,<1.0",
+]
+
+[project.optional-dependencies]
+gpu = [
+    "accelerate>=1.0,<2.0",
+    "bitsandbytes>=0.45,<0.50",
+    "datasets>=3.0,<5.0",
+    "lm-format-enforcer>=0.11.3,<0.12",
+    "nvidia-ml-py>=12.0,<14.0",
+    "peft>=0.15,<0.20",
+    "torch>=2.8.0,<2.9",
+    "transformers>=4.52,<4.58",
+]
+dev = [
+    "hypothesis>=6.100,<7.0",
+    "hypothesis-jsonschema>=0.23,<1.0",
+    "pytest>=8.3,<10.0",
+    "ruff>=0.8,<1.0",
+]
+stats = [
+    "statsmodels>=0.14,<1.0",
+]
+
+[project.scripts]
+semstream = "semstream.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/semstream"]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu126", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "gpu: tests requiring a CUDA GPU (skipped in CPU CI)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

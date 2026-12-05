@@ -1,0 +1,16 @@
+name: CI (CPU)
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv python install 3.11
+      - run: uv sync --extra dev --extra stats
+      - run: uv run ruff check .
+      - run: uv run pytest -m "not gpu" -q
