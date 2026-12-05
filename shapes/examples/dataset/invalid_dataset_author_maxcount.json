@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Global Climate Observations 2026",
+  "description": "Daily surface temperature measurements from weather stations.",
+  "url": "https://example.org/datasets/climate-2026",
+  "identifier": "10.1234/climate.2026",
+  "alternateName": "climate-2026",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 0",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    },
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 1",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    },
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 2",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    },
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 3",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    },
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 4",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    },
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 5",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    },
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 6",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    },
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 7",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    },
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 8",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    },
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 9",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    },
+    {
+      "@type": "Person",
+      "name": "Ada Lovelace 10",
+      "givenName": "Ada",
+      "familyName": "Lovelace"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Open Climate Archive",
+    "url": "https://example.org/org/oca"
+  },
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "keywords": [
+    "climate",
+    "temperature"
+  ],
+  "dateCreated": "2026-01-10",
+  "datePublished": "2026-02-01",
+  "version": "1.0"
+}

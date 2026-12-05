@@ -1,0 +1,13 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+
+# Extended constraint outside the E04 compilable fragment (exploratory residual validity only):
+# schema:name must not equal schema:sku when sku is present.
+schema:ProductExtendedShape
+    a sh:NodeShape ;
+    sh:targetClass schema:Product ;
+    sh:property [
+        sh:path schema:name ;
+        sh:disjoint schema:sku ;
+        sh:message "Product name must be disjoint from sku" ;
+    ] .

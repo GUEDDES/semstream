@@ -1,0 +1,90 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Context-Faithful SHACL Validation for Streaming APIs",
+  "identifier": "https://doi.org/10.5281/zenodo.1234567",
+  "description": "An empirical evaluation of SHACL enforcement mechanisms.",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 0",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    },
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 1",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    },
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 2",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    },
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 3",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    },
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 4",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    },
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 5",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    },
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 6",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    },
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 7",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    },
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 8",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    },
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 9",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    },
+    {
+      "@type": "Person",
+      "name": "Grace Hopper 10",
+      "givenName": "Grace",
+      "familyName": "Hopper"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo",
+    "url": "https://zenodo.org"
+  },
+  "datePublished": "2026-06-15",
+  "dateCreated": "2026-06-10",
+  "dateModified": "2026-06-15",
+  "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "inLanguage": "en",
+  "version": "1.0.0",
+  "keywords": [
+    "SHACL",
+    "JSON-LD"
+  ]
+}

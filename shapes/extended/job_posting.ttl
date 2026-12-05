@@ -1,0 +1,13 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+
+# Extended constraint outside the E04 compilable fragment (exploratory residual validity only):
+# schema:title must not be identical to schema:description.
+schema:JobPostingExtendedShape
+    a sh:NodeShape ;
+    sh:targetClass schema:JobPosting ;
+    sh:property [
+        sh:path schema:title ;
+        sh:disjoint schema:description ;
+        sh:message "JobPosting title must be disjoint from description" ;
+    ] .

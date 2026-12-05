@@ -1,0 +1,13 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+
+# Extended constraint outside the E04 compilable fragment (exploratory residual validity only):
+# schema:dateCreated must be less than or equal to schema:dateModified.
+schema:ScholarlyArticleExtendedShape
+    a sh:NodeShape ;
+    sh:targetClass schema:ScholarlyArticle ;
+    sh:property [
+        sh:path schema:dateCreated ;
+        sh:lessThanOrEquals schema:dateModified ;
+        sh:message "ScholarlyArticle dateCreated must not be later than dateModified" ;
+    ] .

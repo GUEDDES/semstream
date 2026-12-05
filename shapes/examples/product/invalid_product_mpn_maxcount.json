@@ -1,0 +1,33 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "USB-C Ergonomic Mouse",
+  "description": "Wireless ergonomic mouse with USB-C receiver",
+  "brand": "LogiTech",
+  "category": "Electronics",
+  "sku": "MOUSE-100",
+  "mpn": [
+    "val_1",
+    "val_2"
+  ],
+  "gtin13": "0123456789012",
+  "gtin": "0123456789012",
+  "identifier": "id-100",
+  "productID": "pid-100",
+  "model": "MX-1",
+  "color": "Black",
+  "weight": "120g",
+  "image": "https://example.org/mouse.png",
+  "url": "https://example.org/products/mouse-100",
+  "aggregateRating": "4.8",
+  "review": "Reliable daily mouse",
+  "offers": {
+    "@type": "Offer",
+    "price": 39.99,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "url": "https://example.org/offers/100",
+    "seller": "Example Store",
+    "itemCondition": "https://schema.org/NewCondition"
+  }
+}

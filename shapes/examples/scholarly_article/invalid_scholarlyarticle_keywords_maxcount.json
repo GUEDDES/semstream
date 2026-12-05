@@ -1,0 +1,42 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "name": "Context-Faithful SHACL Validation for Streaming APIs",
+  "identifier": "https://doi.org/10.5281/zenodo.1234567",
+  "description": "An empirical evaluation of SHACL enforcement mechanisms.",
+  "author": {
+    "@type": "Person",
+    "name": "Grace Hopper",
+    "givenName": "Grace",
+    "familyName": "Hopper"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Zenodo",
+    "url": "https://zenodo.org"
+  },
+  "datePublished": "2026-06-15",
+  "dateCreated": "2026-06-10",
+  "dateModified": "2026-06-15",
+  "license": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "inLanguage": "en",
+  "version": "1.0.0",
+  "keywords": [
+    "val_1",
+    "val_2",
+    "val_3",
+    "val_4",
+    "val_5",
+    "val_6",
+    "val_7",
+    "val_8",
+    "val_9",
+    "val_10",
+    "val_11",
+    "val_12",
+    "val_13",
+    "val_14",
+    "val_15",
+    "val_16"
+  ]
+}

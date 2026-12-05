@@ -1,0 +1,13 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <http://schema.org/> .
+
+# Extended constraint outside the E04 compilable fragment (exploratory residual validity only):
+# schema:dateCreated must be less than or equal to schema:datePublished.
+schema:DatasetExtendedShape
+    a sh:NodeShape ;
+    sh:targetClass schema:Dataset ;
+    sh:property [
+        sh:path schema:dateCreated ;
+        sh:lessThanOrEquals schema:datePublished ;
+        sh:message "Dataset dateCreated must not be later than datePublished" ;
+    ] .

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import typer
 
 app = typer.Typer(
@@ -34,9 +36,30 @@ def data_build() -> None:
 
 
 @shapes_app.command("check")
-def shapes_check() -> None:
+def shapes_check(
+    shapes_dir: Path = typer.Option(
+        Path("shapes"), help="Dossier contenant registry.yaml et les formes."
+    ),
+) -> None:
     """Valider tous les exemples positifs et négatifs contre les formes SHACL."""
-    raise typer.Exit(code=0)
+    from semstream.rdf.shapes_check import check_all_shapes
+
+    reports = check_all_shapes(shapes_dir)
+    all_ok = True
+    for r in reports:
+        status = "OK" if r.ok else "FAIL"
+        typer.echo(
+            f"[{status}] {r.shape_id:18s} valid={r.valid_checked} invalid={r.invalid_checked} "
+            f"extended={r.extended_checked} coverage={r.covered_constraints}/{r.total_constraints}"
+        )
+        for m in r.missing_constraints:
+            typer.echo(f"  MISSING constraint example: {m}")
+        for f in r.failures:
+            typer.echo(f"  FAILURE: {f}")
+        if not r.ok:
+            all_ok = False
+    if not all_ok:
+        raise typer.Exit(code=1)
 
 
 @compile_app.command("schema")

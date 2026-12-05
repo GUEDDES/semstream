@@ -39,3 +39,22 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
   - Divergences reproductibles prouvées par tests entre ancien et nouveau validateur sur 3 classes (alias `type` imbriqué, `@context` dict, cible uniquement imbriquée / conformité vide).
   - `uv run ruff check .` et `uv run pytest -v` → tous les tests passent (dont le test hors ligne avec `socket.socket` bloqué).
 - **Écarts / constats signalés au plan (règle 10) :** le contexte officiel courant de Schema.org a supprimé les 126 coercitions `@type` (`@id` et `Date`) présentes dans l'ancienne copie `nano-sem-impl/data/schema_org_context.json`. Ce constat est documenté dans `docs/validation_profile.md` ; les formes E03 tiendront compte du contexte courant épinglé (`65d0c5d1...`) tout en gardant le compilateur E04 générique face aux contextes avec coercitions.
+
+---
+
+## E03 — Formes SHACL des quatre classes (5 décembre 2026)
+
+- **Réalisé :**
+  - Collecte de fréquences et de dérivabilité par `scripts/property_frequency.py --n 500` (cache local dans `data/raw/e03_freq/`) : DataCite `n = 500`, Zenodo `n = 500`, Hugging Face `n = 500`, Lever `n = 485` (4 tableaux publics).
+  - Rédaction de `shapes/dataset.ttl` (12 propriétés + `Person`, `Organization`), `shapes/scholarly_article.ttl` (12 propriétés + `Person`, `Organization`), `shapes/job_posting.ttl` (7 propriétés + `Organization`, `Place`, `PostalAddress`), en complément de `shapes/product.ttl` (`Product` + `Offer`).
+  - Ajout d'une contrainte hors fragment compilable par classe dans `shapes/extended/*.ttl` (`sh:disjoint` pour `product` et `job_posting`, `sh:lessThanOrEquals` pour `dataset` et `scholarly_article`).
+  - Registre `shapes/registry.yaml`, documentation des comptes empiriques dans `shapes/DESIGN.md`, suite d'exemples dans `shapes/examples/<forme>/`, vérificateur `src/semstream/rdf/shapes_check.py`, sous-commande CLI `semstream shapes check` et tests `tests/unit/test_e03_shapes.py`.
+- **Commandes et sorties :**
+  - `uv run python scripts/property_frequency.py --n 500` → résumé sauvegardé dans `data/raw/e03_freq/property_frequency_summary.json`.
+  - `uv run semstream shapes check` →
+    - `[OK] product            valid=1 invalid=40 extended=1 coverage=40/40`
+    - `[OK] dataset            valid=1 invalid=47 extended=1 coverage=47/47`
+    - `[OK] scholarly_article  valid=1 invalid=52 extended=1 coverage=52/52`
+    - `[OK] job_posting        valid=1 invalid=51 extended=1 coverage=51/51`
+  - `uv run ruff check .` et `uv run pytest -m "not gpu" -q` → tout passe.
+- **Écarts au plan :** sur Lever, 4 tableaux publics ont donné `n = 485` offres (Spotify ne comportait que 110 offres actives sur les 125 ciblées) ; le plafond de 12 propriétés par nouvelle classe et la couverture 100 % des contraintes sont respectés.

@@ -1,0 +1,28 @@
+namespace: "http://schema.org/"
+context_file: "context/schemaorg.jsonld"
+context_sha256_file: "context/schemaorg.sha256"
+shapes:
+  product:
+    shape_id: product
+    file: product.ttl
+    target_class: Product
+    extended_file: extended/product.ttl
+    examples_dir: examples/product
+  dataset:
+    shape_id: dataset
+    file: dataset.ttl
+    target_class: Dataset
+    extended_file: extended/dataset.ttl
+    examples_dir: examples/dataset
+  scholarly_article:
+    shape_id: scholarly_article
+    file: scholarly_article.ttl
+    target_class: ScholarlyArticle
+    extended_file: extended/scholarly_article.ttl
+    examples_dir: examples/scholarly_article
+  job_posting:
+    shape_id: job_posting
+    file: job_posting.ttl
+    target_class: JobPosting
+    extended_file: extended/job_posting.ttl
+    examples_dir: examples/job_posting
