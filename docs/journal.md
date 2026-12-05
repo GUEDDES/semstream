@@ -24,3 +24,18 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
   - `uv run ruff check .` → `All checks passed!`.
   - `uv run pytest -v` → `9 passed` (dont aller-retour JSONL non ASCII, invariance d'empreinte à l'ordre des clés, refus de clé inconnue, ordre du flux déterministe et sensible à la graine, manifeste).
 - **Écarts au plan :** aucun.
+
+---
+
+## E02 — Couche RDF fidèle au contexte (5 décembre 2026)
+
+- **Réalisé :**
+  - Épinglage du contexte officiel courant Schema.org (`https://schema.org/docs/jsonldcontext.jsonld` = `version/latest/schemaorgcontext.jsonld`, 210 636 B, 3 103 termes, SHA-256 `65d0c5d17def9b171b7697bb0929eed17aa32f19af539e15302b6c20479b8930`) dans `shapes/context/schemaorg.jsonld` et `shapes/context/schemaorg.sha256`.
+  - Implémentation de `src/semstream/rdf/jsonld.py`, `report.py`, `validate.py` et migration de `shapes/product.ttl` dans `http://schema.org/`.
+  - Rédaction de `docs/validation_profile.md` et des tests `tests/unit/test_e02_rdf.py` et `tests/regression/test_validator_migration.py`.
+- **Commandes et sorties :**
+  - Comparaison contexte archivé (`96f2902f...`, 3 063 termes, 80 coercitions `@id` + 46 `Date`) contre officiel courant (`65d0c5d1...`, 3 103 termes, 0 coercition `@type`, alias `type`/`id` et `@vocab = http://schema.org/` conservés).
+  - Test de migration sur 1 007 documents archivés (`984` `stored_valid` + `23` `tier3_failed`) : `0` divergence de verdict (`984` True/True, `23` False/False), `300/984` docs valides et `17/23` échecs avec clés `null`.
+  - Divergences reproductibles prouvées par tests entre ancien et nouveau validateur sur 3 classes (alias `type` imbriqué, `@context` dict, cible uniquement imbriquée / conformité vide).
+  - `uv run ruff check .` et `uv run pytest -v` → tous les tests passent (dont le test hors ligne avec `socket.socket` bloqué).
+- **Écarts / constats signalés au plan (règle 10) :** le contexte officiel courant de Schema.org a supprimé les 126 coercitions `@type` (`@id` et `Date`) présentes dans l'ancienne copie `nano-sem-impl/data/schema_org_context.json`. Ce constat est documenté dans `docs/validation_profile.md` ; les formes E03 tiendront compte du contexte courant épinglé (`65d0c5d1...`) tout en gardant le compilateur E04 générique face aux contextes avec coercitions.

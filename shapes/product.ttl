@@ -1,0 +1,135 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+schema:ProductShape
+    a sh:NodeShape ;
+    sh:targetClass schema:Product ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path schema:name ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "Product must include a non-empty schema:name string" ;
+    ] ;
+    sh:property [
+        sh:path schema:offers ;
+        sh:node schema:OfferShape ;
+        sh:minCount 1 ;
+        sh:message "Product must include a valid schema:offers Offer node" ;
+    ] ;
+    sh:property [
+        sh:path schema:description ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:brand ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:category ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:sku ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:mpn ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:gtin13 ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:gtin ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:identifier ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:productID ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:model ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:color ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:weight ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:image ;
+        sh:maxCount 5 ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:aggregateRating ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:review ;
+    ] .
+
+schema:OfferShape
+    a sh:NodeShape ;
+    sh:targetClass schema:Offer ;
+    sh:closed true ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:property [
+        sh:path schema:price ;
+        sh:minCount 1 ;
+        sh:or (
+            [ sh:datatype xsd:double ]
+            [ sh:datatype xsd:decimal ]
+            [ sh:datatype xsd:float ]
+            [ sh:datatype xsd:integer ]
+        ) ;
+        sh:message "Offer must include a numeric schema:price" ;
+    ] ;
+    sh:property [
+        sh:path schema:priceCurrency ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[A-Z]{3}$" ;
+        sh:minCount 1 ;
+        sh:message "Offer must include a 3-letter ISO-4217 schema:priceCurrency" ;
+    ] ;
+    sh:property [
+        sh:path schema:availability ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:seller ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path schema:itemCondition ;
+        sh:maxCount 1 ;
+    ] .
