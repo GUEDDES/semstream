@@ -317,7 +317,10 @@ def compile_shape_graph(
 
         prop_shapes = sorted(
             shacl_graph.objects(shape, SH.property),
-            key=lambda ps: str(shacl_graph.value(ps, SH.path) or ""),
+            key=lambda ps: (
+                0 if int(shacl_graph.value(ps, SH.minCount) or 0) >= 1 else 1,
+                str(shacl_graph.value(ps, SH.path) or ""),
+            ),
         )
         for ps in prop_shapes:
             path_node = shacl_graph.value(ps, SH.path)

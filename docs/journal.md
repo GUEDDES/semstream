@@ -78,3 +78,32 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
   - `uv run semstream compile verify --shape job_posting --n 10000 --workers 6` → `checked=10000 agree=9679 incomplete=321 unsound_check=0 unsound_decode=0 elapsed=168.6s`.
   - `uv run ruff check .` et `uv run pytest -q` → tout passe (0 violation de solidité sur 40 000 documents testés).
 - **Écarts au plan :** aucun. La comparaison facultative avec `shacl-bridge` (E04 point 7, marquée facultative) n'a pas été exécutée.
+
+---
+
+## E05 — Génération libre et contrainte (5 décembre 2026)
+
+- **Réalisé :**
+  - Ajout de `llguidance>=1.0,<2.0` (`1.9.1`) et `outlines>=1.0,<2.0` (`1.3.3`, `outlines-core==0.2.14`) dans l'extra `gpu` de `pyproject.toml` et resynchronisation `uv.lock`.
+  - Implémentation de `src/semstream/generate/model.py` (`LoadedSLM` 4 bits NF4 avec gestion d'adaptateurs PEFT LoRA, points d'entrée `logits_processor` / `prefix_allowed_tokens_fn` / `stopping_criteria`, libération cache CUDA si `reserved > 4,8 Go`, imports `torch`/`transformers` paresseux pour la CI CPU), `src/semstream/generate/prompts.py` (`ShapePromptBuilder` dérivée uniquement des `.ttl` et `shapes/examples/<forme>/valid_01.json`, aucune règle propre à un jeu de données), `src/semstream/generate/decode.py` (`FreeDecoder`, `ConstrainedDecoder` supportant `llguidance`, `lm_format_enforcer` et `outlines`, `LLGuidanceBatchProcessor` avec décompression binaire PyTorch GPU sans Triton).
+  - Alignement de l'ordre des propriétés dans `src/semstream/compile/shacl2schema.py` (clés requises `sh:minCount >= 1` avant les optionnelles, en miroir de `ShapePromptBuilder`) et `JsonCompiler(whitespace_flexible=True)` pour `llguidance`, corrigeant la perte de fidélité observée lorsque `name` venait après 11 propriétés optionnelles triées alphabétiquement.
+  - Scripts de mesure exploratoire `scripts/e05_benchmark_backends.py` (`build/e05_benchmark.json`) et `scripts/e05_verify_warm_and_vram.py` (`build/e05_warm_vram.json`).
+  - Rapport `docs/decoding_backends.md`, tests unitaires CPU `tests/unit/test_e05_prompts_decode.py` + `test_decode_schema_accepted_by_llguidance` dans `tests/unit/test_compile_fragment.py`, et test d'intégration GPU `tests/integration/test_decode_gpu.py`.
+- **Commandes et sorties (toutes mesures GPU exploratoires) :**
+  - `uv run python scripts/e05_benchmark_backends.py` → `build/e05_benchmark.json` :
+    - `n=50`, `B=16` : `free` `21/49` SHACL E02 (`1` tronquée), `llguidance` `50/50`, `lm_format_enforcer` `50/50`, `outlines` `50/50` (`0` troncature).
+    - Multi-classes `llguidance` : `dataset` `8/8`, `scholarly_article` `8/8`, `job_posting` `8/8` conformes E02.
+    - Déterminisme (`n=16`, `B=16`) : `free_identical=True` (`4f878217...`), `llg_identical=True` (`1b3a594f...`).
+    - Invariance à la taille de lot (`B=1` vs `B=16`, `n=50`) : `free` `39/50` texte exact (`44/50` JSON), `llguidance` `43/50` texte/JSON exact (`50/50` SHACL aux deux tailles, `82,58` vs `86,93 ms/jeton` à `B=1`).
+    - Rejeu prototype (`n=32`, `B=16`, invite héritée `lov_rag`, `rep_pen=1.05`) : `free` `31/32` complètes, `24/31` SHACL E02, `5` exactes, `F1=0,8110` ; `lm_format_enforcer` `31/32` complètes, `31/31` SHACL E02, `11` exactes, `F1=0,8524` (reproduction exacte au dix-millième de `pilot_batched_n32_t320_b16.json`).
+  - `uv run python scripts/e05_verify_warm_and_vram.py` (puis mesure `job_posting` `B=4` assemblée dans `build/e05_warm_vram.json`) :
+    - Passe contrebalancée à chaud (`n=48`, 3 lots `B=16`) : `free` `187,69 ms/pas` (`22,01 ms/jeton`, `2 862,3 ms/ent.`, `21/47` SHACL, `F1=0,5983`, `4,517 Go`) ; `llguidance` **`188,93 ms/pas` (`1,007×`)**, `19,54 ms/jeton` (`0,888×`), `1 889,3 ms/ent.` (`0,660×`), `48/48` SHACL, `F1=0,6671`, `4,338 Go` ; `outlines` `201,12 ms/pas` (`1,072×`), `48/48` SHACL, `F1=0,6462` ; `lm_format_enforcer` `336,60 ms/pas` (`1,793×`), `48/48` SHACL, `F1=0,6764`.
+    - Rejeu `llguidance` mis à jour (`req-first` + `whitespace_flexible=True`, `n=32`) : `31/32` complètes, `31/31` SHACL E02, `6` exactes, `F1=0,7580` (`201,51 ms/pas`, `3 066,7 ms/ent.`).
+    - Enveloppe VRAM `< 6 Go` (`max_input_tokens=1024`) : `dataset B=8` dépasse (`6,549 Go`, pagination WDDM `270,6 s`) tandis que `dataset B=4` tient à `4,726 Go` (`71,2 s`, `8/8` SHACL) ; `scholarly_article B=8` (`L=908`) tient à `4,616 Go` (`8/8`) et `B=4` à `3,781 Go` (`8/8`) ; `job_posting B=4` tient à `4,726 Go` (`8/8`).
+  - `uv run pytest tests/integration/test_decode_gpu.py -v` → `1 passed in 159.42s` (déterminisme, `4/4` conformes `check` et E02 sur `product` + `dataset`, pic VRAM `< 6,0 Go`).
+  - `uv run ruff check .` → `All checks passed!`.
+  - `uv run pytest -m "not gpu" -q` → `80 passed, 1 deselected in 88.27s`.
+- **Écarts / décisions consignées :**
+  1. Les 50 entités `Product` proviennent de `wdc_val_100.jsonl` (la partition pilote `SemStream-Pairs` est construite en E06).
+  2. L'invariance stricte `B=1` vs `B=16` n'étant pas vérifiée (`43/50` JSON identiques en `llguidance`, `44/50` en `free`), `batch_size` devra être figé dans la configuration de l'étude (E05 point 7).
+  3. Le dépassement VRAM observé à `B=8, L=1024` (`6,549 Go`) fixe le budget d'entrée cible pour `payload_view.py` en E06 (`B × L <= ~7 200` jetons pour rester strictement sous `6 Go`).

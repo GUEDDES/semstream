@@ -214,3 +214,26 @@ def test_decode_schema_accepted_by_lm_format_enforcer(shape_id: str) -> None:
     bad = dict(doc)
     bad["unknownKeyForbidden"] = "x"
     assert not _accepts(json.dumps(bad, ensure_ascii=False))
+
+
+@pytest.mark.parametrize("shape_id", ["product", "dataset", "scholarly_article", "job_posting"])
+def test_decode_schema_accepted_by_llguidance(shape_id: str) -> None:
+    """E04/E05 acceptance: each decode schema must compile cleanly in llguidance."""
+    import json
+
+    llguidance = pytest.importorskip("llguidance")
+    schema = compile_shape(shape_id, profile="decode", shapes_dir=SHAPES_DIR)
+    compiler = llguidance.JsonCompiler(whitespace_flexible=True)
+    grammar = compiler.compile(json.dumps(schema))
+    parsed = json.loads(grammar)
+    assert "grammars" in parsed and len(parsed["grammars"]) == 1
+    props = list(schema["properties"].keys())
+    assert props[0] == "@context" and props[1] == "@type"
+    # Required keys must precede optional keys to align with ShapePromptBuilder
+    req_set = set(schema["required"])
+    seen_optional = False
+    for k in props:
+        if k in req_set:
+            assert not seen_optional, f"Required key {k!r} appeared after optional keys in {props}"
+        else:
+            seen_optional = True
