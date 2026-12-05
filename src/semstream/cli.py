@@ -63,15 +63,71 @@ def shapes_check(
 
 
 @compile_app.command("schema")
-def compile_schema() -> None:
+def compile_schema(
+    shape: str = typer.Option(..., "--shape", help="Identifiant de forme (ex. product, dataset)."),
+    profile: str = typer.Option(
+        "decode", "--profile", help="Profil de compilation : check ou decode."
+    ),
+    shapes_dir: Path = typer.Option(Path("shapes"), help="Dossier des formes SHACL."),
+    out: Path | None = typer.Option(None, "--out", help="Chemin de sortie JSON (sinon stdout)."),
+) -> None:
     """Compiler une forme SHACL en JSON Schema (profils check et decode)."""
-    raise typer.Exit(code=0)
+    import json
+
+    from semstream.compile.shacl2schema import compile_shape
+
+    schema = compile_shape(shape, profile=profile, shapes_dir=shapes_dir)  # type: ignore[arg-type]
+    text = json.dumps(schema, indent=2, ensure_ascii=False) + "\n"
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
+        typer.echo(f"Compiled {shape} ({profile}) -> {out}")
+    else:
+        typer.echo(text)
+
+
+@compile_app.command("report")
+def compile_report(
+    shapes_dir: Path = typer.Option(Path("shapes"), help="Dossier des formes SHACL."),
+    out: Path = typer.Option(
+        Path("build/fragment_report.json"), "--out", help="Fichier JSON de rapport du fragment."
+    ),
+) -> None:
+    """Produire le rapport de fragment compilable (build/fragment_report.json)."""
+    from semstream.compile.fragment import write_fragment_report_all
+
+    write_fragment_report_all(shapes_dir=shapes_dir, out_path=out)
+    typer.echo(f"Wrote fragment report -> {out}")
 
 
 @compile_app.command("verify")
-def compile_verify() -> None:
+def compile_verify(
+    shape: str = typer.Option(..., "--shape", help="Identifiant de forme à vérifier."),
+    n: int = typer.Option(10000, "--n", help="Nombre de documents différentiels à tester."),
+    shapes_dir: Path = typer.Option(Path("shapes"), help="Dossier des formes SHACL."),
+    seed: int = typer.Option(42, "--seed", help="Graine de génération aléatoire."),
+    workers: int | None = typer.Option(None, "--workers", help="Nombre de processus CPU."),
+    out: Path | None = typer.Option(None, "--out", help="Chemin JSON pour sauvegarder le rapport."),
+) -> None:
     """Exécuter le test différentiel d'une forme compilée contre pySHACL."""
-    raise typer.Exit(code=0)
+    import json
+
+    from semstream.compile.differential import verify_shape
+
+    res = verify_shape(shape, n=n, shapes_dir=shapes_dir, seed=seed, workers=workers)
+    typer.echo(
+        f"[{shape}] checked={res.total_checked} agree={res.agree_check} "
+        f"incomplete={res.incomplete_check} unsound_check={res.unsound_check} "
+        f"unsound_decode={res.unsound_decode} elapsed={res.elapsed_seconds:.1f}s"
+    )
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(
+            json.dumps(res.to_dict(), indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+    if res.unsound_check > 0 or res.unsound_decode > 0:
+        typer.echo(f"SOUNDNESS VIOLATION DETECTED: {res.unsound_examples[:3]}")
+        raise typer.Exit(code=1)
 
 
 @app.command("run")

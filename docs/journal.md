@@ -58,3 +58,23 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
     - `[OK] job_posting        valid=1 invalid=51 extended=1 coverage=51/51`
   - `uv run ruff check .` et `uv run pytest -m "not gpu" -q` → tout passe.
 - **Écarts au plan :** sur Lever, 4 tableaux publics ont donné `n = 485` offres (Spotify ne comportait que 110 offres actives sur les 125 ciblées) ; le plafond de 12 propriétés par nouvelle classe et la couverture 100 % des contraintes sont respectés.
+
+---
+
+## E04 — Compilateur SHACL vers JSON Schema (5 décembre 2026)
+
+- **Réalisé :**
+  - `src/semstream/compile/fragment.py` (`UnsupportedConstraint`, `FragmentReport`, `write_fragment_report_all`).
+  - `src/semstream/compile/shacl2schema.py` (`compile_shape`, `compile_shape_graph`, `fragment_report`, profils `check` et `decode` relatifs au couple `(forme, contexte)`).
+  - `src/semstream/compile/differential.py` (`verify_shape` : exemples E03, corpus archivé, `hypothesis-jsonschema`, échantillonnage rapide guidé par schéma, 37 opérateurs de mutation, chaînes de mutations aléatoires, parallélisé sur CPU).
+  - Optimisation de `src/semstream/rdf/jsonld.py` : mise en cache du `Context` rdflib compilé et passage à `rdflib.Dataset` (`12,5×` plus rapide, graphes isomorphes vérifiés, zéro avertissement `ConjunctiveGraph`).
+  - Preuve et approximations dans `docs/soundness.md` ; commandes CLI `semstream compile schema`, `semstream compile report`, `semstream compile verify`.
+  - Tests `tests/unit/test_compile_fragment.py` (incluant compatibilité `lm-format-enforcer` sur les 4 formes), `tests/unit/test_compile_pitfalls.py` (les 8 pièges E04.4) et `tests/property/test_soundness.py`.
+- **Commandes et sorties :**
+  - `uv run semstream compile report` → `Wrote fragment report -> build\fragment_report.json`.
+  - `uv run semstream compile verify --shape product --n 10000 --workers 6` → `checked=10000 agree=9325 incomplete=675 unsound_check=0 unsound_decode=0 elapsed=289.8s`.
+  - `uv run semstream compile verify --shape dataset --n 10000 --workers 6` → `checked=10000 agree=9470 incomplete=530 unsound_check=0 unsound_decode=0 elapsed=153.5s`.
+  - `uv run semstream compile verify --shape scholarly_article --n 10000 --workers 6` → `checked=10000 agree=9550 incomplete=450 unsound_check=0 unsound_decode=0 elapsed=164.8s`.
+  - `uv run semstream compile verify --shape job_posting --n 10000 --workers 6` → `checked=10000 agree=9679 incomplete=321 unsound_check=0 unsound_decode=0 elapsed=168.6s`.
+  - `uv run ruff check .` et `uv run pytest -q` → tout passe (0 violation de solidité sur 40 000 documents testés).
+- **Écarts au plan :** aucun. La comparaison facultative avec `shacl-bridge` (E04 point 7, marquée facultative) n'a pas été exécutée.

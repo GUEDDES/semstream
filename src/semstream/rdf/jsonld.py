@@ -10,9 +10,26 @@ from typing import Any, Optional
 
 import rdflib
 from rdflib import RDF, BNode, URIRef
+from rdflib.plugins.parsers import jsonld as _rdflib_jsonld
+from rdflib.plugins.shared.jsonld.context import Context as _JsonLdContext
 from rdflib.term import Node
 
 from semstream.io.hashing import sha256_file
+
+_COMPILED_CTX_CACHE: dict[int, tuple[dict[str, Any], _JsonLdContext]] = {}
+_JSONLD_PARSER = _rdflib_jsonld.Parser(generalized_rdf=False)
+
+
+def _get_compiled_context(pinned_context: dict[str, Any]) -> _JsonLdContext:
+    """Return a cached compiled rdflib JSON-LD Context for `pinned_context`."""
+    key = id(pinned_context)
+    cached = _COMPILED_CTX_CACHE.get(key)
+    if cached is not None and cached[0] is pinned_context:
+        return cached[1]
+    compiled = _JsonLdContext(source=pinned_context)
+    _COMPILED_CTX_CACHE[key] = (pinned_context, compiled)
+    return compiled
+
 
 ALLOWED_SCHEMA_CONTEXTS = frozenset(
     {
@@ -114,9 +131,7 @@ def _sanitize_nested_contexts(obj: Any, pinned_context: dict[str, Any]) -> Any:
                         elif isinstance(item, dict):
                             sanitized_list.append(_sanitize_nested_contexts(item, pinned_context))
                         else:
-                            raise ContextProfileError(
-                                f"Disallowed nested @context entry: {item!r}"
-                            )
+                            raise ContextProfileError(f"Disallowed nested @context entry: {item!r}")
                     out[k] = sanitized_list
                 else:
                     raise ContextProfileError(f"Invalid nested @context value: {v!r}")
@@ -156,6 +171,18 @@ def _explicit_root_id(doc: dict[str, Any], id_keys: list[str]) -> Optional[str]:
     return None
 
 
+def _parse_prepared_to_graph(
+    prepared: dict[str, Any],
+    pinned_context: dict[str, Any],
+) -> rdflib.Graph:
+    """Parse a prepared JSON-LD dict offline using the cached compiled Context."""
+    compiled_ctx = _get_compiled_context(pinned_context)
+    body = {k: v for k, v in prepared.items() if k != "@context"}
+    dataset = rdflib.Dataset()
+    _JSONLD_PARSER.parse(body, compiled_ctx, dataset)
+    return dataset.default_graph
+
+
 def _identify_root_node(
     graph: rdflib.Graph,
     doc: dict[str, Any],
@@ -177,7 +204,6 @@ def _identify_root_node(
             cand = URIRef(explicit_id)
             if (cand, None, None) in graph or (None, None, cand) in graph:
                 return cand
-            # Relative IRI or prefixed CURIE resolved by context: match subject suffix
             for subj in graph.subjects():
                 if isinstance(subj, URIRef) and str(subj).endswith(explicit_id):
                     return subj
@@ -200,13 +226,11 @@ def _identify_root_node(
         return sorted(zero_in, key=str)[0]
 
     # Cycle or @reverse at root: all subjects have incoming edges.
-    # Match a subject that carries the root's RDF types.
     probe = copy.deepcopy(doc)
     sentinel = "urn:semstream:root-probe"
     probe["@id"] = sentinel
     probe_prepared = prepare_document(probe, pinned_context)
-    probe_graph = rdflib.Graph()
-    probe_graph.parse(data=json.dumps(probe_prepared, ensure_ascii=False), format="json-ld")
+    probe_graph = _parse_prepared_to_graph(probe_prepared, pinned_context)
     sentinel_node = URIRef(sentinel)
     probe_types = set(probe_graph.objects(sentinel_node, RDF.type))
     if probe_types:
@@ -225,7 +249,6 @@ def to_graph(
     Returns `(graph, root_node)`. Raises `ContextProfileError` if `@context` violates the profile.
     """
     prepared = prepare_document(doc, pinned_context)
-    graph = rdflib.Graph()
-    graph.parse(data=json.dumps(prepared, ensure_ascii=False), format="json-ld")
+    graph = _parse_prepared_to_graph(prepared, pinned_context)
     root_node = _identify_root_node(graph, doc, pinned_context)
     return graph, root_node
