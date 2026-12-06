@@ -24,15 +24,70 @@ app.add_typer(prereg_app, name="prereg")
 
 
 @data_app.command("fetch")
-def data_fetch() -> None:
+def data_fetch(
+    source: str = typer.Option(
+        "all",
+        "--source",
+        help="Source à récupérer : datacite, zenodo, huggingface, lever, wdc, ou all.",
+    ),
+    n: int | None = typer.Option(
+        None,
+        "--n",
+        help="Nombre d'enregistrements à récupérer (défaut : source_fetch_targets de la config).",
+    ),
+    config: Path = typer.Option(
+        Path("configs/datasets/semstream_pairs_v1.yaml"),
+        "--config",
+        help="Fichier YAML de configuration du jeu de données.",
+    ),
+    raw_dir: Path | None = typer.Option(None, "--raw-dir", help="Dossier de cache brut."),
+    no_resume: bool = typer.Option(False, "--no-resume", help="Réécrire le cache depuis zéro."),
+) -> None:
     """Télécharger des enregistrements bruts depuis une source déclarée."""
-    raise typer.Exit(code=0)
+    from semstream.config import DatasetConfig, load_yaml_config
+    from semstream.data.sources import FETCHERS
+
+    cfg = load_yaml_config(config, DatasetConfig)
+    target_dir = raw_dir or Path(cfg.raw_dir)
+    selected = cfg.sources if source == "all" else [source]
+    for src in selected:
+        if src not in FETCHERS:
+            typer.echo(f"Unknown source: {src!r}. Valid: {sorted(FETCHERS)}")
+            raise typer.Exit(code=2)
+        target_n = n if n is not None else int(cfg.source_fetch_targets.get(src, 500))
+        typer.echo(f"=== Fetching {src} (n={target_n}) -> {target_dir} ===")
+        out_p = FETCHERS[src](target_n, raw_dir=target_dir, resume=not no_resume)
+        typer.echo(f"Cached {src} -> {out_p}")
 
 
 @data_app.command("build")
-def data_build() -> None:
+def data_build(
+    config: Path = typer.Option(
+        Path("configs/datasets/semstream_pairs_v1.yaml"),
+        "--config",
+        help="Fichier YAML de configuration du jeu de données.",
+    ),
+    shapes_dir: Path = typer.Option(Path("shapes"), "--shapes-dir", help="Dossier des formes."),
+    raw_dir: Path | None = typer.Option(None, "--raw-dir", help="Surcharge du dossier brut."),
+    out_dir: Path | None = typer.Option(None, "--out-dir", help="Surcharge du dossier de sortie."),
+) -> None:
     """Construire les partitions et le manifeste à partir du cache brut."""
-    raise typer.Exit(code=0)
+    from semstream.data.stream import build_dataset
+
+    manifest = build_dataset(
+        config,
+        shapes_dir=shapes_dir,
+        context_path=shapes_dir / "context" / "schemaorg.jsonld",
+        raw_dir_override=raw_dir,
+        out_dir_override=out_dir,
+    )
+    typer.echo(
+        f"Built {manifest['dataset_id']} splits={manifest['split_counts']} "
+        f"human_sample={manifest['human_sample_count']} "
+        f"token_budget_passed={manifest['token_budget_passed']}"
+    )
+    for fname, digest in manifest["files_sha256"].items():
+        typer.echo(f"  {fname:26s} {digest}")
 
 
 @shapes_app.command("check")
@@ -143,9 +198,26 @@ def queue_cmd() -> None:
 
 
 @app.command("eval")
-def eval_cmd() -> None:
-    """Calculer les scores de fidélité et de validité hors ligne."""
-    raise typer.Exit(code=0)
+def eval_cmd(
+    run_dir: Path = typer.Option(..., "--run-dir", help="Dossier de run contenant entities.jsonl."),
+    gold: Path = typer.Option(..., "--gold", help="Fichier JSONL de référence (gold)."),
+    records: Path | None = typer.Option(
+        None, "--records", help="Fichier JSONL des charges utiles (Record) pour ancrage/VC."
+    ),
+    shapes_dir: Path = typer.Option(Path("shapes"), "--shapes-dir", help="Dossier des formes."),
+) -> None:
+    """Calculer les scores de fidélité, validité, écart et requêtes KG hors ligne (sans GPU)."""
+    from semstream.eval.runner import evaluate_run_dir
+
+    summary = evaluate_run_dir(run_dir, gold_path=gold, records_path=records, shapes_dir=shapes_dir)
+    fp = summary["first_pass"]
+    typer.echo(
+        f"Evaluated n={summary['n_evaluated']} | "
+        f"first_pass macro_f1={fp['fidelity']['overall']['macro_f1']:.4f} "
+        f"validity={fp['validity']['validity_rate']:.4f} "
+        f"gap_over_valid={fp['gap']['gap_over_valid']:.4f} "
+        f"kg_query_f1={fp['downstream_kg_queries']['macro_f1']:.4f}"
+    )
 
 
 @app.command("stats")
