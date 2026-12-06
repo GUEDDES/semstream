@@ -66,16 +66,26 @@ class DecodingConfig(StrictModel):
     max_new_tokens: int = Field(default=320, ge=16)
     repetition_penalty: float = Field(default=1.0, ge=1.0)
     batch_size: int = Field(default=16, ge=1)
-    backend: Literal["lm_format_enforcer", "llguidance", "outlines"] = "lm_format_enforcer"
+    backend: Literal["lm_format_enforcer", "llguidance", "outlines"] = "llguidance"
 
 
 class DatasetConfig(StrictModel):
     dataset_id: str
     sources: list[str]
+    source_shapes: dict[str, dict[str, str]] = Field(default_factory=dict)
+    source_fetch_targets: dict[str, int] = Field(default_factory=dict)
+    raw_dir: str = "data/raw/semstream_pairs_v1"
+    out_dir: str = "data/built/semstream_pairs_v1"
+    build_seed: int = 20261205
     split_sizes: dict[str, int] = Field(default_factory=dict)
+    human_sample_size: int = Field(default=600, ge=0)
     drift_schedule: list[dict[str, Any]] = Field(default_factory=list)
-    payload_max_str_len: int = Field(default=512, ge=32)
-    payload_max_list_len: int = Field(default=8, ge=1)
+    payload_max_str_len: int = Field(default=220, ge=32)
+    payload_max_list_len: int = Field(default=4, ge=1)
+    payload_max_depth: int = Field(default=4, ge=1)
+    payload_max_chars: int = Field(default=1200, ge=256)
+    max_prompt_tokens: int = Field(default=768, ge=256)
+    min_within_budget_ratio: float = Field(default=0.99, gt=0.0, le=1.0)
 
 
 class StudyConfig(StrictModel):

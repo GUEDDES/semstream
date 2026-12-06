@@ -1,0 +1,86 @@
+dataset_id: semstream_pairs_v1
+sources:
+  - wdc
+  - datacite
+  - zenodo
+  - huggingface
+  - lever
+
+source_shapes:
+  wdc:
+    shape_id: product
+    target_class: Product
+    provenance: programmatic
+  datacite:
+    shape_id: dataset
+    target_class: Dataset
+    provenance: provider
+  zenodo:
+    shape_id: scholarly_article
+    target_class: ScholarlyArticle
+    provenance: provider
+  huggingface:
+    shape_id: dataset
+    target_class: Dataset
+    provenance: provider
+  lever:
+    shape_id: job_posting
+    target_class: JobPosting
+    provenance: provider
+
+# Fetch targets include headroom above exact split demand (1198, 1198, 778, 498, 288)
+# to absorb post-view derivability & SHACL filtering without running short.
+source_fetch_targets:
+  wdc: 1400
+  datacite: 1500
+  zenodo: 1050
+  huggingface: 750
+  lever: 420
+
+raw_dir: data/raw/semstream_pairs_v1
+out_dir: data/built/semstream_pairs_v1
+build_seed: 20261205
+
+split_sizes:
+  pilot: 300        # 60 per source
+  holdout: 100      # 20 per source (unlabeled, used by LabelFreeGate)
+  val: 200          # 40 per source (labeled, used by GoldGate / forgetting)
+  stream: 3360      # 120/day x 28 days
+
+human_sample_size: 600  # stratified across sources/classes, drawn from stream + val
+
+# Fixed 28-day drift schedule (120 entities/day = 840 per 7-day phase = 3,360 total)
+drift_schedule:
+  - phase: 1
+    days: [1, 2, 3, 4, 5, 6, 7]
+    per_day:
+      wdc: 60
+      datacite: 60
+  - phase: 2
+    days: [8, 9, 10, 11, 12, 13, 14]
+    per_day:
+      wdc: 40
+      datacite: 40
+      zenodo: 40
+  - phase: 3
+    days: [15, 16, 17, 18, 19, 20, 21]
+    per_day:
+      wdc: 30
+      datacite: 30
+      zenodo: 30
+      huggingface: 30
+  - phase: 4
+    days: [22, 23, 24, 25, 26, 27, 28]
+    per_day:
+      wdc: 24
+      datacite: 24
+      zenodo: 24
+      huggingface: 24
+      lever: 24
+
+payload_max_str_len: 220
+payload_max_list_len: 4
+payload_max_depth: 4
+payload_max_chars: 1200
+max_prompt_tokens: 768
+min_within_budget_ratio: 0.99

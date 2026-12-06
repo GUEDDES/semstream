@@ -1,8 +1,8 @@
 .env
 .venv/
-data/
-results/
-build/
+/data/
+/results/
+/build/
 *.safetensors
 __pycache__/
 *.py[cod]
