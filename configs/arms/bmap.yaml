@@ -1,0 +1,4 @@
+arm_id: BMAP
+decoder: none
+materialize: shape_repair
+learning: null

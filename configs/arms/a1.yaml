@@ -1,0 +1,4 @@
+arm_id: A1
+decoder: constrained
+materialize: shape_repair
+learning: null

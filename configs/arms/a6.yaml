@@ -1,0 +1,8 @@
+arm_id: A6
+decoder: constrained
+materialize: shape_repair
+learning:
+  targets: replay_of:A2
+  trigger: null
+  replay_ratio: 0.20
+  gate: null

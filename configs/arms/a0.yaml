@@ -1,0 +1,4 @@
+arm_id: A0
+decoder: free
+materialize: shape_repair
+learning: null

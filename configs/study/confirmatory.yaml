@@ -1,0 +1,44 @@
+study_id: confirmatory_v1
+dataset: semstream_pairs_v1
+primary_model: phi4-mini
+replication_models:
+  - qwen25-3b
+  - smollm2-1.7b
+arms:
+  - A0
+  - A1
+  - A2
+  - A2G
+  - A3
+  - A4
+  - A5
+  - A6
+  - BMAP
+  - BRULES
+replication_arms:
+  - A0
+  - A1
+  - A2
+  - A5
+seeds:
+  - 11
+  - 23
+  - 37
+  - 41
+  - 53
+  - 67
+  - 79
+  - 97
+replication_seeds:
+  - 11
+  - 23
+  - 37
+  - 41
+  - 53
+  - 67
+decoding:
+  strategy: greedy
+  max_new_tokens: 320
+  repetition_penalty: 1.0
+  batch_size: 8
+  backend: llguidance

@@ -1,0 +1,8 @@
+model_id: smollm2-1.7b
+hf_name: HuggingFaceTB/SmolLM2-1.7B-Instruct
+load_in_4bit: true
+quant_type: nf4
+double_quant: true
+compute_dtype: bfloat16
+max_input_tokens: 768
+license: Apache-2.0

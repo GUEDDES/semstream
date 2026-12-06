@@ -1,0 +1,21 @@
+arm_id: A2
+decoder: free
+materialize: shape_repair
+learning:
+  targets: shape_repair
+  trigger:
+    type: repaired_failures
+    threshold: 25
+  replay_ratio: 0.20
+  lora:
+    r: 8
+    alpha: 32
+    dropout: 0.1
+    learning_rate: 2.0e-4
+    epochs: 2
+  gate:
+    type: label_free
+    tolerances:
+      validity: 0.0
+      grounding: 0.02
+      metamorphic: 0.05
