@@ -107,3 +107,83 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
   1. Les 50 entités `Product` proviennent de `wdc_val_100.jsonl` (la partition pilote `SemStream-Pairs` est construite en E06).
   2. L'invariance stricte `B=1` vs `B=16` n'étant pas vérifiée (`43/50` JSON identiques en `llguidance`, `44/50` en `free`), `batch_size` devra être figé dans la configuration de l'étude (E05 point 7).
   3. Le dépassement VRAM observé à `B=8, L=1024` (`6,549 Go`) fixe le budget d'entrée cible pour `payload_view.py` en E06 (`B × L <= ~7 200` jetons pour rester strictement sous `6 Go`).
+
+---
+
+## E06 — Données et référence (`SemStream-Pairs v1`, 5–6 décembre 2026)
+
+- **Réalisé :**
+  - Connecteurs polis avec cache brut horodaté (URL, code HTTP, reprise) : `src/semstream/data/sources/{common,datacite,zenodo,huggingface,lever,wdc}.py`. Suppression systématique des adresses électroniques sur Zenodo (`strip_emails`, exigence CC0 Zenodo). Échantillonnage diversifié : DataCite `random=true` plafonné à 40 par éditeur (**213 éditeurs distincts**), Zenodo `sort=mostviewed` sur 12 requêtes disciplinaires, Lever équilibré sur 4 tableaux publics (`palantir`, `spotify`, `zoox`, `veeva`).
+  - Vue de charge utile indépendante des formes (`src/semstream/data/payload_view.py` : NFKC, `html.unescape` + retrait HTML, suppression des clés nulles/vides/télémétrie, `max_str_len=220`, `max_list_len=4`, `max_depth=4`, `max_payload_chars=1200`), normalisation de référence (`src/semstream/data/gold_normalize.py` : 9 règles déclarées de dérivabilité, comptage des propriétés hors forme et des valeurs non dérivables retirées, validation SHACL E02), partitions strictement disjointes et calendrier de dérive 28 jours (`src/semstream/data/splits.py`, `stream.py`).
+  - Configuration `configs/datasets/semstream_pairs_v1.yaml`, mise à jour `src/semstream/config.py` (`DatasetConfig`, `DecodingConfig.backend="llguidance"`), câblage CLI `semstream data fetch` / `semstream data build`, correction d'ancrage `.gitignore` (`/data/`, `/results/`, `/build/`), carte de données `docs/DATA_CARD.md` (incluant le tableau des licences B10 à valider par l'utilisateur), tests unitaires `tests/unit/test_e06_data.py`.
+- **Commandes et sorties :**
+  - `uv run semstream data fetch --source all` → `wdc` `1 400/1 400`, `datacite` `1 291` (213 éditeurs), `zenodo` `1 050/1 050`, `huggingface` `750/750`, `lever` `420/420` (`4 911` paires brutes, `0` erreur HTTP 429/403).
+  - `uv run semstream data build --config configs/datasets/semstream_pairs_v1.yaml` (exécuté deux fois) →
+    - `splits={'pilot': 300, 'holdout': 100, 'val': 200, 'stream': 3360}`, `human_sample=600` (`120` par source dans `stream ∪ val`, `0` dans `pilot ∪ holdout`).
+    - Budget de jetons (`tokenizer:unsloth/Phi-4-mini-instruct-bnb-4bit`) : **`3 960 / 3 960` (`100,0 %`, `passed=True`)** sous `768` jetons (`p50=553`, `p95=656`, `p99=690`, `max=762`).
+    - Ré-assemblage déterministe : `DETERMINISM_OK: 100% identical SHA-256 across all 9 built files`.
+    - Vérification de disjonction : `DISJOINTNESS_OK: {'pilot': 300, 'holdout': 100, 'val': 200, 'stream': 3360} human_sample= 600`.
+    - Normalisation : `4 804 / 4 911` acceptés (`97,82 %`), `20 526` propriétés hors forme retirées, `36 585` valeurs non dérivables retirées.
+- **Écarts au plan :** aucun. Le tableau des licences dans `docs/DATA_CARD.md` attend la validation explicite de l'utilisateur (décision B10) avant toute publication externe.
+
+---
+
+## E07 — Mesures et évaluation en aval sur graphe de connaissances (5–6 décembre 2026)
+
+- **Réalisé :**
+  - `src/semstream/eval/{triples,fidelity,validity,gap,drift,cost,legacy,downstream_query,runner}.py`, câblage CLI `semstream eval`, tests unitaires `tests/unit/test_e07_eval.py`.
+  - Implémentation de l'évaluation secondaire **hors ligne et sans GPU** sur une tâche en aval de requêtage structuré sur le graphe de connaissances filtré par conformité SHACL (`downstream_query.py` : précision/rappel/F1 macro/micro par classe et décompte des faux positifs valides mais infidèles `valid_unfaithful_fp_count`), décidée au jalon J1 pour renforcer le positionnement *KBS* tout en conservant *ESWA*/*IP&M* comme replis crédibles sans modifier le protocole principal ni les bras.
+- **Commandes et sorties :**
+  - `uv run pytest tests/unit/test_e07_eval.py -v` → `18 passed` (incluant insensibilité à l'ordre des clés, `20` vs `20.0`, dates ISO, NFKC, multiensemble, écart validité-fidélité, jours de récupération, oubli, intégration de puissance GPU, métriques héritées ELP/PMR/VC/OG/composite, requêtes KG aval et reproductibilité bit-à-bit hors GPU de `evaluate_run_dir`).
+- **Écarts au plan :** ajout de `downstream_query.py` (strictement secondaire, 0 coût GPU, conformément à la révision B2 / décision J1).
+
+---
+
+## E08 — Signaux sans étiquettes et validation pilote GPU (5–6 décembre 2026)
+
+- **Réalisé :**
+  - `src/semstream/signals/{grounding,coverage,metamorphic}.py` (incluant `metamorphic_batch` pour exécution par lots homogènes et garantie statique vérifiée par test qu'aucune fonction de signal ne lit la référence), tests unitaires `tests/unit/test_e08_signals.py`.
+  - Script de validation pilote GPU unique avec cache par étape (`scripts/e08_e09_pilot_eval.py`) évaluant `FreeDecoder` et `ConstrainedDecoder(llguidance)` sur les `300` entités pilotes (`batch_size=8`, `max_input_tokens=768`, `max_new_tokens=320`, `100` entités stratifiées × 3 relations métamorphiques, graine `20261205`).
+- **Commandes et sorties (mesures pilotes strictement exploratoires) :**
+  - `uv run python scripts/e08_e09_pilot_eval.py --batch-size 8 --max-input-tokens 768 --max-new-tokens 320 --metamorphic-n 100 --resume` → `results/pilot/signals_vs_fidelity.json` :
+    - Coût matériel (1 passe GPU complète, `1 200` appels) : `5 549,6 s`, `peak_vram_alloc = 3,979 Go`, `peak_vram_nvml = 4,850 Go` (`< 6 Go`), énergie `246 662,2 J` (`68,52 Wh`, moyenne `44,43 W`).
+    - Vitesse pilote : `llguidance` `1 382,8 s` (`4,61 s/ent.`), **`20,4 %` plus rapide** que `free` (`1 738,5 s`, `5,79 s/ent.`).
+    - Régime `constrained_llguidance` (`n = 300`, `292/292` complètes conformes E02 = `100,0 %`, `8/300` tronquées = `2,67 %`, `macro_f1 = 0,5227`, `micro_f1 = 0,5351`, `gap_over_valid = 1,000` [`292/292` valides avec `F1 < 1`]) :
+      - Parmi les entités **SHACL-valides** (`n = 292`) :
+        - `coverage` : Spearman `ρ = 0,3898` (`p = 4,95e-12`), `ROC-AUC(F1 < 0,80) = 0,7724`, `ROC-AUC(F1 < 0,50) = 0,6449`.
+        - `grounding` : Spearman `ρ = 0,1532` (`p = 0,0087`), `ROC-AUC(F1 < 0,80) = 0,7152`, `ROC-AUC(F1 < 0,50) = 0,5977` (quasi identique à `grounding_fuzzy` : `ρ = 0,1500`).
+        - `combined_grounding_coverage` (sans coût GPU supplémentaire) : Spearman `ρ = 0,3840` (`p = 1,07e-11`), **`ROC-AUC(F1 < 0,80) = 0,8697`** (`0,8734` sur les 300).
+        - `metamorphic_mean` (`n = 97` valides) : `ρ = 0,0925` (`p = 0,368`), `ROC-AUC(F1 < 0,50) = 0,6442` (`key_permutation` passe dans seulement `3,1 %` des cas, `value_substitution` `32,0 %`, `parasite_field` `39,2 %`) ; combiné aux 3 signaux : `ROC-AUC(F1 < 0,50) = 0,7325` (`0,7593` sur les 100).
+    - Régime `free` (`n = 300`, `validity_rate = 8,67 %` [`26/300`], `truncation_rate = 40,0 %`, `macro_f1 = 0,2490`) :
+      - Sur les 300 entités : `coverage` `ρ = 0,8652` (`p = 2,53e-91`), `ROC-AUC(F1 < 1) = 0,9850`, `ROC-AUC(F1 < 0,50) = 0,8863` ; `grounding` `ρ = 0,7374` (`p = 1,04e-52`) ; `combined_grounding_coverage` `ρ = 0,8229`, `ROC-AUC(F1 < 1) = 1,0000`, `ROC-AUC(F1 < 0,80) = 0,8730` ; `metamorphic_mean` (`n = 100`) `ρ = 0,3747` (`p = 1,23e-4`), `ROC-AUC(F1 < 0,80) = 0,8586`.
+- **Écarts au plan :** la passe métamorphique pilote a porté sur une strate équilibrée de `100` entités (`20` par source, `300` appels perturbés par régime) pour maîtriser le budget GPU tout en couvrant les 5 sources ; `grounding` et `coverage` couvrent `100 %` des `300` entités pilotes.
+
+---
+
+## E09 — Réparation dérivée des formes et rapport comparatif (5–6 décembre 2026)
+
+- **Réalisé :**
+  - `src/semstream/repair/shape_repair.py` (opérateurs dérivés des formes SHACL jusqu'à 3 tours avec revalidation systématique et invariant strict d'ancrage ; correction du dépaquetage de dictionnaires pour les propriétés non typées telles que `schema:brand`), reprise verbatim sans modification de `tier1_heuristic_repair` dans `src/semstream/repair/product_heuristics.py`, tests unitaires et test de propriété Hypothesis `tests/unit/test_e09_repair.py`.
+  - Rapport comparatif sauvegardé dans `results/pilot/repair_comparison.json` (exploratoire).
+- **Commandes et sorties :**
+  - `uv run pytest tests/unit/test_e09_repair.py -v` → `4 passed in 3.84s` (dont le test de propriété Hypothesis vérifiant `0` valeur non ancrée introduite).
+  - **File archivée (`nano-sem-impl/.../tier3_human_queue.jsonl`, `23` objets JSON en échec E02 sur 24 lignes) :**
+    - Réparation générique `repair()` : **`14/23` (`60,87 %`)** conformes E02, **`0` valeur non ancrée ajoutée**. Les 9 refus proviennent de l'invariant strict d'ancrage (8 cas sans candidat unique pour `name` parmi plusieurs champs texte ; 1 cas `wdc_8328` où le modèle a halluciné `price = 799` au lieu de `"usd 79 99"`).
+    - Heuristique produit héritée `tier1_heuristic_repair()` : `21/23` (`91,30 %`) conformes, mais **`8` valeurs non ancrées ajoutées** (dont validation silencieuse du prix halluciné `799` sur `wdc_8328`).
+  - **Échecs du décodeur libre sur le pilote (`n = 300`, `274` échecs dont `120` non analysables/tronqués et `154` objets analysés non conformes SHACL) :**
+    - Réparation générique sur les `154` objets analysés (4 classes, 5 sources) : **`144/154` (`93,51 %`)** récupérés conformes E02, **`0` valeur non ancrée ajoutée**, F1 moyenne **`0,3515` → `0,5112`** (`+15,96` pts) : `datacite` `30/30` (`100 %`, F1 `0,2554 → 0,6179`), `huggingface` `59/59` (`100 %`, F1 `0,1883 → 0,2385`), `lever` `20/20` (`100 %`, F1 `0,5535 → 0,7427`), `zenodo` `4/11` (`36,36 %`, F1 `0,4617 → 0,6573`), `wdc` `31/34` (`91,18 %`, F1 `0,5651 → 0,7066`, grounding `0,7964`).
+    - Comparaison directe sur `wdc` (`n = 34`, seule classe où l'heuristique héritée s'applique) : `tier1_heuristic_repair` obtient `32/34` (`94,12 %`), mais une **F1 inférieure (`0,6724` contre `0,7066`)** et un **ancrage inférieur (`0,7686` contre `0,7964`)**.
+    - Effet bout-en-bout sur le pilote (`n = 300`) : `free_raw` (validité `8,67 %`, macro-F1 `0,2490`, KG aval macro-F1 `0,1301`, `0` FP valide-infidèle) → `free + generic_repair` (validité `56,67 %`, `94,44 %` sur sorties complètes, macro-F1 `0,3244`, KG aval macro-F1 `0,4298`, `6` FP valides-infidèles) vs `constrained_llguidance` (validité `97,33 %`, `100,0 %` sur complètes, macro-F1 `0,5227`, KG aval macro-F1 `0,6214`, mais **`24` FP valides-infidèles**).
+- **Écarts au plan :** aucun.
+
+---
+
+## E16 — Outils d'annotation humaine (5–6 décembre 2026)
+
+- **Réalisé :**
+  - `src/semstream/annotate/{sampler,export,agreement,adjudicate}.py` (tirage stratifié indépendant de toute sortie modèle, export JSONL + CSV par annotateur, calcul exact de $\kappa$ de Cohen et $\alpha$ nominal de Krippendorff, arbitrage explicite et génération de `gold_human.jsonl` avec `provenance="human"`, `audited=True`), brouillon `annotation/guide.md`, tests unitaires `tests/unit/test_e16_annotate.py`.
+- **Commandes et sorties :**
+  - `uv run pytest tests/unit/test_e16_annotate.py -v` → `2 passed` (vérification exacte sur exemple calculé à la main : $\kappa = 5/6$, $\alpha = 100/119$, plus chaîne complète simulée double-annotation → erreur sur désaccord non arbitré → arbitrage → `gold_human.jsonl`).
+  - Essai d'export sur l'échantillon humain réel de `SemStream-Pairs v1` (`600` entités, `120` par source) → `E16_PREVIEW_OK 600 entities, 4928 pairs, avg= 8.21`.
+  - Suite CPU complète & lint final : `uv run ruff check .` → `All checks passed!`, `uv run pytest -m "not gpu" -q` → `112 passed, 1 deselected`.
+- **Écarts au plan :** aucun. `annotation/guide.md` attend la relecture et validation des auteurs avant le lancement de la double annotation indépendante (décision B5).
