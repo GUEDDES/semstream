@@ -21,7 +21,7 @@ def main() -> None:
         client = TeacherClient.from_env(cache_dir=Path(td), shapes_dir=Path("shapes"))
         print(
             f"Testing TeacherClient: base_url={client.base_url} model={client.model_id} "
-            f"json_object_format={client._use_json_object_format}"
+            f"max_tokens={client.max_tokens} json_object_format={client._use_json_object_format}"
         )
         rec = Record(
             entity_id="smoke:1",
@@ -52,12 +52,22 @@ def main() -> None:
             elapsed_ms=2.0,
         )
         doc = client.correct(rec, gen, val)
+        meta = client.last_cache_record or {}
+        print(
+            f"Meta: latency={meta.get('latency_ms')}ms "
+            f"finish_reason={meta.get('finish_reason')!r} "
+            f"prompt_tok={meta.get('prompt_tokens')} comp_tok={meta.get('completion_tokens')} "
+            f"reasoning_chars={meta.get('reasoning_chars')}"
+        )
         print("Returned JSON-LD:", json.dumps(doc, indent=2, ensure_ascii=False))
         if isinstance(doc, dict):
             v_after = validator.validate(doc, "product")
             print(f"pySHACL conforms={v_after.conforms} violations={len(v_after.violations)}")
         else:
-            print("WARNING: could not parse JSON-LD object from teacher response.")
+            print(f"Parse error: {meta.get('parse_error')}")
+            raw_preview = str(meta.get("raw_content") or "")[:400]
+            print(f"Raw content preview ({len(str(meta.get('raw_content') or ''))} chars): "
+                  f"{raw_preview!r}")
 
 
 if __name__ == "__main__":

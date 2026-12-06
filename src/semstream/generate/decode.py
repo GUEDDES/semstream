@@ -30,7 +30,15 @@ def extract_json_object(text: str) -> tuple[Optional[dict[str, Any]], Optional[s
     """Strip optional reasoning tags/code fences and parse the first balanced JSON object."""
     if not text:
         return None, "Empty model output"
-    cleaned = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+    cleaned = text
+    for pat in (
+        r"<think>.*?</think>",
+        r"<thought>.*?</thought>",
+        r"<\|thought\|>.*?<\|/thought\|>",
+        r"<\|channel>thought.*?<channel\|>",
+    ):
+        cleaned = re.sub(pat, "", cleaned, flags=re.DOTALL)
+    cleaned = cleaned.strip()
     fence = re.search(
         r"```(?:json|jsonld)?\s*(\{.*?\})\s*```", cleaned, flags=re.DOTALL | re.IGNORECASE
     )

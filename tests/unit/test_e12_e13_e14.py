@@ -159,6 +159,17 @@ def test_e12_teacher_from_env_lmstudio_and_response_format_fallback(
     assert local_client.price_per_1k_prompt_usd == 0.0
     assert local_client.price_per_1k_completion_usd == 0.0
     assert local_client._use_json_object_format is False
+    assert local_client.max_tokens == 2048
+
+    # Verify Gemma 4 <|channel>thought ... <channel|> block stripping
+    from semstream.generate.decode import extract_json_object
+
+    gemma_out = (
+        '<|channel>thought\nFailed draft had {"bad": 1}, fix offers.\n<channel|>\n'
+        '```json\n{"@type":"Product","name":"Anker"}\n```'
+    )
+    parsed, err = extract_json_object(gemma_out)
+    assert err is None and parsed == {"@type": "Product", "name": "Anker"}
 
     # Verify HTTP 400 response_format fallback when use_json_object_format starts True
     seen_payloads: list[dict[str, Any]] = []

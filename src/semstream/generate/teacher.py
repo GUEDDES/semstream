@@ -68,6 +68,8 @@ class TeacherClient:
         price_per_1k_prompt_usd: float = 0.0025,
         price_per_1k_completion_usd: float = 0.010,
         timeout_s: float = 60.0,
+        max_tokens: int = 1024,
+        reasoning_effort: Optional[str] = None,
         offline_only: bool = False,
         use_json_object_format: Optional[bool] = None,
         dotenv_path: Optional[Path] = None,
@@ -83,6 +85,8 @@ class TeacherClient:
         self.price_per_1k_prompt_usd = float(price_per_1k_prompt_usd)
         self.price_per_1k_completion_usd = float(price_per_1k_completion_usd)
         self.timeout_s = float(timeout_s)
+        self.max_tokens = int(max_tokens)
+        self.reasoning_effort = reasoning_effort
         self.offline_only = offline_only
         self._use_json_object_format = (
             (not _is_local_base_url(self.base_url))
@@ -93,6 +97,7 @@ class TeacherClient:
         self._http_caller = http_caller
         self.cost_log_path = self.cache_dir / "cost_log.jsonl"
         self.cumulative_cost_usd = self._load_cumulative_cost()
+        self.last_cache_record: Optional[dict[str, Any]] = None
 
     @classmethod
     def from_env(
@@ -120,7 +125,9 @@ class TeacherClient:
         max_cost = float(_get("TEACHER_MAX_COST_USD", "25.0"))
         price_p = float(_get("TEACHER_PRICE_PROMPT", "0.0" if is_local else "0.0025"))
         price_c = float(_get("TEACHER_PRICE_COMPLETION", "0.0" if is_local else "0.010"))
-        timeout_s = float(_get("TEACHER_TIMEOUT_S", "120.0" if is_local else "60.0"))
+        timeout_s = float(_get("TEACHER_TIMEOUT_S", "180.0" if is_local else "60.0"))
+        max_tokens = int(_get("TEACHER_MAX_TOKENS", "2048" if is_local else "1024"))
+        reasoning_effort = _get("TEACHER_REASONING_EFFORT", "").strip() or None
         offline_raw = _get("TEACHER_OFFLINE_ONLY", "0").strip().lower()
         offline_only = offline_raw in {"1", "true", "yes"}
         json_fmt_raw = _get("TEACHER_JSON_OBJECT_FORMAT", "").strip().lower()
@@ -140,6 +147,8 @@ class TeacherClient:
             price_per_1k_prompt_usd=price_p,
             price_per_1k_completion_usd=price_c,
             timeout_s=timeout_s,
+            max_tokens=max_tokens,
+            reasoning_effort=reasoning_effort,
             offline_only=offline_only,
             use_json_object_format=use_json_fmt,
             dotenv_path=dotenv_path,
@@ -236,10 +245,12 @@ class TeacherClient:
             "model": self.model_id,
             "temperature": 0.0,
             "messages": messages,
-            "max_tokens": 512,
+            "max_tokens": self.max_tokens,
         }
         if self._use_json_object_format:
             payload["response_format"] = {"type": "json_object"}
+        if self.reasoning_effort:
+            payload["reasoning_effort"] = self.reasoning_effort
 
         headers = {"Content-Type": "application/json"}
         if api_key:
@@ -253,11 +264,19 @@ class TeacherClient:
                 body = exc.read().decode("utf-8", errors="ignore")
             except Exception:
                 body = ""
-            # LM Studio and some local OpenAI-compatible servers reject `json_object` with HTTP 400
-            if exc.code == 400 and self._use_json_object_format and "response_format" in body:
-                self._use_json_object_format = False
-                payload.pop("response_format", None)
-                return self._post_chat(url, payload, headers)
+            # LM Studio and some local OpenAI-compatible servers reject optional fields with 400
+            if exc.code == 400:
+                retried = False
+                if self._use_json_object_format and "response_format" in body:
+                    self._use_json_object_format = False
+                    payload.pop("response_format", None)
+                    retried = True
+                if self.reasoning_effort and "reasoning" in body:
+                    self.reasoning_effort = None
+                    payload.pop("reasoning_effort", None)
+                    retried = True
+                if retried:
+                    return self._post_chat(url, payload, headers)
             raise
 
     def correct(
@@ -290,10 +309,20 @@ class TeacherClient:
 
         choices = raw_resp.get("choices") or []
         content = ""
+        reasoning = ""
+        finish_reason = ""
         if choices and isinstance(choices[0], dict):
+            finish_reason = str(choices[0].get("finish_reason") or "")
             msg = choices[0].get("message") or {}
             content = str(msg.get("content") or "")
+            reasoning = str(msg.get("reasoning_content") or msg.get("reasoning") or "")
         doc, parse_err = extract_json_object(content)
+        if doc is None and not content.strip() and reasoning.strip():
+            parse_err = (
+                "Empty content: model spent tokens in reasoning_content "
+                f"(finish_reason={finish_reason!r}, reasoning_chars={len(reasoning)}). "
+                "Increase TEACHER_MAX_TOKENS or disable Thinking in LM Studio."
+            )
 
         usage = raw_resp.get("usage") or {}
         prompt_tok = int(usage.get("prompt_tokens", 0))
@@ -311,19 +340,23 @@ class TeacherClient:
             "model_id": self.model_id,
             "timestamp_utc": ts,
             "latency_ms": round(elapsed_ms, 2),
+            "finish_reason": finish_reason,
             "prompt_tokens": prompt_tok,
             "completion_tokens": comp_tok,
+            "reasoning_chars": len(reasoning),
             "cost_usd": round(cost_usd, 6),
             "parse_error": parse_err,
             "raw_content": content,
             "jsonld": doc,
         }
-        tmp = entry_path.with_suffix(".json.tmp")
-        tmp.write_text(
-            json.dumps(cache_record, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
-        os.replace(tmp, entry_path)
+        self.last_cache_record = cache_record
+        if not (doc is None and finish_reason == "length"):
+            tmp = entry_path.with_suffix(".json.tmp")
+            tmp.write_text(
+                json.dumps(cache_record, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+            os.replace(tmp, entry_path)
 
         append_jsonl(
             self.cost_log_path,
