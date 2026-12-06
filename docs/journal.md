@@ -186,4 +186,55 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
   - `uv run pytest tests/unit/test_e16_annotate.py -v` → `2 passed` (vérification exacte sur exemple calculé à la main : $\kappa = 5/6$, $\alpha = 100/119$, plus chaîne complète simulée double-annotation → erreur sur désaccord non arbitré → arbitrage → `gold_human.jsonl`).
   - Essai d'export sur l'échantillon humain réel de `SemStream-Pairs v1` (`600` entités, `120` par source) → `E16_PREVIEW_OK 600 entities, 4928 pairs, avg= 8.21`.
   - Suite CPU complète & lint final : `uv run ruff check .` → `All checks passed!`, `uv run pytest -m "not gpu" -q` → `112 passed, 1 deselected`.
-- **Écarts au plan :** aucun. `annotation/guide.md` attend la relecture et validation des auteurs avant le lancement de la double annotation indépendante (décision B5).
+- **Écarts au plan :** aucun. `annotation/guide.md` attend la relecture et validation des auteurs avant le lancement de la double annotation indépendante (décision B5). Feuilles prêtes à annoter exportées localement (hors git, règle B10) dans `data/annotation_sheets/calibration_20/` et `data/annotation_sheets/main_600/` pour `annotator_1` et `annotator_2`.
+
+---
+
+## E10 — Apprentissage : cibles, QLoRA, barrières et ordonnanceur (6 décembre 2026)
+
+- **Réalisé :** `src/semstream/learn/{targets,replay,qlora,gate,scheduler}.py`, extension rétro-compatible de `TrainingExample` (`shape_id`, `target_class`, `source`, `day`), tests unitaires et test d'intégration CPU modèle minuscule `tests/unit/test_e10_learn.py`, script de vérification GPU `scripts/e10_verify_gpu_update.py`.
+- **Commandes et sorties :**
+  - `uv run pytest tests/unit/test_e10_learn.py -v` → `3 passed in 22.29s` (4 constructeurs de cibles, rejeu 20 %, preuve statique que `LabelFreeGate` ne lit jamais la référence, boucle complète CPU GPT-2 minuscule déclenchement → LoRA → barrière → permutation adaptateur → audit hors ligne `GoldGate`, assertion de garde préquentielle).
+  - `uv run python scripts/e10_verify_gpu_update.py` → `E10_GPU_UPDATE_OK` : mise à jour QLoRA isolée réelle en sous-processus sur `25` échecs réparés du pilote + `6` rejeux valides (`31` exemples, 2 époques), `train_loss = 0,10608`, durée **`73,89 s`**, pic VRAM **`5,3525 Go < 6 Go`** consigné dans `results/pilot/e10_gpu_update_check/updates.jsonl`.
+- **Écarts au plan :** ajout d'un cache interne du score de l'adaptateur sortant dans `LabelFreeGate` et `GoldGate` (sorties strictement identiques, évite les réévaluations redondantes sur GPU).
+
+---
+
+## E11, E12, E13, E14 — Exécuteur préquentiel, enseignant, B-map et baselines (6 décembre 2026)
+
+- **Réalisé :**
+  - **E12 (`src/semstream/generate/teacher.py`) :** client compatible OpenAI à cache indexé par SHA-256, journal des coûts USD, plafond strict `TeacherBudgetExceeded`, rejeu hors ligne `offline_only=True`, zéro fuite de clé API.
+  - **E13 (`src/semstream/mapping/{dsl,functions,execute,synthesize}.py`) :** langage JSON déclaratif, bibliothèque fermée de 10 fonctions pures Python, exécuteur sans modèle, synthétiseur contraint par JSON Schema (`llguidance`) sur 5 charges utiles avec 3 essais max guidés par SHACL + ancrage + couverture, réutilisation sans étiquette si un mapping en cache passe déjà SHACL + ancrage ≥ 0,90 sur une empreinte compatible.
+  - **E14 (`src/semstream/baselines/{rule_based,large_llm}.py`) :** reprise de `RuleBasedAnnotator` et baseline optionnelle grand modèle en cache écrivant exactement le même format `entities.jsonl`.
+  - **E11 (`src/semstream/runner/{arm,stream_runner,queue}.py`, `configs/models/*.yaml`, `configs/arms/*.yaml`, `configs/study/{pilot,confirmatory}.yaml`, `scripts/run_pilot_study.py`) :** boucle préquentielle reprenable par jour, marqueur `DONE`, rejeu A6 des adaptateurs de A2, même `stream_order_sha256` pour tous les bras d'une graine, garde E17 refusant toute écriture dans `results/confirmatory/` hors protocole gelé.
+- **Commandes et sorties :**
+  - `uv run pytest tests/unit/test_e12_e13_e14.py -v` → `4 passed in 1.64s` (cache enseignant + zéro secret + plafond coût, 10 fonctions B-map, exécuteur multi-classes, dérive d'empreinte, baselines).
+  - `uv run pytest tests/unit/test_e11_e17_e18_runner.py -v` → `3 passed in 10.45s` (reprise après coupure bit-à-bit identique, même `stream_order_sha256`, A2 préquentiel + rejeu A6, blocage `prereg check`, file confirmatoire de 128 runs).
+- **Écarts au plan :** le bras A3 (enseignant API) est prêt et testé hors ligne mais non lancé dans le pilote local sans clé API externe (en attente de la précision B6).
+
+---
+
+## E15 — Analyse statistique, régression v3 et puissance (6 décembre 2026)
+
+- **Réalisé :** `src/semstream/stats/{bootstrap,signflip,holm,noninferiority,did,mixed,power}.py`, tests unitaires et de calibration `tests/unit/test_e15_stats.py`.
+- **Commandes et sorties :**
+  - `uv run pytest tests/unit/test_e15_stats.py -v` → `3 passed in 3.28s` :
+    - **Régression archivée (`per_entity_scores.jsonl`) :** composite J1–4 `−0,27`, J5–28 `+5,53`, DiD `+5,80` ; validité SHACL J1–4 `−1,39`, J5–28 `+22,92`, DiD `+24,31` (tous retrouvés à `≤ 0,01` pt) ; comptes exacts `364/928` (`nanosem_first_pass`), `385/984` (`nanosem_materialized`), `299/732` (`lov_rag_no_shacl`).
+    - Calibration null du test exact par inversion de signes ($S=8 \Rightarrow p_{\min} = 2/256 = 0{,}0078125$ ; taux de faux positifs au niveau nominal) et couverture de l'intervalle bootstrap vérifiées.
+  - **Simulation de puissance sur variance réelle du pilote (`pilot_entity_sd = 0,272253`, `results/pilot/power_analysis.json`) :** pour `S = 8` graines sur `n = 600` entités vérifiées par des humains (marge de non-infériorité `0,02` = 2 pts F1, `seed_between_sd = 0,008`), puissance de supériorité = **`94,5 %`** à `+2` pts (`99,9 %` à `+3` pts) et puissance de non-infériorité = **`94,4 %`** (confirmant le choix de `8` graines et de la marge de `2` points F1).
+- **Écarts au plan :** aucun.
+
+---
+
+## E17, E18, E19, E20 — Gel du protocole, file confirmatoire, rapports et paquet de reproduction (6 décembre 2026)
+
+- **Réalisé :**
+  - **E17 (`configs/prereg/hypotheses.yaml`, `src/semstream/prereg/protocol.py`, `prereg/protocol.md`, `prereg/lock.json`, `prereg/deviations.md`) :** génération des empreintes des 22 fichiers gelés et contrôle `semstream prereg check`.
+  - **E18 (`src/semstream/runner/queue.py`, CLI `semstream queue`) :** file séquentielle sur un GPU (`phi4-mini` d'abord, A2 avant A6), reprise auto, journalisation d'incidents dans `prereg/deviations.md`.
+  - **E19 (`src/semstream/report/{numbers,tables,figures,verify_claims}.py`, CLI `semstream report` & `semstream verify-claims`, squelette manuscrit *KBS* `paper/main.tex` et `paper/refs.bib`) :** génération atomique de `numbers.tex`, tableaux LaTeX, agrégats CSV et figures vectorielles PDF/PNG ; échec strict (`FileNotFoundError`) si un fichier de résultats manque ; vérificateur `verify-claims` rejetant tout chiffre de résultat écrit en dur ou macro non définie.
+  - **E20 (`docs/REPRODUCE.md`, `CITATION.cff`, configuration du dépôt distant `https://github.com/GUEDDES/semstream.git`) :** guide de reproduction hors GPU et métadonnées de citation.
+- **Commandes et sorties :**
+  - `uv run semstream prereg build` → `Built protocol semstream_protocol_v1 covering 22 frozen files -> prereg/protocol.md`.
+  - `uv run semstream queue --study configs/study/confirmatory.yaml --dry-run` → liste exactement `128` runs (`8×10` `phi4-mini` + `2×6×4` modèles de réplication `qwen25-3b`, `smollm2-1.7b`).
+  - `uv run pytest tests/unit/test_e19_report.py -v` → `1 passed` (déterminisme SHA-256, `verify-claims` passant puis rejetant nombres en dur, échec strict sur fichier manquant).
+- **Écarts au plan :** conformément à E17.4 et à la règle 4, aucun run confirmatoire (`results/confirmatory/`) n'est lancé avant le dépôt public du protocole (OSF), la pose de l'étiquette git par l'utilisateur et la double annotation humaine réelle (`gold_human.jsonl`).

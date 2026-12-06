@@ -186,15 +186,72 @@ def compile_verify(
 
 
 @app.command("run")
-def run_cmd() -> None:
+def run_cmd(
+    study: Path = typer.Option(..., "--study", help="Fichier YAML d'étude (pilot / confirmatory)."),
+    arm: str = typer.Option(..., "--arm", help="Identifiant du bras (A0..A6, A2G, BMAP, BRULES)."),
+    model: str = typer.Option(..., "--model", help="Identifiant du modèle (ex. phi4-mini)."),
+    seed: int = typer.Option(11, "--seed", help="Graine de réplication."),
+    configs_dir: Path = typer.Option(Path("configs"), "--configs-dir", help="Dossier configs."),
+    dataset_dir: Path = typer.Option(
+        Path("data/built/semstream_pairs_v1"), "--dataset-dir", help="Dossier du jeu construit."
+    ),
+    split: str = typer.Option("stream", "--split", help="Partition à exécuter (stream ou pilot)."),
+    results_root: Path = typer.Option(Path("results"), "--results-root", help="Racine résultats."),
+) -> None:
     """Exécuter un bras expérimental sur un flux pour une graine donnée."""
-    raise typer.Exit(code=0)
+    from semstream.config import ArmConfig, ModelConfig, StudyConfig, load_yaml_config
+    from semstream.runner.stream_runner import run_stream
+
+    study_cfg = load_yaml_config(study, StudyConfig)
+    arm_cfg = load_yaml_config(configs_dir / "arms" / f"{arm.lower()}.yaml", ArmConfig)
+    model_cfg = load_yaml_config(configs_dir / "models" / f"{model}.yaml", ModelConfig)
+    out_dir = (
+        results_root / study_cfg.study_id / model_cfg.model_id / arm_cfg.arm_id / f"seed_{seed}"
+    )
+    res = run_stream(
+        study_cfg,
+        arm_cfg,
+        model_cfg,
+        seed,
+        out_dir,
+        dataset_dir=dataset_dir,
+        split=split,
+    )
+    typer.echo(f"Run finished: {res}")
 
 
 @app.command("queue")
-def queue_cmd() -> None:
+def queue_cmd(
+    study: Path = typer.Option(..., "--study", help="Fichier YAML d'étude."),
+    configs_dir: Path = typer.Option(Path("configs"), "--configs-dir", help="Dossier configs."),
+    results_root: Path = typer.Option(Path("results"), "--results-root", help="Racine résultats."),
+    dataset_dir: Path = typer.Option(
+        Path("data/built/semstream_pairs_v1"), "--dataset-dir", help="Dossier du jeu construit."
+    ),
+    split: str = typer.Option("stream", "--split", help="Partition (stream ou pilot)."),
+    dry_run: bool = typer.Option(False, "--dry-run", help="Afficher la file sans exécuter."),
+) -> None:
     """Orchestrer la file séquentielle de runs sur un seul GPU."""
-    raise typer.Exit(code=0)
+    from semstream.runner.queue import execute_queue
+
+    rows = execute_queue(
+        study,
+        configs_dir=configs_dir,
+        results_root=results_root,
+        dataset_dir=dataset_dir,
+        split=split,
+        dry_run=dry_run,
+    )
+    if dry_run:
+        typer.echo(f"Planned {len(rows)} sequential GPU runs for {study}:")
+        for r in rows:
+            tag = "DONE" if r["done"] else "PENDING"
+            typer.echo(
+                f"  [{r['index']:3d}] {r['model_id']:14s} {r['arm_id']:6s} "
+                f"seed={r['seed']:2d} [{tag}] -> {r['out_dir']}"
+            )
+    else:
+        typer.echo(f"Queue completed ({len(rows)} jobs).")
 
 
 @app.command("eval")
@@ -221,24 +278,105 @@ def eval_cmd(
 
 
 @app.command("stats")
-def stats_cmd() -> None:
-    """Calculer les tests statistiques pré-enregistrés."""
-    raise typer.Exit(code=0)
+def stats_cmd(
+    v3_scores: Path | None = typer.Option(
+        None, "--v3-regression", help="Vérifier la régression sur per_entity_scores.jsonl archivé."
+    ),
+) -> None:
+    """Calculer les tests statistiques pré-enregistrés ou la régression archivée v3."""
+    import json
+
+    from semstream.stats.did import archived_v3_regression_check
+
+    if v3_scores is not None:
+        res = archived_v3_regression_check(v3_scores)
+        typer.echo(json.dumps(res, indent=2))
+        return
+    typer.echo("Pass --v3-regression <path> or invoke `semstream report` for study aggregates.")
 
 
 @app.command("report")
-def report_cmd() -> None:
+def report_cmd(
+    study: Path = typer.Option(..., "--study", help="Fichier YAML d'étude."),
+    results_dir: Path = typer.Option(Path("results"), "--results-dir", help="Racine résultats."),
+    out: Path = typer.Option(Path("paper/generated"), "--out", help="Dossier de sortie LaTeX."),
+    configs_dir: Path = typer.Option(Path("configs"), "--configs-dir", help="Dossier configs."),
+    dataset_dir: Path = typer.Option(
+        Path("data/built/semstream_pairs_v1"), "--dataset-dir", help="Dossier du jeu construit."
+    ),
+    fragment_report: Path = typer.Option(
+        Path("build/fragment_report.json"), "--fragment-report", help="Rapport E04."
+    ),
+    pilot_signals: Path | None = typer.Option(
+        Path("results/pilot/signals_vs_fidelity.json"), "--pilot-signals", help="Rapport E08."
+    ),
+    pilot_repair: Path | None = typer.Option(
+        Path("results/pilot/repair_comparison.json"), "--pilot-repair", help="Rapport E09."
+    ),
+) -> None:
     """Générer tableaux, figures et macros LaTeX (numbers.tex)."""
-    raise typer.Exit(code=0)
+    from semstream.report.tables import build_full_report
+
+    summary = build_full_report(
+        study_config_path=study,
+        results_dir=results_dir,
+        out_dir=out,
+        configs_dir=configs_dir,
+        dataset_dir=dataset_dir,
+        fragment_report_path=fragment_report,
+        pilot_signals_path=pilot_signals,
+        pilot_repair_path=pilot_repair,
+    )
+    typer.echo(
+        f"Generated report for {summary['study_id']} (exploratory={summary['exploratory']}): "
+        f"{summary['n_arms']} arms, {summary['n_macros']} macros -> {summary['numbers_tex']}"
+    )
 
 
 @app.command("verify-claims")
-def verify_claims_cmd() -> None:
+def verify_claims_cmd(
+    paper_dir: Path = typer.Argument(
+        Path("paper"), help="Dossier contenant les .tex du manuscrit."
+    ),
+) -> None:
     """Vérifier qu'aucun chiffre de résultat n'est écrit en dur dans les fichiers .tex."""
-    raise typer.Exit(code=0)
+    from semstream.report.verify_claims import verify_paper_claims
+
+    violations = verify_paper_claims(paper_dir)
+    if violations:
+        typer.echo(f"FAILED: {len(violations)} claim verification violation(s):")
+        for v in violations:
+            typer.echo(f"  {v.file}:{v.line_no} -> {v.reason} | {v.snippet}")
+        raise typer.Exit(code=1)
+    typer.echo(f"OK: 0 hardcoded result numbers or undefined macros in {paper_dir}")
+
+
+@prereg_app.command("build")
+def prereg_build(
+    repo_root: Path = typer.Option(Path("."), "--repo-root", help="Racine du dépôt."),
+) -> None:
+    """Générer prereg/protocol.md et prereg/lock.json depuis configs/prereg/hypotheses.yaml."""
+    from semstream.prereg.protocol import build_protocol
+
+    lock = build_protocol(repo_root=repo_root)
+    typer.echo(
+        f"Built protocol {lock['protocol_version']} covering "
+        f"{len(lock['files_sha256'])} frozen files -> prereg/protocol.md"
+    )
 
 
 @prereg_app.command("check")
-def prereg_check() -> None:
+def prereg_check(
+    repo_root: Path = typer.Option(Path("."), "--repo-root", help="Racine du dépôt."),
+    allow_dirty: bool = typer.Option(False, "--allow-dirty", help="Ignorer l'état git (test)."),
+) -> None:
     """Vérifier la concordance des empreintes avec le protocole gelé."""
-    raise typer.Exit(code=0)
+    from semstream.prereg.protocol import check_protocol
+
+    ok, errs = check_protocol(repo_root=repo_root, require_clean_git=not allow_dirty)
+    if not ok:
+        typer.echo("PREREG CHECK FAILED:")
+        for e in errs:
+            typer.echo(f"  - {e}")
+        raise typer.Exit(code=1)
+    typer.echo("PREREG CHECK OK: all frozen configuration hashes match protocol lock.")
