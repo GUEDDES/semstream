@@ -1,0 +1,74 @@
+protocol_version: semstream_protocol_v1
+primary_metric: first_pass_fidelity_f1_human_gold
+seeds:
+  - 11
+  - 23
+  - 37
+  - 41
+  - 53
+  - 67
+  - 79
+  - 97
+alpha: 0.05
+hypotheses:
+  - id: H1a
+    rq: RQ1
+    statement: Under constrained decoding (A1), zero complete outputs violate SHACL on the compilable fragment.
+    metric: first_pass_shacl_validity_among_complete
+    test: exact_count_and_wilson_ci
+    margin: null
+    direction: greater
+  - id: H1b
+    rq: RQ1
+    statement: Median per-token decoding latency overhead of constrained decoding (A1) vs free (A0) remains at or below 2.0x.
+    metric: decoding_latency_ratio_ms_per_token
+    test: paired_entity_bootstrap
+    margin: 2.0
+    direction: less
+  - id: H2a
+    rq: RQ2
+    statement: First-pass fidelity F1 differs between constrained decoding (A1) and free decoding (A0) on identical entities (two-sided).
+    metric: first_pass_fidelity_f1_human_gold
+    test: paired_entity_bootstrap_two_sided
+    margin: null
+    direction: two_sided
+  - id: H2b
+    rq: RQ2
+    statement: Even under full SHACL conformance in A1, the validity-fidelity gap among valid outputs remains strictly above 10 percentage points.
+    metric: validity_fidelity_gap_among_valid
+    test: wilson_ci_one_sided
+    margin: 0.10
+    direction: greater
+  - id: H3a
+    rq: RQ3
+    statement: Validator-supervised learning (A2) achieves higher first-pass fidelity F1 than frozen free decoding (A0).
+    metric: first_pass_fidelity_f1_human_gold
+    test: exact_signflip_and_hierarchical_bootstrap_holm
+    margin: null
+    direction: greater
+  - id: H3b
+    rq: RQ3
+    statement: Validator-supervised learning (A2) achieves higher first-pass fidelity F1 than the valid-only placebo arm (A5).
+    metric: first_pass_fidelity_f1_human_gold
+    test: exact_signflip_and_hierarchical_bootstrap_holm
+    margin: null
+    direction: greater
+  - id: H3c
+    rq: RQ3
+    statement: Validator-supervised learning (A2) is non-inferior in first-pass fidelity F1 to teacher-supervised learning (A3) within a 2.0 F1-point margin (power 94.4% at S=8 calibrated on pilot).
+    metric: first_pass_fidelity_f1_human_gold
+    test: hierarchical_bootstrap_noninferiority_holm
+    margin: 0.02
+    direction: non_inferior
+  - id: H4
+    rq: RQ4
+    statement: Label-free promotion gating (A2) is non-inferior in first-pass fidelity F1 to gold-supervised promotion gating (A2G) within a 2.0 F1-point margin.
+    metric: first_pass_fidelity_f1_human_gold
+    test: hierarchical_bootstrap_noninferiority_holm
+    margin: 0.02
+    direction: non_inferior
+exclusion_rules:
+  - Entities from the pilot (n=300) and unlabeled holdout (n=100) partitions never enter confirmatory statistical tests.
+  - Truncated generations (max_new_tokens reached before balanced JSON closure) are retained and scored as invalid (conforms=False, F1=0.0) rather than dropped.
+  - WDC legacy programmatic Product track is reported separately from the four external provider-gold sources; the primary confirmatory endpoint uses human-adjudicated gold_human.jsonl (n=600).
+  - Any hardware incident, retry, or protocol deviation during confirmatory execution is appended with UTC timestamp to prereg/deviations.md.
