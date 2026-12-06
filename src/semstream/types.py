@@ -86,6 +86,10 @@ class TrainingExample:
     target_jsonld: dict[str, Any]
     origin: Literal["valid_first_pass", "shape_repair", "teacher", "gold", "placebo"]
     violation_signature: Optional[str]
+    shape_id: str = "product"
+    target_class: str = "Product"
+    source: str = ""
+    day: int = 0
 
 
 @dataclass(frozen=True)
