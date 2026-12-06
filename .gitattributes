@@ -1,0 +1,13 @@
+# Enforce LF line endings across Windows, Linux, and macOS so SHA-256 hashes match identically
+* text=auto eol=lf
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.ttl text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.bib text eol=lf
+*.sha256 text eol=lf
+shapes/context/schemaorg.jsonld binary
