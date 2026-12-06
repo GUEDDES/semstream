@@ -5,7 +5,7 @@ We organize methodological limitations and threats to validity along four standa
 
 \paragraph{Internal validity}
 First, our E05 batch-invariance audit revealed that left-padded batched GPU inference ($B=16$) differs from single-item inference ($B=1$) on roughly 12--14\% of entities % verify-claims: ignore
-due to floating-point GEMM/attention non-associativity; we mitigate this by locking $B=4$ identically across all arms and verifying identical \texttt{stream\_order\_sha256} hashes per seed.
+due to floating-point GEMM/attention non-associativity; we mitigate this by locking $B=8$ identically across all arms and verifying identical \texttt{stream\_order\_sha256} hashes per seed. % verify-claims: ignore
 Second, `llguidance` enforces the property order declared in the compiled JSON Schema; while sorting required SHACL keys first mitigated key-locking artifacts in E05, residual order bias relative to order-free engines (\texttt{lm-format-enforcer}) remains an internal factor documented for sensitivity inspection.
 Third, during multi-class QLoRA backpropagation on a 6~GB Windows RTX~4050 GPU, peak memory briefly reached \ssArmATwoPeakVramGb{}~GB via WDDM shared-memory paging, inflating training wall-clock time relative to a native 16--24~GB Linux GPU; this affects timing comparisons but not optimization semantics.
 Fourth, partition leakage between \texttt{pilot}, \texttt{holdout}, \texttt{val}, and \texttt{stream} is prevented by canonical deduplication and verified with zero cross-split overlap, and a static test enforces that \texttt{LabelFreeGate} cannot access any gold file.

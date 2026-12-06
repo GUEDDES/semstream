@@ -163,13 +163,13 @@ Algorithm~\ref{alg:prequential} formalizes the prequential continual adaptation 
 
 \paragraph{Target builders by arm}
 In \texttt{A2} and \texttt{A2G} (\emph{validator-supervised}), an entity whose first pass fails SHACL enters $\mathcal{B}_{\text{target}}$ if and only if deterministic grounded repair $\tilde{y}_t$ passes pySHACL.
-In \texttt{A3} (\emph{teacher}), failed entities are queried against a cached external frontier teacher model and admitted only if the teacher's correction passes pySHACL.
+In \texttt{A3} (\emph{teacher}), failed entities are queried against a cached OpenAI-compatible larger teacher model (either a frontier cloud API or a local 12B+ open-weight teacher) and admitted only if the teacher's correction passes pySHACL.
 In \texttt{A4} (\emph{gold ceiling}), failed entities receive the reference JSON-LD $g_t$ as target.
 In \texttt{A5} (\emph{placebo}), the same update count is constructed solely from already SHACL-valid first-pass outputs without any corrective signal, testing whether generic weight perturbation or exposure accounts for gains~\cite{strozzi2026teacherfree}.
 In \texttt{A6} (\emph{learn then constrain}), the exact LoRA adapter checkpoints promoted by \texttt{A2} on each day are replayed under \texttt{llguidance} constrained decoding.
 
 \paragraph{Isolated QLoRA training and replay}
-To prevent CUDA allocator fragmentation and out-of-memory failures on 6~GB GPUs, each QLoRA fine-tuning step executes inside a fresh isolated Python subprocess (\texttt{r=16, alpha=32}, 4-bit NF4 base weights, gradient checkpointing, paged AdamW, mixed with a 20\% % verify-claims: ignore
+To prevent CUDA allocator fragmentation and out-of-memory failures on 6~GB GPUs, each QLoRA fine-tuning step executes inside a fresh isolated Python subprocess (\texttt{r=8, alpha=32}, 4-bit NF4 base weights, gradient checkpointing, paged AdamW, mixed with a 20\% % verify-claims: ignore
 source-stratified replay buffer $\mathcal{R}$ drawn from past SHACL-valid outputs to curb catastrophic forgetting).
 On our RTX~4050 diagnostic benchmark, a 31-sample update completed in \ssEOneZeroGpuWallS{}~s at \ssEOneZeroGpuVramGb{}~GB peak VRAM (final training loss \ssEOneZeroGpuLoss{}).
 

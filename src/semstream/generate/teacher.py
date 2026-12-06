@@ -9,6 +9,8 @@ from __future__ import annotations
 import json
 import os
 import time
+import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -25,8 +27,34 @@ class TeacherBudgetExceeded(RuntimeError):
     """Raised when cumulative teacher API spend would exceed `max_cost_usd`."""
 
 
+def _is_local_base_url(base_url: str) -> bool:
+    host = (urllib.parse.urlparse(base_url).hostname or "").lower()
+    return host in {"localhost", "127.0.0.1", "::1"}
+
+
+def _read_dotenv(dotenv_path: Optional[Path]) -> dict[str, str]:
+    """Read optional local `.env` key=value pairs without mutating env or logging secrets."""
+    if dotenv_path is None or not dotenv_path.exists():
+        return {}
+    out: dict[str, str] = {}
+    for raw in dotenv_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        k = k.strip()
+        v = v.strip().strip('"').strip("'")
+        if k:
+            out[k] = v
+    return out
+
+
 class TeacherClient:
-    """Cached OpenAI-compatible teacher for SHACL failure repair (Arm A3)."""
+    """Cached OpenAI-compatible teacher for SHACL failure repair (Arm A3).
+
+    Works seamlessly with both remote OpenAI-compatible APIs and local servers such as
+    LM Studio (`http://localhost:1234/v1`), Ollama, or vLLM.
+    """
 
     def __init__(
         self,
@@ -41,6 +69,8 @@ class TeacherClient:
         price_per_1k_completion_usd: float = 0.010,
         timeout_s: float = 60.0,
         offline_only: bool = False,
+        use_json_object_format: Optional[bool] = None,
+        dotenv_path: Optional[Path] = None,
         http_caller: Any = None,
     ) -> None:
         self.model_id = model_id
@@ -54,9 +84,66 @@ class TeacherClient:
         self.price_per_1k_completion_usd = float(price_per_1k_completion_usd)
         self.timeout_s = float(timeout_s)
         self.offline_only = offline_only
+        self._use_json_object_format = (
+            (not _is_local_base_url(self.base_url))
+            if use_json_object_format is None
+            else bool(use_json_object_format)
+        )
+        self._dotenv_path = dotenv_path
         self._http_caller = http_caller
         self.cost_log_path = self.cache_dir / "cost_log.jsonl"
         self.cumulative_cost_usd = self._load_cumulative_cost()
+
+    @classmethod
+    def from_env(
+        cls,
+        *,
+        cache_dir: Path,
+        shapes_dir: Path = Path("shapes"),
+        dotenv_path: Optional[Path] = Path(".env"),
+    ) -> TeacherClient:
+        """Construct a TeacherClient from environment variables (or optional local `.env`)."""
+        dotenv_vals = _read_dotenv(dotenv_path)
+
+        def _get(name: str, default: str) -> str:
+            return os.environ.get(name) or dotenv_vals.get(name) or default
+
+        base_url = _get("TEACHER_BASE_URL", "http://localhost:1234/v1")
+        is_local = _is_local_base_url(base_url)
+        model_id = _get("TEACHER_MODEL", "google/gemma-4-12b" if is_local else "gpt-4o-mini")
+        default_key_env = (
+            "TEACHER_API_KEY"
+            if ("TEACHER_API_KEY" in os.environ or "TEACHER_API_KEY" in dotenv_vals)
+            else "OPENAI_API_KEY"
+        )
+        api_key_env = _get("TEACHER_API_KEY_ENV", default_key_env)
+        max_cost = float(_get("TEACHER_MAX_COST_USD", "25.0"))
+        price_p = float(_get("TEACHER_PRICE_PROMPT", "0.0" if is_local else "0.0025"))
+        price_c = float(_get("TEACHER_PRICE_COMPLETION", "0.0" if is_local else "0.010"))
+        timeout_s = float(_get("TEACHER_TIMEOUT_S", "120.0" if is_local else "60.0"))
+        offline_raw = _get("TEACHER_OFFLINE_ONLY", "0").strip().lower()
+        offline_only = offline_raw in {"1", "true", "yes"}
+        json_fmt_raw = _get("TEACHER_JSON_OBJECT_FORMAT", "").strip().lower()
+        use_json_fmt: Optional[bool] = None
+        if json_fmt_raw in {"1", "true", "yes"}:
+            use_json_fmt = True
+        elif json_fmt_raw in {"0", "false", "no"}:
+            use_json_fmt = False
+
+        return cls(
+            model_id=model_id,
+            cache_dir=cache_dir,
+            shapes_dir=shapes_dir,
+            base_url=base_url,
+            api_key_env=api_key_env,
+            max_cost_usd=max_cost,
+            price_per_1k_prompt_usd=price_p,
+            price_per_1k_completion_usd=price_c,
+            timeout_s=timeout_s,
+            offline_only=offline_only,
+            use_json_object_format=use_json_fmt,
+            dotenv_path=dotenv_path,
+        )
 
     def _load_cumulative_cost(self) -> float:
         if not self.cost_log_path.exists():
@@ -115,26 +202,18 @@ class TeacherClient:
             }
         )
 
-    def _call_api(self, messages: list[dict[str, str]]) -> dict[str, Any]:
-        if self._http_caller is not None:
-            return dict(self._http_caller(self.model_id, messages))
+    def _resolve_api_key(self) -> str:
+        key = os.environ.get(self.api_key_env, "")
+        if not key and self._dotenv_path is not None:
+            key = _read_dotenv(self._dotenv_path).get(self.api_key_env, "")
+        return key
 
-        api_key = os.environ.get(self.api_key_env, "")
-        if not api_key and "localhost" not in self.base_url and "127.0.0.1" not in self.base_url:
-            raise RuntimeError(f"Missing API key environment variable: {self.api_key_env}")
-
-        url = f"{self.base_url}/chat/completions"
-        payload = {
-            "model": self.model_id,
-            "temperature": 0.0,
-            "response_format": {"type": "json_object"},
-            "messages": messages,
-            "max_tokens": 512,
-        }
-        headers = {"Content-Type": "application/json"}
-        if api_key:
-            headers["Authorization"] = f"Bearer {api_key}"
-
+    def _post_chat(
+        self,
+        url: str,
+        payload: dict[str, Any],
+        headers: dict[str, str],
+    ) -> dict[str, Any]:
         req = urllib.request.Request(
             url,
             data=json.dumps(payload).encode("utf-8"),
@@ -143,6 +222,43 @@ class TeacherClient:
         )
         with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
             return dict(json.loads(resp.read().decode("utf-8")))
+
+    def _call_api(self, messages: list[dict[str, str]]) -> dict[str, Any]:
+        if self._http_caller is not None:
+            return dict(self._http_caller(self.model_id, messages))
+
+        api_key = self._resolve_api_key()
+        if not api_key and not _is_local_base_url(self.base_url):
+            raise RuntimeError(f"Missing API key environment variable: {self.api_key_env}")
+
+        url = f"{self.base_url}/chat/completions"
+        payload: dict[str, Any] = {
+            "model": self.model_id,
+            "temperature": 0.0,
+            "messages": messages,
+            "max_tokens": 512,
+        }
+        if self._use_json_object_format:
+            payload["response_format"] = {"type": "json_object"}
+
+        headers = {"Content-Type": "application/json"}
+        if api_key:
+            headers["Authorization"] = f"Bearer {api_key}"
+
+        try:
+            return self._post_chat(url, payload, headers)
+        except urllib.error.HTTPError as exc:
+            body = ""
+            try:
+                body = exc.read().decode("utf-8", errors="ignore")
+            except Exception:
+                body = ""
+            # LM Studio and some local OpenAI-compatible servers reject `json_object` with HTTP 400
+            if exc.code == 400 and self._use_json_object_format and "response_format" in body:
+                self._use_json_object_format = False
+                payload.pop("response_format", None)
+                return self._post_chat(url, payload, headers)
+            raise
 
     def correct(
         self,

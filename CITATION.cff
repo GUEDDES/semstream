@@ -4,7 +4,17 @@ message: "If you use this code, SHACL shapes, compiler, or benchmark tooling, pl
 type: software
 authors:
   - family-names: Gueddes
-    given-names: Youssef
+    given-names: Abdelweheb
+    email: abdelwaheb.gueddes@isitc.u-sousse.tn
+    affiliation: "IsitCom & LATIS Laboratory, National School of Engineers of Sousse, Sousse University, Tunisia"
+  - family-names: Louhichi
+    given-names: Borhen
+    email: blouhichi@imamu.edu.sa
+    affiliation: "Deanship of Scientific Research, Imam Mohammad Ibn Saud Islamic University (IMSIU), Riyadh, Saudi Arabia"
+  - family-names: Mahjoub
+    given-names: Mohamed Ali
+    email: mohamedali.mahjoub@eniso.rnu.tn
+    affiliation: "LATIS Laboratory, National School of Engineers of Sousse, Sousse University, Tunisia"
 repository-code: "https://github.com/GUEDDES/semstream"
 license: Apache-2.0
 version: "0.1.0"

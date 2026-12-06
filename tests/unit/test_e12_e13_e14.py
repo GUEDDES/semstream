@@ -125,6 +125,77 @@ def test_e12_teacher_cache_offline_replay_and_no_secret_leak(
         capped.correct(rec, gen, val)
 
 
+def test_e12_teacher_from_env_lmstudio_and_response_format_fallback(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import io
+    import urllib.error
+
+    # Clear env so .env file values are exercised
+    for k in (
+        "TEACHER_BASE_URL",
+        "TEACHER_MODEL",
+        "TEACHER_PRICE_PROMPT",
+        "TEACHER_PRICE_COMPLETION",
+        "TEACHER_JSON_OBJECT_FORMAT",
+        "OPENAI_API_KEY",
+        "TEACHER_API_KEY",
+    ):
+        monkeypatch.delenv(k, raising=False)
+
+    dotenv = tmp_path / ".env"
+    dotenv.write_text(
+        "TEACHER_BASE_URL=http://localhost:1234/v1\n"
+        "TEACHER_MODEL=google/gemma-4-12b\n",
+        encoding="utf-8",
+    )
+    local_client = TeacherClient.from_env(
+        cache_dir=tmp_path / "lmstudio_cache",
+        shapes_dir=SHAPES_DIR,
+        dotenv_path=dotenv,
+    )
+    assert local_client.base_url == "http://localhost:1234/v1"
+    assert local_client.model_id == "google/gemma-4-12b"
+    assert local_client.price_per_1k_prompt_usd == 0.0
+    assert local_client.price_per_1k_completion_usd == 0.0
+    assert local_client._use_json_object_format is False
+
+    # Verify HTTP 400 response_format fallback when use_json_object_format starts True
+    seen_payloads: list[dict[str, Any]] = []
+
+    def fake_post(url: str, payload: dict[str, Any], headers: dict[str, str]) -> dict[str, Any]:
+        seen_payloads.append(dict(payload))
+        if "response_format" in payload:
+            raise urllib.error.HTTPError(
+                url,
+                400,
+                "Bad Request",
+                {},  # type: ignore[arg-type]
+                io.BytesIO(b'{"error": "response_format.type must be json_schema or text"}'),
+            )
+        return {
+            "choices": [{"message": {"content": '{"@type":"Product","name":"OK"}'}}],
+            "usage": {"prompt_tokens": 20, "completion_tokens": 10},
+        }
+
+    fb_client = TeacherClient(
+        model_id="google/gemma-4-12b",
+        cache_dir=tmp_path / "fb_cache",
+        shapes_dir=SHAPES_DIR,
+        base_url="http://localhost:1234/v1",
+        price_per_1k_prompt_usd=0.0,
+        price_per_1k_completion_usd=0.0,
+        use_json_object_format=True,
+    )
+    monkeypatch.setattr(fb_client, "_post_chat", fake_post)
+    resp = fb_client._call_api([{"role": "user", "content": "hi"}])
+    assert len(seen_payloads) == 2
+    assert "response_format" in seen_payloads[0]
+    assert "response_format" not in seen_payloads[1]
+    assert fb_client._use_json_object_format is False
+    assert resp["choices"][0]["message"]["content"] == '{"@type":"Product","name":"OK"}'
+
+
 def test_e13_closed_functions_and_executor_across_shapes() -> None:
     assert apply_function("identity", "  hello  ") == "hello"
     assert apply_function("parse_number", "usd 84 99") == 84.99

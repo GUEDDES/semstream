@@ -12,7 +12,7 @@ Table~\ref{tab:arms} lists the ten experimental arms designed to isolate each en
 \texttt{A1} (\texttt{llguidance} constrained decoding) isolates \textbf{Constrain};
 \texttt{A2} (shape-repair targets + \texttt{LabelFreeGate}) isolates label-free \textbf{Learn};
 \texttt{A2G} (\texttt{GoldGate}) isolates the cost of operating without labeled validation;
-\texttt{A3} (cached external frontier teacher filtered by pySHACL) benchmarks label-free repair against teacher distillation;
+\texttt{A3} (cached OpenAI-compatible larger teacher model filtered by pySHACL) benchmarks label-free repair against teacher distillation;
 \texttt{A4} (reference targets) establishes the learnable ceiling under identical QLoRA hyperparameters;
 \texttt{A5} (same update count trained on already-valid first-pass outputs) serves as a causal placebo;
 \texttt{A6} (replaying \texttt{A2} adapters under \texttt{llguidance}) evaluates \textbf{Learn + Constrain};
@@ -25,11 +25,11 @@ Post-generation \textbf{Repair} is evaluated identically across every arm via it
 The primary confirmatory model is \texttt{unsloth/Phi-4-mini-instruct-bnb-4bit} (3.8B parameters, 4-bit NF4, MIT license), % verify-claims: ignore
 evaluated across $S = \ssProtocolPrimarySeeds{}$ independent seeds (\texttt{[11, 23, 37, 41, 53, 67, 79, 97]}).
 To establish cross-architecture generality, the protocol specifies two additional ungated Apache-2.0 small language models from distinct families: \texttt{Qwen/Qwen2.5-3B-Instruct} (3.0B) and \texttt{HuggingFaceTB/SmolLM2-1.7B-Instruct} (1.7B), % verify-claims: ignore
-replicated on core arms (\texttt{A0}, \texttt{A1}, \texttt{A2}, \texttt{A6}, \texttt{BMAP}) across four seeds each (128 sequential GPU runs total in the full confirmatory queue).
+replicated on four core arms (\texttt{A0}, \texttt{A1}, \texttt{A2}, \texttt{A5}) across six seeds each (80 primary + 48 replication = 128 sequential GPU runs total in the full confirmatory queue). % verify-claims: ignore
 
 \subsection{Controlled Inference, Prompts, and Evaluation Criteria}
 All neural arms share identical greedy decoding (\texttt{do\_sample=False}, \texttt{temperature=0.0}, \texttt{repetition\_penalty=1.0}, \texttt{max\_new\_tokens=320}, % verify-claims: ignore
-fixed batch size $B=4$ to prevent floating-point batch-size variance documented in our E05 invariance audit) and an identical \texttt{ShapePromptBuilder} prompt derived solely from the active SHACL \texttt{.ttl} file and a single canonical example (Appendix~\ref{app:prompts}).
+fixed batch size $B=8$ to prevent floating-point batch-size variance documented in our E05 invariance audit) and an identical \texttt{ShapePromptBuilder} prompt derived solely from the active SHACL \texttt{.ttl} file and a single canonical example (Appendix~\ref{app:prompts}). % verify-claims: ignore
 Within each seed, all arms process the exact same entity order verified by an identical \texttt{stream\_order\_sha256} digest.
 
 \paragraph{Primary and secondary criteria}

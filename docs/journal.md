@@ -285,3 +285,23 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
 - **Audit complet par `citation-checker` & `citation-check-viewer` (R7, archivé dans `paper/literature/citation_audit/`) :**
   - Passe 1 : détection et correction immédiate de 3 écarts bibliographiques (`castedo2026blinkg` qui pointait vers un doublon Hofer, coquille de nom sur `lin2025graphrepair`, année ICLR 2022 sur `hu2021lora`) + resserrement de 14 formulations d'affirmations au vu des 46 PDF plein texte téléchargés via `paper-finder`.
   - Passe finale validée par schéma (`extraction.json`, `verification.json`, `fact_check.json`) : **`46/50` `CORRECT`**, **`4/50` `MINOR_INCONSISTENCY`** (prépublication vs actes ou édition W3C), **`0` `MAJOR_INCONSISTENCY`**, **`0` référence fabriquée**, **`46/48`** articles récupérés en PDF plein texte (`sim = 1,000`), **`142/152` (`93,4 %`)** affirmations avec plein texte **`SUPPORTED`** (`10` `INCONCLUSIVE` mineures de formulation en cellule de tableau, `16` `NO_FULLTEXT` sur spécifications W3C / articles classiques fermés 1979 & 1997), chargé dans le Citations Viewer (`load_audit`).
+
+---
+
+## Préparation pré-soumission — Auteurs, validation B10, compatibilité LM Studio, atelier d'annotation humaine & outils P5 (6 décembre 2026)
+
+- **Métadonnées auteurs et validation B10 :**
+  - Alignement exact des auteurs, courriels et affiliations sur `revision_cluster_computing/main_springer_revised.tex` dans `paper/main.tex`, `paper/sections/10_conclusion.tex` (déclaration CRediT complète) et `CITATION.cff` : **Abdelweheb Gueddes** (IsitCom & LATIS Lab, ENISo, Université de Sousse, auteur correspondant), **Borhen Louhichi** (IMSIU, Riyad) et **Mohamed Ali Mahjoub** (LATIS Lab, ENISo, Université de Sousse).
+  - Enregistrement de la validation explicite de la décision **B10** (licences et non-redistribution des charges brutes HF/Lever/WDC) dans `docs/DATA_CARD.md`.
+  - Alignement des 3 écarts mineurs prose/YAML dans `paper/sections/{04_methods,06_protocol,09_threats}.tex` : rang LoRA `r=8`, taille de lot `B=8`, et matrice de réplication confirmatoire (`4` bras `[A0, A1, A2, A5]` × `6` graines × `2` modèles = `48` + `80` = `128` runs).
+- **Support natif LM Studio (`google/gemma-4-12b`) pour le bras `A3` :**
+  - Mise à niveau de `src/semstream/generate/teacher.py` (`TeacherClient.from_env()`, lecture sécurisée de `.env` sans fuite, coût local `$0.00` par défaut sur `localhost`, désactivation par défaut de `response_format: json_object` en local + repli automatique HTTP 400) et branchement automatique dans `src/semstream/runner/stream_runner.py`.
+  - Ajout de `.env.example`, du script de diagnostic local `scripts/test_lmstudio_teacher.py` et des tests unitaires dédiés dans `tests/unit/test_e12_e13_e14.py`.
+  - Diagnostic matériel sur RTX 4050 6 Go : `google/gemma-4-12b` (`7,56 Go`, `Parallel 4`) saturait déjà `5 809 / 6 141 MiB` VRAM seul — documentation explicite du réglage `Parallel = 1` + `GPU Offload = 0` (CPU-only) si co-exécuté avec `Phi-4-mini` sur 6 Go, ou exécution conjointe sur GPU cloud `24 Go`.
+- **Atelier hors ligne de double annotation humaine réelle & CLI `semstream annotate` :**
+  - Respect strict de l'intégrité scientifique : aucune annotation humaine n'est fabriquée ou simulée par IA.
+  - Création de `scripts/build_annotation_workbench.py` générant 4 interfaces HTML autonomes hors ligne (surlignage automatique dans le payload, raccourcis `1/2/3/A/←/→`, sauvegarde `localStorage`, export JSONL direct) dans `data/annotation_sheets/{calibration_20,main_600}/sheet_annotator_{1,2}.html`.
+  - Ajout des sous-commandes CLI `semstream annotate agreement` et `semstream annotate adjudicate` dans `src/semstream/cli.py`.
+- **Livrables de soumission et cloud GPU :**
+  - Rédaction de `paper/cover_letter.md` (lettre d'accompagnement *Knowledge-Based Systems* signée par Abdelweheb Gueddes au nom des co-auteurs).
+  - Création de `scripts/setup_cloud_gpu.sh` pour l'amorçage et le lancement reprenable de la file confirmatoire P5 (128 runs) sur GPU cloud Linux 24 Go.

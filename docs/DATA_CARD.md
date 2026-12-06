@@ -4,7 +4,7 @@
 **Graine de construction :** `20261205`  
 **Date de collecte brute :** 5 décembre 2026  
 **Empreinte configuration (`configs/datasets/semstream_pairs_v1.yaml`) :** `060903e3098636b73d4f6fc3d5d268df5f617b3d260e343ae980b4a34c65a615`  
-**Statut de validation licences (décision B10) :** **EN ATTENTE DE VALIDATION PAR L'UTILISATEUR avant toute publication externe.**
+**Statut de validation licences (décision B10) :** **VALIDÉ par Abdelweheb Gueddes le 6 décembre 2026** (politique conservatrice confirmée : aucune redistribution en masse des charges utiles brutes Hugging Face, Lever ou WDC ; seuls les identifiants canoniques, empreintes SHA-256 et scripts de collecte reproductibles sont publiés).
 
 ---
 

@@ -16,11 +16,13 @@ data_app = typer.Typer(help="Téléchargement et construction des jeux de donné
 shapes_app = typer.Typer(help="Validation et contrôle de couverture des formes SHACL.")
 compile_app = typer.Typer(help="Compilation SHACL vers JSON Schema et tests différentiels.")
 prereg_app = typer.Typer(help="Contrôle du gel de protocole et des empreintes.")
+annotate_app = typer.Typer(help="Accord inter-annotateurs et adjudication humaine (E16).")
 
 app.add_typer(data_app, name="data")
 app.add_typer(shapes_app, name="shapes")
 app.add_typer(compile_app, name="compile")
 app.add_typer(prereg_app, name="prereg")
+app.add_typer(annotate_app, name="annotate")
 
 
 @data_app.command("fetch")
@@ -380,3 +382,76 @@ def prereg_check(
             typer.echo(f"  - {e}")
         raise typer.Exit(code=1)
     typer.echo("PREREG CHECK OK: all frozen configuration hashes match protocol lock.")
+
+
+@annotate_app.command("agreement")
+def annotate_agreement(
+    sheet_a: Path = typer.Option(..., "--sheet-a", help="Feuille JSONL complétée annotateur 1."),
+    sheet_b: Path = typer.Option(..., "--sheet-b", help="Feuille JSONL complétée annotateur 2."),
+    out: Path | None = typer.Option(
+        None, "--out", help="Chemin JSON optionnel pour sauvegarder le rapport + désaccords."
+    ),
+) -> None:
+    """Calculer kappa de Cohen, alpha de Krippendorff et lister les désaccords."""
+    import json
+
+    from semstream.annotate.agreement import sheet_agreement
+    from semstream.io.jsonl import read_jsonl
+
+    res = sheet_agreement(read_jsonl(sheet_a), read_jsonl(sheet_b))
+    typer.echo(
+        f"Entities={res['entities_compared']} Pairs={res['pairs_compared']} "
+        f"Exact={res['exact_agreement']:.4f} "
+        f"Cohen_kappa={res['cohens_kappa']:.4f} "
+        f"Krippendorff_alpha={res['krippendorff_alpha']:.4f} "
+        f"Disagreements={res['disagreement_count']}"
+    )
+    if out is not None:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        typer.echo(f"Wrote agreement report -> {out}")
+
+
+@annotate_app.command("adjudicate")
+def annotate_adjudicate(
+    sheet_a: Path = typer.Option(..., "--sheet-a", help="Feuille JSONL complétée annotateur 1."),
+    sheet_b: Path = typer.Option(..., "--sheet-b", help="Feuille JSONL complétée annotateur 2."),
+    resolutions: Path | None = typer.Option(
+        None,
+        "--resolutions",
+        help="JSON optionnel listant les arbitrages [{'entity_id','path','value','final_label'}].",
+    ),
+    out_log: Path = typer.Option(
+        Path("data/built/semstream_pairs_v1/adjudication_log.jsonl"),
+        "--out-log",
+        help="Journal JSONL complet d'adjudication.",
+    ),
+    out_gold: Path = typer.Option(
+        Path("data/built/semstream_pairs_v1/gold_human.jsonl"),
+        "--out-gold",
+        help="Fichier de sortie gold_human.jsonl (provenance='human', audited=True).",
+    ),
+) -> None:
+    """Adjuger deux feuilles indépendantes et produire gold_human.jsonl."""
+    import json
+
+    from semstream.annotate.adjudicate import adjudicate
+    from semstream.io.jsonl import read_jsonl
+
+    res_map: dict[tuple[str, str, str], str] = {}
+    if resolutions is not None and resolutions.exists():
+        raw_res = json.loads(resolutions.read_text(encoding="utf-8"))
+        items = raw_res.get("resolutions", raw_res) if isinstance(raw_res, dict) else raw_res
+        for it in items:
+            lbl = str(it.get("final_label") or "").strip()
+            if lbl:
+                res_map[(str(it["entity_id"]), str(it["path"]), str(it["value"]))] = lbl
+
+    summary = adjudicate(
+        read_jsonl(sheet_a),
+        read_jsonl(sheet_b),
+        res_map,
+        out_adjudication_path=out_log,
+        out_gold_human_path=out_gold,
+    )
+    typer.echo(json.dumps(summary, indent=2, ensure_ascii=False))

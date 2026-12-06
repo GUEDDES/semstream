@@ -180,6 +180,16 @@ def run_stream(
     slm: Any = loader(model) if needs_slm else None
 
     sibling_runs_root = out_dir.parent.parent
+    if (
+        arm.learning is not None
+        and arm.learning.targets == "teacher"
+        and teacher_client is None
+    ):
+        teacher_client = TeacherClient.from_env(
+            cache_dir=sibling_runs_root / "_teacher_cache",
+            shapes_dir=shapes_dir,
+            dotenv_path=repo_root / ".env",
+        )
     comps = build_arm_components(
         arm,
         study.decoding,
