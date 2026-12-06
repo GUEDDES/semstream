@@ -109,10 +109,15 @@ def mapping_dsl_json_schema(
     shape_id: str,
     *,
     shapes_dir: Path = Path("shapes"),
-    max_rules: int = 16,
+    observed_source_paths: Optional[list[str]] = None,
+    max_rules: int = 8,
 ) -> dict[str, Any]:
     """Build a strict JSON Schema constraining synthesized mappings for `shape_id`."""
     targets = allowed_target_paths(shape_id, shapes_dir=shapes_dir)
+    if observed_source_paths:
+        src_prop: dict[str, Any] = {"type": "string", "enum": sorted(set(observed_source_paths))}
+    else:
+        src_prop = {"type": "string", "minLength": 1, "maxLength": 120}
     return {
         "type": "object",
         "additionalProperties": False,
@@ -128,15 +133,11 @@ def mapping_dsl_json_schema(
                     "required": ["target", "source_path", "fn"],
                     "properties": {
                         "target": {"type": "string", "enum": targets},
-                        "source_path": {"type": "string", "minLength": 1, "maxLength": 120},
+                        "source_path": src_prop,
                         "fn": {"type": "string", "enum": list(FUNCTION_NAMES)},
-                        "arg": {"type": "string", "maxLength": 40},
+                        "arg": {"type": "string", "enum": ["price", "currency", ", ", "220"]},
                     },
                 },
-            },
-            "constants": {
-                "type": "object",
-                "additionalProperties": {"type": "string", "maxLength": 80},
             },
         },
     }

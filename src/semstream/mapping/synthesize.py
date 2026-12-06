@@ -72,15 +72,17 @@ class MappingSynthesizer:
         self.backend = backend
         self.proposer_fn = proposer_fn
         self.max_attempts = max(1, max_attempts)
-        self.max_new_tokens = max_new_tokens
+        self.max_new_tokens = min(max_new_tokens, 256)
         self.cache: dict[tuple[str, str], SynthesisOutcome] = {}
         self._llg_tok: Any = None
         self._compiled_dsl: dict[str, str] = {}
+        self._synth_counts: dict[tuple[str, str], int] = {}
+        self.max_syntheses_per_source: int = 15
 
     def _propose_with_slm(
         self,
         messages: list[dict[str, str]],
-        shape_id: str,
+        dsl_cache_key: str,
         dsl_schema: dict[str, Any],
     ) -> str:
         if self.proposer_fn is not None:
@@ -94,13 +96,13 @@ class MappingSynthesizer:
 
         if self._llg_tok is None:
             self._llg_tok = llghf.from_tokenizer(self.backend.tokenizer)
-        if shape_id not in self._compiled_dsl:
+        if dsl_cache_key not in self._compiled_dsl:
             compiler = llguidance.JsonCompiler(whitespace_flexible=True)
-            self._compiled_dsl[shape_id] = compiler.compile(json.dumps(dsl_schema))
+            self._compiled_dsl[dsl_cache_key] = compiler.compile(json.dumps(dsl_schema))
 
         proc = LLGuidanceBatchProcessor(
             self._llg_tok,
-            self._compiled_dsl[shape_id],
+            self._compiled_dsl[dsl_cache_key],
             eos_token_id=self.backend.tokenizer.eos_token_id,
         )
         raws = self.backend.generate_batch(
@@ -116,27 +118,43 @@ class MappingSynthesizer:
         sample_records: Sequence[Record],
         shape_id: str,
         target_class: str,
+        observed_paths: list[str],
         feedback: Optional[str] = None,
     ) -> list[dict[str, str]]:
+        from semstream.mapping.execute import resolve_source_path
+
         targets = allowed_target_paths(shape_id, shapes_dir=self.shapes_dir)
-        observed_paths = sorted({p for rec in sample_records for p in _flatten_paths(rec.payload)})
-        examples_block = [rec.payload for rec in sample_records[:5]]
+        path_samples: dict[str, list[str]] = {}
+        for p in observed_paths[:28]:
+            vals: list[str] = []
+            for rec in sample_records[:5]:
+                v = resolve_source_path(rec.payload, p)
+                if v is not None and v != "":
+                    sv = str(v[0] if isinstance(v, list) and v else v).strip()
+                    if sv:
+                        sv = sv[:44] + ("..." if len(sv) > 44 else "")
+                        if sv not in vals:
+                            vals.append(sv)
+                if len(vals) >= 2:
+                    break
+            if vals:
+                path_samples[p] = vals
+
         sys_msg = (
-            "You synthesize a declarative JSON mapping from source JSON payload paths to "
-            f"Schema.org `{target_class}` target paths.\n"
-            f"Allowed target paths: {json.dumps(targets)}\n"
+            f"Map source JSON paths to Schema.org `{target_class}` target paths using at most "
+            f"8 concise rules.\n"
+            f"Allowed targets: {json.dumps(targets)}\n"
             f"Allowed functions: {json.dumps(list(FUNCTION_NAMES))}\n"
-            "Notes: use `split_price_currency` with arg='price' or arg='currency' for combined "
-            "price strings; `iso_date` for dates/timestamps; `doi_url` for DOIs; "
-            "`hf_dataset_url` for Hugging Face dataset IDs. Output ONLY the JSON mapping object."
+            "Rules: map all required fields first. Use `split_price_currency` with arg='price' or "
+            "arg='currency' for combined price strings, `iso_date` for dates/timestamps, "
+            "`doi_url` for DOIs, `hf_dataset_url` for HF dataset IDs. Output ONLY the JSON object."
         )
         user_msg = (
-            f"Observed source_paths: {json.dumps(observed_paths[:40])}\n"
-            f"Unlabeled example payloads ({len(examples_block)}):\n"
-            f"{json.dumps(examples_block, ensure_ascii=False)}"
+            f"Observed paths & sample values ({min(5, len(sample_records))} examples):\n"
+            f"{json.dumps(path_samples, ensure_ascii=False)}"
         )
         if feedback:
-            user_msg += f"\n\nPrevious mapping feedback (fix these errors):\n{feedback}"
+            user_msg += f"\nFix errors from previous attempt: {feedback}"
         return [
             {"role": "system", "content": sys_msg},
             {"role": "user", "content": user_msg},
@@ -188,8 +206,14 @@ class MappingSynthesizer:
             return self.cache[key]
 
         t0 = time.perf_counter()
-        dsl_schema = mapping_dsl_json_schema(first.shape_id, shapes_dir=self.shapes_dir)
         examples = list(sample_records[:5])
+        observed_paths = sorted({p for rec in examples for p in _flatten_paths(rec.payload)})[:28]
+        dsl_schema = mapping_dsl_json_schema(
+            first.shape_id,
+            shapes_dir=self.shapes_dir,
+            observed_source_paths=observed_paths or None,
+        )
+        dsl_cache_key = f"{first.shape_id}:{first.schema_fingerprint}"
 
         # Label-free reuse: if a cached mapping for the same shape passes SHACL+grounding, reuse it
         best_reuse: Optional[SynthesisOutcome] = None
@@ -232,10 +256,42 @@ class MappingSynthesizer:
         feedback: Optional[str] = None
         attempts_used = 0
 
+        src_key = (first.shape_id, first.source)
+        if self._synth_counts.get(src_key, 0) >= self.max_syntheses_per_source:
+            # Cap reached for highly heterogeneous source: reuse best existing mapping for shape
+            best_fallback: Optional[SynthesisOutcome] = None
+            best_sc = (-1.0, -1.0, -1.0)
+            for (c_shape, _), cached_out in self.cache.items():
+                if c_shape != first.shape_id or not cached_out.spec.rules:
+                    continue
+                pr, gm, cm, _ = self._score_spec(cached_out.spec, examples)
+                if (pr, gm, cm) > best_sc:
+                    best_sc = (pr, gm, cm)
+                    best_fallback = SynthesisOutcome(
+                        spec=MappingSpec(
+                            shape_id=first.shape_id,
+                            target_class=first.target_class,
+                            schema_fingerprint=first.schema_fingerprint,
+                            constants=dict(cached_out.spec.constants),
+                            rules=cached_out.spec.rules,
+                        ),
+                        attempts=0,
+                        shacl_pass_rate=round(pr, 6),
+                        mean_grounding=round(gm, 6),
+                        mean_coverage=round(cm, 6),
+                        synthesis_seconds=round(time.perf_counter() - t0, 3),
+                    )
+            if best_fallback is not None:
+                self.cache[key] = best_fallback
+                return best_fallback
+
+        self._synth_counts[src_key] = self._synth_counts.get(src_key, 0) + 1
         for attempt in range(1, self.max_attempts + 1):
             attempts_used = attempt
-            msgs = self._build_prompt(examples, first.shape_id, first.target_class, feedback)
-            raw_text = self._propose_with_slm(msgs, first.shape_id, dsl_schema)
+            msgs = self._build_prompt(
+                examples, first.shape_id, first.target_class, observed_paths, feedback
+            )
+            raw_text = self._propose_with_slm(msgs, dsl_cache_key, dsl_schema)
             obj, _ = extract_json_object(raw_text)
             if not isinstance(obj, dict):
                 feedback = "Output was not a valid JSON mapping object."
