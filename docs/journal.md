@@ -238,3 +238,26 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
   - `uv run semstream queue --study configs/study/confirmatory.yaml --dry-run` → liste exactement `128` runs (`8×10` `phi4-mini` + `2×6×4` modèles de réplication `qwen25-3b`, `smollm2-1.7b`).
   - `uv run pytest tests/unit/test_e19_report.py -v` → `1 passed` (déterminisme SHA-256, `verify-claims` passant puis rejetant nombres en dur, échec strict sur fichier manquant).
 - **Écarts au plan :** conformément à E17.4 et à la règle 4, aucun run confirmatoire (`results/confirmatory/`) n'est lancé avant le dépôt public du protocole (OSF), la pose de l'étiquette git par l'utilisateur et la double annotation humaine réelle (`gold_human.jsonl`).
+
+---
+
+## Validation bout-en-bout sur GPU — Étude pilote complète (9 bras locaux, 6 décembre 2026)
+
+- **Commande :** `uv run python scripts/run_pilot_study.py --arms BRULES BMAP A0 A1 A2 A6 A5 A4 A2G --seed 11 --gate-metamorphic-n 10` (toutes mesures **exploratoires**, partition pilote `n = 300`, 7 jours, `Phi-4-mini` 4 bits, `batch_size = 8`, durée cumulée `26 288,63 s` = `7,30 h`, empreinte d'ordre de flux identique sur les 9 bras : `4bd948fc47387340...`).
+- **Résultats pilotes mesurés (`results/pilot_v1/measured_compute_budget.json`, strictement exploratoires) :**
+  - `BRULES` : `1,44 s`, `0,22 Wh`, validité 1er passage `3,67 %`, macro-F1 `0,1146`, KG aval `0,0844`.
+  - `A0` (témoin gelé) : `2 115,47 s`, `26,12 Wh`, validité `8,67 %` (mat. `58,00 %`), macro-F1 `0,2514` (mat. `0,3345`), gap\|valides `96,15 %`, KG aval `0,1301`.
+  - `A5` (placebo valides seuls) : `3 529,66 s`, `43,22 Wh`, 1 mise à jour déclenchée en fin de jour 7 (`loss=0,0722`, `5,347 Go`), validité `8,67 %`, macro-F1 `0,2514`.
+  - `A2` (réparation + `LabelFreeGate`) : `3 589,55 s`, `43,12 Wh`, 2 mises à jour (`J2` promue `loss=0,1216`, `J5` rejetée `loss=0,0555`), validité **`49,00 %`** (mat. `81,67 %`), macro-F1 **`0,4220`** (`+17,06` pts vs `A0`/`A5`, mat. `0,4664`), KG aval `0,3184`.
+  - `A2G` (réparation + `GoldGate`) : `5 170,60 s`, `59,79 Wh`, 2 mises à jour promues (`J2`, `J5`), validité `54,00 %`, macro-F1 `0,4174` (mat. `0,4517`), KG aval `0,3802`.
+  - `A4` (plafond gold + `LabelFreeGate`) : `4 933,73 s`, `59,01 Wh`, 3 mises à jour (`J1` promue, `J3` rejetée, `J5` promue), validité `55,00 %`, macro-F1 `0,4240` (mat. `0,4601`), KG aval `0,4585`.
+  - `A1` (contraint `llguidance` seul) : `1 552,46 s` (`−26,6 %` vs `A0`), `18,45 Wh`, validité **`97,33 %`** (`100 %` sur complètes), macro-F1 **`0,5221`**, gap\|valides **`100,0 %`**, KG aval **`0,6214`**.
+  - `A6` (adaptateur `A2` + contraint `llguidance`) : **`1 296,58 s`**, `15,22 Wh`, validité **`97,67 %`**, macro-F1 **`0,5258`**, gap\|valides `100,0 %`, KG aval `0,5364`.
+  - `BMAP` (synthèse de mappings) : `1 331,01 s`, **`11,01 Wh`**, validité `61,33 %` (mat. `79,00 %`), macro-F1 **`0,5611`** (mat. **`0,5786`**), KG aval `0,4509`.
+- **Évaluation B-map sur les 5 principaux schémas WDC (`results/pilot/bmap_wdc_5schemas.json`, E13) :** `n = 50`, validité globale `38,00 %`, macro-F1 `0,6338` (`2/5` schémas à `100 %` validité et F1 `0,7778–0,8000` ; `3/5` schémas en échec de conformité après 3 essais).
+- **Audit hors ligne `GoldGate` sur les adaptateurs candidats de A2 (`results/pilot_v1/a2_offline_gold_gate_audit.json`, E10) :** accord `1/2` (`50 %`, `TP=1`, `FP=0`, `TN=0`, `FN=1`) ; mise à jour 1 `val F1: 0,2475 → 0,4740` (`validité 9 % → 60 %`, promue par les deux), mise à jour 2 `val F1: 0,4740 → 0,5214` (`validité 60 % → 89 %`, rejetée prudemment par `LabelFreeGate` mais promue par `GoldGate`).
+- **Génération E19 & vérification des chiffres (`paper/generated/` + `paper/main.tex`) :** `9` bras, `97` macros dans `paper/generated/numbers.tex`, `12` figures PDF/PNG, déterminisme SHA-256 vérifié sur `10/10` fichiers `.tex`/`.csv`, `uv run semstream verify-claims paper` → **`OK: 0 hardcoded result numbers or undefined macros in paper`**.
+- **Vérification clone neuf E20 :** ajout de `.gitattributes` (fin de ligne LF + contexte épinglé binaire) et poussée vers `https://github.com/GUEDDES/semstream.git` ; un `git clone` neuf passe `semstream prereg check` (`PREREG CHECK OK`) et `semstream shapes check` (`4/4` formes, `190/190` contraintes couvertes).
+- **Constats matériels honnêtes (règle 10 & décision B8) :**
+  1. Sur des exemples multi-classes longs (`zenodo`/`lever`, `max_length = 1024`), l'allocation pic PyTorch pendant la rétropropagation QLoRA a atteint `6,02–6,57 Go` (pagination WDDM sur le GPU portable 6 Go, contre `5,35 Go` en E10 sur WDC). Réduire `max_length` à `928` ou exécuter la phase confirmatoire P5 sur un GPU loué `16–24 Go` élimine toute pagination.
+  2. Budget de calcul extrapolé depuis le pilote réel (`results/pilot_v1/measured_compute_budget.json`) : `A0 = 6,58 h`, `A1 = 4,83 h`, `A2 ≤ 11,17 h` pour `3 360` entités → plan minimal `phi4-mini` 6 graines `≈ 212,4 h` (`8,9 j` sur RTX 4050) et plan principal 8 graines `≈ 496,7 h` (`20,7 j` sur RTX 4050), justifiant l'arbitrage GPU loué en P5 (décision B8).

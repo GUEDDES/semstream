@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Experimental arms comparing constrain, repair, learn, and mapping baselines.}
+\label{tab:arms}
+\begin{tabular}{llllll}
+\toprule
+Arm & Decoder & Materialize & Targets & Gate & Role \\
+\midrule
+BRULES & none & none & none & none & Legacy rule-based floor \\
+BMAP & none & shape\_repair & none & none & Declarative mapping synthesis \\
+A0 & free & shape\_repair & none & none & Frozen causal control \\
+A1 & constrained & shape\_repair & none & none & Constrain only \\
+A2 & free & shape\_repair & shape\_repair & label\_free & Learn (shape repair + label-free gate) \\
+A6 & constrained & shape\_repair & replay\_of:A2 & none & Learn then constrain (A2 replay) \\
+A5 & free & shape\_repair & placebo & label\_free & Valid-only placebo \\
+A4 & free & shape\_repair & gold & label\_free & Gold-supervised ceiling \\
+A2G & free & shape\_repair & shape\_repair & gold & Learn (gold-gated ablation) \\
+\bottomrule
+\end{tabular}
+\end{table}

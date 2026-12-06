@@ -50,6 +50,35 @@ def _write_tex(path: Path, content: str) -> None:
     tmp.replace(path)
 
 
+def _extract_fragment_counts(frag: dict[str, Any]) -> dict[str, tuple[int, int, int]]:
+    """Support both E04 `{"shapes": {s: {"constructs": [...]}}}` and simplified test dicts."""
+    shapes_map = frag["shapes"] if isinstance(frag.get("shapes"), dict) else frag
+    out: dict[str, tuple[int, int, int]] = {}
+    for shape, entry in sorted(shapes_map.items()):
+        if not isinstance(entry, dict):
+            continue
+        if isinstance(entry.get("constructs"), list):
+            comp = sum(
+                int(c.get("count", 1)) for c in entry["constructs"] if c.get("status") == "compiled"
+            )
+            approx = sum(
+                int(c.get("count", 1))
+                for c in entry["constructs"]
+                if c.get("status") == "approximated"
+            )
+            excl = sum(
+                int(c.get("count", 1)) for c in entry["constructs"] if c.get("status") == "excluded"
+            )
+            out[shape] = (comp, approx, excl)
+        else:
+            out[shape] = (
+                len(entry.get("compiled", [])),
+                len(entry.get("approximated", [])),
+                len(entry.get("excluded", [])),
+            )
+    return out
+
+
 def _render_tab02_fragment(frag: dict[str, Any]) -> str:
     lines = [
         r"\begin{table}[t]",
@@ -61,12 +90,8 @@ def _render_tab02_fragment(frag: dict[str, Any]) -> str:
         r"Shape & Compiled (exact) & Approximated (sound) & Excluded (extended) \\",
         r"\midrule",
     ]
-    for shape in sorted(frag):
-        f = frag[shape]
-        lines.append(
-            f"{_esc(shape)} & {len(f.get('compiled', []))} & "
-            f"{len(f.get('approximated', []))} & {len(f.get('excluded', []))} \\\\"
-        )
+    for shape, (comp, approx, excl) in _extract_fragment_counts(frag).items():
+        lines.append(f"{_esc(shape)} & {comp} & {approx} & {excl} \\\\")
     lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table}", ""])
     return "\n".join(lines)
 

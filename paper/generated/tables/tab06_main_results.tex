@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Exploratory pilot results by arm (first pass and downstream KG queries).}
+\label{tab:main_results}
+\begin{tabular}{lrrrrrr}
+\toprule
+Arm & Valid (\%) & Trunc. (\%) & Macro-F1 & Micro-F1 & Gap|Valid (\%) & KG F1 \\
+\midrule
+BRULES & 3.67 & 0.00 & 0.1146 & 0.1028 & 0.00 & 0.0844 \\
+BMAP & 61.33 & 0.00 & 0.5611 & 0.5760 & 100.00 & 0.4509 \\
+A0 & 8.67 & 39.33 & 0.2514 & 0.2826 & 96.15 & 0.1301 \\
+A1 & 97.33 & 2.67 & 0.5221 & 0.5347 & 100.00 & 0.6214 \\
+A2 & 49.00 & 13.00 & 0.4220 & 0.4489 & 99.32 & 0.3184 \\
+A6 & 97.67 & 2.33 & 0.5258 & 0.5416 & 100.00 & 0.5364 \\
+A5 & 8.67 & 39.33 & 0.2514 & 0.2826 & 96.15 & 0.1301 \\
+A4 & 55.00 & 13.00 & 0.4240 & 0.4623 & 99.39 & 0.4585 \\
+A2G & 54.00 & 13.33 & 0.4174 & 0.4489 & 99.38 & 0.3802 \\
+\bottomrule
+\end{tabular}
+\end{table}

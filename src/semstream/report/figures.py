@@ -36,10 +36,41 @@ def _save(fig: Any, out_dir: Path, stem: str) -> tuple[Path, Path]:
 
 def plot_fragment_coverage(fragment_report: Mapping[str, Any], out_dir: Path) -> tuple[Path, Path]:
     """Figure 3: SHACL compilable vs approximated vs excluded constraints per shape."""
-    shapes = sorted(fragment_report.keys())
-    comp = [len(fragment_report[s].get("compiled", [])) for s in shapes]
-    approx = [len(fragment_report[s].get("approximated", [])) for s in shapes]
-    excl = [len(fragment_report[s].get("excluded", [])) for s in shapes]
+    shapes_map = (
+        fragment_report["shapes"]
+        if isinstance(fragment_report.get("shapes"), Mapping)
+        else fragment_report
+    )
+    shapes = sorted(k for k, v in shapes_map.items() if isinstance(v, Mapping))
+    comp, approx, excl = [], [], []
+    for s in shapes:
+        entry = shapes_map[s]
+        if isinstance(entry.get("constructs"), list):
+            comp.append(
+                sum(
+                    int(c.get("count", 1))
+                    for c in entry["constructs"]
+                    if c.get("status") == "compiled"
+                )
+            )
+            approx.append(
+                sum(
+                    int(c.get("count", 1))
+                    for c in entry["constructs"]
+                    if c.get("status") == "approximated"
+                )
+            )
+            excl.append(
+                sum(
+                    int(c.get("count", 1))
+                    for c in entry["constructs"]
+                    if c.get("status") == "excluded"
+                )
+            )
+        else:
+            comp.append(len(entry.get("compiled", [])))
+            approx.append(len(entry.get("approximated", [])))
+            excl.append(len(entry.get("excluded", [])))
 
     x = np.arange(len(shapes))
     fig, ax = plt.subplots(figsize=(6.8, 3.6))
