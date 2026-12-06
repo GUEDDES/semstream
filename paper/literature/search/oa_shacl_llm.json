@@ -1,0 +1,4528 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 1983,
+    "db_response_time_ms": 49,
+    "page": 1,
+    "per_page": 10,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (SHACL language model knowledge graph validation) in the title, abstract, or full text, most cited first",
+      "x_new_oql": "get works with (SHACL language model knowledge graph validation) in the title, abstract, or full text, most cited first",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "SHACL language model knowledge graph validation",
+            "operator": "has"
+          }
+        ],
+        "sort_by": [
+          {
+            "column_id": "cited_by_count",
+            "direction": "desc"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:SHACL language model knowledge graph validation&sort=cited_by_count:desc&per_page=10&page=1",
+      "order": "most cited first",
+      "order_default": false
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W3010336026",
+      "doi": "https://doi.org/10.1145/3447772",
+      "display_name": "Knowledge Graphs",
+      "publication_year": 2021,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5070504151",
+            "display_name": "Aidan Hogan",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-9482-1982",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-9482-1982"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I69737025",
+              "display_name": "Universidad de Chile",
+              "ror": "https://ror.org/047gc3g35",
+              "country_code": "CL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I69737025"
+              ]
+            }
+          ],
+          "countries": [
+            "CL"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Aidan Hogan",
+          "raw_affiliation_strings": [
+            "DCC, Universidad de Chile; IMFD, Chile",
+            "IMFD, Chile"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-9482-1982",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DCC, Universidad de Chile; IMFD, Chile",
+              "institution_ids": [
+                "https://openalex.org/I69737025"
+              ]
+            },
+            {
+              "raw_affiliation_string": "IMFD, Chile",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5074737251",
+            "display_name": "Eva Blomqvist",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0036-6662",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0036-6662"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I102134673",
+              "display_name": "Link\u00f6ping University",
+              "ror": "https://ror.org/05ynxx418",
+              "country_code": "SE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I102134673"
+              ]
+            }
+          ],
+          "countries": [
+            "SE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Eva Blomqvist",
+          "raw_affiliation_strings": [
+            "Link\u00f6ping University, Sweden"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Link\u00f6ping University, Sweden",
+              "institution_ids": [
+                "https://openalex.org/I102134673"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5041317183",
+            "display_name": "Michael Cochez",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5726-4638",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5726-4638"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Michael Cochez",
+          "raw_affiliation_strings": [
+            "Vrije Universiteit and Discovery Lab, Elsevier, The Netherlands"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Vrije Universiteit and Discovery Lab, Elsevier, The Netherlands",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5008611990",
+            "display_name": "Claudia d\u2019Amato",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3385-987X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3385-987X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I5561750",
+              "display_name": "University of Bari Aldo Moro",
+              "ror": "https://ror.org/027ynra39",
+              "country_code": "IT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I5561750"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Claudia D\u2019amato",
+          "raw_affiliation_strings": [
+            "University of Bari, Italy"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Bari, Italy",
+              "institution_ids": [
+                "https://openalex.org/I5561750"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5085818578",
+            "display_name": "Gerard de Melo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2930-2059",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2930-2059"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I102322142",
+              "display_name": "Rutgers, The State University of New Jersey",
+              "ror": "https://ror.org/05vt9qd57",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I102322142"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Gerard De Melo",
+          "raw_affiliation_strings": [
+            "Rutgers University, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Rutgers University, USA",
+              "institution_ids": [
+                "https://openalex.org/I102322142"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5041698136",
+            "display_name": "Claudio Guti\u00e9rrez",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-4559-6544",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-4559-6544"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I69737025",
+              "display_name": "Universidad de Chile",
+              "ror": "https://ror.org/047gc3g35",
+              "country_code": "CL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I69737025"
+              ]
+            }
+          ],
+          "countries": [
+            "CL"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Claudio Gutierrez",
+          "raw_affiliation_strings": [
+            "DCC, Universidad de Chile; IMFD, Chile",
+            "IMFD, Chile"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-4559-6544",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DCC, Universidad de Chile; IMFD, Chile",
+              "institution_ids": [
+                "https://openalex.org/I69737025"
+              ]
+            },
+            {
+              "raw_affiliation_string": "IMFD, Chile",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5084740363",
+            "display_name": "Sabrina Kirrane",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6955-7718",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6955-7718"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I102248843",
+              "display_name": "Vienna University of Economics and Business",
+              "ror": "https://ror.org/03yn8s215",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I102248843"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Sabrina Kirrane",
+          "raw_affiliation_strings": [
+            "WU Vienna, Austria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "WU Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I102248843"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5017967454",
+            "display_name": "Jos\u00e9 Emilio Labra Gayo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8907-5348",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8907-5348"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I165339363",
+              "display_name": "Universidad de Oviedo",
+              "ror": "https://ror.org/006gksa02",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I165339363"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jos\u00e9 Emilio Labra Gayo",
+          "raw_affiliation_strings": [
+            "Universidad de Oviedo, Spain"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universidad de Oviedo, Spain",
+              "institution_ids": [
+                "https://openalex.org/I165339363"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5026648049",
+            "display_name": "Roberto Navigli",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3831-9706",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3831-9706"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I861853513",
+              "display_name": "Sapienza University of Rome",
+              "ror": "https://ror.org/02be6w209",
+              "country_code": "IT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I861853513"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Roberto Navigli",
+          "raw_affiliation_strings": [
+            "Sapienza University of Rome, Italy"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Sapienza University of Rome, Italy",
+              "institution_ids": [
+                "https://openalex.org/I861853513"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5081979968",
+            "display_name": "Sebastian Neumaier",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9804-4882",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9804-4882"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I102248843",
+              "display_name": "Vienna University of Economics and Business",
+              "ror": "https://ror.org/03yn8s215",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I102248843"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Sebastian Neumaier",
+          "raw_affiliation_strings": [
+            "WU Vienna, Austria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "WU Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I102248843"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5038745720",
+            "display_name": "Axel-Cyrille Ngonga Ngomo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7112-3516",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7112-3516"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I206945453",
+              "display_name": "Paderborn University",
+              "ror": "https://ror.org/058kzsd48",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I206945453"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Axel-Cyrille Ngonga Ngomo",
+          "raw_affiliation_strings": [
+            "DICE, Universit\u00e4t Paderborn, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "DICE, Universit\u00e4t Paderborn, Germany",
+              "institution_ids": [
+                "https://openalex.org/I206945453"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5076886839",
+            "display_name": "Axel Polleres",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5670-1146",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5670-1146"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I102248843",
+              "display_name": "Vienna University of Economics and Business",
+              "ror": "https://ror.org/03yn8s215",
+              "country_code": "AT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I102248843"
+              ]
+            }
+          ],
+          "countries": [
+            "AT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Axel Polleres",
+          "raw_affiliation_strings": [
+            "WU Vienna, Austria"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "WU Vienna, Austria",
+              "institution_ids": [
+                "https://openalex.org/I102248843"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5072382690",
+            "display_name": "Sabbir M. Rashid",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-4162-8334",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-4162-8334"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I165799507",
+              "display_name": "Rensselaer Polytechnic Institute",
+              "ror": "https://ror.org/01rtyzb94",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I165799507"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Sabbir M. Rashid",
+          "raw_affiliation_strings": [
+            "Tetherless World Constellation, Rensselaer Polytechnic Institute, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Tetherless World Constellation, Rensselaer Polytechnic Institute, USA",
+              "institution_ids": [
+                "https://openalex.org/I165799507"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5009175421",
+            "display_name": "Anisa Rula",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8046-7502",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8046-7502"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I135140700",
+              "display_name": "University of Bonn",
+              "ror": "https://ror.org/041nas322",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I135140700"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I66752286",
+              "display_name": "University of Milano-Bicocca",
+              "ror": "https://ror.org/01ynf4891",
+              "country_code": "IT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I66752286"
+              ]
+            }
+          ],
+          "countries": [
+            "DE",
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Anisa Rula",
+          "raw_affiliation_strings": [
+            "University of Milano\u2013Bicocca, Italy and University of Bonn, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Milano\u2013Bicocca, Italy and University of Bonn, Germany",
+              "institution_ids": [
+                "https://openalex.org/I135140700",
+                "https://openalex.org/I66752286"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5074699134",
+            "display_name": "Lukas Schmelzeisen",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I100066346",
+              "display_name": "University of Stuttgart",
+              "ror": "https://ror.org/04vnq7t77",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I100066346"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Lukas Schmelzeisen",
+          "raw_affiliation_strings": [
+            "Universit\u00e4t Stuttgart, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universit\u00e4t Stuttgart, Germany",
+              "institution_ids": [
+                "https://openalex.org/I100066346"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5014287041",
+            "display_name": "Juan Sequeda",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3112-9299",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3112-9299"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Juan Sequeda",
+          "raw_affiliation_strings": [
+            "data.world, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "data.world, USA",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5062807811",
+            "display_name": "Steffen Staab",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0780-4154",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0780-4154"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I100066346",
+              "display_name": "University of Stuttgart",
+              "ror": "https://ror.org/04vnq7t77",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I100066346"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I43439940",
+              "display_name": "University of Southampton",
+              "ror": "https://ror.org/01ryk1543",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I43439940"
+              ]
+            }
+          ],
+          "countries": [
+            "DE",
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Steffen Staab",
+          "raw_affiliation_strings": [
+            "Universit\u00e4t Stuttgart, Germany and University of Southampton, UK"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universit\u00e4t Stuttgart, Germany and University of Southampton, UK",
+              "institution_ids": [
+                "https://openalex.org/I100066346",
+                "https://openalex.org/I43439940"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5044171839",
+            "display_name": "Antoine Zimmermann",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1502-6986",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1502-6986"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I3019848993",
+              "display_name": "Mines Saint-\u00c9tienne",
+              "ror": "https://ror.org/05a1dws80",
+              "country_code": "FR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I203339264",
+                "https://openalex.org/I205703379",
+                "https://openalex.org/I3019848993"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Antoine Zimmermann",
+          "raw_affiliation_strings": [
+            "\u00c9cole des mines de Saint-\u00c9tienne, France"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "\u00c9cole des mines de Saint-\u00c9tienne, France",
+              "institution_ids": [
+                "https://openalex.org/I3019848993"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1145/3447772",
+        "doi": "https://doi.org/10.1145/3447772",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3447772",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3447772",
+        "source": {
+          "id": "https://openalex.org/S157921468",
+          "display_name": "ACM Computing Surveys",
+          "issn_l": "0360-0300",
+          "issn": [
+            "0360-0300",
+            "1557-7341"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "ki-jl-2",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "ACM Computing Surveys",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 4087
+    },
+    {
+      "id": "https://openalex.org/W7135408515",
+      "doi": "https://doi.org/10.4230/tgdk.1.1.2",
+      "display_name": "Large Language Models and Knowledge Graphs: Opportunities and Challenges",
+      "publication_year": 2023,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5066422711",
+            "display_name": "Jeff Z. Pan",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9779-2088",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9779-2088",
+              "https://orcid.org/0009-0004-6605-1975"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I98677209",
+              "display_name": "University of Edinburgh",
+              "ror": "https://ror.org/01nrxwf90",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I98677209"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Pan, Jeff Z.",
+          "raw_affiliation_strings": [
+            "The University of Edinburgh, United Kingdom"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-9779-2088",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The University of Edinburgh, United Kingdom",
+              "institution_ids": [
+                "https://openalex.org/I98677209"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5058717031",
+            "display_name": "Simon Razniewski",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5410-218X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5410-218X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I889804353",
+              "display_name": "Robert Bosch (Germany)",
+              "ror": "https://ror.org/01fe0jt45",
+              "country_code": "DE",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I889804353"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Razniewski, Simon",
+          "raw_affiliation_strings": [
+            "Bosch Center for AI, Renningen, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-5410-218X",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Bosch Center for AI, Renningen, Germany",
+              "institution_ids": [
+                "https://openalex.org/I889804353"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5082776564",
+            "display_name": "Jan-Christoph Kalo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5492-2292",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5492-2292"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I887064364",
+              "display_name": "University of Amsterdam",
+              "ror": "https://ror.org/04dkp9463",
+              "country_code": "NL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I887064364"
+              ]
+            }
+          ],
+          "countries": [
+            "NL"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Kalo, Jan-Christoph",
+          "raw_affiliation_strings": [
+            "University of Amsterdam, The Netherlands"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-5492-2292",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Amsterdam, The Netherlands",
+              "institution_ids": [
+                "https://openalex.org/I887064364"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5059897786",
+            "display_name": "Sneha Singhania",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0000-4772-5330",
+            "observed_orcids": [
+              "https://orcid.org/0009-0000-4772-5330",
+              "https://orcid.org/0000-0002-2803-9973"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210109712",
+              "display_name": "Max Planck Institute for Informatics",
+              "ror": "https://ror.org/01w19ak89",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I149899117",
+                "https://openalex.org/I4210109712"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Singhania, Sneha",
+          "raw_affiliation_strings": [
+            "Max Planck Institute for Informatics, Saarbr\u00fccken, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-2803-9973",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Max Planck Institute for Informatics, Saarbr\u00fccken, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210109712"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5085691361",
+            "display_name": "Jiaoyan Chen",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4643-6750",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4643-6750"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I28407311",
+              "display_name": "University of Manchester",
+              "ror": "https://ror.org/027m9bs27",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I28407311"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I40120149",
+              "display_name": "University of Oxford",
+              "ror": "https://ror.org/052gg0110",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I40120149"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Chen, Jiaoyan",
+          "raw_affiliation_strings": [
+            "The University of Manchester, United Kingdom",
+            "University of Oxford, United Kingdom"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-4643-6750",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The University of Manchester, United Kingdom",
+              "institution_ids": [
+                "https://openalex.org/I28407311"
+              ]
+            },
+            {
+              "raw_affiliation_string": "University of Oxford, United Kingdom",
+              "institution_ids": [
+                "https://openalex.org/I40120149"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5070728314",
+            "display_name": "Stefan Dietze",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0001-4364-9243",
+            "observed_orcids": [
+              "https://orcid.org/0009-0001-4364-9243"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210101898",
+              "display_name": "GESIS - Leibniz Institute for the Social Sciences",
+              "ror": "https://ror.org/018afyw53",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I315704651",
+                "https://openalex.org/I4210101898"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I44260953",
+              "display_name": "Heinrich Heine University D\u00fcsseldorf",
+              "ror": "https://ror.org/024z2rq82",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I44260953"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Dietze, Stefan",
+          "raw_affiliation_strings": [
+            "GESIS - Leibniz Institute for the Social Sciences, Cologne, Germany",
+            "Heinrich-Heine-Universit\u00e4t D\u00fcsseldorf, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0001-4364-9243",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "GESIS - Leibniz Institute for the Social Sciences, Cologne, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210101898"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Heinrich-Heine-Universit\u00e4t D\u00fcsseldorf, Germany",
+              "institution_ids": [
+                "https://openalex.org/I44260953"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5034642813",
+            "display_name": "Hajira Jabeen",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1476-2121",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1476-2121"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210101898",
+              "display_name": "GESIS - Leibniz Institute for the Social Sciences",
+              "ror": "https://ror.org/018afyw53",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I315704651",
+                "https://openalex.org/I4210101898"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jabeen, Hajira",
+          "raw_affiliation_strings": [
+            "GESIS - Leibniz Institute for the Social Sciences, Cologne, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-1476-2121",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "GESIS - Leibniz Institute for the Social Sciences, Cologne, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210101898"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5077914007",
+            "display_name": "Janna Omeliyanenko",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0006-2159-9413",
+            "observed_orcids": [
+              "https://orcid.org/0009-0006-2159-9413"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I25974101",
+              "display_name": "University of W\u00fcrzburg",
+              "ror": "https://ror.org/00fbnyb24",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I25974101"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Omeliyanenko, Janna",
+          "raw_affiliation_strings": [
+            "University of W\u00fcrzburg, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0006-2159-9413",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of W\u00fcrzburg, Germany",
+              "institution_ids": [
+                "https://openalex.org/I25974101"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5129141156",
+            "display_name": "W. C. Zhang",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76130692",
+              "display_name": "Zhejiang University",
+              "ror": "https://ror.org/00a2xv884",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhang, Wen",
+          "raw_affiliation_strings": [
+            "Zhejiang University, China"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-8429-9326",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Zhejiang University, China",
+              "institution_ids": [
+                "https://openalex.org/I76130692"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5084898176",
+            "display_name": "Matteo Lissandrini",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7922-5998",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7922-5998"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I891191580",
+              "display_name": "Aalborg University",
+              "ror": "https://ror.org/04m5j1k67",
+              "country_code": "DK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I891191580"
+              ]
+            }
+          ],
+          "countries": [
+            "DK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Lissandrini, Matteo",
+          "raw_affiliation_strings": [
+            "Aalborg University, Denmark"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-7922-5998",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Aalborg University, Denmark",
+              "institution_ids": [
+                "https://openalex.org/I891191580"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5003389081",
+            "display_name": "Russa Biswas",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-7421-3389",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-7421-3389"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I143288331",
+              "display_name": "Hasso Plattner Institute",
+              "ror": "https://ror.org/058rn5r42",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I143288331",
+                "https://openalex.org/I176453806"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Biswas, Russa",
+          "raw_affiliation_strings": [
+            "Hasso-Plattner Institute, Potsdam, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-7421-3389",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Hasso-Plattner Institute, Potsdam, Germany",
+              "institution_ids": [
+                "https://openalex.org/I143288331"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5129303918",
+            "display_name": "G. de Melo",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I143288331",
+              "display_name": "Hasso Plattner Institute",
+              "ror": "https://ror.org/058rn5r42",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I143288331",
+                "https://openalex.org/I176453806"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "de Melo, Gerard",
+          "raw_affiliation_strings": [
+            "Hasso-Plattner Institute, Potsdam, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-2930-2059",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Hasso-Plattner Institute, Potsdam, Germany",
+              "institution_ids": [
+                "https://openalex.org/I143288331"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5085664755",
+            "display_name": "Angela Bonifati",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9582-869X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9582-869X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I100532134",
+              "display_name": "Lyon 1 Universit\u00e9",
+              "ror": "https://ror.org/029brtt94",
+              "country_code": "FR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I100532134",
+                "https://openalex.org/I203339264"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I1294671590",
+              "display_name": "Centre National de la Recherche Scientifique",
+              "ror": "https://ror.org/02feahw73",
+              "country_code": "FR",
+              "type": "government",
+              "lineage": [
+                "https://openalex.org/I1294671590"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Bonifati, Angela",
+          "raw_affiliation_strings": [
+            "Lyon 1 University, CNRS, IUF, France"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-9582-869X",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Lyon 1 University, CNRS, IUF, France",
+              "institution_ids": [
+                "https://openalex.org/I100532134",
+                "https://openalex.org/I1294671590"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5079126034",
+            "display_name": "Edlira Vakaj",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0712-0959",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0712-0959"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I12870472",
+              "display_name": "Birmingham City University",
+              "ror": "https://ror.org/00t67pt25",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I12870472"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Vakaj, Edlira",
+          "raw_affiliation_strings": [
+            "Birmingham City University, United Kingdom"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-0712-0959",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Birmingham City University, United Kingdom",
+              "institution_ids": [
+                "https://openalex.org/I12870472"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5069303169",
+            "display_name": "Mauro Dragoni",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0380-6571",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0380-6571"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2277624104",
+              "display_name": "Fondazione Bruno Kessler",
+              "ror": "https://ror.org/01j33xk10",
+              "country_code": "IT",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I2277624104"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Dragoni, Mauro",
+          "raw_affiliation_strings": [
+            "Fondazione Bruno Kessler, Trento, Italy"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-0380-6571",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Fondazione Bruno Kessler, Trento, Italy",
+              "institution_ids": [
+                "https://openalex.org/I2277624104"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5056690478",
+            "display_name": "Damien Graux",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3392-3162",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3392-3162"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210160618",
+              "display_name": "Huawei Technologies (United Kingdom)",
+              "ror": "https://ror.org/056gzgs71",
+              "country_code": "GB",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I2250955327",
+                "https://openalex.org/I4210160618"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Graux, Damien",
+          "raw_affiliation_strings": [
+            "Edinburgh Research Centre, CSI, Huawei Technologies UK, United Kingdom"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-3392-3162",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Edinburgh Research Centre, CSI, Huawei Technologies UK, United Kingdom",
+              "institution_ids": [
+                "https://openalex.org/I4210160618"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.4230/tgdk.1.1.2",
+        "doi": "https://doi.org/10.4230/tgdk.1.1.2",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.4230/tgdk.1.1.2",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S7407061942",
+          "display_name": "Transactions on Graph Data and Knowledge",
+          "issn_l": "2942-7517",
+          "issn": [
+            "2942-7517"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "ddh",
+            "doaj",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310313770",
+          "host_organization_name": "Schloss Dagstuhl \u2014 Leibniz-Zentrum fuer Informatik",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310313770"
+          ],
+          "host_organization_lineage_names": [
+            "Schloss Dagstuhl \u2014 Leibniz-Zentrum fuer Informatik"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "JournalArticle"
+      },
+      "cited_by_count": 394
+    },
+    {
+      "id": "https://openalex.org/W4205738517",
+      "doi": "https://doi.org/10.3233/ds-210053",
+      "display_name": "Packaging research artefacts with RO-Crate",
+      "publication_year": 2022,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5029941394",
+            "display_name": "Stian Soiland\u2010Reyes",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-9842-9718",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-9842-9718"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I28407311",
+              "display_name": "University of Manchester",
+              "ror": "https://ror.org/027m9bs27",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I28407311"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I887064364",
+              "display_name": "University of Amsterdam",
+              "ror": "https://ror.org/04dkp9463",
+              "country_code": "NL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I887064364"
+              ]
+            }
+          ],
+          "countries": [
+            "GB",
+            "NL"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Stian Soiland-Reyes",
+          "raw_affiliation_strings": [
+            "Department of Computer Science, The University of Manchester, UK",
+            "Informatics Institute, University of Amsterdam, The Netherlands"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-9842-9718",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science, The University of Manchester, UK",
+              "institution_ids": [
+                "https://openalex.org/I28407311"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Informatics Institute, University of Amsterdam, The Netherlands",
+              "institution_ids": [
+                "https://openalex.org/I887064364"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5089852293",
+            "display_name": "Peter Sefton",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3545-944X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3545-944X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I114017466",
+              "display_name": "University of Technology Sydney",
+              "ror": "https://ror.org/03f0f6041",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Peter Sefton",
+          "raw_affiliation_strings": [
+            "Faculty of Science, University Technology Sydney, Australia"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-3545-944X",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Faculty of Science, University Technology Sydney, Australia",
+              "institution_ids": [
+                "https://openalex.org/I114017466"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5056421325",
+            "display_name": "Merc\u00e8 Crosas",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1304-1939",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1304-1939"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I136199984",
+              "display_name": "Harvard University",
+              "ror": "https://ror.org/03vek6s52",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I136199984"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Merc\u00e8 Crosas",
+          "raw_affiliation_strings": [
+            "Institute for Quantitative Social Science, Harvard University, Cambridge, MA, USA"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-1304-1939",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Institute for Quantitative Social Science, Harvard University, Cambridge, MA, USA",
+              "institution_ids": [
+                "https://openalex.org/I136199984"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5053160264",
+            "display_name": "Leyla Jael Castro",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3986-0510",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3986-0510"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210112663",
+              "display_name": "ZB MED - Information Centre for Life Sciences",
+              "ror": "https://ror.org/0259fwx54",
+              "country_code": "DE",
+              "type": "archive",
+              "lineage": [
+                "https://openalex.org/I4210112663"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Leyla Jael Castro",
+          "raw_affiliation_strings": [
+            "ZB MED Information Centre for Life Sciences, Cologne, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-3986-0510",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "ZB MED Information Centre for Life Sciences, Cologne, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210112663"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5034617878",
+            "display_name": "Frederik Coppens",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-6565-5145",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-6565-5145"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210098178",
+              "display_name": "VIB-UGent Center for Plant Systems Biology",
+              "ror": "https://ror.org/01qnqmc89",
+              "country_code": "BE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I2802017950",
+                "https://openalex.org/I32597200",
+                "https://openalex.org/I4210098178"
+              ]
+            }
+          ],
+          "countries": [
+            "BE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Frederik Coppens",
+          "raw_affiliation_strings": [
+            "VIB-UGent Center for Plant Systems Biology, Gent, Belgium"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-6565-5145",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "VIB-UGent Center for Plant Systems Biology, Gent, Belgium",
+              "institution_ids": [
+                "https://openalex.org/I4210098178"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5078455671",
+            "display_name": "Jos\u00e9 M. Fern\u00e1ndez",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-4806-5140",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-4806-5140"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2799803557",
+              "display_name": "Barcelona Supercomputing Center",
+              "ror": "https://ror.org/05sd8tv96",
+              "country_code": "ES",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I2799803557",
+                "https://openalex.org/I9617848"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jos\u00e9 M. Fern\u00e1ndez",
+          "raw_affiliation_strings": [
+            "Barcelona Supercomputing Center, Barcelona, Spain"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-4806-5140",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Barcelona Supercomputing Center, Barcelona, Spain",
+              "institution_ids": [
+                "https://openalex.org/I2799803557"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5033224077",
+            "display_name": "Daniel Garijo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0454-7145",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0454-7145"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I88060688",
+              "display_name": "Universidad Polit\u00e9cnica de Madrid",
+              "ror": "https://ror.org/03n6nwv02",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I88060688"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Daniel Garijo",
+          "raw_affiliation_strings": [
+            "Ontology Engineering Group, Universidad Polit\u00e9cnica de Madrid, Madrid, Spain"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-0454-7145",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Ontology Engineering Group, Universidad Polit\u00e9cnica de Madrid, Madrid, Spain",
+              "institution_ids": [
+                "https://openalex.org/I88060688"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5006559585",
+            "display_name": "Bj\u00f6rn Andreas Gr\u00fcning",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3079-6586",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3079-6586"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I161046081",
+              "display_name": "University of Freiburg",
+              "ror": "https://ror.org/0245cg223",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I161046081"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Bj\u00f6rn Gr\u00fcning",
+          "raw_affiliation_strings": [
+            "Bioinformatics Group, Department of Computer Science, Albert-Ludwigs-University Freiburg, Freiburg, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-3079-6586",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Bioinformatics Group, Department of Computer Science, Albert-Ludwigs-University Freiburg, Freiburg, Germany",
+              "institution_ids": [
+                "https://openalex.org/I161046081"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Marco La Rosa",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5383-6993",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5383-6993"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Marco La Rosa",
+          "raw_affiliation_strings": [
+            "PARADISEC, Melbourne, Australia"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-5383-6993",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "PARADISEC, Melbourne, Australia",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5041142252",
+            "display_name": "Simone Leo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8271-5429",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8271-5429"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I2800759272",
+              "display_name": "Center for Advanced Studies Research and Development in Sardinia",
+              "ror": "https://ror.org/03jdxdk20",
+              "country_code": "IT",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I2800759272"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Simone Leo",
+          "raw_affiliation_strings": [
+            "Center for Advanced Studies, Research, and Development in Sardinia (CRS4), Pula (CA), Italy"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-8271-5429",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Center for Advanced Studies, Research, and Development in Sardinia (CRS4), Pula (CA), Italy",
+              "institution_ids": [
+                "https://openalex.org/I2800759272"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5075406912",
+            "display_name": "Eoghan \u00d3 Carrag\u00e1in",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8131-2150",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8131-2150"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I27577105",
+              "display_name": "University College Cork",
+              "ror": "https://ror.org/03265fv13",
+              "country_code": "IE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I27577105"
+              ]
+            }
+          ],
+          "countries": [
+            "IE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Eoghan \u00d3 Carrag\u00e1in",
+          "raw_affiliation_strings": [
+            "University College Cork, Ireland"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-8131-2150",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University College Cork, Ireland",
+              "institution_ids": [
+                "https://openalex.org/I27577105"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5074768260",
+            "display_name": "Marc Portier",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9648-6484",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9648-6484"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1293303778",
+              "display_name": "Flanders Marine Institute",
+              "ror": "https://ror.org/0496vr396",
+              "country_code": "BE",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I1293303778"
+              ]
+            }
+          ],
+          "countries": [
+            "BE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Marc Portier",
+          "raw_affiliation_strings": [
+            "Vlaams Instituut voor de Zee, Oostende, Belgium"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-9648-6484",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Vlaams Instituut voor de Zee, Oostende, Belgium",
+              "institution_ids": [
+                "https://openalex.org/I1293303778"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5114375346",
+            "display_name": "Ana Tri\u0161ovi\u0107",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1991-0533",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1991-0533"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I136199984",
+              "display_name": "Harvard University",
+              "ror": "https://ror.org/03vek6s52",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I136199984"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ana Trisovic",
+          "raw_affiliation_strings": [
+            "Institute for Quantitative Social Science, Harvard University, Cambridge, MA, USA"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-1991-0533",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Institute for Quantitative Social Science, Harvard University, Cambridge, MA, USA",
+              "institution_ids": [
+                "https://openalex.org/I136199984"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5002840580",
+            "display_name": "RO-Crate Community",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "RO-Crate Community",
+          "raw_affiliation_strings": [
+            "\u00a0(see Appendix B)"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "\u00a0(see Appendix B)",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5034924491",
+            "display_name": "Paul Groth",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0183-6910",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0183-6910"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I887064364",
+              "display_name": "University of Amsterdam",
+              "ror": "https://ror.org/04dkp9463",
+              "country_code": "NL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I887064364"
+              ]
+            }
+          ],
+          "countries": [
+            "NL"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Paul Groth",
+          "raw_affiliation_strings": [
+            "Informatics Institute, University of Amsterdam, The Netherlands"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-0183-6910",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Informatics Institute, University of Amsterdam, The Netherlands",
+              "institution_ids": [
+                "https://openalex.org/I887064364"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5027899893",
+            "display_name": "Carole Goble",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1219-2137",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1219-2137"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I28407311",
+              "display_name": "University of Manchester",
+              "ror": "https://ror.org/027m9bs27",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I28407311"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Carole Goble",
+          "raw_affiliation_strings": [
+            "Department of Computer Science, The University of Manchester, UK"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-1219-2137",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science, The University of Manchester, UK",
+              "institution_ids": [
+                "https://openalex.org/I28407311"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.3233/ds-210053",
+        "doi": "https://doi.org/10.3233/ds-210053",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.3233/ds-210053",
+        "pdf_url": "https://content.iospress.com:443/download/data-science/ds210053?id=data-science%2Fds210053",
+        "source": {
+          "id": "https://openalex.org/S4210178722",
+          "display_name": "Data Science",
+          "issn_l": "2451-8484",
+          "issn": [
+            "2451-8484",
+            "2451-8492"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310318577",
+          "host_organization_name": "IOS Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310318577",
+            "https://openalex.org/P4310320017"
+          ],
+          "host_organization_lineage_names": [
+            "IOS Press",
+            "SAGE Publishing"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by-nc",
+        "license_id": "https://openalex.org/licenses/cc-by-nc",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Data Science",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 363
+    },
+    {
+      "id": "https://openalex.org/W3028709955",
+      "doi": "https://doi.org/10.1007/978-3-030-49461-2_34",
+      "display_name": "YAGO 4: A Reason-able Knowledge Base",
+      "publication_year": 2020,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5143369325",
+            "display_name": "Thomas Pellissier Tanon",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0620-6486",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0620-6486"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I12356871",
+              "display_name": "T\u00e9l\u00e9com Paris",
+              "ror": "https://ror.org/01naq7912",
+              "country_code": "FR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I12356871",
+                "https://openalex.org/I205703379",
+                "https://openalex.org/I4210145102"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210145102",
+              "display_name": "Institut Polytechnique de Paris",
+              "ror": "https://ror.org/042tfbd02",
+              "country_code": "FR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4210145102"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Thomas Pellissier Tanon",
+          "raw_affiliation_strings": [
+            "T\u00e9l\u00e9com Paris, Institut Polytechnique de Paris, Palaiseau, France"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "T\u00e9l\u00e9com Paris, Institut Polytechnique de Paris, Palaiseau, France",
+              "institution_ids": [
+                "https://openalex.org/I12356871",
+                "https://openalex.org/I4210145102"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5088135366",
+            "display_name": "Gerhard Weikum",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4959-6098",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4959-6098"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210109712",
+              "display_name": "Max Planck Institute for Informatics",
+              "ror": "https://ror.org/01w19ak89",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I149899117",
+                "https://openalex.org/I4210109712"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Gerhard Weikum",
+          "raw_affiliation_strings": [
+            "Max Planck Institute for Informatics, Saarbr\u00fccken, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Max Planck Institute for Informatics, Saarbr\u00fccken, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210109712"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5034994700",
+            "display_name": "Fabian M. Suchanek",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7189-2796",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7189-2796"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I12356871",
+              "display_name": "T\u00e9l\u00e9com Paris",
+              "ror": "https://ror.org/01naq7912",
+              "country_code": "FR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I12356871",
+                "https://openalex.org/I205703379",
+                "https://openalex.org/I4210145102"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210145102",
+              "display_name": "Institut Polytechnique de Paris",
+              "ror": "https://ror.org/042tfbd02",
+              "country_code": "FR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4210145102"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Fabian Suchanek",
+          "raw_affiliation_strings": [
+            "T\u00e9l\u00e9com Paris, Institut Polytechnique de Paris, Palaiseau, France"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "T\u00e9l\u00e9com Paris, Institut Polytechnique de Paris, Palaiseau, France",
+              "institution_ids": [
+                "https://openalex.org/I12356871",
+                "https://openalex.org/I4210145102"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1007/978-3-030-49461-2_34",
+        "doi": "https://doi.org/10.1007/978-3-030-49461-2_34",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1007/978-3-030-49461-2_34",
+        "pdf_url": "https://link.springer.com/content/pdf/10.1007/978-3-030-49461-2_34.pdf",
+        "source": {
+          "id": "https://openalex.org/S106296714",
+          "display_name": "Lecture notes in computer science",
+          "issn_l": "0302-9743",
+          "issn": [
+            "0302-9743",
+            "1611-3349"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "jufo-1",
+            "ki-jl-1",
+            "norway-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319900",
+          "host_organization_name": "Springer Science+Business Media",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319900",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Springer Science+Business Media",
+            "Springer Nature"
+          ],
+          "type": "book series"
+        },
+        "license": "cc-by-sa",
+        "license_id": "https://openalex.org/licenses/cc-by-sa",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Lecture Notes in Computer Science",
+        "raw_type": "book-chapter"
+      },
+      "cited_by_count": 359
+    },
+    {
+      "id": "https://openalex.org/W4214927559",
+      "doi": "https://doi.org/10.1016/j.engappai.2022.104755",
+      "display_name": "LOT: An industrial oriented ontology engineering framework",
+      "publication_year": 2022,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5031895578",
+            "display_name": "Mar\u00eda Poveda\u2010Villal\u00f3n",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3587-0367",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3587-0367"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I88060688",
+              "display_name": "Universidad Polit\u00e9cnica de Madrid",
+              "ror": "https://ror.org/03n6nwv02",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I88060688"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Mar\u00eda Poveda-Villal\u00f3n",
+          "raw_affiliation_strings": [
+            "Escuela T\u00e9cnica Superior de Ingenieros Inform\u00e1ticos, Universidad Polit\u00e9cnica de Madrid, Madrid, Spain"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-3587-0367",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Escuela T\u00e9cnica Superior de Ingenieros Inform\u00e1ticos, Universidad Polit\u00e9cnica de Madrid, Madrid, Spain",
+              "institution_ids": [
+                "https://openalex.org/I88060688"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5085951659",
+            "display_name": "Alba Fern\u00e1ndez-Izquierdo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2011-3654",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2011-3654"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I88060688",
+              "display_name": "Universidad Polit\u00e9cnica de Madrid",
+              "ror": "https://ror.org/03n6nwv02",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I88060688"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Alba Fern\u00e1ndez-Izquierdo",
+          "raw_affiliation_strings": [
+            "Escuela T\u00e9cnica Superior de Ingenieros Inform\u00e1ticos, Universidad Polit\u00e9cnica de Madrid, Madrid, Spain"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Escuela T\u00e9cnica Superior de Ingenieros Inform\u00e1ticos, Universidad Polit\u00e9cnica de Madrid, Madrid, Spain",
+              "institution_ids": [
+                "https://openalex.org/I88060688"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5010898830",
+            "display_name": "Mariano Fern\u00e1ndez\u2010L\u00f3pez",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8269-8171",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8269-8171"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I118091203",
+              "display_name": "Universidad San Pablo CEU",
+              "ror": "https://ror.org/00tvate34",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I118091203",
+                "https://openalex.org/I2801318690"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mariano Fern\u00e1ndez-L\u00f3pez",
+          "raw_affiliation_strings": [
+            "Escuela Polit\u00e9cnica Superior, Universidad San Pablo CEU, Madrid, Spain"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-8269-8171",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Escuela Polit\u00e9cnica Superior, Universidad San Pablo CEU, Madrid, Spain",
+              "institution_ids": [
+                "https://openalex.org/I118091203"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5077202780",
+            "display_name": "Ra\u00fal Garc\u00eda\u2010Castro",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0421-452X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0421-452X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I88060688",
+              "display_name": "Universidad Polit\u00e9cnica de Madrid",
+              "ror": "https://ror.org/03n6nwv02",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I88060688"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ra\u00fal Garc\u00eda-Castro",
+          "raw_affiliation_strings": [
+            "Escuela T\u00e9cnica Superior de Ingenieros Inform\u00e1ticos, Universidad Polit\u00e9cnica de Madrid, Madrid, Spain"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Escuela T\u00e9cnica Superior de Ingenieros Inform\u00e1ticos, Universidad Polit\u00e9cnica de Madrid, Madrid, Spain",
+              "institution_ids": [
+                "https://openalex.org/I88060688"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1016/j.engappai.2022.104755",
+        "doi": "https://doi.org/10.1016/j.engappai.2022.104755",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1016/j.engappai.2022.104755",
+        "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0952197622000525/pdf",
+        "source": {
+          "id": "https://openalex.org/S900972176",
+          "display_name": "Engineering Applications of Artificial Intelligence",
+          "issn_l": "0952-1976",
+          "issn": [
+            "0952-1976",
+            "1873-6769"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "ccf-c",
+            "cwts-core",
+            "dongbi-d",
+            "jufo-2",
+            "ki-jl-1",
+            "norway-1",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320990",
+          "host_organization_name": "Elsevier BV",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320990"
+          ],
+          "host_organization_lineage_names": [
+            "Elsevier BV"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Engineering Applications of Artificial Intelligence",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 338
+    },
+    {
+      "id": "https://openalex.org/W4392619039",
+      "doi": "https://doi.org/10.1093/bioinformatics/btae104",
+      "display_name": "Structured Prompt Interrogation and Recursive Extraction of Semantics (SPIRES): a method for populating knowledge bases using zero-shot learning",
+      "publication_year": 2024,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5035050896",
+            "display_name": "John Harry Caufield",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5705-7831",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5705-7831"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I148283060",
+              "display_name": "Lawrence Berkeley National Laboratory",
+              "ror": "https://ror.org/02jbv0t02",
+              "country_code": "US",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I1330989302",
+                "https://openalex.org/I148283060",
+                "https://openalex.org/I39565521"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "J Harry Caufield",
+          "raw_affiliation_strings": [
+            "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-5705-7831",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States",
+              "institution_ids": [
+                "https://openalex.org/I148283060"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5057750338",
+            "display_name": "Harshad Hegde",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2411-565X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2411-565X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I148283060",
+              "display_name": "Lawrence Berkeley National Laboratory",
+              "ror": "https://ror.org/02jbv0t02",
+              "country_code": "US",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I1330989302",
+                "https://openalex.org/I148283060",
+                "https://openalex.org/I39565521"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Harshad Hegde",
+          "raw_affiliation_strings": [
+            "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-2411-565X",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States",
+              "institution_ids": [
+                "https://openalex.org/I148283060"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5064028156",
+            "display_name": "Vincent Emonet",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1501-1082",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1501-1082"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I34352273",
+              "display_name": "Maastricht University",
+              "ror": "https://ror.org/02jz4aj89",
+              "country_code": "NL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I34352273"
+              ]
+            }
+          ],
+          "countries": [
+            "NL"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Vincent Emonet",
+          "raw_affiliation_strings": [
+            "Institute of Data Science, Faculty of Science and Engineering, Maastricht University , 6200 MD Maastricht, The Netherlands"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-1501-1082",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Institute of Data Science, Faculty of Science and Engineering, Maastricht University , 6200 MD Maastricht, The Netherlands",
+              "institution_ids": [
+                "https://openalex.org/I34352273"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5031007073",
+            "display_name": "Nomi L. Harris",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-6315-3707",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-6315-3707"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I148283060",
+              "display_name": "Lawrence Berkeley National Laboratory",
+              "ror": "https://ror.org/02jbv0t02",
+              "country_code": "US",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I1330989302",
+                "https://openalex.org/I148283060",
+                "https://openalex.org/I39565521"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Nomi L Harris",
+          "raw_affiliation_strings": [
+            "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-6315-3707",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States",
+              "institution_ids": [
+                "https://openalex.org/I148283060"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5062038813",
+            "display_name": "Marcin P. Joachimiak",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8175-045X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8175-045X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I148283060",
+              "display_name": "Lawrence Berkeley National Laboratory",
+              "ror": "https://ror.org/02jbv0t02",
+              "country_code": "US",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I1330989302",
+                "https://openalex.org/I148283060",
+                "https://openalex.org/I39565521"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Marcin P Joachimiak",
+          "raw_affiliation_strings": [
+            "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-8175-045X",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States",
+              "institution_ids": [
+                "https://openalex.org/I148283060"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5040603724",
+            "display_name": "Nicolas Matentzoglu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-7356-1779",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-7356-1779"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Nicolas Matentzoglu",
+          "raw_affiliation_strings": [
+            "Semanticly , Athens, Greece"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-7356-1779",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Semanticly , Athens, Greece",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5032645513",
+            "display_name": "HyeongSik Kim",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3002-9838",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3002-9838"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210120115",
+              "display_name": "Robert Bosch (United States)",
+              "ror": "https://ror.org/02venad53",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4210120115",
+                "https://openalex.org/I889804353"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "HyeongSik Kim",
+          "raw_affiliation_strings": [
+            "Robert Bosch LLC , Sunnyvale, CA 94085, United States"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-3002-9838",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Robert Bosch LLC , Sunnyvale, CA 94085, United States",
+              "institution_ids": [
+                "https://openalex.org/I4210120115"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5019077587",
+            "display_name": "Sierra A. Taylor Moxon",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8719-7760",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8719-7760"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I148283060",
+              "display_name": "Lawrence Berkeley National Laboratory",
+              "ror": "https://ror.org/02jbv0t02",
+              "country_code": "US",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I1330989302",
+                "https://openalex.org/I148283060",
+                "https://openalex.org/I39565521"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Sierra Moxon",
+          "raw_affiliation_strings": [
+            "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-8719-7760",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States",
+              "institution_ids": [
+                "https://openalex.org/I148283060"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5073533486",
+            "display_name": "Justin Reese",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2170-2250",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2170-2250"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I148283060",
+              "display_name": "Lawrence Berkeley National Laboratory",
+              "ror": "https://ror.org/02jbv0t02",
+              "country_code": "US",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I1330989302",
+                "https://openalex.org/I148283060",
+                "https://openalex.org/I39565521"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Justin T Reese",
+          "raw_affiliation_strings": [
+            "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-2170-2250",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States",
+              "institution_ids": [
+                "https://openalex.org/I148283060"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5064320417",
+            "display_name": "Melissa Anne Haendel",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-9114-8737",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-9114-8737"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I51713134",
+              "display_name": "University of Colorado Anschutz",
+              "ror": "https://ror.org/03wmf1y16",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I51713134"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Melissa A Haendel",
+          "raw_affiliation_strings": [
+            "Department of Biomedical Informatics, University of Colorado, Anschutz Medical Campus , Aurora, CO 80217, United States"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-9114-8737",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Biomedical Informatics, University of Colorado, Anschutz Medical Campus , Aurora, CO 80217, United States",
+              "institution_ids": [
+                "https://openalex.org/I51713134"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5033225381",
+            "display_name": "Peter N. Robinson",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0736-9199",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0736-9199"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210139777",
+              "display_name": "Berlin Institute of Health at Charit\u00e9 - Universit\u00e4tsmedizin Berlin",
+              "ror": "https://ror.org/0493xsw21",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I4210139777",
+                "https://openalex.org/I7877124"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I7877124",
+              "display_name": "Charit\u00e9 \u2013 Universit\u00e4tsmedizin Berlin",
+              "ror": "https://ror.org/001w7jn25",
+              "country_code": "DE",
+              "type": "healthcare",
+              "lineage": [
+                "https://openalex.org/I7877124"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Peter N Robinson",
+          "raw_affiliation_strings": [
+            "Berlin Institute of Health at Charit\u00e9 , 10178 Berlin, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-0736-9199",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Berlin Institute of Health at Charit\u00e9 , 10178 Berlin, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210139777",
+                "https://openalex.org/I7877124"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5002223413",
+            "display_name": "Chris Mungall",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6601-2165",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6601-2165"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I148283060",
+              "display_name": "Lawrence Berkeley National Laboratory",
+              "ror": "https://ror.org/02jbv0t02",
+              "country_code": "US",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I1330989302",
+                "https://openalex.org/I148283060",
+                "https://openalex.org/I39565521"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Christopher J Mungall",
+          "raw_affiliation_strings": [
+            "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-6601-2165",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Biosystems Data Science, Division of Environmental Genomics and Systems Biology, Lawrence Berkeley National Laboratory , Berkeley, CA 94720, United States",
+              "institution_ids": [
+                "https://openalex.org/I148283060"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1093/bioinformatics/btae104",
+        "doi": "https://doi.org/10.1093/bioinformatics/btae104",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1093/bioinformatics/btae104",
+        "pdf_url": "https://academic.oup.com/bioinformatics/article-pdf/40/3/btae104/56912793/btae104.pdf",
+        "source": {
+          "id": "https://openalex.org/S52395412",
+          "display_name": "Bioinformatics",
+          "issn_l": "1367-4803",
+          "issn": [
+            "1367-4803",
+            "1367-4811"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-a",
+            "anvur-class-a",
+            "anvur-scientific",
+            "ccf-a",
+            "cwts-core",
+            "doaj",
+            "dongbi-b",
+            "doyens",
+            "jufo-3",
+            "ki-jl-2",
+            "medline",
+            "norway-2",
+            "oarl",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310311648",
+          "host_organization_name": "Oxford University Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310311648",
+            "https://openalex.org/P4310311647"
+          ],
+          "host_organization_lineage_names": [
+            "Oxford University Press",
+            "University of Oxford"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Bioinformatics",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 242
+    },
+    {
+      "id": "https://openalex.org/W4401807469",
+      "doi": "https://doi.org/10.3390/info15080509",
+      "display_name": "Construction of Knowledge Graphs: Current State and Challenges",
+      "publication_year": 2024,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5039821674",
+            "display_name": "Marvin Hofer",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4667-5743",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4667-5743"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4401726909",
+              "display_name": "Center for Scalable Data Analytics and Artificial Intelligence",
+              "ror": "https://ror.org/01t4ttr56",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4401726909",
+                "https://openalex.org/I78650965",
+                "https://openalex.org/I926574661"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Marvin Hofer",
+          "raw_affiliation_strings": [
+            "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig, 04105 Leipzig, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-4667-5743",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig, 04105 Leipzig, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4401726909"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5076040503",
+            "display_name": "Daniel Obraczka",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0366-9872",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0366-9872"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4401726909",
+              "display_name": "Center for Scalable Data Analytics and Artificial Intelligence",
+              "ror": "https://ror.org/01t4ttr56",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4401726909",
+                "https://openalex.org/I78650965",
+                "https://openalex.org/I926574661"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Daniel Obraczka",
+          "raw_affiliation_strings": [
+            "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig, 04105 Leipzig, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-0366-9872",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig, 04105 Leipzig, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4401726909"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5004813870",
+            "display_name": "Alieh Saeedi",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1066-1959",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1066-1959"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I926574661",
+              "display_name": "Leipzig University",
+              "ror": "https://ror.org/03s7gtk40",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I926574661"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Alieh Saeedi",
+          "raw_affiliation_strings": [
+            "Department of Computer Science, Leipzig University, 04109 Leipzig, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-1066-1959",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computer Science, Leipzig University, 04109 Leipzig, Germany",
+              "institution_ids": [
+                "https://openalex.org/I926574661"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5077091793",
+            "display_name": "Hanna K\u00f6pcke",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2501-2609",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2501-2609"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I116397343",
+              "display_name": "Hochschule Mittweida",
+              "ror": "https://ror.org/024ga3r86",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I116397343"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4401726909",
+              "display_name": "Center for Scalable Data Analytics and Artificial Intelligence",
+              "ror": "https://ror.org/01t4ttr56",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4401726909",
+                "https://openalex.org/I78650965",
+                "https://openalex.org/I926574661"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Hanna K\u00f6pcke",
+          "raw_affiliation_strings": [
+            "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig, 04105 Leipzig, Germany",
+            "Faculty Applied Computer Sciences & Biosciences, University of Applied Sciences Mittweida, 09648 Mittweida, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-2501-2609",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig, 04105 Leipzig, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4401726909"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Faculty Applied Computer Sciences & Biosciences, University of Applied Sciences Mittweida, 09648 Mittweida, Germany",
+              "institution_ids": [
+                "https://openalex.org/I116397343"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5075756237",
+            "display_name": "Erhard Rahm",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2665-1114",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2665-1114"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4401726909",
+              "display_name": "Center for Scalable Data Analytics and Artificial Intelligence",
+              "ror": "https://ror.org/01t4ttr56",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4401726909",
+                "https://openalex.org/I78650965",
+                "https://openalex.org/I926574661"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I926574661",
+              "display_name": "Leipzig University",
+              "ror": "https://ror.org/03s7gtk40",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I926574661"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Erhard Rahm",
+          "raw_affiliation_strings": [
+            "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig, 04105 Leipzig, Germany",
+            "Department of Computer Science, Leipzig University, 04109 Leipzig, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-2665-1114",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) Dresden/Leipzig, 04105 Leipzig, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4401726909"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Department of Computer Science, Leipzig University, 04109 Leipzig, Germany",
+              "institution_ids": [
+                "https://openalex.org/I926574661"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.3390/info15080509",
+        "doi": "https://doi.org/10.3390/info15080509",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.3390/info15080509",
+        "pdf_url": "https://www.mdpi.com/2078-2489/15/8/509/pdf?version=1724391830",
+        "source": {
+          "id": "https://openalex.org/S4210219776",
+          "display_name": "Information",
+          "issn_l": "2078-2489",
+          "issn": [
+            "2078-2489"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "norway-1",
+            "poland-40",
+            "russia-white-list-2",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310310987",
+          "host_organization_name": "Multidisciplinary Digital Publishing Institute",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310310987"
+          ],
+          "host_organization_lineage_names": [
+            "Multidisciplinary Digital Publishing Institute"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Information",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 241
+    },
+    {
+      "id": "https://openalex.org/W4393087172",
+      "doi": "https://doi.org/10.1016/j.comnet.2024.110350",
+      "display_name": "A comprehensive survey on digital twin for future networks and emerging Internet of Things industry",
+      "publication_year": 2024,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5041565980",
+            "display_name": "Akram Hakiri",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7151-5499",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7151-5499"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I144889574",
+              "display_name": "Universit\u00e9 de Pau et des Pays de l'Adour",
+              "ror": "https://ror.org/01frn9647",
+              "country_code": "FR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I144889574"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I179097149",
+              "display_name": "University of Carthage",
+              "ror": "https://ror.org/057x6za15",
+              "country_code": "TN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I179097149"
+              ]
+            }
+          ],
+          "countries": [
+            "FR",
+            "TN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Akram Hakiri",
+          "raw_affiliation_strings": [
+            "University of Carthage, SYSCOM ENIT, ISSAT Mateur, Route de Tabarka, Mateur, 7030, Tunisia",
+            "University of Pau & Pays de l\u2019Adour, College STEE, 1 All. du Parc Montaury, Anglet, 64600, France"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-7151-5499",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Carthage, SYSCOM ENIT, ISSAT Mateur, Route de Tabarka, Mateur, 7030, Tunisia",
+              "institution_ids": [
+                "https://openalex.org/I179097149"
+              ]
+            },
+            {
+              "raw_affiliation_string": "University of Pau & Pays de l\u2019Adour, College STEE, 1 All. du Parc Montaury, Anglet, 64600, France",
+              "institution_ids": [
+                "https://openalex.org/I144889574"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5051605434",
+            "display_name": "Aniruddha S. Gokhale",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-7706-7102",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-7706-7102"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200719446",
+              "display_name": "Vanderbilt University",
+              "ror": "https://ror.org/02vm5rt34",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200719446"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Aniruddha Gokhale",
+          "raw_affiliation_strings": [
+            "Vanderbilt University, Dept of CS, 1025 16th Ave S, Suite 102, Nashville, 37212, TN, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Vanderbilt University, Dept of CS, 1025 16th Ave S, Suite 102, Nashville, 37212, TN, USA",
+              "institution_ids": [
+                "https://openalex.org/I200719446"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5070511935",
+            "display_name": "Sadok Ben Yahia",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8939-8948",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8939-8948"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I111112146",
+              "display_name": "Tallinn University of Technology",
+              "ror": "https://ror.org/0443cwa12",
+              "country_code": "EE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I111112146"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I177969490",
+              "display_name": "University of Southern Denmark",
+              "ror": "https://ror.org/03yrrjy16",
+              "country_code": "DK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177969490"
+              ]
+            }
+          ],
+          "countries": [
+            "DK",
+            "EE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Sadok Ben Yahia",
+          "raw_affiliation_strings": [
+            "Tallinn University of Technology, Department of Software Science, Akadeemia tee 15a, Tallinn, 12618, Estonia",
+            "The Maersk Mc-Kinney Moller Institute, SDU Center for Industrial Software, University of Southern Denmark, Campusvej 55, Odense, 5230, Danemark"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-8939-8948",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Tallinn University of Technology, Department of Software Science, Akadeemia tee 15a, Tallinn, 12618, Estonia",
+              "institution_ids": [
+                "https://openalex.org/I111112146"
+              ]
+            },
+            {
+              "raw_affiliation_string": "The Maersk Mc-Kinney Moller Institute, SDU Center for Industrial Software, University of Southern Denmark, Campusvej 55, Odense, 5230, Danemark",
+              "institution_ids": [
+                "https://openalex.org/I177969490"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5057082719",
+            "display_name": "N\u00e9dra Mellouli",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8858-9902",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8858-9902"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210141169",
+              "display_name": "Ecole Sup\u00e9rieure d'Ing\u00e9nieurs L\u00e9onard de Vinci",
+              "ror": "https://ror.org/04sgy3p75",
+              "country_code": "FR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4210121459",
+                "https://openalex.org/I4210141169"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I48825208",
+              "display_name": "Universit\u00e9 Paris 8",
+              "ror": "https://ror.org/04wez5e68",
+              "country_code": "FR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I48825208"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Nedra Mellouli",
+          "raw_affiliation_strings": [
+            "ESILV, Devinci Group, 12 avenue Leonard de Vinci, Courbevoie, 92400, France",
+            "University of Paris 8, 2 Rue de la Liberte, Saint-Denis, 93200, France"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "ESILV, Devinci Group, 12 avenue Leonard de Vinci, Courbevoie, 92400, France",
+              "institution_ids": [
+                "https://openalex.org/I4210141169"
+              ]
+            },
+            {
+              "raw_affiliation_string": "University of Paris 8, 2 Rue de la Liberte, Saint-Denis, 93200, France",
+              "institution_ids": [
+                "https://openalex.org/I48825208"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1016/j.comnet.2024.110350",
+        "doi": "https://doi.org/10.1016/j.comnet.2024.110350",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1016/j.comnet.2024.110350",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S63392143",
+          "display_name": "Computer Networks",
+          "issn_l": "1389-1286",
+          "issn": [
+            "1389-1286",
+            "1872-7069"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "ccf-b",
+            "cwts-core",
+            "dongbi-b",
+            "jufo-2",
+            "norway-2",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320990",
+          "host_organization_name": "Elsevier BV",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320990"
+          ],
+          "host_organization_lineage_names": [
+            "Elsevier BV"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Computer Networks",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 214
+    },
+    {
+      "id": "https://openalex.org/W2945688618",
+      "doi": "https://doi.org/10.1162/dint_a_00011",
+      "display_name": "Virtual Knowledge Graphs: An Overview of Systems and Use Cases",
+      "publication_year": 2019,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5010550946",
+            "display_name": "Guohui Xiao",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5115-4769",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5115-4769"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I171543936",
+              "display_name": "Free University of Bozen-Bolzano",
+              "ror": "https://ror.org/012ajp527",
+              "country_code": "IT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I171543936"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Guohui Xiao",
+          "raw_affiliation_strings": [
+            "KRDB Research Centre for Knowledge and Data, Free University of Bozen-Bolzano, Bolzano 39100, Italy"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "KRDB Research Centre for Knowledge and Data, Free University of Bozen-Bolzano, Bolzano 39100, Italy",
+              "institution_ids": [
+                "https://openalex.org/I171543936"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5088064498",
+            "display_name": "Linfang Ding",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3707-5845",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3707-5845"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I171543936",
+              "display_name": "Free University of Bozen-Bolzano",
+              "ror": "https://ror.org/012ajp527",
+              "country_code": "IT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I171543936"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I62916508",
+              "display_name": "Technical University of Munich",
+              "ror": "https://ror.org/02kkvpp62",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I62916508"
+              ]
+            }
+          ],
+          "countries": [
+            "DE",
+            "IT"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Linfang Ding",
+          "raw_affiliation_strings": [
+            "Chair of Cartography, Technical University of Munich, Munich 80333, Germany",
+            "KRDB Research Centre for Knowledge and Data, Free University of Bozen-Bolzano, Bolzano 39100, Italy"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-3707-5845",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Chair of Cartography, Technical University of Munich, Munich 80333, Germany",
+              "institution_ids": [
+                "https://openalex.org/I62916508"
+              ]
+            },
+            {
+              "raw_affiliation_string": "KRDB Research Centre for Knowledge and Data, Free University of Bozen-Bolzano, Bolzano 39100, Italy",
+              "institution_ids": [
+                "https://openalex.org/I171543936"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5084080786",
+            "display_name": "Benjamin Cogrel",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-7566-4077",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-7566-4077"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I171543936",
+              "display_name": "Free University of Bozen-Bolzano",
+              "ror": "https://ror.org/012ajp527",
+              "country_code": "IT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I171543936"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Benjamin Cogrel",
+          "raw_affiliation_strings": [
+            "KRDB Research Centre for Knowledge and Data, Free University of Bozen-Bolzano, Bolzano 39100, Italy"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "KRDB Research Centre for Knowledge and Data, Free University of Bozen-Bolzano, Bolzano 39100, Italy",
+              "institution_ids": [
+                "https://openalex.org/I171543936"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5077723508",
+            "display_name": "Diego Calvanese",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5174-9693",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5174-9693"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I171543936",
+              "display_name": "Free University of Bozen-Bolzano",
+              "ror": "https://ror.org/012ajp527",
+              "country_code": "IT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I171543936"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Diego Calvanese",
+          "raw_affiliation_strings": [
+            "KRDB Research Centre for Knowledge and Data, Free University of Bozen-Bolzano, Bolzano 39100, Italy"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "KRDB Research Centre for Knowledge and Data, Free University of Bozen-Bolzano, Bolzano 39100, Italy",
+              "institution_ids": [
+                "https://openalex.org/I171543936"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1162/dint_a_00011",
+        "doi": "https://doi.org/10.1162/dint_a_00011",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1162/dint_a_00011",
+        "pdf_url": "https://www.mitpressjournals.org/doi/pdf/10.1162/dint_a_00011",
+        "source": {
+          "id": "https://openalex.org/S4210186383",
+          "display_name": "Data Intelligence",
+          "issn_l": "2641-435X",
+          "issn": [
+            "2641-435X",
+            "2096-7004"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-c",
+            "jufo-1",
+            "norway-1",
+            "poland-20",
+            "russia-white-list-2",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310315718",
+          "host_organization_name": "The MIT Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310315718",
+            "https://openalex.org/P4310316440"
+          ],
+          "host_organization_lineage_names": [
+            "The MIT Press",
+            "Massachusetts Institute of Technology"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Data Intelligence",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 210
+    },
+    {
+      "id": "https://openalex.org/W3035267492",
+      "doi": "https://doi.org/10.1016/j.patter.2021.100322",
+      "display_name": "The role of metadata in reproducible computational research",
+      "publication_year": 2021,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5064934412",
+            "display_name": "Jeremy N. Leipzig",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7224-9620",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7224-9620"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I72816309",
+              "display_name": "Drexel University",
+              "ror": "https://ror.org/04bdffz58",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I72816309"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Jeremy Leipzig",
+          "raw_affiliation_strings": [
+            "Metadata Research Center, College of Computing and Informatics, Drexel University, Philadelphia, PA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Metadata Research Center, College of Computing and Informatics, Drexel University, Philadelphia, PA, USA",
+              "institution_ids": [
+                "https://openalex.org/I72816309"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5003874630",
+            "display_name": "Daniel N\u00fcst",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0024-5046",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0024-5046"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I22465464",
+              "display_name": "University of M\u00fcnster",
+              "ror": "https://ror.org/00pd74e08",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I22465464"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Daniel N\u00fcst",
+          "raw_affiliation_strings": [
+            "Institute for Geoinformatics, University of M\u00fcnster, M\u00fcnster, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Institute for Geoinformatics, University of M\u00fcnster, M\u00fcnster, Germany",
+              "institution_ids": [
+                "https://openalex.org/I22465464"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5065488553",
+            "display_name": "Charles Tapley Hoyt",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4423-4370",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4423-4370"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I136199984",
+              "display_name": "Harvard University",
+              "ror": "https://ror.org/03vek6s52",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I136199984"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Charles Tapley Hoyt",
+          "raw_affiliation_strings": [
+            "Laboratory of Systems Pharmacology, Harvard Medical School, Boston, MA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Laboratory of Systems Pharmacology, Harvard Medical School, Boston, MA, USA",
+              "institution_ids": [
+                "https://openalex.org/I136199984"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5037691598",
+            "display_name": "Karthik Ram",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0233-1757",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0233-1757",
+              "https://orcid.org/0000-0001-6996-0390"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I95457486",
+              "display_name": "University of California, Berkeley",
+              "ror": "https://ror.org/01an7q238",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I95457486"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Karthik Ram",
+          "raw_affiliation_strings": [
+            "Berkeley Institute for Data Science, University of California, Berkeley, Berkeley, CA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Berkeley Institute for Data Science, University of California, Berkeley, Berkeley, CA, USA",
+              "institution_ids": [
+                "https://openalex.org/I95457486"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5035913440",
+            "display_name": "Jane Greenberg",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7819-5360",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7819-5360"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I72816309",
+              "display_name": "Drexel University",
+              "ror": "https://ror.org/04bdffz58",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I72816309"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jane Greenberg",
+          "raw_affiliation_strings": [
+            "Metadata Research Center, College of Computing and Informatics, Drexel University, Philadelphia, PA, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Metadata Research Center, College of Computing and Informatics, Drexel University, Philadelphia, PA, USA",
+              "institution_ids": [
+                "https://openalex.org/I72816309"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1016/j.patter.2021.100322",
+        "doi": "https://doi.org/10.1016/j.patter.2021.100322",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1016/j.patter.2021.100322",
+        "pdf_url": "https://www.cell.com/article/S2666389921001707/pdf",
+        "source": {
+          "id": "https://openalex.org/S4210198061",
+          "display_name": "Patterns",
+          "issn_l": "2666-3899",
+          "issn": [
+            "2666-3899"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "dongbi-b",
+            "jufo-1",
+            "ki-jl-1",
+            "norway-1",
+            "poland-20",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320990",
+          "host_organization_name": "Elsevier BV",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320990"
+          ],
+          "host_organization_lineage_names": [
+            "Elsevier BV"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Patterns",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 204
+    }
+  ],
+  "group_by": []
+}

@@ -1,0 +1,649 @@
+{
+  "id": "https://openalex.org/W2174688571",
+  "doi": "https://doi.org/10.56645/jmde.v7i15.297",
+  "title": "Assessing the Impact of Planned Social Change*",
+  "display_name": "Assessing the Impact of Planned Social Change*",
+  "alternate_titles": [],
+  "publication_year": 2011,
+  "publication_date": "2011-01-14",
+  "publication_date_precision": "day",
+  "ids": {
+    "openalex": "https://openalex.org/W2174688571",
+    "doi": "https://doi.org/10.56645/jmde.v7i15.297",
+    "mag": "2174688571"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.56645/jmde.v7i15.297",
+    "doi": "https://doi.org/10.56645/jmde.v7i15.297",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.56645/jmde.v7i15.297",
+    "pdf_url": "https://journals.sfu.ca/jmde/index.php/jmde_1/article/download/297/292",
+    "source": {
+      "id": "https://openalex.org/S2764988021",
+      "display_name": "Journal of MultiDisciplinary Evaluation",
+      "issn_l": "1556-8180",
+      "issn": [
+        "1556-8180"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "cwts-core",
+        "doaj",
+        "norway-1"
+      ],
+      "host_organization": "https://openalex.org/I4405255689",
+      "host_organization_name": "The Evaluation Center",
+      "host_organization_lineage": [
+        "https://openalex.org/I4405255689"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "journal"
+    },
+    "license": "cc-by-nc",
+    "license_id": "https://openalex.org/licenses/cc-by-nc",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Journal of MultiDisciplinary Evaluation",
+    "raw_type": "journal-article"
+  },
+  "parent_works": [],
+  "lineage": [
+    "https://openalex.org/W2174688571"
+  ],
+  "child_works_count": 0,
+  "pull_notice_works": [],
+  "type": "article",
+  "is_traditional": true,
+  "indexed_in": [
+    "crossref",
+    "doaj"
+  ],
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "diamond",
+    "oa_url": "https://journals.sfu.ca/jmde/index.php/jmde_1/article/download/297/292",
+    "any_repository_has_fulltext": false
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": "https://openalex.org/A5110292390",
+        "display_name": "Donald T. Campbell",
+        "type": null,
+        "orcid": null,
+        "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Donald T. Campbell",
+      "raw_affiliation_strings": [],
+      "raw_orcid": null,
+      "affiliations": []
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 0,
+  "institutions_distinct_count": 0,
+  "corresponding_author_ids": [
+    "https://openalex.org/A5110292390"
+  ],
+  "corresponding_institution_ids": [],
+  "apc_list": null,
+  "apc_paid": null,
+  "fwci": 3.6875,
+  "has_fulltext": true,
+  "cited_by_count": 67,
+  "reviewed_by_count": 0,
+  "citation_normalized_percentile": {
+    "value": 0.91611185,
+    "is_in_top_1_percent": false,
+    "is_in_top_10_percent": true
+  },
+  "cited_by_percentile_year": {
+    "min": 95,
+    "max": 96
+  },
+  "biblio": {
+    "volume": "7",
+    "issue": "15",
+    "first_page": "3",
+    "last_page": "43"
+  },
+  "is_retracted": false,
+  "is_pulled": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T12010",
+    "display_name": "Evaluation and Performance Assessment",
+    "score": 0.9794999957084656,
+    "subfield": {
+      "id": "https://openalex.org/subfields/3321",
+      "display_name": "Public Administration"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/33",
+      "display_name": "Social Sciences"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/2",
+      "display_name": "Social Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T12010",
+      "display_name": "Evaluation and Performance Assessment",
+      "score": 0.9794999957084656,
+      "subfield": {
+        "id": "https://openalex.org/subfields/3321",
+        "display_name": "Public Administration"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/33",
+        "display_name": "Social Sciences"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T13765",
+      "display_name": "Social Science and Policy Research",
+      "score": 0.007799999788403511,
+      "subfield": {
+        "id": "https://openalex.org/subfields/3300",
+        "display_name": "General Social Sciences"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/33",
+        "display_name": "Social Sciences"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T10213",
+      "display_name": "Public Policy and Administration Research",
+      "score": 0.004800000227987766,
+      "subfield": {
+        "id": "https://openalex.org/subfields/3321",
+        "display_name": "Public Administration"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/33",
+        "display_name": "Social Sciences"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/2",
+        "display_name": "Social Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/planned-social-change",
+      "display_name": "planned social change",
+      "score": 0.9909999966621399
+    },
+    {
+      "id": "https://openalex.org/keywords/impact-assessment",
+      "display_name": "impact assessment",
+      "score": 0.8410000205039978
+    },
+    {
+      "id": "https://openalex.org/keywords/social-policy-evaluation",
+      "display_name": "social policy evaluation",
+      "score": 0.4699999988079071
+    },
+    {
+      "id": "https://openalex.org/keywords/program-evaluation",
+      "display_name": "program evaluation",
+      "score": 0.6269999742507935
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C15744967",
+      "wikidata": "https://www.wikidata.org/wiki/Q9418",
+      "display_name": "Psychology",
+      "level": 0,
+      "score": 0.4721410572528839
+    }
+  ],
+  "mesh": [],
+  "locations_count": 2,
+  "locations": [
+    {
+      "id": "doi:10.56645/jmde.v7i15.297",
+      "doi": "https://doi.org/10.56645/jmde.v7i15.297",
+      "is_oa": true,
+      "landing_page_url": "https://doi.org/10.56645/jmde.v7i15.297",
+      "pdf_url": "https://journals.sfu.ca/jmde/index.php/jmde_1/article/download/297/292",
+      "source": {
+        "id": "https://openalex.org/S2764988021",
+        "display_name": "Journal of MultiDisciplinary Evaluation",
+        "issn_l": "1556-8180",
+        "issn": [
+          "1556-8180"
+        ],
+        "is_oa": true,
+        "is_in_doaj": true,
+        "is_core": true,
+        "is_suspected_hijacked": false,
+        "listed_in": [
+          "cwts-core",
+          "doaj",
+          "norway-1"
+        ],
+        "host_organization": "https://openalex.org/I4405255689",
+        "host_organization_name": "The Evaluation Center",
+        "host_organization_lineage": [
+          "https://openalex.org/I4405255689"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "journal"
+      },
+      "license": "cc-by-nc",
+      "license_id": "https://openalex.org/licenses/cc-by-nc",
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Journal of MultiDisciplinary Evaluation",
+      "raw_type": "journal-article"
+    },
+    {
+      "id": "pmh:oai:doaj.org/article:2980e193d2884394aab0b0315ec151e2",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://doaj.org/article/2980e193d2884394aab0b0315ec151e2",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401280",
+        "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Journal of MultiDisciplinary Evaluation, Vol 7, Iss 15 (2011)",
+      "raw_type": "article"
+    }
+  ],
+  "best_oa_location": {
+    "id": "doi:10.56645/jmde.v7i15.297",
+    "doi": "https://doi.org/10.56645/jmde.v7i15.297",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.56645/jmde.v7i15.297",
+    "pdf_url": "https://journals.sfu.ca/jmde/index.php/jmde_1/article/download/297/292",
+    "source": {
+      "id": "https://openalex.org/S2764988021",
+      "display_name": "Journal of MultiDisciplinary Evaluation",
+      "issn_l": "1556-8180",
+      "issn": [
+        "1556-8180"
+      ],
+      "is_oa": true,
+      "is_in_doaj": true,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "cwts-core",
+        "doaj",
+        "norway-1"
+      ],
+      "host_organization": "https://openalex.org/I4405255689",
+      "host_organization_name": "The Evaluation Center",
+      "host_organization_lineage": [
+        "https://openalex.org/I4405255689"
+      ],
+      "host_organization_lineage_names": [],
+      "type": "journal"
+    },
+    "license": "cc-by-nc",
+    "license_id": "https://openalex.org/licenses/cc-by-nc",
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Journal of MultiDisciplinary Evaluation",
+    "raw_type": "journal-article"
+  },
+  "sustainable_development_goals": [],
+  "study_designs": [],
+  "awards": [
+    {
+      "id": "https://openalex.org/G8052953367",
+      "display_name": "Measurement and Experimentation in Social Settings",
+      "funder_award_id": "7103704",
+      "funder_id": "https://openalex.org/F4320306076",
+      "funder_display_name": "National Science Foundation"
+    }
+  ],
+  "funders": [
+    {
+      "id": "https://openalex.org/F4320306076",
+      "display_name": "National Science Foundation",
+      "ror": "https://ror.org/021nxhr62"
+    }
+  ],
+  "has_content": {
+    "pdf": true,
+    "grobid_xml": true
+  },
+  "content_urls": {
+    "pdf": "https://content.openalex.org/works/W2174688571.pdf",
+    "grobid_xml": "https://content.openalex.org/works/W2174688571.grobid-xml"
+  },
+  "referenced_works_count": 41,
+  "referenced_works": [
+    "https://openalex.org/W175598821",
+    "https://openalex.org/W617289743",
+    "https://openalex.org/W1601273790",
+    "https://openalex.org/W1693521980",
+    "https://openalex.org/W1897007643",
+    "https://openalex.org/W1936188384",
+    "https://openalex.org/W1969889344",
+    "https://openalex.org/W1972655304",
+    "https://openalex.org/W1975244900",
+    "https://openalex.org/W1979776562",
+    "https://openalex.org/W1980588930",
+    "https://openalex.org/W1986250253",
+    "https://openalex.org/W2014705081",
+    "https://openalex.org/W2016973824",
+    "https://openalex.org/W2020911825",
+    "https://openalex.org/W2024509488",
+    "https://openalex.org/W2026575291",
+    "https://openalex.org/W2029480467",
+    "https://openalex.org/W2030145898",
+    "https://openalex.org/W2035557811",
+    "https://openalex.org/W2049784387",
+    "https://openalex.org/W2058092336",
+    "https://openalex.org/W2060903017",
+    "https://openalex.org/W2061832503",
+    "https://openalex.org/W2077481385",
+    "https://openalex.org/W2079900424",
+    "https://openalex.org/W2115424099",
+    "https://openalex.org/W2116521681",
+    "https://openalex.org/W2129768048",
+    "https://openalex.org/W2131877089",
+    "https://openalex.org/W2152310648",
+    "https://openalex.org/W2167512676",
+    "https://openalex.org/W2330891463",
+    "https://openalex.org/W2413719410",
+    "https://openalex.org/W2472532806",
+    "https://openalex.org/W2797381826",
+    "https://openalex.org/W2797950646",
+    "https://openalex.org/W2798183713",
+    "https://openalex.org/W4252060166",
+    "https://openalex.org/W4298273784",
+    "https://openalex.org/W7086610293"
+  ],
+  "related_works": [
+    "https://openalex.org/W34055554",
+    "https://openalex.org/W2142123653",
+    "https://openalex.org/W2050572100",
+    "https://openalex.org/W2518517649",
+    "https://openalex.org/W2077749637",
+    "https://openalex.org/W7100015883",
+    "https://openalex.org/W615300658",
+    "https://openalex.org/W1514556932",
+    "https://openalex.org/W2408257104"
+  ],
+  "abstract_inverted_index": {
+    "Originally": [
+      0
+    ],
+    "published": [
+      1
+    ],
+    "as": [
+      2
+    ],
+    "Paper": [
+      3,
+      6
+    ],
+    "#8,": [
+      4
+    ],
+    "Occasional": [
+      5
+    ],
+    "Series,": [
+      7
+    ],
+    "December,": [
+      8
+    ],
+    "1976*Reprinted": [
+      9
+    ],
+    "with": [
+      10
+    ],
+    "permission": [
+      11
+    ],
+    "of": [
+      12,
+      20,
+      45
+    ],
+    "The": [
+      13
+    ],
+    "Public": [
+      14
+    ],
+    "Affairs": [
+      15
+    ],
+    "Center,": [
+      16
+    ],
+    "Dartmouth": [
+      17
+    ],
+    "College.": [
+      18
+    ],
+    "Preparation": [
+      19
+    ],
+    "this": [
+      21,
+      46
+    ],
+    "paper": [
+      22,
+      47
+    ],
+    "has": [
+      23
+    ],
+    "been": [
+      24
+    ],
+    "supported": [
+      25
+    ],
+    "in": [
+      26
+    ],
+    "part": [
+      27
+    ],
+    "by": [
+      28
+    ],
+    "grants": [
+      29
+    ],
+    "from": [
+      30
+    ],
+    "the": [
+      31,
+      36,
+      51
+    ],
+    "Russell": [
+      32
+    ],
+    "Sage": [
+      33
+    ],
+    "Foundation": [
+      34
+    ],
+    "and": [
+      35
+    ],
+    "National": [
+      37
+    ],
+    "Science": [
+      38
+    ],
+    "Foundation,": [
+      39
+    ],
+    "Grant": [
+      40
+    ],
+    "Number": [
+      41
+    ],
+    "SOC-7103704-03.": [
+      42
+    ],
+    "A": [
+      43
+    ],
+    "version": [
+      44
+    ],
+    "was": [
+      48
+    ],
+    "presented": [
+      49
+    ],
+    "to": [
+      50
+    ],
+    "Visegrad,": [
+      52
+    ],
+    "Hungary,": [
+      53
+    ],
+    "Conference": [
+      54
+    ],
+    "on": [
+      55
+    ],
+    "Social": [
+      56
+    ],
+    "Psychology,": [
+      57
+    ],
+    "May": [
+      58
+    ],
+    "5-10,": [
+      59
+    ],
+    "1974.": [
+      60
+    ]
+  },
+  "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2174688571",
+  "counts_by_year": [
+    {
+      "year": 2026,
+      "cited_by_count": 12
+    },
+    {
+      "year": 2025,
+      "cited_by_count": 3
+    },
+    {
+      "year": 2024,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2023,
+      "cited_by_count": 2
+    },
+    {
+      "year": 2022,
+      "cited_by_count": 3
+    },
+    {
+      "year": 2021,
+      "cited_by_count": 2
+    },
+    {
+      "year": 2020,
+      "cited_by_count": 5
+    },
+    {
+      "year": 2019,
+      "cited_by_count": 5
+    },
+    {
+      "year": 2018,
+      "cited_by_count": 9
+    },
+    {
+      "year": 2017,
+      "cited_by_count": 10
+    },
+    {
+      "year": 2016,
+      "cited_by_count": 5
+    },
+    {
+      "year": 2015,
+      "cited_by_count": 2
+    },
+    {
+      "year": 2014,
+      "cited_by_count": 3
+    },
+    {
+      "year": 2013,
+      "cited_by_count": 1
+    }
+  ],
+  "updated_date": "2026-12-04T08:57:22.847569",
+  "created_date": "2016-06-24T00:00:00"
+}

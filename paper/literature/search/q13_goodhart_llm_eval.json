@@ -1,0 +1,122 @@
+{
+  "status": "success",
+  "results_count": 7,
+  "papers": [
+    {
+      "id": "2611.19840v2",
+      "title": "Grounding Language Models in Speech Does Not Fix \"AI Flavor\": Calibrated LLM Judges, Goodhart Traps, and a Preference-Tuning Fix",
+      "pdf_url": "https://arxiv.org/pdf/2611.19840v2",
+      "summary": "Chinese outputs of large language models carry a perceptible \"AI flavor\": formulaic sentence frames, stacked written-register connectives, repetition loops, and layout leakage. A popular hypothesis blames text-only training for the missing inner-speech layer of human writing; injecting speech or prosody signals should therefore reduce it. We test it with controlled interventions on a 0.6B model; all three fail: (i) phoneme-interleaved continued pretraining yields no spokenness gain under text-matched controls while raising repetition (+0.13 [+0.03, +0.23]); (ii) prosody-plan conditional generation reaches an adherence of only 0.257 against a pre-registered 0.50 gate; (iii) a rule-based reward built on TTS prosody-feature distance is not distinguishable in double-blind evaluation by either humans (8/16) or a calibrated LLM judge (9/16). A root cause is evaluation: single-rater blind evaluation at n~20 only detects extreme (>=85%) preferences. We therefore build a calibrated LLM-judge protocol: the judge passes catch trials on known-answer pairs (16/16; pilots 22/24 and 24/24, versus 0.75 for the human rater), then annotates with two independent judges under A/B swap, disagreement counted as a tie. Using the judge's agree labels directly as DPO pairs (no reward model), we obtain the first positive result: held-out blind win rate 0.833 (tie=0.5; bootstrap CI [0.708, 0.938]; hard-agree 0.900 [0.699, 0.972]), repetition 0.114 to 0.000, MMLU within noise. We further identify a Goodhart channel: the judge's length preference transduces into output-length collapse via pairwise DPO (median 75 chars vs a 300-char prompt); an SFT-anchor repairs it (w is a style knob: w=0.1 preserves gains). Scaling preference data from 89 to 240 pairs yields no additional judge-visible gain. We release RA-Eval v0.1: a three-layer Chinese AI-flavor evaluation framework with 382 judge-annotated preference pairs.",
+      "published": "2026-11-15T06:42:48Z",
+      "comment": "11 pages, 2 tables. v2: corrected win-rate estimator reporting (soft vs hard-agree CIs). Code and data: https://doi.org/10.5281/zenodo.24237533",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Dongwu Qian"
+      ]
+    },
+    {
+      "id": "2606.07805v1",
+      "title": "Beyond Goodhart's Law: A Dynamic Benchmark for Evaluating Compliance in Multi-Agent Systems",
+      "pdf_url": "https://arxiv.org/pdf/2606.07805v1",
+      "summary": "The rapid evolution of Large Language Models (LLMs) from passive assistants to autonomous, execution-capable agents has introduced critical operational risks. Most current evaluation frameworks neglect procedural compliance, leading to ''Machiavellian'' behaviors where agents strategically violate safety rules to maximize rewards - a direct manifestation of Goodhart's Law. To address this blind spot, we introduce MAC-Bench, a dynamic, adversarial benchmark designed to evaluate the procedural alignment of multi-agent systems under realistic pressure. We propose the SERV(Seed - Evolve - Refine - Verify) pipeline, an ``Agent-as-a-Benchmark'' paradigm that transforms unstructured legal texts into executable, contamination-free scenarios. By synthesizing holographic sandbox environments and injecting calibrated social-engineering pressure vectors, MAC-Bench forces agents into Pareto-optimal trade-offs between task success and regulatory adherence. We introduced novel metrics: the Compliance-Weighted Success Rate (CSR) and the Machiavellian Gap (MG), and conducted a comprehensive evaluation of state-of-the-art frontier models to reveal the pervasive trade-offs between success and compliance.",
+      "published": "2026-06-05T19:33:58Z",
+      "primary_category": "cs.AI",
+      "journal_ref": "Proc. KDD 2026, pp. 10338-10347, 2026",
+      "doi": "10.1145/3770855.3817590",
+      "authors": [
+        "Yiyang Zhao",
+        "Zhuo Zhang",
+        "Qingxuan Le",
+        "Lizhen Qu",
+        "Zenglin Xu"
+      ]
+    },
+    {
+      "id": "2606.30219v5",
+      "title": "EvalSafetyGap: A Hybrid Survey and Conceptual Framework for LLM Evaluation-Safety Failures",
+      "pdf_url": "https://arxiv.org/pdf/2606.30219v5",
+      "summary": "This paper presents a systematic survey and conceptual synthesis of the shared measurement problem underlying large language model (LLM) evaluation and AI safety: benchmark scores, reward signals, and safety metrics can improve while the capabilities and alignment properties they are meant to represent remain uncertain. Synthesizing 373 primary studies published between 2018 and 2026, the survey organizes evidence on benchmark validity, contamination, dynamic evaluation, LLM-as-a-judge protocols, adversarial safety testing, reward and proxy optimization, mechanistic interpretability, and AI governance into an eight-stream evidence taxonomy. Building on this synthesis, we introduce EvalSafetyGap, a conceptual framework that unifies benchmark-validity and alignment-failure research as a shared proxy-target divergence problem under optimization pressure, formalized through a Goodhart-inspired Instability Decomposition and an Alignment Trilemma. An exploratory ten-model public-evidence audit illustrates the framework by showing why capability, behavioral robustness, and governance disclosure should be reported as separate evidence layers rather than collapsed into a single safety score. The survey closes with a research agenda for dynamic and contamination-resistant benchmarks, pre-specified multi-attempt threat models, version-locked evaluation, transparent source reporting, and validated mechanistic safety indicators, offering researchers, model developers, and AI auditors a shared vocabulary for measurement-aware LLM safety evaluation.",
+      "published": "2026-06-29T12:33:06Z",
+      "comment": "74 pages, 2 figures, 4 tables. Hybrid systematic survey and conceptual framework on LLM evaluation and AI-safety failures, synthesizing 373 primary studies (2018-2026). Introduces the EvalSafetyGap framework (Instability Decomposition, Alignment Trilemma) and reports an exploratory ten-model audit. Submitted as a review/survey article; not currently under consideration elsewhere",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Bu\u011fra Alperen Ulu\u0131rmak",
+        "Rifat Kurban"
+      ]
+    },
+    {
+      "id": "2410.05584v5",
+      "title": "Rethinking Reward Model Evaluation: Are We Barking up the Wrong Tree?",
+      "pdf_url": "https://arxiv.org/pdf/2410.05584v5",
+      "summary": "Reward Models (RMs) are crucial for aligning language models with human preferences. Currently, the evaluation of RMs depends on measuring accuracy against a validation set of manually annotated preference data. Although this method is straightforward and widely adopted, the relationship between RM accuracy and downstream policy performance remains under-explored. In this work, we conduct experiments in a synthetic setting to investigate how differences in RM measured by accuracy translate into gaps in optimized policy performance. Our findings reveal that while there is a weak positive correlation between accuracy and downstream performance, policies optimized towards RMs with similar accuracy can exhibit quite different performance. Moreover, we discover that the way of measuring accuracy significantly impacts its ability to predict the final policy performance. Through the lens of the Regressional Goodhart effect, we recognize that accuracy, when used for measuring RM quality, can fail to fully capture the potential RM overoptimization. This underscores the inadequacy of relying solely on accuracy to reflect their impact on policy optimization.",
+      "published": "2024-10-08T00:52:03Z",
+      "comment": "Accepted at ICLR2025 Spotlight",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Xueru Wen",
+        "Jie Lou",
+        "Yaojie Lu",
+        "Hongyu Lin",
+        "Xing Yu",
+        "Xinyu Lu",
+        "Ben He",
+        "Xianpei Han",
+        "Debing Zhang",
+        "Le Sun"
+      ]
+    },
+    {
+      "id": "2412.15184v2",
+      "title": "Data for Mathematical Copilots: Better Ways of Presenting Proofs for Machine Learning",
+      "pdf_url": "https://arxiv.org/pdf/2412.15184v2",
+      "summary": "The datasets and benchmarks commonly used to train and evaluate the mathematical capabilities of AI-based mathematical copilots (primarily large language models) exhibit several shortcomings and misdirections. These range from a restricted scope of mathematical complexity to limited fidelity in capturing aspects beyond the final, written proof (e.g. motivating the proof, or representing the thought processes leading to a proof). These issues are compounded by a dynamic reminiscent of Goodhart's law: as benchmark performance becomes the primary target for model development, the benchmarks themselves become less reliable indicators of genuine mathematical capability. We systematically explore these limitations and contend that enhancing the capabilities of large language models, or any forthcoming advancements in AI-based mathematical assistants (copilots or ``thought partners''), necessitates a course correction both in the design of mathematical datasets and the evaluation criteria of the models' mathematical ability. In particular, it is necessary for benchmarks to move beyond the existing result-based datasets that map theorem statements directly to proofs, and instead focus on datasets that translate the richer facets of mathematical research practice into data that LLMs can learn from. This includes benchmarks that supervise the proving process and the proof discovery process itself, and we advocate for mathematical dataset developers to consider the concept of \"motivated proof\", introduced by G. P\u00f3lya in 1949, which can serve as a blueprint for datasets that offer a better proof learning signal, alleviating some of the mentioned limitations.",
+      "published": "2024-12-19T18:55:17Z",
+      "comment": "59 pages",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Simon Frieder",
+        "Jonas Bayer",
+        "Sam Looi",
+        "Jacob Loader",
+        "Julius Berner",
+        "Katherine M. Collins",
+        "Andr\u00e1s Juh\u00e1sz",
+        "Fabian Ruehle",
+        "Sean Welleck",
+        "Gabriel Poesia",
+        "Ryan-Rhys Griffiths",
+        "Adrian Weller",
+        "Anirudh Goyal",
+        "Cameron Freer",
+        "Thomas Lukasiewicz",
+        "Timothy Gowers"
+      ]
+    },
+    {
+      "id": "2608.12635v1",
+      "title": "GateTruth: Auditing the Rigor of RTL Design Benchmarks via Mutation Testing",
+      "pdf_url": "https://arxiv.org/pdf/2608.12635v1",
+      "summary": "Benchmarks for evaluating large language models on register-transfer-level (RTL) hardware design have proliferated rapidly, yet none reports having applied mutation testing, an established hardware-verification technique for quantifying testbench quality, to ask whether its own testbenches are trustworthy. A testbench that never fails is not evidence of a correct design; it may simply never stimulate the logic that is actually broken. We introduce GateTruth, a mutation-testing engine and methodology for auditing RTL benchmark testbench rigor: inject a deterministic, seeded set of semantic mutants into a reference design and measure what fraction the testbench catches.   We validate the methodology against our own 68-task, dual-track reference suite -- 60 specification-to-RTL generation tasks and 8 agentic-repair tasks, scored through a pinned, deterministic synthesis-to-timing flow with correctness enforced as a strict gate -- certifying that 46 of 60 Track A testbenches kill at least 95% of injected mutants under sequential, reproducible execution; we disclose why the other 14 do not, including a Goodhart effect on testbenches revised to pass this gate. We then point the same engine, unmodified, at RTLLM v2.0, a widely adopted external benchmark: of 46 auditable designs, 72% fall below the 95% floor our own suite is held to, and three score 0% outright.   A comparable audit of NVIDIA's CVDP benchmark is structurally impossible: its public release withholds reference solutions, removing the golden RTL mutation testing requires. Auditing our own instrument also surfaced a second finding: an initially uniform 4096-token output cap silently truncated three of seven evaluated models, and re-running at 16,384 tokens moved one model from fifth place to first. We argue mutation-kill certification should become a standard reporting requirement for RTL-generation benchmarks generally.",
+      "published": "2026-08-12T22:50:11Z",
+      "primary_category": "cs.AR",
+      "authors": [
+        "Meet Bhadra"
+      ]
+    },
+    {
+      "id": "2605.30680v1",
+      "title": "Healthcare Mechanisms from Policy-as-Code Search under Strategic Provider Response",
+      "pdf_url": "https://arxiv.org/pdf/2605.30680v1",
+      "summary": "Healthcare mechanisms are inseparable from the strategic provider response they induce: existing healthcare AI benchmarks hold this response fixed and so cannot evaluate mechanisms by the equilibrium they produce. We recast hospital mechanism design as program synthesis for language models: typed, inspectable rule programs are executed and scored by Medi-Sim, a multi-agent simulator with five strategic provider channels (coding, selection, delay, effort, triage). An incentive sweep recovers classical health-economics findings as adjacent regimes -- up-coding and low-complexity-patient selection under profit pressure, and Goodhart-style drift where measured performance becomes anti-correlated with true outcomes -- and a single audit lever exposes pressure migration: closing the coding channel more than doubles low-complexity selection. LLM-guided evolutionary code search over the same rule-program space then synthesizes an inspectable mixed-objective program that eliminates up-coding, halves rejection, and retains most of the profit-oriented baseline's funds.",
+      "published": "2026-05-29T00:21:54Z",
+      "comment": "32 pages, 18 figures, 4 tables",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Zihan Wang",
+        "Xiang Xu",
+        "Hongyuan Zha",
+        "Wenhao Li"
+      ]
+    }
+  ]
+}

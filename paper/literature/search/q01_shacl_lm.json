@@ -1,0 +1,152 @@
+{
+  "status": "success",
+  "results_count": 10,
+  "papers": [
+    {
+      "id": "2507.08432v1",
+      "title": "xpSHACL: Explainable SHACL Validation using Retrieval-Augmented Generation and Large Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2507.08432v1",
+      "summary": "Shapes Constraint Language (SHACL) is a powerful language for validating RDF data. Given the recent industry attention to Knowledge Graphs (KGs), more users need to validate linked data properly. However, traditional SHACL validation engines often provide terse reports in English that are difficult for non-technical users to interpret and act upon. This paper presents xpSHACL, an explainable SHACL validation system that addresses this issue by combining rule-based justification trees with retrieval-augmented generation (RAG) and large language models (LLMs) to produce detailed, multilanguage, human-readable explanations for constraint violations. A key feature of xpSHACL is its usage of a Violation KG to cache and reuse explanations, improving efficiency and consistency.",
+      "published": "2025-07-11T09:18:41Z",
+      "comment": "Accepted for publication in the 2nd LLM+Graph Workshop, colocated at VLDB'25",
+      "primary_category": "cs.DB",
+      "authors": [
+        "Gustavo Correa Publio",
+        "Jos\u00e9 Emilio Labra Gayo"
+      ]
+    },
+    {
+      "id": "2608.07530v2",
+      "title": "NL2SHACL-Bench: A Benchmark Suite for Natural Language to SHACL Translation",
+      "pdf_url": "https://arxiv.org/pdf/2608.07530v2",
+      "summary": "SHACL is a core technology for validating the conformance of RDF knowledge graphs (KGs). Yet, authoring SHACL shapes requires technical expertise that most domain experts lack. Translating natural language requirements into SHACL (NL2SHACL) would lower this barrier. However, there is no dedicated benchmark for NL2SHACL, and evaluating generated shapes requires methods beyond string comparison, as semantically equivalent shapes can differ in serialisation and structure. To tackle these challenges, we present NL2SHACL-Bench, a benchmark suite for natural language to SHACL translation. Using NL2SHACL-Bench, we evaluate four state-of-the-art large language models (LLMs) for this task. Our results show that current LLMs are highly capable of generating syntactically valid SHACL, but still struggle to produce semantically equivalent constraints for complex logical and structural patterns. This indicates that NL2SHACL-Bench provides a meaningful basis for measuring advances in the NL2SHACL state of the art.",
+      "published": "2026-07-24T10:25:35Z",
+      "comment": "Accepted at ISWC 2026; 18 pages, 8 figures, 2 tables",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Yuchen Zhou",
+        "Niels Bobet",
+        "Maribel Acosta"
+      ]
+    },
+    {
+      "id": "2506.10678v1",
+      "title": "Automated Validation of Textual Constraints Against AutomationML via LLMs and SHACL",
+      "pdf_url": "https://arxiv.org/pdf/2506.10678v1",
+      "summary": "AutomationML (AML) enables standardized data exchange in engineering, yet existing recommendations for proper AML modeling are typically formulated as informal and textual constraints. These constraints cannot be validated automatically within AML itself. This work-in-progress paper introduces a pipeline to formalize and verify such constraints. First, AML models are mapped to OWL ontologies via RML and SPARQL. In addition, a Large Language Model translates textual rules into SHACL constraints, which are then validated against the previously generated AML ontology. Finally, SHACL validation results are automatically interpreted in natural language. The approach is demonstrated on a sample AML recommendation. Results show that even complex modeling rules can be semi-automatically checked -- without requiring users to understand formal methods or ontology technologies.",
+      "published": "2025-06-12T13:14:33Z",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Tom Westermann",
+        "Aljosha K\u00f6cher",
+        "Felix Gehlhoff"
+      ]
+    },
+    {
+      "id": "2511.03466v1",
+      "title": "Kastor: Fine-tuned Small Language Models for Shape-based Active Relation Extraction",
+      "pdf_url": "https://arxiv.org/pdf/2511.03466v1",
+      "summary": "RDF pattern-based extraction is a compelling approach for fine-tuning small language models (SLMs) by focusing a relation extraction task on a specified SHACL shape. This technique enables the development of efficient models trained on limited text and RDF data. In this article, we introduce Kastor, a framework that advances this approach to meet the demands for completing and refining knowledge bases in specialized domains. Kastor reformulates the traditional validation task, shifting from single SHACL shape validation to evaluating all possible combinations of properties derived from the shape. By selecting the optimal combination for each training example, the framework significantly enhances model generalization and performance. Additionally, Kastor employs an iterative learning process to refine noisy knowledge bases, enabling the creation of robust models capable of uncovering new, relevant facts",
+      "published": "2025-11-05T13:43:47Z",
+      "comment": "Accepted at ESWC 2025",
+      "primary_category": "cs.CL",
+      "journal_ref": "The Semantic Web: 22nd European Semantic Web Conference, ESWC 2025, Portoroz, Slovenia, June 1 5, 2025, Proceedings, Part I",
+      "doi": "10.1007/978-3-031-94575-5_6",
+      "authors": [
+        "Ringwald Celian",
+        "Gandon Fabien",
+        "Faron Catherine",
+        "Michel Franck",
+        "Abi Akl Hanna"
+      ]
+    },
+    {
+      "id": "2404.17524v4",
+      "title": "On the Use of Large Language Models to Generate Capability Ontologies",
+      "pdf_url": "https://arxiv.org/pdf/2404.17524v4",
+      "summary": "Capability ontologies are increasingly used to model functionalities of systems or machines. The creation of such ontological models with all properties and constraints of capabilities is very complex and can only be done by ontology experts. However, Large Language Models (LLMs) have shown that they can generate machine-interpretable models from natural language text input and thus support engineers / ontology experts. Therefore, this paper investigates how LLMs can be used to create capability ontologies. We present a study with a series of experiments in which capabilities with varying complexities are generated using different prompting techniques and with different LLMs. Errors in the generated ontologies are recorded and compared. To analyze the quality of the generated ontologies, a semi-automated approach based on RDF syntax checking, OWL reasoning, and SHACL constraints is used. The results of this study are very promising because even for complex capabilities, the generated ontologies are almost free of errors.",
+      "published": "2024-04-26T16:41:00Z",
+      "comment": "\\c{opyright} 2024 IEEE. Personal use of this material is permitted. Permission from IEEE must be obtained for all other uses, in any current or future media, including reprinting/republishing this material for advertising or promotional purposes, creating new collective works, for resale or redistribution to servers or lists, or reuse of any copyrighted component of this work in other works",
+      "primary_category": "cs.AI",
+      "doi": "10.1109/ETFA61755.2024.10710775",
+      "authors": [
+        "Luis Miguel Vieira da Silva",
+        "Aljosha K\u00f6cher",
+        "Felix Gehlhoff",
+        "Alexander Fay"
+      ]
+    },
+    {
+      "id": "2511.06073v1",
+      "title": "Stemming Hallucination in Language Models Using a Licensing Oracle",
+      "pdf_url": "https://arxiv.org/pdf/2511.06073v1",
+      "summary": "Language models exhibit remarkable natural language generation capabilities but remain prone to hallucinations, generating factually incorrect information despite producing syntactically coherent responses. This study introduces the Licensing Oracle, an architectural solution designed to stem hallucinations in LMs by enforcing truth constraints through formal validation against structured knowledge graphs. Unlike statistical approaches that rely on data scaling or fine-tuning, the Licensing Oracle embeds a deterministic validation step into the model's generative process, ensuring that only factually accurate claims are made. We evaluated the effectiveness of the Licensing Oracle through experiments comparing it with several state-of-the-art methods, including baseline language model generation, fine-tuning for factual recall, fine-tuning for abstention behavior, and retrieval-augmented generation (RAG). Our results demonstrate that although RAG and fine-tuning improve performance, they fail to eliminate hallucinations. In contrast, the Licensing Oracle achieved perfect abstention precision (AP = 1.0) and zero false answers (FAR-NE = 0.0), ensuring that only valid claims were generated with 89.1% accuracy in factual responses. This work shows that architectural innovations, such as the Licensing Oracle, offer a necessary and sufficient solution for hallucinations in domains with structured knowledge representations, offering guarantees that statistical methods cannot match. Although the Licensing Oracle is specifically designed to address hallucinations in fact-based domains, its framework lays the groundwork for truth-constrained generation in future AI systems, providing a new path toward reliable, epistemically grounded models.",
+      "published": "2025-11-08T17:07:57Z",
+      "comment": "23 pages, 4 figures, 8 tables. Introduces the Licensing Oracle, an architectural solution for eliminating hallucinations in language models through formal SHACL validation against knowledge graphs. All datasets and models are available at https://huggingface.co/collections/s-emanuilov/licensing-oracle-experiments",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Simeon Emanuilov",
+        "Richard Ackermann"
+      ]
+    },
+    {
+      "id": "2509.00081v2",
+      "title": "Enabling Transparent Cyber Threat Intelligence Combining Large Language Models and Domain Ontologies",
+      "pdf_url": "https://arxiv.org/pdf/2509.00081v2",
+      "summary": "Effective Cyber Threat Intelligence (CTI) relies upon accurately structured and semantically enriched information extracted from cybersecurity system logs. However, current methodologies often struggle to identify and interpret malicious events reliably and transparently, particularly in cases involving unstructured or ambiguous log entries. In this work, we propose a novel methodology that combines ontology-driven structured outputs with Large Language Models (LLMs), to build an Artificial Intelligence (AI) agent that improves the accuracy and explainability of information extraction from cybersecurity logs. Central to our approach is the integration of domain ontologies and SHACL-based constraints to guide the language model's output structure and enforce semantic validity over the resulting graph. Extracted information is organized into an ontology-enriched graph database, enabling future semantic analysis and querying. The design of our methodology is motivated by the analytical requirements associated with honeypot log data, which typically comprises predominantly malicious activity. While our case study illustrates the relevance of this scenario, the experimental evaluation is conducted using publicly available datasets. Results demonstrate that our method achieves higher accuracy in information extraction compared to traditional prompt-only approaches, with a deliberate focus on extraction quality rather than processing speed.",
+      "published": "2025-08-26T23:17:33Z",
+      "comment": "14 pages, 3 figures, 6 tables, presented at the 1st workshops on eXplainable AI, Knowledge Representation and Knowledge Graphs (XAI-KRKG) and User-Centered Explanations in XAI Workshop (UCEX-XAI), October 25-30, 2025, Bologna, Italy",
+      "primary_category": "cs.CR",
+      "journal_ref": "Joint Proceedings of the 1st workshops on eXplainable AI, Knowledge Representation and Knowledge Graphs (XAI-KRKG) and User-Centered Explanations in XAI Workshop (UCEX-XAI), 2025, CEUR Workshop proceedings, volume 4172, pages 95-108",
+      "authors": [
+        "Luca Cotti",
+        "Anisa Rula",
+        "Devis Bianchini",
+        "Federico Cerutti"
+      ]
+    },
+    {
+      "id": "2512.20275v1",
+      "title": "Graph-Symbolic Policy Enforcement and Control (G-SPEC): A Neuro-Symbolic Framework for Safe Agentic AI in 5G Autonomous Networks",
+      "pdf_url": "https://arxiv.org/pdf/2512.20275v1",
+      "summary": "As networks evolve toward 5G Standalone and 6G, operators face orchestration challenges that exceed the limits of static automation and Deep Reinforcement Learning. Although Large Language Model (LLM) agents offer a path toward intent-based networking, they introduce stochastic risks, including topology hallucinations and policy non-compliance. To mitigate this, we propose Graph-Symbolic Policy Enforcement and Control (G-SPEC), a neuro-symbolic framework that constrains probabilistic planning with deterministic verification. The architecture relies on a Governance Triad - a telecom-adapted agent (TSLAM-4B), a Network Knowledge Graph (NKG), and SHACL constraints. We evaluated G-SPEC on a simulated 450-node 5G Core, achieving zero safety violations and a 94.1% remediation success rate, significantly outperforming the 82.4% baseline. Ablation analysis indicates that NKG validation drives the majority of safety gains (68%), followed by SHACL policies (24%). Scalability tests on topologies ranging from 10K to 100K nodes demonstrate that validation latency scales as $O(k^{1.2})$ where $k$ is subgraph size. With a processing overhead of 142ms, G-SPEC is viable for SMO-layer operations.",
+      "published": "2025-12-23T11:27:17Z",
+      "comment": "15 pages, 3 figures, 3 tables",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Divya Vijay",
+        "Vignesh Ethiraj"
+      ]
+    },
+    {
+      "id": "2610.08095v1",
+      "title": "Natural Language Questions as an Interface for Knowledge Graphs: QRAKEN Graph Distillation and Semantic Self-Healing",
+      "pdf_url": "https://arxiv.org/pdf/2610.08095v1",
+      "summary": "Natural-language access to RDF knowledge graphs is a core Semantic Web ambition. Large language models (LLMs) have advanced Text-to-SPARQL, yet on unfamiliar graphs they often generate valid queries that misrepresent the populated data model. QRAKEN is a training-free, ontology-agnostic neurosymbolic pipeline grounding generation in empirical graph evidence rather than schema expectations. An offline distiller produces TTQL, a compact description of populated multi-hop patterns, conditional frequencies and path-conditioned literal examples, plus a class-property co-occurrence matrix. Online, TTQL guides the LLM, while deterministic syntax, vocabulary and data-model checks provide diagnostics for iterative refinement. On CK25 (First International Text2SPARQL Challenge), under matched-condition recomputation on a QLever snapshot, QRAKEN achieves strict F1 of 0.643 $\\pm$ 0.026 with GPT-4.1 mini and 0.652 $\\pm$ 0.012 with GPT-5.4: relative gains of 30% and 32% over the strongest recomputed participant, outperforming systems using the same base model family. Ablations identify TTQL patterns as the dominant driver (+0.31 strict F1 over a shape-only baseline); the refinement loop provides a cheap safety net, rejecting triple patterns unsupported by the co-occurrence matrix. Compared with auto-derived SHACL, TTQL yields 64% higher strict F1, supporting the value of empirical patterns beyond schema exposure. With two local 35B 4-bit open-weight models at zero marginal cost, the same pipeline matches the strongest recomputed participant, and TTQL advantages over shape-only and SHACL baselines persist. Results on a single, relatively small benchmark provide an initial empirical signal; monolithic TTQL injection on very open cross-domain graphs remains the main limitation.",
+      "published": "2026-10-06T10:24:26Z",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Remo Grillo",
+        "Lukas Klic",
+        "Giovanni Colavizza"
+      ]
+    },
+    {
+      "id": "2511.03407v2",
+      "title": "Overcoming the Generalization Limits of SLM Finetuning for Shape-Based Extraction of Datatype and Object Properties",
+      "pdf_url": "https://arxiv.org/pdf/2511.03407v2",
+      "summary": "Small language models (SLMs) have shown promises for relation extraction (RE) when extracting RDF triples guided by SHACL shapes focused on common datatype properties. This paper investigates how SLMs handle both datatype and object properties for a complete RDF graph extraction. We show that the key bottleneck is related to long-tail distribution of rare properties. To solve this issue, we evaluate several strategies: stratified sampling, weighted loss, dataset scaling, and template-based synthetic data augmentation. We show that the best strategy to perform equally well over unbalanced target properties is to build a training set where the number of occurrences of each property exceeds a given threshold. To enable reproducibility, we publicly released our datasets, experimental results and code. Our findings offer practical guidance for training shape-aware SLMs and highlight promising directions for future work in semantic RE.",
+      "published": "2025-11-05T12:16:51Z",
+      "comment": "Accepted at KCAP 2025",
+      "primary_category": "cs.CL",
+      "doi": "10.1145/3731443.3771342",
+      "authors": [
+        "C\u00e9lian Ringwald",
+        "Fabien Gandon",
+        "Catherine Faron",
+        "Franck Michel",
+        "Hanna Abi Akl"
+      ]
+    }
+  ]
+}

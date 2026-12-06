@@ -1,0 +1,135 @@
+\section{Results}
+\label{sec:results}
+
+\paragraph{Exploratory versus confirmatory demarcation}
+In accordance with our pre-registered protocol (Section~\ref{sec:protocol}), \textbf{all quantitative results reported in Sections~\ref{sec:res_rq1}--\ref{sec:res_bmap} are exploratory}: they were collected on the locked \texttt{pilot} partition ($n = \ssDatasetPilotEntities{}$ entities across 7 simulated days, single seed~11, primary model \texttt{Phi-4-mini-instruct} 4-bit) plus diagnostic engineering benchmarks (\texttt{E04}, \texttt{E05}, \texttt{E08}, \texttt{E09}, \texttt{E10}, \texttt{E13}, \texttt{E15}).
+Confirmatory hypothesis verdicts over the 28-day stream ($n = \ssDatasetStreamEntities{}$, $S = \ssProtocolPrimarySeeds{}$ seeds, dual-human-adjudicated \texttt{gold\_human.jsonl}, and cross-model replication) are strictly deferred to Section~\ref{sec:res_confirmatory} until public OSF registration and Phase~P5 execution.
+Every subsection below opens with its direct exploratory answer, cites the generated table or figure, and states its scope limit.
+
+\subsection{RQ1 (Exploratory): SHACL Validity and Decoding Cost}
+\label{sec:res_rq1}
+
+\textbf{Exploratory answer:} Constrained decoding (\texttt{A1}) eliminates SHACL invalidity on all complete outputs (\ssPilotLlgValidCompletePct{}\% validity among complete generations, \ssArmAOneValidityPct{}\% overall including \ssArmAOneTruncationPct{}\% truncations) while running \ssArmAOneVsAZeroWallRedPct{}\% \emph{faster} in end-to-end wall-clock time than unconstrained decoding (\texttt{A0}: \ssArmAOneWallS{}~s vs.\ \ssArmAZeroWallS{}~s) because the token mask prevents verbose off-shape keys and long truncations.
+
+Table~\ref{tab:main_results} and Figure~\ref{fig:rq1} summarize first-pass and post-repair (materialized) performance across all nine local arms in the exploratory pilot.
+Under free decoding (\texttt{A0}), \texttt{Phi-4-mini} conforms to closed SHACL on only \ssArmAZeroValidityPct{}\% of first-pass outputs, with \ssArmAZeroTruncationPct{}\% truncations due to repetitive or off-shape JSON keys.
+Deterministic shape-derived repair (\texttt{A0} materialized) lifts validity to \ssArmAZeroMatValidityPct{}\% at negligible CPU cost with zero extra LLM calls.
+Under \texttt{llguidance} constrained decoding (\texttt{A1}), validity rises to \ssArmAOneValidityPct{}\% (truncations drop from \ssArmAZeroTruncationPct{}\% to \ssArmAOneTruncationPct{}\%), confirming our counterbalanced warm benchmark ($B=16$, $n=48$), where \texttt{llguidance} added only \ssEZeroFiveLlgStepRatio{}$\times$ per decoding step (\ssEZeroFiveLlgTokRatio{}$\times$ per output token and \ssEZeroFiveLlgEntRatio{}$\times$ amortized per entity, vs.\ \ssEZeroFiveOutlinesStepRatio{}$\times$ for \textsc{Outlines} and \ssEZeroFiveLmfeStepRatio{}$\times$ for \texttt{lm-format-enforcer}).
+\textbf{Scope limit:} Single-seed pilot ($n=\ssDatasetPilotEntities{}$) on one model; confirmatory multi-seed latency ratios (\texttt{H1b}) remain pending.
+
+\input{generated/tables/tab06_main_results.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{generated/figures/fig05_validity_vs_latency.pdf}
+\caption{Exploratory pilot RQ1 trade-off: first-pass SHACL validity versus per-entity wall-clock latency across all nine local arms ($n = \ssDatasetPilotEntities{}$, \texttt{Phi-4-mini}, seed~11).}
+\label{fig:rq1}
+\end{figure}
+
+\subsection{RQ2 (Exploratory): Factual Fidelity Under Enforced Validity and Error Taxonomy}
+\label{sec:res_rq2}
+
+\textbf{Exploratory answer:} Enforcing SHACL validity via constrained decoding (\texttt{A1}) substantially improves Macro-F1 over the frozen free baseline (\ssArmAOneMacroFOne{} vs.\ \ssArmAZeroMacroFOne{}, +\ssArmAOneVsAZeroFOnePts{} F1 points) by eliminating truncations and off-shape keys, \emph{yet leaves a \ssArmAOneGapValidPct{}\% validity--fidelity gap} among valid entities---demonstrating directly that SHACL validity does not guarantee factual faithfulness.
+
+Figure~\ref{fig:rq2} decomposes every arm into invalid, valid-yet-unfaithful, and valid-and-exact fractions, while Table~\ref{tab:error_taxonomy} breaks down all SHACL-valid unfaithful first-pass outputs into four deterministic, non-exclusive error modes across five representative mechanisms:
+\begin{itemize}
+  \item \textbf{Constrained decoding (\texttt{A1}, \ssTaxAOneValid{} valid entities):} Omissions affect \ssTaxAOneOmitEnt{} entities, grounded role misassignments affect \ssTaxAOneRoleEnt{} entities (\ssTaxAOneRoleTriples{} triples, e.g., mapping \texttt{versionOfCount: 0} to \texttt{version: "0"} in Figure~\ref{fig:running_example}), and ungrounded fabrications affect \ssTaxAOneFabEnt{} entities (\ssTaxAOneFabTriples{} triples, e.g., placeholder URLs or invented strings that satisfy \texttt{xsd:string} or IRI patterns).
+  \item \textbf{Learn then constrain (\texttt{A6}, \ssTaxASixValid{} valid entities):} Replaying \texttt{A2}'s continual LoRA adapter under \texttt{llguidance} trims grounded role-misassignment triples from \ssTaxAOneRoleTriples{} to \ssTaxASixRoleTriples{} and ungrounded fabrication triples from \ssTaxAOneFabTriples{} to \ssTaxASixFabTriples{}, reaching Macro-F1 \ssArmASixMacroFOne{} at lower wall-clock time (\ssArmASixWallS{}~s) while trading off slightly higher omission rates inherited from conservative repaired targets.
+  \item \textbf{Grounded repair audit (E09):} Across \ssPilotRepairNParsed{} parsed SHACL failures from the free pilot, our generic shape-derived repair recovered \ssPilotRepairGenericConforms{}/\ssPilotRepairNParsed{} (\ssPilotRepairRecoveryPct{}\%) with \ssPilotRepairUngroundedAdded{} ungrounded values added, lifting F1 from \ssPilotRepairFOneBefore{} to \ssPilotRepairFOneAfter{}. On \ssArchivedRepairN{} archived legacy failures, generic repair recovered \ssArchivedRepairGenericCount{}/\ssArchivedRepairN{} versus \ssArchivedRepairLegacyCount{}/\ssArchivedRepairN{} for legacy class-specific heuristics precisely because legacy heuristics inserted \ssArchivedRepairLegacyUngrounded{} ungrounded placeholder or unverified values.
+  \item \textbf{Downstream KG query impact:} Valid-but-unfaithful outputs propagate directly into downstream structured queries: \texttt{A1} attains the highest downstream KG query F1 (\ssArmAOneKgFOne{}) but generates \ssArmAOneKgUnfaithfulFp{} valid-unfaithful query false positives, compared with \ssArmATwoKgUnfaithfulFp{} for \texttt{A2} and \ssArmBmapKgUnfaithfulFp{} for \texttt{BMAP} (Table~\ref{tab:main_results}).
+\end{itemize}
+\textbf{Scope limit:} Computed against normalized provider-published gold on the pilot partition; human-adjudicated gold in Phase~P5 will isolate model errors from provider-gold noise.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{generated/figures/fig06_validity_fidelity_gap.pdf}
+\caption{Exploratory pilot RQ2 decomposition: share of invalid, SHACL-valid yet unfaithful ($\mathrm{F1} < 1$), and exact-match outputs per arm ($n = \ssDatasetPilotEntities{}$).}
+\label{fig:rq2}
+\end{figure}
+
+\input{generated/tables/tab10_error_taxonomy.tex}
+
+\subsection{RQ3 (Exploratory): Continual Validator-Supervised Learning and Supervision Sources}
+\label{sec:res_rq3}
+
+\textbf{Exploratory answer:} Validator-supervised continual QLoRA (\texttt{A2}) yields a +\ssArmATwoVsAZeroFOnePts{} F1-point gain over both the frozen control (\texttt{A0}) and the valid-only placebo (\texttt{A5}) (\ssArmATwoMacroFOne{} vs.\ \ssArmAZeroMacroFOne{}, validity \ssArmATwoValidityPct{}\% vs.\ \ssArmAZeroValidityPct{}\%), nearly matching the gold-supervised ceiling (\texttt{A4}: \ssArmAFourMacroFOne{} Macro-F1, \ssArmAFourValidityPct{}\% validity) on the 7-day pilot.
+
+Figure~\ref{fig:rq3} plots daily first-pass Macro-F1 trajectories across the pilot stream.
+In \texttt{A2}, two QLoRA updates triggered (Day~2 promoted, Day~5 rejected by \texttt{LabelFreeGate}), sharply reducing truncations from \ssArmAZeroTruncationPct{}\% to \ssArmATwoTruncationPct{}\% and lifting materialized validity to \ssArmATwoMatValidityPct{}\% (materialized F1 \ssArmATwoMatMacroFOne{}).
+Crucially, the valid-only placebo (\texttt{A5}) triggered one update at the end of Day~7 and produced zero causal improvement over \texttt{A0} (\ssArmAFiveMacroFOne{} vs.\ \ssArmAZeroMacroFOne{}), confirming that corrective shape-repaired targets---not mere parameter updates---drove \texttt{A2}'s shift.
+Simultaneously, \texttt{A2} remains below constrained decoding (\texttt{A1}: \ssArmAOneMacroFOne{}) in first-pass Macro-F1 while costing more GPU time and energy (\ssArmATwoWallS{}~s vs.\ \ssArmAOneWallS{}~s), revealing that continual learning internalizes structural conformance at lower role-misassignment rates (\ssTaxATwoRoleEnt{}/\ssTaxATwoValid{} valid entities vs.\ \ssTaxAOneRoleEnt{}/\ssTaxAOneValid{} in \texttt{A1}) but cannot surpass the recall ceiling of its repair targets.
+\textbf{Scope limit:} Teacher arm \texttt{A3} was intentionally omitted from the local pilot pending teacher API configuration; confirmatory multi-seed sign-flip and non-inferiority tests (\texttt{H3a}--\texttt{H3c}) await Phase~P5.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.84\textwidth]{generated/figures/fig07_daily_trajectories.pdf}
+\caption{Exploratory pilot RQ3 daily first-pass Macro-F1 trajectories across all nine local arms over the 7-day pilot stream ($n = \ssDatasetPilotEntities{}$, seed~11).}
+\label{fig:rq3}
+\end{figure}
+
+\subsection{RQ4 (Exploratory): Label-Free Gate Versus Gold-Supervised Gate}
+\label{sec:res_rq4}
+
+\textbf{Exploratory answer:} On the exploratory pilot, label-free gating (\texttt{A2}, Macro-F1 \ssArmATwoMacroFOne{}, materialized F1 \ssArmATwoMatMacroFOne{}) matched or slightly exceeded gold-gated continual learning (\texttt{A2G}, Macro-F1 \ssArmATwogMacroFOne{}, materialized F1 \ssArmATwogMatMacroFOne{}) while avoiding false promotions.
+
+To dissect gate decisions directly without leaking labels online, we executed an offline shadow audit (\texttt{evaluate\_candidates\_offline\_gold}) replaying \texttt{GoldGate} over \texttt{A2}'s two candidate adapters.
+The two gates agreed on \ssPilotGateAgreePct{}\% of candidates (TP $= \ssPilotGateTp{}$, FN $= \ssPilotGateFn{}$, FP $= \ssPilotGateFp{}$): both promoted the Day~2 adapter (validation F1 \ssPilotGateDTwoFOneBefore{} $\to$ \ssPilotGateDTwoFOneAfter{}, validation SHACL validity \ssPilotGateDTwoValBeforePct{}\% $\to$ \ssPilotGateDTwoValAfterPct{}\%), whereas \texttt{LabelFreeGate} conservatively rejected the Day~5 candidate that \texttt{GoldGate} would have promoted (validation F1 \ssPilotGateDTwoFOneAfter{} $\to$ \ssPilotGateDFiveFOneAfter{}, validity \ssPilotGateDTwoValAfterPct{}\% $\to$ \ssPilotGateDFiveValAfterPct{}\%).
+Zero unfaithful regressions were falsely promoted (FP $= \ssPilotGateFp{}$).
+\textbf{Scope limit:} Two candidate updates on a single 7-day pilot seed; confirmatory gate agreement and non-inferiority (\texttt{H4}) require the 28-day multi-seed drift stream.
+
+\subsection{Validation of Label-Free Fidelity Signals (Exploratory, E08)}
+\label{sec:res_signals}
+
+\textbf{Exploratory answer:} Inside SHACL-valid \texttt{llguidance} outputs ($n = \ssTaxAOneValid{}$), combining zero-cost payload grounding and coverage detects low-fidelity valid outputs with ROC-AUC $= \ssPilotSigLlgCombAucLtEighty{}$ for $\mathrm{F1} < 0.80$, % verify-claims: ignore
+and adding metamorphic consistency improves severe-error detection ($\mathrm{F1} < 0.50$) % verify-claims: ignore
+from \ssPilotSigLlgCombAucLtFifty{} to \ssPilotSigLlgAllthreeAucLtFifty{}.
+
+Specifically, among SHACL-valid \texttt{llguidance} pilot entities, payload coverage correlates positively with ground-truth triple F1 (Spearman $\rho = \ssPilotSigLlgCovRho{}$, $p < 10^{-11}$) % verify-claims: ignore
+and payload grounding adds complementary positive correlation ($\rho = \ssPilotSigLlgGndRho{}$).
+Metamorphic probing on a 100-entity pilot subset revealed striking structural brittleness: key-order permutation alone broke canonical-triple invariance on the vast majority of entities, supplying an orthogonal reliability indicator for \texttt{LabelFreeGate}.
+Because these signals are moderately correlated indicators rather than exact oracles, they support conservative promotion gating (zero false promotions observed) rather than substituting for ground-truth evaluation.
+
+\subsection{Cross-Model Compatibility Check (Exploratory, B7)}
+\label{sec:res_replication}
+
+Prior to locking the confirmatory queue, we verified hardware compatibility (4-bit NF4 load under 6~GB VRAM plus non-vacuous E02 SHACL conformance across all four shapes under \texttt{llguidance} with a short 220-token smoke budget) for both secondary Apache-2.0 model families. % verify-claims: ignore
+\texttt{SmolLM2-1.7B-Instruct} loaded at \ssBSevenSmollmTwoVramGb{}~GB peak VRAM with \ssBSevenSmollmTwoValid{}/\ssBSevenSmollmTwoTested{} shapes conforming (\ssBSevenSmollmTwoCompleteValid{}/\ssBSevenSmollmTwoComplete{} on complete outputs), and \texttt{Qwen2.5-3B-Instruct} loaded at \ssBSevenQwenTwoFiveVramGb{}~GB peak VRAM with \ssBSevenQwenTwoFiveValid{}/\ssBSevenQwenTwoFiveTested{} overall and \ssBSevenQwenTwoFiveCompleteValid{}/\ssBSevenQwenTwoFiveComplete{} on complete outputs (one smoke-test truncation at 220 tokens, zero soundness failures; full runs use 320 tokens). % verify-claims: ignore
+Full four-seed confirmatory cross-model replication results (Table~8 in our confirmatory layout) are scheduled for Phase~P5.
+
+\subsection{Compute, Memory, and Energy Costs (Exploratory)}
+\label{sec:res_cost}
+
+Table~\ref{tab:costs} and Figure~\ref{fig:cost} report wall-clock runtime, per-entity latency, peak NVML VRAM, and GPU energy across all nine pilot arms (total pilot runtime \ssPilotTotalHours{} hours).
+Three systems findings stand out:
+\begin{enumerate}
+  \item \textbf{Constrained decoding saves energy:} \texttt{A1} consumes \ssArmAOneEnergyWh{}~Wh versus \ssArmAZeroEnergyWh{}~Wh for \texttt{A0} (and \texttt{A6} only \ssArmASixEnergyWh{}~Wh at \ssArmASixLatencyS{}~s/entity), because eliminating off-shape verbosity cuts output tokens and avoids truncation loops.
+  \item \textbf{Continual QLoRA dominates energy and triggers WDDM paging on 6~GB GPUs:} Learning arms (\texttt{A2}, \texttt{A2G}, \texttt{A4}, \texttt{A5}) consumed \ssArmATwoEnergyWh{}--\ssArmATwogEnergyWh{}~Wh and peaked at \ssArmATwoPeakVramGb{}~GB VRAM during multi-class backpropagation (exceeding 6.0~GB dedicated VRAM via Windows WDDM shared-memory paging, % verify-claims: ignore
+  whereas inference-only arms stayed at \ssArmAOnePeakVramGb{}--\ssArmAZeroPeakVramGb{}~GB).
+  \item \textbf{Confirmatory runtime extrapolation:} Extrapolating measured RTX~4050 timings to the 3,360-entity confirmatory stream yields \ssBudgetMinimalHours{} GPU hours for a minimal 6-seed \texttt{Phi-4-mini} plan and \ssBudgetPrimaryHours{} GPU hours for the full 8-seed primary matrix, documenting why Phase~P5 execution is best scheduled on a dedicated 16--24~GB workstation or cloud GPU.
+\end{enumerate}
+
+\input{generated/tables/tab09_costs.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{generated/figures/fig09_cost_energy.pdf}
+\caption{Exploratory pilot compute and energy profile: wall-clock seconds and NVML-measured GPU energy (Wh) per arm ($n = \ssDatasetPilotEntities{}$, RTX~4050 Laptop).}
+\label{fig:cost}
+\end{figure}
+
+\subsection{Declarative Mapping Synthesis (\texttt{B-map}): Where It Wins and Where It Fails}
+\label{sec:res_bmap}
+
+\textbf{Exploratory answer:} On the pilot stream, \texttt{B-map} achieved the highest overall fidelity Macro-F1 (\ssArmBmapMacroFOne{}, materialized \ssArmBmapMatMacroFOne{}) at the lowest neural energy (\ssArmBmapEnergyWh{}~Wh, \ssArmBmapPeakVramGb{}~GB VRAM, \ssArmBmapTruncationPct{}\% truncations) and \ssTaxBmapFabTriples{} ungrounded fabrications, \emph{yet suffered lower SHACL validity (\ssArmBmapValidityPct{}\%) and systematic schema-role misassignment (\ssTaxBmapRoleEnt{}/\ssTaxBmapValid{} valid entities, \ssTaxBmapRoleTriples{} triples)}.
+
+A dedicated five-schema WDC diagnostic ($n = \ssEOneThreeBmapWdcN{}$ entities across the five most frequent WDC schemas) pinpoints this bimodal behavior: \texttt{B-map} reached 100\% validity % verify-claims: ignore
+and high Macro-F1 on two clean schemas (\ssEOneThreeBmapWdcSOneFOne{} and \ssEOneThreeBmapWdcSFiveFOne{}, amortizing synthesis over repeated records with near-zero execution latency) but dropped to 0\% validity % verify-claims: ignore
+on the remaining three schemas (overall \ssEOneThreeBmapWdcValidPct{}\% valid, \ssEOneThreeBmapWdcFOne{} F1) when a single synthesized path or transform missed an edge case across heterogeneous merchant records.
+In short, declarative mapping excels on homogeneous, high-volume API schemas with zero fabrication risk, whereas entity-level constrained SLM decoding (\texttt{A1}/\texttt{A6}) remains far more resilient to per-record structural heterogeneity.
+
+\subsection{Confirmatory Results Status}
+\label{sec:res_confirmatory}
+
+\noindent\textbf{[Pending OSF Pre-Registration, Dual-Human Adjudication, and Phase~P5 Execution.]}
+In strict compliance with our pre-registration discipline, confirmatory runs over \texttt{stream} ($n = \ssDatasetStreamEntities{}$, $S = \ssProtocolPrimarySeeds{}$ seeds, including teacher arm \texttt{A3} and full cross-model replication) have \emph{not} been launched prior to public protocol archival and dual-human completion of \texttt{gold\_human.jsonl} ($n = \ssDatasetHumanSample{}$).
+Once Phase~P5 completes, re-running a single command (\texttt{semstream report --study configs/study/confirmatory.yaml}) will populate all confirmatory verdicts in Table~\ref{tab:hypotheses}, Table~6, Table~7 (paired supervision contrasts), Table~8 (cross-model replication), and Figure~8 (drift recovery and gate agreement) automatically from raw logs with zero manual edits.

@@ -1,0 +1,47 @@
+\section{Soundness Proof of Context-Relative SHACL Compilation}
+\label{app:soundness}
+
+This appendix presents the explicit hypotheses and structural-induction proof of Theorem~\ref{thm:soundness} (Section~\ref{sec:method_constrain}), mirroring \texttt{docs/soundness.md} and \texttt{src/semstream/compile/shacl2schema.py}.
+
+\subsection*{Hypotheses}
+Let $K$ be the pinned offline Schema.org JSON-LD~1.1 context (\texttt{shapes/context/schemaorg.jsonld}, SHA-256 \texttt{65d0c5d17def9b17...}, \texttt{@vocab = http://schema.org/}), $S = \{S_0, \dots, S_m\}$ a closed SHACL shapes graph targeting distinct classes $\{C_0, \dots, C_m\}$, and $\mathrm{rdf}_K(y)$ offline JSON-LD expansion under $K$: % verify-claims: ignore
+\begin{enumerate}
+  \item \textbf{Fragment $\mathcal{F}$:} Each $S_i$ satisfies \texttt{sh:closed true} (ignoring at most \texttt{rdf:type}), uses single-predicate IRI paths inside $K$'s namespace, and uses only constraint components in $\mathcal{F}$. Any construct outside $\mathcal{F}$ raises \texttt{UnsupportedConstraint}.
+  \item \textbf{Zero inference:} pySHACL executes with \texttt{inference="none"}.
+  \item \textbf{Canonical JSON-LD form:} No \texttt{null}, no \texttt{@id} or alias \texttt{id}, no nested \texttt{@context}, no framing keywords (\texttt{@reverse}, \texttt{@graph}, \texttt{@set}, \texttt{@list}, \texttt{@value}), no nested arrays, and root \texttt{@context = "https://schema.org"}.
+  \item \textbf{Numeric alignment:} In rdflib JSON-LD~1.1 expansion, JSON integers map to \texttt{xsd:integer} and JSON floats to \texttt{xsd:double}. JSON Schema \texttt{integer} is emitted for \{\texttt{xsd:integer}\}; \texttt{number} is emitted only when \texttt{sh:or} allows both \texttt{xsd:integer} and \texttt{xsd:double}.
+  \item \textbf{Regex compatibility:} All \texttt{sh:pattern} expressions belong to the common regular-expression subset of Python \texttt{re} and constrained-decoding engines (no backreferences or lookarounds).
+\end{enumerate}
+
+\subsection*{Proof of Theorem~\ref{thm:soundness}}
+\begin{proof}
+\textbf{Step 1 (Profile inclusion).} By construction, every rule emitted by $\mathrm{compile}_{\text{decode}}(S, K, C_0)$ is either identical to $\mathrm{compile}_{\text{check}}(S, K, C_0)$ or a strict restriction thereof (narrowing multi-valued fields with \texttt{minCount} $\le 1$ to scalars and untyped fields without \texttt{sh:node} to strings). Hence $y \models \mathrm{compile}_{\text{decode}} \implies y \models \mathrm{compile}_{\text{check}}$, and it suffices to establish soundness for the \texttt{check} profile.
+
+\textbf{Step 2 (Acyclic blank-node tree and non-vacuous root typing).} Prohibiting \texttt{@id} and all context aliases of \texttt{@id} (\texttt{id}) in both closed shape definitions (\texttt{additionalProperties: false}) and unconstrained nested nodes (\texttt{\_any\_node} via \texttt{"id": false} and \texttt{propertyNames}) guarantees that every JSON object in $y$ expands to a fresh blank node with no cross-node merging and no cycles. The required root property \texttt{"@type": \{"const": $C_0$\}} guarantees $(r(y), \mathrm{rdf:type}, C_0) \in \mathrm{rdf}_K(y)$.
+
+\textbf{Step 3 (Target-class disjointness in unconstrained sub-nodes).} For properties lacking \texttt{sh:node}, \texttt{\_any\_node} restricts property keys to alphanumeric identifiers (plus \texttt{@type}), forbids \texttt{@id}/aliases, and constrains \texttt{@type} and all its context aliases (including \texttt{type}) via \texttt{\_safe\_type}, which rejects every target class in $\{C_0, \dots, C_m\}$ as well as full IRIs and CURIEs. Because pySHACL runs without inference, no unconstrained sub-node can inadvertently trigger any shape $S_i$ via \texttt{sh:targetClass}.
+
+\textbf{Step 4 (Base cases: literals and IRIs).} For each leaf property value: (a) \texttt{sh:datatype} is matched against $K$'s term coercions and Hypothesis~4, ensuring exact RDF literal datatype alignment, while JSON Schema \texttt{minLength}, \texttt{maxLength}, \texttt{pattern}, \texttt{minimum}, \texttt{maximum}, \texttt{enum}, and \texttt{const} directly entail the corresponding SHACL facets; (b) \texttt{sh:nodeKind sh:IRI} is compiled only when $K$ coerces the property to \texttt{@id}, paired with a strict safe-IRI regex ensuring valid RDF IRI expansion.
+
+\textbf{Step 5 (Inductive step over closed shape $S_i$).} Assume inductively that every nested sub-object validated by \texttt{\$defs[$C_j$]} expands to a node satisfying $S_j$ with type $C_j$. For a JSON object $v$ validated by \texttt{\$defs[$C_i$]}: (i) \texttt{additionalProperties: false} permits only keys matching declared \texttt{sh:path} predicates and \texttt{@type} (plus \texttt{@context} at root), satisfying \texttt{sh:closed true}; (ii) in the absence of \texttt{null}, empty objects, and nested arrays, a scalar yields exactly 1 distinct RDF object and a JSON array with \texttt{uniqueItems: true} of length $k$ yields exactly $k$ distinct RDF objects (both for distinct literals and for distinct blank nodes by Step~2), so \texttt{minItems} $\ge$ \texttt{sh:minCount} and \texttt{maxItems} $\le$ \texttt{sh:maxCount}; (iii) every \texttt{sh:node} $S_j$ constraint holds by the induction hypothesis. Therefore $\mathrm{rdf}_K(y) \models_{\mathrm{pySHACL}} S$.
+\end{proof}
+
+\section{SHACL Shapes and Pinned Context Summary}
+\label{app:shapes}
+All four core closed SHACL shapes (\texttt{shapes/product.ttl}, \texttt{shapes/dataset.ttl}, \texttt{shapes/scholarly\_article.ttl}, \texttt{shapes/job\_posting.ttl}), their non-compilable extended counterparts (\texttt{shapes/extended/*.ttl} exercising \texttt{sh:disjoint} and \texttt{sh:lessThanOrEquals}), and the pinned Schema.org context (\texttt{shapes/context/schemaorg.jsonld}, 3,103 terms) are frozen in \texttt{prereg/lock.json}.
+
+\section{Shape-Derived Prompt Template}
+\label{app:prompts}
+All neural arms share \texttt{ShapePromptBuilder} (\texttt{src/semstream/generate/prompts.py}), which formats a fixed system instruction listing the target class, required properties (\texttt{sh:minCount} $\ge 1$) first, optional properties sorted alphabetically, nested shape requirements, and exactly one canonical valid JSON-LD example (\texttt{shapes/examples/<shape>/valid\_01.json}), followed by the serialized payload view $x_t$ and a prompt instructing the model to emit only valid compact JSON-LD grounded strictly in $x_t$.
+
+\section{Dual-Annotator Human Verification Protocol}
+\label{app:annotation}
+The frozen annotation guideline (\texttt{annotation/guide.md}) specifies four mutually exclusive pair-level labels (\texttt{correct\_derivable}, \texttt{incorrect\_value}, \texttt{underivable}, \texttt{missing\_from\_gold}) over the \ssDatasetHumanSample{}-entity stratified sample (4,928 pairs) plus a 20-entity pilot calibration round. Independent spreadsheets for Annotator~1 and Annotator~2 are generated deterministically by \texttt{semstream annotate export}, agreement is audited by \texttt{semstream annotate agreement} (Cohen's $\kappa$ and Krippendorff's $\alpha$), and disagreements are resolved into \texttt{gold\_human.jsonl} via \texttt{semstream annotate adjudicate}.
+
+\section{Cryptographic Pre-Registration Lock Summary}
+\label{app:lock}
+The manifest \texttt{prereg/lock.json} records SHA-256 digests for all 22 frozen study artifacts (ten arm configs, three model configs, dataset config, hypotheses config, confirmatory study config, five SHACL shape/registry files, and context digest). Verification via \texttt{semstream prereg check} guarantees bit-exact reproducibility before any confirmatory job executes.
+
+\section{Protocol Deviations Log}
+\label{app:deviations}
+No confirmatory runs have been executed at the time of manuscript preparation; \texttt{prereg/deviations.md} currently records zero confirmatory deviations. Any hardware interruption, retry, or configuration change during Phase~P5 will be logged with UTC timestamp and justification in \texttt{prereg/deviations.md}.

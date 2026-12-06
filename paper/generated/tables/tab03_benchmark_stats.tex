@@ -2,6 +2,7 @@
 \centering
 \caption{SemStream-Pairs v1 statistics by source and target Schema.org class.}
 \label{tab:benchmark}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lllrrrrr}
 \toprule
 Source & Class & Gold & Built & Stream & p99 tok & Max tok & Accept. (\%) \\
@@ -12,5 +13,6 @@ lever & JobPosting & provider & 288 & 168 & 659 & 668 & 91.19 \\
 wdc & Product & programmatic & 1198 & 1078 & 402 & 426 & 100.00 \\
 zenodo & ScholarlyArticle & provider & 778 & 658 & 715 & 762 & 98.48 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}

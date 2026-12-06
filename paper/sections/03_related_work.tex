@@ -1,0 +1,63 @@
+\section{Related Work}
+\label{sec:related}
+
+We organize prior literature along seven complementary axes identified through systematic arXiv and OpenAlex searches documented in our repository search log (\texttt{paper/literature/search\_log.md}).
+Each subsection concludes by delineating how our study differs from prior work, summarized comparatively in Table~\ref{tab:related}.
+
+\subsection{Schema.org and Knowledge Graph Construction with Language Models}
+Foundational surveys formalize knowledge graph representations, validation, and construction pipelines~\cite{hogan2021kg}; more recently, large language models (LLMs) have been applied extensively to extract structured triples and Schema.org annotations from unstructured or semi-structured inputs.
+\textsc{LLM4Schema.org}~\cite{dang2025llm4schema} investigates generating Schema.org markup using large LLMs, while \textsc{Text2KGBench}~\cite{mihindukulasooriya2023text2kgbench} benchmarks ontology-driven KG generation from text and tracks ontology conformance alongside hallucination metrics.
+\textsc{SPIRES}~\cite{caufield2024spires} populates complex nested knowledge schemas zero-shot via recursive structured prompt interrogation, \citet{feng2024ontologykgc} ground LLM KG extraction in Wikidata via competency questions, \textsc{NEF}~\cite{naveen2026nef} pairs LLMs with symbolic ontologies in a hybrid text-to-KG framework, and \textsc{SciSchema.org}~\cite{dsouza2026scischema} curates a multidisciplinary collection of community schemas for structured scientific process descriptions.
+\textbf{Distinction:} These works primarily target static text-to-KG extraction with large models and do not compare decoding-time SHACL compilation, deterministic grounded repair, and continual SLM adaptation on streaming JSON APIs paired with provider-published JSON-LD references.
+
+\subsection{SHACL/ShEx Shapes and Language Models}
+Integrating RDF shape languages with neural models has gained rapid momentum.
+Closest to our setting, \textsc{Kastor}~\cite{ringwald2025kastor} fine-tunes small language models for shape-based active relation extraction guided by SHACL, and follow-up work by the same authors~\cite{ringwald2025kcap} analyzes generalization bottlenecks over long-tail datatype and object properties when training shape-aware SLMs.
+In complementary directions, \textsc{LLM-KG-Bench~3.0}~\cite{meyer2025llmkgbench3} evaluates LLM proficiency across Semantic Web tasks spanning RDF serialization, RDF graph tasks, and SPARQL queries; \citet{zhang2025shexgen} study generating ShEx/SHACL schemas for large knowledge graphs, whereas \textsc{NL2SHACL-Bench}~\cite{zhou2026nl2shacl} translates natural-language requirements paired with ontology snippets into SHACL shapes---notably observing that syntactic SHACL validity diverges from semantic equivalence---while \textsc{xpSHACL}~\cite{publio2025xpshacl} translates SHACL violation reports into human explanations via RAG, and \citet{lin2025graphrepair} formalize a diagnostic framework for graph repair systems. % verify-claims: ignore
+\textbf{Distinction:} Unlike \textsc{Kastor}~\cite{ringwald2025kastor} and its follow-up study~\cite{ringwald2025kcap}, which rely on supervised text-to-RDF training datasets, we operate on streaming JSON APIs under distribution drift without ground-truth labels, compile SHACL directly into constrained decoders, and explicitly isolate the validity--fidelity gap across mechanisms.
+
+\subsection{Constrained Decoding, Schema Conversion, and Output Quality}
+Grammar-constrained decoding (GCD)~\cite{geng2023gcd} enforces context-free grammars via incremental token pruning, and high-throughput engines such as \textsc{Outlines}~\cite{willard2023outlines}, \textsc{XGrammar}~\cite{dong2024xgrammar}, and the \textsc{Guidance} framework benchmarked in \textsc{JSONSchemaBench}~\cite{geng2025jsonschemabench} (alongside its open-source Rust backend \texttt{llguidance}) enforce JSON Schemas via per-step token masks.
+Concurrently, several studies have questioned the assumption that strict format constraints are benign: \citet{park2024gad} formalize the Grammar-Aligned Decoding problem and show that myopic token masking distorts the model's conditional distribution; \citet{tam2024letmespeak} show that rigid JSON formatting restrictions can degrade LLM reasoning accuracy; \textsc{JSONSchemaBench}~\cite{geng2025jsonschemabench} evaluates efficiency and empirical coverage across 10K real-world JSON Schemas; and \citet{galeone2026whencorrect} study the usability gap of structured SLM outputs.
+On the schema translation side, \citet{neubauer2026converters} empirically study orchestrating black-box converters across heterogeneous schema languages, highlighting existing SHACL-to-JSON-Schema converters.
+\textbf{Distinction:} Rather than treating JSON Schema as an isolated syntactic target or relying on opaque black-box converters, we formalize and differentially verify a \emph{context-relative} $(S, K)$ SHACL-to-JSON-Schema compiler guaranteeing pySHACL soundness, and quantify how strict SHACL conformance reshapes factual triple precision, recall, and hallucination rates.
+
+\subsection{Verifier-Selected Self-Training, Distillation, and Continual LoRA}
+Inference-time verbal self-improvement methods such as \textsc{Reflexion}~\cite{shinn2023reflexion} and \textsc{Self-Refine}~\cite{madaan2023selfrefine} iteratively edit outputs without updating parameters, whereas parameter-efficient fine-tuning via LoRA~\cite{hu2021lora} and 4-bit QLoRA~\cite{dettmers2023qlora} reduces training memory, and \textsc{Online-LoRA}~\cite{wei2025onlinelora} adapts LoRA for task-free online continual learning.
+Recent studies scrutinize verifier-guided self-training directly: \citet{emanuilov2025licensing} employ a symbolic licensing oracle to stem hallucinations; \citet{strozzi2026teacherfree} show that teacher-free self-training on a free verifier amplifies existing model capability without compounding indefinitely; \citet{chaganti2026sub1b} compare teacher choices for sub-1B structured text enrichment; and \citet{salas2026governance} evaluate verifier-selected governance records for structured workflow repair across eight random seeds.
+\textbf{Distinction:} We bring multi-seed verifier-selected self-training into streaming RDF/SHACL KG construction with a full causal comparator suite---frozen control (A0), valid-only placebo (A5), teacher distillation (A3), gold ceiling (A4), gold-gated ablation (A2G), constrained decoding (A1/A6), and declarative mapping (B-map)---within a pre-registered design.
+
+\subsection{Metamorphic Testing for Label-Free Verification}
+Metamorphic testing alleviates the test-oracle problem by checking expected metamorphic relations across systematically transformed inputs~\cite{segura2016mtsurvey,chen2018mtreview}.
+In LLM reliability evaluation, \textsc{Drowzee}~\cite{li2024drowzee} uses knowledge-backed metamorphic testing to uncover fact-conflicting hallucinations, \citet{cho2025mtnlp} and \textsc{LLMORPH}~\cite{cho2025llmorph} automate metamorphic testing for NLP tasks, and \textsc{LGMT}~\cite{zhou2026lgmt} applies logic-grounded metamorphic testing in \emph{Knowledge-Based Systems} to audit reasoning robustness.
+\textbf{Distinction:} Instead of treating metamorphic checks solely as offline diagnostic audits, we combine three payload-level metamorphic relations (key permutation, value substitution, and distractor field insertion) with payload grounding and coverage inside an online label-free promotion gate for continual QLoRA, and validate their predictive power directly against ground-truth fidelity F1.
+
+\subsection{LLM-Assisted Declarative Mapping Synthesis}
+In semantic data integration, declarative mapping languages such as RML separate schema alignment from per-record execution.
+\citet{hofer2024rml} examine self-configuring RML KG construction pipelines driven by LLMs, \citet{freund2025mappingexample} reverse-engineer RML mappings from input--output examples (\emph{Mapping by Example}), and \textsc{BLINKG}~\cite{castedo2026blinkg} benchmarks LLMs on structured KG generation tasks motivated by declarative mapping features and ontology alignment (evaluating tabular LLM outputs rather than executable RML syntax directly).
+\textbf{Distinction:} Rather than assuming entity-by-entity neural generation is always superior, we embed a constrained, label-free declarative mapping synthesizer (\texttt{B-map}) as a first-class baseline inside the same streaming protocol, directly characterizing the regimes where per-schema mapping synthesis outperforms or breaks down relative to per-entity SLM decoding.
+
+\subsection{Deployed Schema.org Data Quality and WDC Benchmarks}
+Empirical audits of web-scale structured data have long established that publisher-deployed Schema.org microdata contains widespread semantic and syntactic defects~\cite{meusel2015schemaerrors}.
+The Web Data Commons (WDC) Products benchmark~\cite{peeters2024wdcproducts} leverages Common Crawl Schema.org product offers for multi-dimensional entity matching and has frequently been repurposed for structured extraction prototypes.
+\textbf{Distinction:} Aware that deployed web markup is noisy~\cite{meusel2015schemaerrors} and that programmatic gold derivations risk circularity, \textsc{SemStream-Pairs~v1} pairs four live external APIs with provider-published JSON-LD, explicitly separates the programmatic WDC Product legacy track, and anchors confirmatory inference on a \ssDatasetHumanSample{}-entity dual-human-adjudicated ground-truth set.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Comparison with the six closest prior studies across task setting, enforcement mechanisms, reference provenance, replication design, and causal controls.}
+\label{tab:related}
+\begin{tabularx}{\textwidth}{lXXXXXX}
+\toprule
+Study & Input / Target & Constrain / Repair / Learn & Mapping baseline & Reference / Eval & Replication / drift & Frozen \& placebo \\
+\midrule
+\textsc{LLM4Schema.org}~\cite{dang2025llm4schema} & Web pages $\to$ Schema.org & Prompting / LLM & No & Filtered markup / human eval & Static & No \\
+\textsc{Kastor}~\cite{ringwald2025kastor} & Text $\to$ SHACL RDF & Learn (supervised SLM) & No & Expert-curated RDF & Active loop & No placebo \\
+\textsc{JSONSchemaBench}~\cite{geng2025jsonschemabench} & 10K JSON Schemas + prompts & Constrain only & No & Schema suite & Single-pass suite & N/A \\
+\citet{salas2026governance} & Workflows / PDDL plans & Repair + Learn (verifier) & No & Verifier-only (no oracle targets) & 8 seeds, non-streaming & Control \\ % verify-claims: ignore
+\citet{hofer2024rml} & Data + schema $\to$ RML/KG & Mapping synthesis & Yes (RML) & Curated KG & Static & N/A \\
+\textsc{BLINKG}~\cite{castedo2026blinkg} & Data + ontology $\to$ KG & Prompted LLM tables & No executable RML & Curated KG & Static & N/A \\
+\textbf{This study} & \textbf{API streams $\to$ SHACL JSON-LD} & \textbf{All three + combo (A6)} & \textbf{Yes (B-map)} & \textbf{Provider + dual human} & \textbf{8 seeds, 4-phase drift} & \textbf{Frozen (A0) + placebo (A5)} \\ % verify-claims: ignore
+\bottomrule
+\end{tabularx}
+\end{table}

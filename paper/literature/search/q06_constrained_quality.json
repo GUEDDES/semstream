@@ -1,0 +1,119 @@
+{
+  "status": "success",
+  "results_count": 6,
+  "papers": [
+    {
+      "id": "2501.10868v3",
+      "title": "JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2501.10868v3",
+      "summary": "Reliably generating structured outputs has become a critical capability for modern language model (LM) applications. Constrained decoding has emerged as the dominant technology across sectors for enforcing structured outputs during generation. Despite its growing adoption, little has been done with the systematic evaluation of the behaviors and performance of constrained decoding. Constrained decoding frameworks have standardized around JSON Schema as a structured data format, with most uses guaranteeing constraint compliance given a schema. However, there is poor understanding of the effectiveness of the methods in practice. We present an evaluation framework to assess constrained decoding approaches across three critical dimensions: efficiency in generating constraint-compliant outputs, coverage of diverse constraint types, and quality of the generated outputs. To facilitate this evaluation, we introduce JSONSchemaBench, a benchmark for constrained decoding comprising 10K real-world JSON schemas that encompass a wide range of constraints with varying complexity. We pair the benchmark with the existing official JSON Schema Test Suite and evaluate six state-of-the-art constrained decoding frameworks, including Guidance, Outlines, Llamacpp, XGrammar, OpenAI, and Gemini. Through extensive experiments, we gain insights into the capabilities and limitations of constrained decoding on structured generation with real-world JSON schemas. Our work provides actionable insights for improving constrained decoding frameworks and structured generation tasks, setting a new standard for evaluating constrained decoding and structured generation. We release JSONSchemaBench at https://github.com/guidance-ai/jsonschemabench",
+      "published": "2025-01-18T20:26:00Z",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Saibo Geng",
+        "Hudson Cooper",
+        "Micha\u0142 Moskal",
+        "Samuel Jenkins",
+        "Julian Berman",
+        "Nathan Ranchin",
+        "Robert West",
+        "Eric Horvitz",
+        "Harsha Nori"
+      ]
+    },
+    {
+      "id": "2605.02363v1",
+      "title": "When Correct Isn't Usable: Improving Structured Output Reliability in Small Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2605.02363v1",
+      "summary": "Deployed language models must produce outputs that are both correct and format-compliant. We study this structured-output reliability gap using two mathematical benchmarks -- GSM8K and MATH -- as a controlled testbed: ground truth is unambiguous and the output contract is strict (JSON with required fields). We evaluate three 7-9B models under five prompting strategies and report output accuracy -- the joint event of mathematical correctness and valid JSON structure -- as the primary metric. A systematic format failure emerges: NAIVE prompting (no system prompt) achieves up to 85% task accuracy on GSM8K but 0% output accuracy across all models and datasets. REFERENCE prompting (a minimal hand-written JSON format prompt) fares little better, yielding 0% output accuracy for two of four models tested. Constrained decoding enforces syntactic validity but incurs 3.6x-8.2x latency overhead and in several settings degrades task performance substantially. To overcome this limitation, we developed AloLab, an iterative system-prompt optimizer (meta-agent: Claude Sonnet 4.5) requiring only black-box API access to the target model; it reaches 84-87% output accuracy on GSM8K and 34-40% on MATH across five independent runs per model, with 29/30 paired McNemar comparisons against the best static prompt significant at p < 0.05, at near-NAIVE inference latency and without model fine-tuning. The same format failure extends to GPT-4o (OpenAI, 2024), a proprietary closed-source model: REFERENCE achieves 0% output accuracy due to systematic markdown-fence wrapping, while AloLab reaches 95.2% [94.8, 95.6]. An ablation replacing the Sonnet 4.5 meta-agent with Claude 3 Haiku reduces mean output accuracy to 61.0% and increases run-to-run standard deviation from <1 pp to 21.8 pp, confirming that meta-agent capability is a primary driver of optimization quality.",
+      "published": "2026-05-04T09:07:44Z",
+      "comment": "18 pages, 6 figures, 4 tables",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Cosimo Galeone",
+        "Minsu Park",
+        "Giuseppe Ettorre",
+        "Daniele Ligorio"
+      ]
+    },
+    {
+      "id": "2405.21047v4",
+      "title": "Grammar-Aligned Decoding",
+      "pdf_url": "https://arxiv.org/pdf/2405.21047v4",
+      "summary": "Large Language Models (LLMs) struggle with reliably generating highly structured outputs, such as program code, mathematical formulas, or well-formed markup. Constrained decoding approaches mitigate this problem by greedily restricting what tokens an LLM can output at each step to guarantee that the output matches a given constraint. Specifically, in grammar-constrained decoding (GCD), the LLM's output must follow a given grammar. In this paper, we demonstrate that GCD techniques (and in general constrained decoding techniques) can distort the LLM's distribution, leading to outputs that are grammatical but appear with likelihoods that are not proportional to the ones given by the LLM, and so ultimately are low-quality. We call the problem of aligning sampling with a grammar constraint, grammar-aligned decoding (GAD), and propose adaptive sampling with approximate expected futures (ASAp), a decoding algorithm that guarantees the output to be grammatical while provably producing outputs that match the conditional probability of the LLM's distribution conditioned on the given grammar constraint. Our algorithm uses prior sample outputs to soundly overapproximate the future grammaticality of different output prefixes. Our evaluation on code generation and structured NLP tasks shows how ASAp often produces outputs with higher likelihood (according to the LLM's distribution) than existing GCD techniques, while still enforcing the desired grammatical constraints.",
+      "published": "2024-05-31T17:39:15Z",
+      "comment": "Accepted to NeurIPS 2024",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Kanghee Park",
+        "Jiayu Wang",
+        "Taylor Berg-Kirkpatrick",
+        "Nadia Polikarpova",
+        "Loris D'Antoni"
+      ]
+    },
+    {
+      "id": "2607.17532v1",
+      "title": "CommitLLM: A Fine-Tuned Pipeline for Git Commit Message Generation",
+      "pdf_url": "https://arxiv.org/pdf/2607.17532v1",
+      "summary": "Developers frequently write uninformative git commit messages such as \"fix\" or \"update stuff\", degrading the value of version-control history for code review, debugging, and onboarding. We present CommitLLM, a three-stage pipeline that generates concise, Conventional Commits-compliant messages from code diffs using a fine-tuned small language model. The system combines (1) QLoRA fine-tuning of Mistral-7B-Instruct-v0.2 on the CommitPackFT dataset, (2) constrained decoding to enforce brevity, and (3) deterministic post-processing to strip conversational artifacts and enforce format. On a 50-sample evaluation, CommitLLM achieves 98% format compliance (vs. 22% for vanilla Mistral), reduces average output length from 154.8 to 37.9 characters, and improves LLM-as-a-Judge scores from 1.97 to 3.68 out of 5. Notably, the post-processing layers contribute more to quality improvement than the fine-tuning itself, suggesting that for structured-output tasks, treating the LLM as a component in a deterministic pipeline is more effective than optimizing the model alone. The entire system runs on a single consumer GPU (NVIDIA T4, 16 GB VRAM).",
+      "published": "2026-07-20T04:11:30Z",
+      "comment": "7 pages, 4 figures",
+      "primary_category": "cs.SE",
+      "authors": [
+        "Md Rafid Haque",
+        "Poojan Narendrabhai Patel",
+        "Meetkumar Vijaybhai Raychura"
+      ]
+    },
+    {
+      "id": "2610.04541v1",
+      "title": "Autonomous Structuring of Radiology Reports Across Modalities at Archive Scale Using an Open-Weight Large Language Model",
+      "pdf_url": "https://arxiv.org/pdf/2610.04541v1",
+      "summary": "Purpose: To develop and evaluate an open-weight large language model (LLM) pipeline that converts an entire archive of free-text radiology reports into structured reports without human oversight. Materials and Methods: In this retrospective study, a pipeline with 150 hierarchically organized templates was developed at one center and tested at a second center on reports from 2010 to 2025. The open-weight model gpt-oss-120B selects the template in three constrained-decoding steps and fills it on one local graphics processing unit. Template selection was scored against expert labels on 914 randomly sampled reports of five modalities, structuring quality on 920 radiography and CT reports corrected field by field by five residents. The pipeline then processed the complete archive of the second center. Proportions are reported with Wilson 95% confidence intervals (CIs). Results: An optimal template set was selected for 74.4% of reports (680 of 914; 95% CI: 71.5%, 77.1%) and an appropriate set for 82.3% (752 of 914; 95% CI: 79.7%, 84.6%), 87.7% for single-region and 54.1% for multi-region reports. Macro semantic textual similarity between output and corrected reference was 0.95 for radiography and 0.97 for CT, residents left 88.7% of 24,638 fields unchanged, and unsupported content was flagged in 1.0% and 1.5% of reports. Of 2,186,982 archive reports, 96.5% received structured output, 2,401,544 structured reports, at 1,258 reports per hour on one graphics processing unit. Conclusion: An open-weight LLM pipeline structured a complete multimodality report archive without human oversight with high content fidelity. Multi-region reports remained the main source of template errors.",
+      "published": "2026-10-03T14:15:08Z",
+      "comment": "27 pages, 9 figures",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Friedrich Puttkammer",
+        "Fabian Drexel",
+        "Marlene Fritzsche",
+        "Era Stambollxhiu",
+        "Miriam Kumpf",
+        "Lena Schmitzer",
+        "Lea Schumann",
+        "Lina Xu",
+        "Johannes Moll",
+        "Jannik L\u00fcbberstedt",
+        "Zeineb Ben Chaaben",
+        "Anirudh Narayanan",
+        "Hartmut H\u00e4ntze",
+        "Renato Cuocolo",
+        "Antonios Billis",
+        "Alexander L\u00f6ser",
+        "Jawed Nawabi",
+        "Marcus R. Makowski",
+        "Cosmin I. Bercea",
+        "Shahrooz Faghihroohi",
+        "Lisa C. Adams",
+        "Keno K. Bressem"
+      ]
+    },
+    {
+      "id": "2608.28229v1",
+      "title": "Stay Within Your Bounds: Distance-Guided Decoding for Guaranteed Context-Free Grammar Compliance",
+      "pdf_url": "https://arxiv.org/pdf/2608.28229v1",
+      "summary": "Grammar-constrained decoding helps large language models produce syntactically valid structured outputs, such as code, JSON, and SQL. For context-free grammars, many practical decoders enforce local prefix feasibility: each token must keep the current prefix extendable to some valid completion. Yet, under tokenizer-grammar mismatch and finite token budgets, feasible prefixes may still fail to reach acceptance. We propose a lookahead-guided decoding framework for context-free grammars based on pushdown automata. Offline, we compute bounded pushdown summaries with reachability labels and upper-bound distances to acceptance. Online, these estimates guide horizon-aware pruning and beam search. The resulting decoder is syntactically sound: every output is accepted by the target grammar. Experiments on JSON, SQL, and Linear Temporal Logic (LTL) show both consistent syntactic validity and improved completion quality over existing baselines.",
+      "published": "2026-08-28T11:44:53Z",
+      "comment": "EMNLP 2026 Findings, Long Paper",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Vincenzo Collura",
+        "Karim Tit",
+        "Eleonora Giunchiglia",
+        "Mike Papadakis",
+        "Maxime Cordy"
+      ]
+    }
+  ]
+}

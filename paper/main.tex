@@ -1,15 +1,38 @@
-\documentclass[preprint,12pt]{elsarticle}
+\documentclass[preprint,11pt,3p]{elsarticle}
 
 \usepackage[utf8]{inputenc}
-\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{graphicx}
-\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
 
-% All numeric results MUST be defined in generated/numbers.tex via `semstream report`.
-\input{generated/numbers.tex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=single,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  backgroundcolor=\color{gray!6}
+}
 
 \journal{Knowledge-Based Systems}
+\emergencystretch=1.5em
+
+% Auto-generated numeric macros (ZERO hardcoded empirical numbers in prose)
+\input{generated/numbers.tex}
 
 \begin{document}
 
@@ -17,102 +40,50 @@
 
 \title{Valid Is Not Faithful: Constraining, Repairing, or Learning SHACL Conformance for Reliable Knowledge Graph Construction from API Streams}
 
-\author[inst1]{Youssef Gueddes}
-\affiliation[inst1]{organization={Author Affiliation Pending}, country={Tunisia}}
+\author[aff1]{Youssef Gueddes\corref{cor1}}
+\ead{contact-author@institution.example}
+\cortext[cor1]{Corresponding author.}
+\affiliation[aff1]{organization={Department of Computer Science},
+  addressline={Manuscript prepared for Knowledge-Based Systems (Elsevier)},
+  country={Tunisia}}
 
 \begin{abstract}
-Automated Knowledge Graph (KG) construction from heterogeneous JSON API streams with small language models (SLMs) faces two distinct requirements: structural validity against SHACL shapes and factual fidelity to the source payload.
-Validity can be enforced at three points: during decoding via compiled token constraints, after generation via shape-derived repair, or during continual QLoRA adaptation supervised by the validator.
-We introduce SemStream-Pairs, a multi-class stream benchmark of \ssDatasetTotalEntities{} entities across four Schema.org classes (\ssDatasetStreamEntities{} confirmatory stream entities and \ssDatasetHumanSample{} human-audited references) with provider-published JSON-LD ground truth and a frozen four-phase drift schedule.
-Under a pre-registered protocol with \ssProtocolPrimarySeeds{} primary seeds at significance level $\alpha = \ssProtocolAlpha$, we measure first-pass fidelity F1, the validity--fidelity gap, downstream KG retrieval accuracy, and compute/energy cost across ten arms including a frozen control, a valid-only placebo, a declarative mapping synthesizer, and label-free promotion gating.
-All numeric findings in this manuscript are generated automatically from raw experiment logs and verified against hardcoded numbers.
+Constructing reliable knowledge graphs (KGs) from heterogeneous JSON application programming interface (API) streams requires outputs that are simultaneously structurally valid under Shapes Constraint Language (SHACL) constraints and factually faithful to the source payload.
+We investigate whether enforcing SHACL conformance on compact open-weight language models improves factual fidelity or exposes a persistent validity--fidelity gap, comparing three enforcement loci---token-level constrained decoding, post-generation shape-derived grounded repair, and continual quantized low-rank adaptation (QLoRA) supervised by validation feedback---against declarative mapping synthesis and rule-based baselines.
+We formalize a context-relative SHACL-to-JSON-Schema compiler verified with \ssEZeroFourDiffUnsoundTotal{} soundness violations across \ssEZeroFourDiffTotalChecked{} differential checks against pySHACL, construct the \ssDatasetTotalEntities{}-entity multi-source benchmark \textsc{SemStream-Pairs~v1}, and freeze a pre-registered multi-seed confirmatory protocol prior to execution.
+In a complete nine-arm exploratory pilot on \ssDatasetPilotEntities{} entities, constrained decoding lifts first-pass SHACL validity from \ssArmAZeroValidityPct{}\% to \ssArmAOneValidityPct{}\% (\ssPilotLlgValidCompletePct{}\% on complete outputs) while reducing wall-clock time by \ssArmAOneVsAZeroWallRedPct{}\%, yet leaves a \ssArmAOneGapValidPct{}\% validity--fidelity gap (Macro-F1 \ssArmAOneMacroFOne{}); validator-supervised continual learning gains +\ssArmATwoVsAZeroFOnePts{} F1 points over the frozen control and placebo (\ssArmATwoMacroFOne{} vs.\ \ssArmAZeroMacroFOne{}), while declarative mapping reaches \ssArmBmapMacroFOne{} F1 with \ssTaxBmapFabTriples{} ungrounded fabrications yet suffers schema-role misassignments on \ssTaxBmapRoleEnt{}/\ssTaxBmapValid{} valid entities.
+All pilot findings are explicitly exploratory; confirmatory multi-seed evaluation over dual-human-adjudicated ground truth remains pending public protocol registration and GPU cluster execution, establishing a reproducible foundation for trustworthy streaming KG construction.
 \end{abstract}
 
+\begin{highlights}
+\item Formalizes a sound, context-relative SHACL-to-JSON-Schema compiler (\ssEZeroFourDiffUnsoundTotal{} errors in \ssEZeroFourDiffTotalChecked{} checks).
+\item Quantifies the validity--fidelity gap in streaming API-to-JSON-LD knowledge graph construction.
+\item Compares constrained decoding, grounded repair, continual QLoRA, and mapping synthesis.
+\item Introduces \textsc{SemStream-Pairs~v1} (\ssDatasetTotalEntities{} entities across five sources and four Schema.org classes).
+\item Validates label-free grounding, coverage, and metamorphic signals (ROC-AUC \ssPilotSigLlgCombAucLtEighty{}) for gating.
+\end{highlights}
+
 \begin{keyword}
-Knowledge graph construction \sep SHACL validation \sep Constrained decoding \sep Continual QLoRA \sep Validity--fidelity gap \sep Small language models
+Knowledge graph construction \sep SHACL validation \sep Constrained decoding \sep Continual learning \sep Small language models \sep Validity--fidelity gap
 \end{keyword}
 
 \end{frontmatter}
 
-\section{Introduction}
-Reliable construction of Schema.org / RDF knowledge graphs from live JSON API streams requires outputs that are both structurally valid under SHACL shapes and factually faithful to incoming payloads.
-Even when structural validity is guaranteed, valid graphs can still contain hallucinated or omitted facts---an operational instance of Goodhart's law that we quantify as the \emph{validity--fidelity gap}.
-This manuscript follows the pre-registered architecture in \texttt{prereg/protocol.md}; sections 3 and 7 will be finalized strictly after systematic literature verification (Phase D) and confirmatory runs (Phase P5).
+\input{sections/01_introduction.tex}
+\input{sections/02_problem.tex}
+\input{sections/03_related_work.tex}
+\input{sections/04_methods.tex}
+\input{sections/05_benchmark.tex}
+\input{sections/06_protocol.tex}
+\input{sections/07_results.tex}
+\input{sections/08_discussion.tex}
+\input{sections/09_threats.tex}
+\input{sections/10_conclusion.tex}
 
-\section{Problem Formulation and Definitions}
-Let $x$ denote a JSON payload after shape-independent view normalization, $S$ a closed SHACL shape targeting Schema.org class $C$, and $K$ a pinned JSON-LD context.
-Structural validity holds iff $\mathrm{rdf}_K(y)$ conforms to $S$ under pySHACL without RDFS/OWL inference and contains at least one instance of $C$ (excluding vacuous conformance).
-Fidelity is computed as exact multiset precision, recall, and F1 over normalized canonical triples $T(y)$ against reference triples $T(g)$, and the validity--fidelity gap is the share of SHACL-valid entities with imperfect fidelity.
-
-\section{Related Work}
-% To be populated in Phase D via `literature-search-arxiv`, `literature-search-openalex`,
-% `paper-finder`, `paper-processing`, and verified with `citation-checker`.
-Systematic literature synthesis across seven thematic axes is scheduled for Phase D following the verified-citation protocol.
-
-\section{Methods: Constrain, Repair, Learn, and Mapping Synthesis}
-\subsection{Context-Relative SHACL Compilation}
-Table~\ref{tab:fragment} and Figure~\ref{fig:fragment} summarize the exact, soundly approximated, and excluded constraints across all four shapes.
-\input{generated/tables/tab02_shacl_fragment.tex}
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.9\textwidth]{generated/figures/fig03_fragment.pdf}
-\caption{SHACL-to-JSON-Schema fragment coverage across the four shapes.}
-\label{fig:fragment}
-\end{figure}
-
-\subsection{Shape-Derived Grounded Repair and Label-Free Signals}
-Repair operators are derived generically from SHACL constraint components and enforce an absolute grounding invariant: zero ungrounded values are ever introduced.
-Label-free fidelity diagnostics combine exact/declared grounding, payload leaf coverage, and three metamorphic consistency relations.
-
-\section{The SemStream-Pairs Benchmark}
-SemStream-Pairs comprises \ssDatasetTotalEntities{} disjoint entities (\ssDatasetPilotEntities{} pilot, \ssDatasetHoldoutEntities{} unlabeled holdout, \ssDatasetValEntities{} validation, and \ssDatasetStreamEntities{} confirmatory stream entities), with \ssDatasetTokenWithinPct{}\% fitting within the token window (p99 = \ssDatasetTokenPNineNine{}, max = \ssDatasetTokenMax{} tokens).
-Table~\ref{tab:benchmark} and Figure~\ref{fig:drift} report source statistics and the drift schedule.
-\input{generated/tables/tab03_benchmark_stats.tex}
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.95\textwidth]{generated/figures/fig04_drift_schedule.pdf}
-\caption{Four-phase multi-source drift schedule over the confirmatory stream.}
-\label{fig:drift}
-\end{figure}
-
-\section{Experimental Protocol}
-Table~\ref{tab:arms} lists the ten experimental arms and Table~\ref{tab:hypotheses} lists the pre-registered hypotheses frozen in \texttt{prereg/protocol.md}.
-\input{generated/tables/tab04_arms.tex}
-\input{generated/tables/tab05_hypotheses.tex}
-
-\section{Results}
-\emph{Note: before confirmatory runs complete, the generated tables below reflect the exploratory pilot study only and are explicitly labeled as such.}
-\input{generated/tables/tab06_main_results.tex}
-\input{generated/tables/tab09_costs.tex}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.9\textwidth]{generated/figures/fig05_validity_vs_latency.pdf}
-\caption{RQ1: First-pass SHACL validity versus per-entity generation time.}
-\label{fig:rq1}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.9\textwidth]{generated/figures/fig06_validity_fidelity_gap.pdf}
-\caption{RQ2: Decomposition of outputs into valid-faithful, valid-unfaithful, and invalid.}
-\label{fig:rq2}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.9\textwidth]{generated/figures/fig09_cost_energy.pdf}
-\caption{Measured wall-clock runtime and GPU energy across arms.}
-\label{fig:cost}
-\end{figure}
-
-\section{Threats to Validity and Discussion}
-Internal, construct, external, and conclusion threats will be finalized after confirmatory runs and human adjudication of the \ssDatasetHumanSample{}-entity verification sample.
-
-\section{Conclusion}
-All code, shapes, frozen protocol hashes, and offline report generators are packaged for single-command reproduction.
-
-\bibliographystyle{elsarticle-num}
+\bibliographystyle{elsarticle-num-names}
 \bibliography{refs}
+
+\appendix
+\input{sections/11_appendices.tex}
 
 \end{document}

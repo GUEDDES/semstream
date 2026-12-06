@@ -1,0 +1,858 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 17,
+    "db_response_time_ms": 78,
+    "page": 1,
+    "per_page": 5,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (Heuristics for Fixing Common Errors in Deployed schema.org Microdata Meusel Paulheim) in the title, abstract, or full text",
+      "x_new_oql": "get works with (Heuristics for Fixing Common Errors in Deployed schema.org Microdata Meusel Paulheim) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "Heuristics for Fixing Common Errors in Deployed schema.org Microdata Meusel Paulheim",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:Heuristics for Fixing Common Errors in Deployed schema.org Microdata Meusel Paulheim&per_page=5&page=1",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W2160024037",
+      "doi": "https://doi.org/10.1007/978-3-319-18818-8_10",
+      "display_name": "Heuristics for Fixing Common Errors in Deployed schema.org Microdata",
+      "publication_year": 2015,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5047915112",
+            "display_name": "Robert Meusel",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Robert Meusel",
+          "raw_affiliation_strings": [
+            "Research Group Data and Web Science, University of Mannheim, Mannheim, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Research Group Data and Web Science, University of Mannheim, Mannheim, Germany",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5040542771",
+            "display_name": "Heiko Paulheim",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4386-8195",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4386-8195"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Heiko Paulheim",
+          "raw_affiliation_strings": [
+            "Research Group Data and Web Science, University of Mannheim, Mannheim, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Research Group Data and Web Science, University of Mannheim, Mannheim, Germany",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1007/978-3-319-18818-8_10",
+        "doi": "https://doi.org/10.1007/978-3-319-18818-8_10",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1007/978-3-319-18818-8_10",
+        "pdf_url": "https://link.springer.com/content/pdf/10.1007/978-3-319-18818-8_10.pdf",
+        "source": {
+          "id": "https://openalex.org/S106296714",
+          "display_name": "Lecture notes in computer science",
+          "issn_l": "0302-9743",
+          "issn": [
+            "0302-9743",
+            "1611-3349"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "jufo-1",
+            "ki-jl-1",
+            "norway-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319900",
+          "host_organization_name": "Springer Science+Business Media",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319900",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Springer Science+Business Media",
+            "Springer Nature"
+          ],
+          "type": "book series"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Lecture Notes in Computer Science",
+        "raw_type": "book-chapter"
+      },
+      "cited_by_count": 35
+    },
+    {
+      "id": "https://openalex.org/W2406324482",
+      "doi": null,
+      "display_name": "What the Adoption of schema.org Tells About Linked Open Data",
+      "publication_year": 2015,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5040542771",
+            "display_name": "Heiko Paulheim",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4386-8195",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4386-8195"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Heiko Paulheim",
+          "raw_affiliation_strings": [
+            "University of Mannheim*"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Mannheim*",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "mag:2406324482",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "http://ceur-ws.org/Vol-1362/PROFILES2015_paper6.pdf",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210204615",
+          "display_name": "CEUR Workshop Proceedings",
+          "issn_l": "1613-0073",
+          "issn": [
+            "1613-0073"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/I4210134436",
+          "host_organization_name": "German Informatics Society",
+          "host_organization_lineage": [
+            "https://openalex.org/I4210134436"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": null,
+        "raw_type": null
+      },
+      "cited_by_count": 12
+    },
+    {
+      "id": "https://openalex.org/W3175897735",
+      "doi": "https://doi.org/10.1609/aaai.v35i17.17816",
+      "display_name": "Empirical Best Practices On Using Product-Specific Schema.org",
+      "publication_year": 2021,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5074197492",
+            "display_name": "Mayank Kejriwal",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5988-8305",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5988-8305"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1174212",
+              "display_name": "University of Southern California",
+              "ror": "https://ror.org/03taz7m60",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I1174212"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mayank Kejriwal",
+          "raw_affiliation_strings": [
+            "University of Southern California"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Southern California",
+              "institution_ids": [
+                "https://openalex.org/I1174212"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5088702615",
+            "display_name": "Ravi Kiran Selvam",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1174212",
+              "display_name": "University of Southern California",
+              "ror": "https://ror.org/03taz7m60",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I1174212"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ravi Kiran Selvam",
+          "raw_affiliation_strings": [
+            "University of Southern California"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Southern California",
+              "institution_ids": [
+                "https://openalex.org/I1174212"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5049782973",
+            "display_name": "Chien-Chun Ni",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-9082-7401",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-9082-7401"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1302485747",
+              "display_name": "Verizon (United States)",
+              "ror": "https://ror.org/02vdyxx64",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I1302485747"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4401726916",
+              "display_name": "Verizon Media (United States)",
+              "ror": "https://ror.org/05dgrnf47",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4401726916"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Chien-Chun Ni",
+          "raw_affiliation_strings": [
+            "Verizon Media"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Verizon Media",
+              "institution_ids": [
+                "https://openalex.org/I1302485747",
+                "https://openalex.org/I4401726916"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5059279099",
+            "display_name": "Nicolas Torzec",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5067-7210",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5067-7210"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I1302485747",
+              "display_name": "Verizon (United States)",
+              "ror": "https://ror.org/02vdyxx64",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I1302485747"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4401726916",
+              "display_name": "Verizon Media (United States)",
+              "ror": "https://ror.org/05dgrnf47",
+              "country_code": "US",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I4401726916"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Nicolas Torzec",
+          "raw_affiliation_strings": [
+            "Verizon Media"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Verizon Media",
+              "institution_ids": [
+                "https://openalex.org/I1302485747",
+                "https://openalex.org/I4401726916"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1609/aaai.v35i17.17816",
+        "doi": "https://doi.org/10.1609/aaai.v35i17.17816",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1609/aaai.v35i17.17816",
+        "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/17816/17623",
+        "source": {
+          "id": "https://openalex.org/S4210191458",
+          "display_name": "Proceedings of the AAAI Conference on Artificial Intelligence",
+          "issn_l": "2159-5399",
+          "issn": [
+            "2159-5399",
+            "2374-3468"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "jufo-2",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320058",
+          "host_organization_name": "Association for the Advancement of Artificial Intelligence",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320058"
+          ],
+          "host_organization_lineage_names": [
+            "Association for the Advancement of Artificial Intelligence"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the AAAI Conference on Artificial Intelligence",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 4
+    },
+    {
+      "id": "https://openalex.org/W3046014080",
+      "doi": "https://doi.org/10.48550/arxiv.2007.13829",
+      "display_name": "On using Product-Specific Schema.org from Web Data Commons: An Empirical Set of Best Practices",
+      "publication_year": 2020,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5088702615",
+            "display_name": "Ravi Kiran Selvam",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Selvam, Ravi Kiran",
+          "raw_affiliation_strings": [
+            "USC Information Sciences Institute Marina del Rey , California"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "USC Information Sciences Institute Marina del Rey , California",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5074197492",
+            "display_name": "Mayank Kejriwal",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5988-8305",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5988-8305"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Kejriwal, Mayank",
+          "raw_affiliation_strings": [
+            "USC Information Sciences Institute Marina del Rey , California"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "USC Information Sciences Institute Marina del Rey , California",
+              "institution_ids": []
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2007.13829",
+        "doi": "https://doi.org/10.48550/arxiv.2007.13829",
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/2007.13829",
+        "pdf_url": "https://arxiv.org/pdf/2007.13829",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "cited_by_count": 5
+    },
+    {
+      "id": "https://openalex.org/W2611750404",
+      "doi": "https://doi.org/10.1145/3041021.3054160",
+      "display_name": "Analysing and Improving Embedded Markup of Learning Resources on the Web",
+      "publication_year": 2017,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5070728314",
+            "display_name": "Stefan Dietze",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0001-4364-9243",
+            "observed_orcids": [
+              "https://orcid.org/0009-0001-4364-9243"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210136150",
+              "display_name": "L3S Research Center",
+              "ror": "https://ror.org/039t4wk02",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I114112103",
+                "https://openalex.org/I4210136150",
+                "https://openalex.org/I94509681"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Stefan Dietze",
+          "raw_affiliation_strings": [
+            "L3S Research Center, Hannover, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "L3S Research Center, Hannover, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210136150"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5015403871",
+            "display_name": "Davide Taibi",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0785-6771",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0785-6771"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210155236",
+              "display_name": "National Research Council",
+              "ror": "https://ror.org/04zaypm56",
+              "country_code": "IT",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210155236"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Davide Taibi",
+          "raw_affiliation_strings": [
+            "CNR Institute for Educational Technologies, Palermo, Italy"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "CNR Institute for Educational Technologies, Palermo, Italy",
+              "institution_ids": [
+                "https://openalex.org/I4210155236"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5031363707",
+            "display_name": "Ran Yu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1619-3164",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1619-3164"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210136150",
+              "display_name": "L3S Research Center",
+              "ror": "https://ror.org/039t4wk02",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I114112103",
+                "https://openalex.org/I4210136150",
+                "https://openalex.org/I94509681"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ran Yu",
+          "raw_affiliation_strings": [
+            "L3S Research Center, Hannover, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "L3S Research Center, Hannover, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210136150"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5051727206",
+            "display_name": "Phil Barker",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3396-6149",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3396-6149"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I32062511",
+              "display_name": "Heriot-Watt University",
+              "ror": "https://ror.org/04mghma93",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I32062511"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Phil Barker",
+          "raw_affiliation_strings": [
+            "Heriot Watt University, Edinburgh, United Kingdom"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Heriot Watt University, Edinburgh, United Kingdom",
+              "institution_ids": [
+                "https://openalex.org/I32062511"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5009402187",
+            "display_name": "Mathieu d\u2019Aquin",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7276-4702",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7276-4702"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I204136569",
+              "display_name": "The Open University",
+              "ror": "https://ror.org/05mzfcs16",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I204136569"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mathieu d'Aquin",
+          "raw_affiliation_strings": [
+            "The Open University, Milton Keynes, United Kingdom"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The Open University, Milton Keynes, United Kingdom",
+              "institution_ids": [
+                "https://openalex.org/I204136569"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1145/3041021.3054160",
+        "doi": "https://doi.org/10.1145/3041021.3054160",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3041021.3054160",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S7407088480",
+          "display_name": "International World Wide Web Conference (WWW)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 26th International Conference on World Wide Web Companion - WWW '17 Companion",
+        "raw_type": "proceedings-article"
+      },
+      "cited_by_count": 17
+    }
+  ],
+  "group_by": []
+}

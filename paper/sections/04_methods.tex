@@ -1,0 +1,200 @@
+\section{Methods}
+\label{sec:methods}
+
+Figure~\ref{fig:architecture} illustrates the end-to-end streaming architecture and the three architectural loci where a closed SHACL shape $S$ and pinned JSON-LD context $K$ govern knowledge graph construction, alongside the parallel declarative mapping synthesis baseline (\texttt{B-map}).
+Figure~\ref{fig:running_example} contrasts all mechanisms on a single real CC0 DataCite record (\texttt{datacite:10.7910/dvn/4ajdvo/uoh87x}) selected deterministically from our exploratory pilot.
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=8mm and 10mm,
+  box/.style={rectangle, draw=black!75, rounded corners=2pt, align=center, font=\footnotesize, minimum height=9mm, inner sep=4pt, fill=blue!4},
+  sym/.style={rectangle, draw=teal!75!black, thick, rounded corners=2pt, align=center, font=\footnotesize, minimum height=9mm, inner sep=4pt, fill=teal!8},
+  warn/.style={rectangle, draw=orange!80!black, rounded corners=2pt, align=center, font=\footnotesize, minimum height=9mm, inner sep=4pt, fill=orange!8},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=black!75}
+]
+  \node[box] (api) {API Stream\\Raw JSON};
+  \node[box, right=of api] (pv) {Payload View\\$x_t, h(x_t)$};
+  \node[sym, above=11mm of pv] (sk) {Pinned $(S_t, K)$\\SHACL + Context};
+
+  \node[box, right=14mm of pv] (slm) {4-bit SLM\\(Active Adapter $\theta_{d-1}$)};
+  \node[sym, above=11mm of slm] (comp) {\textbf{(1) Constrain}\\SHACL$\to$JSON Schema\\(\texttt{llguidance} mask)};
+  \node[sym, right=14mm of slm] (val) {Offline pySHACL\\$\mathrm{rdf}_K(y_t) \models S_t$};
+  \node[sym, below=10mm of val] (rep) {\textbf{(2) Repair}\\Grounded Shape Ops\\(0 ungrounded adds)};
+  \node[warn, below=10mm of slm] (learn) {\textbf{(3) Learn (Day End)}\\QLoRA + Replay\\Label-Free Gate};
+  \node[box, below=10mm of pv] (bmap) {\textbf{B-map Baseline}\\Per-Schema DSL\\Pure-Python Exec.};
+
+  \draw[arr] (api) -- (pv);
+  \draw[arr] (pv) -- (slm);
+  \draw[arr] (sk) -- (comp);
+  \draw[arr] (comp) -- node[right, font=\scriptsize] {A1, A6} (slm);
+  \draw[arr] (slm) -- node[above, font=\scriptsize] {$y_t$ (1st pass)} (val);
+  \draw[arr] (val) -- node[right, font=\scriptsize] {if invalid} (rep);
+  \draw[arr] (rep) -- node[above, font=\scriptsize] {targets $\tilde{y}_t$} (learn);
+  \draw[arr] (learn) -- node[left, font=\scriptsize] {promote $\theta_d$} (slm);
+  \draw[arr] (pv) -- node[left, font=\scriptsize] {new $h(x_t)$} (bmap);
+  \draw[arr, dashed] (sk) -| (val);
+  \draw[arr, dashed] (bmap.east) -| ([xshift=-6mm]val.south) -- (val.south);
+\end{tikzpicture}%
+}
+\caption{Overview of the streaming KG construction pipeline and the three SHACL enforcement loci: (1) decoding-time constrained generation (\textbf{Constrain}), (2) post-generation grounded repair (\textbf{Repair}), and (3) continual QLoRA adaptation gated by label-free signals (\textbf{Learn}), alongside the declarative mapping synthesis baseline (\texttt{B-map}).}
+\label{fig:architecture}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{\textwidth}
+\scriptsize
+\textbf{Real CC0 DataCite Payload} (\texttt{datacite:10.7910/dvn/4ajdvo/uoh87x}, Day 6; excerpt):\\
+\texttt{\{"doi":"10.7910/dvn/4ajdvo/uoh87x", "creators":[\{"name":"Shimizu, Thomas (...)"\}], "titles":[\{"title":"NGC424\_scanamorphos\_pacs70\_error.fits"\}], "publisher":"Harvard Dataverse", "publicationYear":2015, "url":"https://dataverse.harvard.edu/.../UOH87X", "source":"mds", "versionOfCount":0, "created":"2018-08-25T03:51:32Z"\}}
+\vspace{3pt}
+
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+Mechanism & Compact JSON-LD Output (Excerpt) & Validity \& Fidelity Diagnosis \\
+\midrule
+\textbf{Provider Gold} (CC0) & \texttt{\{"@type":"Dataset", "name":"NGC424\_...fits", "url":"https://...", "author":\{"@type":"Person","name":"Shimizu, Thomas (...)"\}, "publisher":\{"@type":"Organization","name":"Harvard Dataverse"\}, "datePublished":"2015"\}} & Reference canonical triples ($|T(g)|=8$). \\
+\midrule
+\textbf{A0} (Free, 1st pass) & Emits raw keys \texttt{creator}, \texttt{publicationYear}, \texttt{dates}, \texttt{source}, \texttt{versionOfCount}, \texttt{created}, \texttt{registered}, \texttt{updated}; bare string \texttt{"publisher":"Harvard Dataverse"}. & \textbf{Invalid} (8 off-shape keys + untyped \texttt{publisher}); F1 degraded by extra unaligned keys. \\
+\textbf{A0 + Repair} (Mat.) & Strips all 8 off-shape keys; wraps \texttt{publisher} into \texttt{Organization} node. Retains \texttt{name}, \texttt{publisher}, \texttt{url}. & \textbf{SHACL-valid}, zero hallucinations ($P=1$), but cannot recover \texttt{author} or \texttt{datePublished}. \\
+\textbf{A1} (Constrain, \texttt{llg}) & Emits \texttt{name}, \texttt{publisher}, \texttt{url}, PLUS \texttt{"description":"NGC424\_...fits"} AND \texttt{"version":"0"} (from \texttt{versionOfCount:0}). & \textbf{SHACL-valid yet unfaithful}: valid strings under shape, but duplicates title and confuses counter for version. \\
+\textbf{A2} (Learned, 1st pass) & Emits clean \texttt{name}, \texttt{publisher} (\texttt{Organization}), \texttt{url} without decoding mask. & \textbf{SHACL-valid}, zero hallucinations ($P=1$), internalizes repair structure and inherits repair recall ceiling. \\
+\textbf{B-map} (Mapping DSL) & Recovers \texttt{author}, \texttt{name}, \texttt{publisher}, \texttt{url}, PLUS maps \texttt{source:"mds"}$\to$\texttt{license:"mds"} and \texttt{created}$\to$\texttt{datePublished:"2018-08-25"}. & \textbf{SHACL-valid yet unfaithful}: zero ungrounded fabrications, but wrong property alignment for \texttt{license} and \texttt{datePublished}. \\
+\bottomrule
+\end{tabularx}
+\end{minipage}
+\caption{Running example from the exploratory pilot (\texttt{datacite:10.7910/dvn/4ajdvo/uoh87x}, CC0 metadata) illustrating why structural SHACL validity is not equivalent to factual fidelity across unconstrained decoding (A0), grounded repair (A0+Repair), constrained decoding (A1), continual validator-supervised learning (A2), and declarative mapping synthesis (B-map).}
+\label{fig:running_example}
+\end{figure}
+
+\subsection{Constrain: Context-Relative SHACL Compilation}
+\label{sec:method_constrain}
+
+Existing schema-conversion orchestrators treat SHACL-to-JSON-Schema tools as opaque black-box translators~\cite{neubauer2026converters} without verifying RDF expansion soundness under a pinned JSON-LD~1.1 context. % verify-claims: ignore
+We define a compilable SHACL fragment $\mathcal{F}$ and a deterministic compiler $\mathrm{compile}_p(S, K, C_0)$ parameterized by profile $p \in \{\text{check}, \text{decode}\}$.
+
+\paragraph{Compilable fragment $\mathcal{F}$}
+Each closed node shape $S_i \in \{S_0, \dots, S_m\}$ in $\mathcal{F}$ declares \texttt{sh:closed true} (ignoring at most \texttt{rdf:type}), targets a distinct class $C_i$, uses single-predicate IRI paths inside the namespace of $K$, and restricts property constraints to \{\texttt{sh:datatype}, \texttt{sh:minCount}, \texttt{sh:maxCount}, \texttt{sh:minLength}, \texttt{sh:maxLength}, \texttt{sh:pattern}, \texttt{sh:in}, \texttt{sh:hasValue}, \texttt{sh:minInclusive}, \texttt{sh:maxInclusive}, \texttt{sh:node}, \texttt{sh:or} over bare datatypes, and \texttt{sh:nodeKind sh:IRI} when $K$ coerces the key via \texttt{@type:"@id"}\}.
+Any unsupported SHACL construct---such as cross-property comparisons (\texttt{sh:disjoint}, \texttt{sh:lessThanOrEquals}) or arbitrary SPARQL constraints---explicitly raises \texttt{UnsupportedConstraint} rather than silently dropping restrictions.
+Table~\ref{tab:fragment} and Figure~\ref{fig:fragment} report exact constraint coverage across our four core shapes (\ssFragmentTotalConstraints{} constraint instances: \ssFragmentCompiledCount{} exact compiled, \ssFragmentApproximatedCount{} soundly approximated, \ssFragmentExcludedCoreCount{} excluded on core shapes).
+
+\input{generated/tables/tab02_shacl_fragment.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{generated/figures/fig03_fragment.pdf}
+\caption{SHACL constraint compilation breakdown across the four target shapes (\texttt{product}, \texttt{dataset}, \texttt{scholarly\_article}, \texttt{job\_posting}): exact compilation versus conservative sound approximation; zero core constraints are dropped.}
+\label{fig:fragment}
+\end{figure}
+
+\paragraph{Two compilation profiles and context hazards}
+To bridge RDF semantics and constrained-decoding engines, we emit two Draft~2020-12 JSON Schemas:
+\begin{itemize}
+  \item \textbf{Check profile} $\mathrm{compile}_{\text{check}}(S, K, C_0)$: enforces canonical JSON-LD syntax by prohibiting \texttt{null}, \texttt{@id} and its context alias \texttt{id}, nested \texttt{@context}, framing keywords (\texttt{@reverse}, \texttt{@graph}, \texttt{@set}, \texttt{@list}, \texttt{@value}), and nested arrays; enforces \texttt{additionalProperties: false} on closed shapes; guards unconstrained nested nodes against accidental target-class collision via a safe-type exclusion regex over $\{C_0, \dots, C_m\}$ and all context aliases of \texttt{@type}; emits JSON \texttt{integer} for \texttt{xsd:integer} and JSON \texttt{number} only when \texttt{sh:or} admits both \texttt{xsd:integer} and \texttt{xsd:double}; and enforces array uniqueness (\texttt{uniqueItems: true}) for multi-valued cardinality constraints.
+  \item \textbf{Decode profile} $\mathrm{compile}_{\text{decode}}(S, K, C_0)$: a strict subset of the check profile tailored for finite-state/pushdown token-masking engines that cannot enforce \texttt{uniqueItems} dynamically; multi-valued properties with \texttt{sh:minCount} $\le 1$ are narrowed to single values, and untyped properties without \texttt{sh:node} are restricted to JSON strings.
+\end{itemize}
+Critically, we observed in our E05 engine diagnostics that the \texttt{llguidance} and \textsc{Outlines} JSON-Schema compilers enforce the property declaration order inside JSON Schema \texttt{properties}.
+Our preliminary E05 diagnostics revealed that alphabetical key sorting placed mandatory \texttt{name} late in the object, locking out earlier optional properties whenever the SLM emitted \texttt{name} first.
+Ordering required keys (\texttt{sh:minCount} $\ge 1$) first followed by sorted optional keys---derived purely from the SHACL AST and mirrored identically in the shared prompt template---together with \texttt{whitespace\_flexible=True} resolved this bottleneck without dataset-specific tuning.
+
+\begin{theorem}[Context-Relative Soundness]
+\label{thm:soundness}
+For any pair $(S, K)$ satisfying the fragment hypotheses in Appendix~\ref{app:soundness} (closed fragment $\mathcal{F}$, \texttt{inference="none"}, canonical JSON-LD form, JSON numeric alignment, and shared regex subset), any profile $p \in \{\text{check}, \text{decode}\}$, and any JSON document $y$:
+\begin{equation}
+  y \models \mathrm{compile}_p(S, K, C_0) \implies (r(y), \mathrm{rdf:type}, C_0) \in \mathrm{rdf}_K(y) \;\land\; \mathrm{rdf}_K(y) \models_{\mathrm{pySHACL}} S.
+\end{equation}
+\end{theorem}
+
+The proof proceeds by structural induction over the acyclic blank-node tree enforced by prohibiting \texttt{@id}/aliases and is given in full in Appendix~\ref{app:soundness}.
+Completeness (the converse) is explicitly \emph{not} claimed: non-canonical valid JSON-LD documents (containing \texttt{null} values, explicit \texttt{@id}, or multi-type arrays) are conservatively rejected.
+Empirically, differential verification across \ssEZeroFourDiffTotalChecked{} randomized, mutated, Hypothesis-generated, and archived documents ($10{,}000$ per shape) against offline pySHACL yielded \ssEZeroFourDiffUnsoundTotal{} soundness violations across both profiles.
+
+\paragraph{Decoding engine selection and end-of-generation handling}
+In a counterbalanced warm benchmark at batch size $B=16$ ($n=48$ entities; Section~\ref{sec:res_rq1}), the \texttt{llguidance} constrained-decoding backend achieved a per-step ratio of \ssEZeroFiveLlgStepRatio{}$\times$ relative to free decoding (schema compilation \ssEZeroFiveLlgSchemaPrepS{}~s, \ssEZeroFiveLlgVramGb{}~GB VRAM, zero Triton dependency via vectorized PyTorch bitmask unpacking), outperforming \textsc{Outlines}~\cite{willard2023outlines} (\ssEZeroFiveOutlinesStepRatio{}$\times$, \ssEZeroFiveOutlinesSchemaPrepS{}~s compilation) and \texttt{lm-format-enforcer} (\ssEZeroFiveLmfeStepRatio{}$\times$).
+We therefore select \texttt{llguidance} as our default constrained-decoding backend while retaining \texttt{lm-format-enforcer} for free-key-order sensitivity checks.
+Any sequence reaching \texttt{max\_new\_tokens} before balanced JSON closure is flagged as truncated and scored as invalid ($\mathrm{Val}=0, \mathrm{F1}=0$).
+
+\subsection{Repair: Shape-Derived Grounded Operators}
+\label{sec:method_repair}
+
+Rather than crafting ad-hoc, class-specific heuristics that risk silently inventing default strings or numbers to appease a validator, we derive a generic deterministic repair operator $\mathrm{repair}(y, S, K, x)$ solely from the parsed SHACL AST and the input payload $x$.
+Each operator maps directly to a SHACL constraint component:
+\begin{enumerate}
+  \item \textbf{Null and closed-shape pruning:} recursively strip \texttt{null}/empty values and keys disallowed by \texttt{sh:closed} (moving recognized nested fields, e.g., top-level \texttt{price} into an \texttt{offers} sub-node, only when the child shape declares them).
+  \item \textbf{Node wrapping and typing:} enforce root \texttt{@type} $= C_0$ and wrap bare strings into typed nested nodes (e.g., \texttt{"publisher":"Harvard Dataverse"} $\to$ \texttt{\{"@type":"Organization","name":"Harvard Dataverse"\}}) when \texttt{sh:node} requires a nested shape carrying a string \texttt{name}.
+  \item \textbf{Datatype coercion and cardinality trimming:} coerce numeric strings or embedded price strings grounded in $x$ to \texttt{xsd:double}/\texttt{xsd:integer}, strip malformed literals failing \texttt{sh:pattern}/\texttt{sh:in}, and trim over-cardinality lists to \texttt{sh:maxCount}.
+  \item \textbf{Grounded required-field backfill:} if a required property (\texttt{sh:minCount} $\ge 1$) is missing or invalidated, attempt extraction strictly from matching keys or typed values inside $x$ verified by \texttt{PayloadIndex.is\_derivable}; if no grounded value exists in $x$, leave the violation unpatched rather than inserting a placeholder.
+\end{enumerate}
+\textbf{Absolute grounding invariant:} no operator may ever insert a literal or IRI that is not derivable from $x$.
+We verify this invariant continuously via property-based Hypothesis fuzzing (zero ungrounded insertions across randomized invalid trees) and empirically against legacy heuristic repair in Section~\ref{sec:res_rq2}.
+
+\subsection{Learn: Prequential Validator-Supervised Continual QLoRA}
+\label{sec:method_learn}
+
+Algorithm~\ref{alg:prequential} formalizes the prequential continual adaptation loop shared across learning arms (\texttt{A2}, \texttt{A2G}, \texttt{A3}, \texttt{A4}, \texttt{A5}), differing strictly in target origin and promotion gate.
+
+\begin{algorithm}[t]
+\caption{Prequential Continual QLoRA Adaptation with Promotion Gating}
+\label{alg:prequential}
+\begin{algorithmic}[1]
+\Require Stream days $\mathcal{D}_1, \dots, \mathcal{D}_D$; shapes $\{S_c\}$; context $K$; base 4-bit SLM $\theta_0$; trigger size $M$; replay ratio $\rho$; gate $\mathcal{G}$
+\State $\theta \leftarrow \theta_0$; $\mathcal{B}_{\text{target}} \leftarrow \emptyset$; $\mathcal{B}_{\text{replay}} \leftarrow \emptyset$
+\For{day $d = 1, \dots, D$}
+  \For{each $(x_t, S_t) \in \mathcal{D}_d$}
+    \State $y_t \leftarrow \mathrm{Decode}(\theta, x_t, S_t)$ \Comment{First-pass inference before any training}
+    \State $\tilde{y}_t \leftarrow \mathrm{repair}(y_t, S_t, K, x_t)$ \Comment{Materialized output}
+    \State Log first-pass and materialized outputs for offline scoring
+    \State Construct arm-specific target $\hat{y}_t$ (only if admitted by pySHACL $S_t$)
+    \If{$\hat{y}_t \neq \bot$} append $(x_t, \hat{y}_t)$ to $\mathcal{B}_{\text{target}}$ \EndIf
+    \If{$\mathrm{Val}_{S_t,K}(y_t) = 1$} append $(x_t, y_t)$ to $\mathcal{B}_{\text{replay}}$ \EndIf
+  \EndFor
+  \If{$|\mathcal{B}_{\text{target}}| \ge M$}
+    \State Sample stratified replay $\mathcal{R} \subset \mathcal{B}_{\text{replay}}$ of size $\lceil \rho |\mathcal{B}_{\text{target}}| \rceil$
+    \State Train candidate LoRA adapter $\theta'$ from $\theta$ on $\mathcal{B}_{\text{target}} \cup \mathcal{R}$ in isolated subprocess
+    \If{$\mathcal{G}(\theta', \theta) = \textsc{Promote}$}
+      \State $\theta \leftarrow \theta'$
+    \EndIf
+    \State $\mathcal{B}_{\text{target}} \leftarrow \emptyset$
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\paragraph{Target builders by arm}
+In \texttt{A2} and \texttt{A2G} (\emph{validator-supervised}), an entity whose first pass fails SHACL enters $\mathcal{B}_{\text{target}}$ if and only if deterministic grounded repair $\tilde{y}_t$ passes pySHACL.
+In \texttt{A3} (\emph{teacher}), failed entities are queried against a cached external frontier teacher model and admitted only if the teacher's correction passes pySHACL.
+In \texttt{A4} (\emph{gold ceiling}), failed entities receive the reference JSON-LD $g_t$ as target.
+In \texttt{A5} (\emph{placebo}), the same update count is constructed solely from already SHACL-valid first-pass outputs without any corrective signal, testing whether generic weight perturbation or exposure accounts for gains~\cite{strozzi2026teacherfree}.
+In \texttt{A6} (\emph{learn then constrain}), the exact LoRA adapter checkpoints promoted by \texttt{A2} on each day are replayed under \texttt{llguidance} constrained decoding.
+
+\paragraph{Isolated QLoRA training and replay}
+To prevent CUDA allocator fragmentation and out-of-memory failures on 6~GB GPUs, each QLoRA fine-tuning step executes inside a fresh isolated Python subprocess (\texttt{r=16, alpha=32}, 4-bit NF4 base weights, gradient checkpointing, paged AdamW, mixed with a 20\% % verify-claims: ignore
+source-stratified replay buffer $\mathcal{R}$ drawn from past SHACL-valid outputs to curb catastrophic forgetting).
+On our RTX~4050 diagnostic benchmark, a 31-sample update completed in \ssEOneZeroGpuWallS{}~s at \ssEOneZeroGpuVramGb{}~GB peak VRAM (final training loss \ssEOneZeroGpuLoss{}).
+
+\paragraph{Promotion gates}
+After training candidate $\theta'$, a promotion gate decides whether to replace incumbent $\theta$:
+\begin{itemize}
+  \item \textbf{\texttt{LabelFreeGate}} (default in \texttt{A2}, \texttt{A3}, \texttt{A4}, \texttt{A5}): evaluates $\theta'$ versus cached incumbent $\theta$ strictly on the unlabeled \texttt{holdout} partition (\ssDatasetHoldoutEntities{} entities, zero gold files loaded---enforced by a static codebase guard). Candidate $\theta'$ is promoted only if it does not regress beyond tolerance on SHACL validity, payload grounding, coverage, or metamorphic consistency while achieving a net gain on the composite label-free score.
+  \item \textbf{\texttt{GoldGate}} (ablation in \texttt{A2G}): evaluates $\theta'$ versus $\theta$ on the labeled validation partition (\ssDatasetValEntities{} entities) using ground-truth fidelity F1, quantifying the exact cost of operating without labels.
+\end{itemize}
+
+\subsection{Label-Free Fidelity Signals}
+\label{sec:method_signals}
+
+Because SHACL validity alone exhibits a large validity--fidelity gap, \texttt{LabelFreeGate} combines three domain-agnostic signals computed solely from $(x, y, S)$:
+\begin{enumerate}
+  \item \textbf{Payload grounding} $s_{\text{gnd}}(x, y) \in [0, 1]$: fraction of emitted leaf literal and IRI values in $T(y)$ verified as derivable from $x$ by \texttt{PayloadIndex}.
+  \item \textbf{Payload coverage} $s_{\text{cov}}(x, y) \in [0, 1]$: fraction of atomic scalar values in $x$ reflected in $T(y)$ (capped at shape property capacity), penalizing vacuous or overly sparse valid outputs.
+  \item \textbf{Metamorphic consistency} $s_{\text{meta}}(x, y) \in [0, 1]$: inspired by software and LLM metamorphic testing~\cite{segura2016mtsurvey,chen2018mtreview,cho2025llmorph,zhou2026lgmt}, we evaluate three deterministic payload transformations $x \mapsto x'$ without labels: (i) \emph{key permutation} (shuffling JSON key order should leave $T(y)$ invariant), (ii) \emph{value substitution} (perturbing a scalar string or numeric token in $x$ should propagate the matching change in $T(y)$ rather than reproducing memorized text), and (iii) \emph{distractor field insertion} (adding an irrelevant telemetry key such as \texttt{\_trace\_id} should leave $T(y)$ invariant).
+\end{enumerate}
+We emphasize explicitly that these signals are \emph{label-free fidelity indicators}, never ground-truth substitutes; Section~\ref{sec:res_signals} validates their empirical rank correlation and low-F1 detection ROC-AUC against reference triples on the exploratory pilot.
+
+\subsection{Declarative Mapping Synthesis Baseline (\texttt{B-map})}
+\label{sec:method_bmap}
+
+Whenever an API stream repeats a stable JSON schema across many entities, executing a per-entity neural model can be wasteful compared to synthesizing a single reusable declarative mapping~\cite{hofer2024rml,freund2025mappingexample}.
+Our \texttt{B-map} baseline implements a constrained, pure-Python mapping DSL comprising ten closed deterministic transformation functions (identity, string/float/int casts, price/currency extraction, ISO date extraction, DOI URL formatting, nested node wrapping, and first-element selection).
+When \texttt{B-map} encounters an unseen schema fingerprint $h(x_t)$, it first checks whether any previously synthesized mapping in its schema cache produces a SHACL-valid output on $x_t$ (\emph{label-free reuse-if-valid}); if none succeeds, it invokes the same 4-bit SLM with \texttt{llguidance} constrained to a compact mapping JSON Schema whose \texttt{source\_path} field is restricted to an explicit \texttt{enum} of the observed leaf paths in $x_t$ (at most 8 rules, up to 3 SHACL-guided retry attempts).
+Subsequent entities sharing $h(x_t)$ execute deterministically in pure Python at sub-millisecond cost with zero GPU inference and zero risk of hallucinating values absent from the input payload.

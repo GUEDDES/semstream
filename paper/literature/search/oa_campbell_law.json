@@ -1,0 +1,5835 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 26695,
+    "db_response_time_ms": 137,
+    "page": 1,
+    "per_page": 5,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (Assessing the impact of planned social change Donald Campbell) in the title, abstract, or full text",
+      "x_new_oql": "get works with (Assessing the impact of planned social change Donald Campbell) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "Assessing the impact of planned social change Donald Campbell",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:Assessing the impact of planned social change Donald Campbell&per_page=5&page=1",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W2174688571",
+      "doi": "https://doi.org/10.56645/jmde.v7i15.297",
+      "title": "Assessing the Impact of Planned Social Change*",
+      "display_name": "Assessing the Impact of Planned Social Change*",
+      "alternate_titles": [],
+      "relevance_score": 57.01711,
+      "publication_year": 2011,
+      "publication_date": "2011-01-14",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W2174688571",
+        "doi": "https://doi.org/10.56645/jmde.v7i15.297",
+        "mag": "2174688571"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.56645/jmde.v7i15.297",
+        "doi": "https://doi.org/10.56645/jmde.v7i15.297",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.56645/jmde.v7i15.297",
+        "pdf_url": "https://journals.sfu.ca/jmde/index.php/jmde_1/article/download/297/292",
+        "source": {
+          "id": "https://openalex.org/S2764988021",
+          "display_name": "Journal of MultiDisciplinary Evaluation",
+          "issn_l": "1556-8180",
+          "issn": [
+            "1556-8180"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/I4405255689",
+          "host_organization_name": "The Evaluation Center",
+          "host_organization_lineage": [
+            "https://openalex.org/I4405255689"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "journal"
+        },
+        "license": "cc-by-nc",
+        "license_id": "https://openalex.org/licenses/cc-by-nc",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of MultiDisciplinary Evaluation",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W2174688571"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "article",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref",
+        "doaj"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://journals.sfu.ca/jmde/index.php/jmde_1/article/download/297/292",
+        "any_repository_has_fulltext": false
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5110292390",
+            "display_name": "Donald T. Campbell",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Donald T. Campbell",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 0,
+      "institutions_distinct_count": 0,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5110292390"
+      ],
+      "corresponding_institution_ids": [],
+      "apc_list": null,
+      "apc_paid": null,
+      "fwci": 3.6875,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 67,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.91611185,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": true
+      },
+      "cited_by_percentile_year": {
+        "min": 95,
+        "max": 96
+      },
+      "biblio": {
+        "volume": "7",
+        "issue": "15",
+        "first_page": "3",
+        "last_page": "43"
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T12010",
+        "display_name": "Evaluation and Performance Assessment",
+        "score": 0.9794999957084656,
+        "subfield": {
+          "id": "https://openalex.org/subfields/3321",
+          "display_name": "Public Administration"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/33",
+          "display_name": "Social Sciences"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/2",
+          "display_name": "Social Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T12010",
+          "display_name": "Evaluation and Performance Assessment",
+          "score": 0.9794999957084656,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3321",
+            "display_name": "Public Administration"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T13765",
+          "display_name": "Social Science and Policy Research",
+          "score": 0.007799999788403511,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3300",
+            "display_name": "General Social Sciences"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10213",
+          "display_name": "Public Policy and Administration Research",
+          "score": 0.004800000227987766,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3321",
+            "display_name": "Public Administration"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/planned-social-change",
+          "display_name": "planned social change",
+          "score": 0.9909999966621399
+        },
+        {
+          "id": "https://openalex.org/keywords/impact-assessment",
+          "display_name": "impact assessment",
+          "score": 0.8410000205039978
+        },
+        {
+          "id": "https://openalex.org/keywords/social-policy-evaluation",
+          "display_name": "social policy evaluation",
+          "score": 0.4699999988079071
+        },
+        {
+          "id": "https://openalex.org/keywords/program-evaluation",
+          "display_name": "program evaluation",
+          "score": 0.6269999742507935
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C15744967",
+          "wikidata": "https://www.wikidata.org/wiki/Q9418",
+          "display_name": "Psychology",
+          "level": 0,
+          "score": 0.4721410572528839
+        }
+      ],
+      "mesh": [],
+      "locations_count": 2,
+      "locations": [
+        {
+          "id": "doi:10.56645/jmde.v7i15.297",
+          "doi": "https://doi.org/10.56645/jmde.v7i15.297",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.56645/jmde.v7i15.297",
+          "pdf_url": "https://journals.sfu.ca/jmde/index.php/jmde_1/article/download/297/292",
+          "source": {
+            "id": "https://openalex.org/S2764988021",
+            "display_name": "Journal of MultiDisciplinary Evaluation",
+            "issn_l": "1556-8180",
+            "issn": [
+              "1556-8180"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "doaj",
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/I4405255689",
+            "host_organization_name": "The Evaluation Center",
+            "host_organization_lineage": [
+              "https://openalex.org/I4405255689"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "journal"
+          },
+          "license": "cc-by-nc",
+          "license_id": "https://openalex.org/licenses/cc-by-nc",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of MultiDisciplinary Evaluation",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmh:oai:doaj.org/article:2980e193d2884394aab0b0315ec151e2",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://doaj.org/article/2980e193d2884394aab0b0315ec151e2",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306401280",
+            "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of MultiDisciplinary Evaluation, Vol 7, Iss 15 (2011)",
+          "raw_type": "article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.56645/jmde.v7i15.297",
+        "doi": "https://doi.org/10.56645/jmde.v7i15.297",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.56645/jmde.v7i15.297",
+        "pdf_url": "https://journals.sfu.ca/jmde/index.php/jmde_1/article/download/297/292",
+        "source": {
+          "id": "https://openalex.org/S2764988021",
+          "display_name": "Journal of MultiDisciplinary Evaluation",
+          "issn_l": "1556-8180",
+          "issn": [
+            "1556-8180"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "doaj",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/I4405255689",
+          "host_organization_name": "The Evaluation Center",
+          "host_organization_lineage": [
+            "https://openalex.org/I4405255689"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "journal"
+        },
+        "license": "cc-by-nc",
+        "license_id": "https://openalex.org/licenses/cc-by-nc",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of MultiDisciplinary Evaluation",
+        "raw_type": "journal-article"
+      },
+      "sustainable_development_goals": [],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G8052953367",
+          "display_name": "Measurement and Experimentation in Social Settings",
+          "funder_award_id": "7103704",
+          "funder_id": "https://openalex.org/F4320306076",
+          "funder_display_name": "National Science Foundation"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320306076",
+          "display_name": "National Science Foundation",
+          "ror": "https://ror.org/021nxhr62"
+        }
+      ],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W2174688571.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W2174688571.grobid-xml"
+      },
+      "referenced_works_count": 41,
+      "referenced_works": [
+        "https://openalex.org/W175598821",
+        "https://openalex.org/W617289743",
+        "https://openalex.org/W1601273790",
+        "https://openalex.org/W1693521980",
+        "https://openalex.org/W1897007643",
+        "https://openalex.org/W1936188384",
+        "https://openalex.org/W1969889344",
+        "https://openalex.org/W1972655304",
+        "https://openalex.org/W1975244900",
+        "https://openalex.org/W1979776562",
+        "https://openalex.org/W1980588930",
+        "https://openalex.org/W1986250253",
+        "https://openalex.org/W2014705081",
+        "https://openalex.org/W2016973824",
+        "https://openalex.org/W2020911825",
+        "https://openalex.org/W2024509488",
+        "https://openalex.org/W2026575291",
+        "https://openalex.org/W2029480467",
+        "https://openalex.org/W2030145898",
+        "https://openalex.org/W2035557811",
+        "https://openalex.org/W2049784387",
+        "https://openalex.org/W2058092336",
+        "https://openalex.org/W2060903017",
+        "https://openalex.org/W2061832503",
+        "https://openalex.org/W2077481385",
+        "https://openalex.org/W2079900424",
+        "https://openalex.org/W2115424099",
+        "https://openalex.org/W2116521681",
+        "https://openalex.org/W2129768048",
+        "https://openalex.org/W2131877089",
+        "https://openalex.org/W2152310648",
+        "https://openalex.org/W2167512676",
+        "https://openalex.org/W2330891463",
+        "https://openalex.org/W2413719410",
+        "https://openalex.org/W2472532806",
+        "https://openalex.org/W2797381826",
+        "https://openalex.org/W2797950646",
+        "https://openalex.org/W2798183713",
+        "https://openalex.org/W4252060166",
+        "https://openalex.org/W4298273784",
+        "https://openalex.org/W7086610293"
+      ],
+      "related_works": [
+        "https://openalex.org/W34055554",
+        "https://openalex.org/W2142123653",
+        "https://openalex.org/W2050572100",
+        "https://openalex.org/W2518517649",
+        "https://openalex.org/W2077749637",
+        "https://openalex.org/W7100015883",
+        "https://openalex.org/W615300658",
+        "https://openalex.org/W1514556932",
+        "https://openalex.org/W2408257104"
+      ],
+      "abstract_inverted_index": {
+        "Originally": [
+          0
+        ],
+        "published": [
+          1
+        ],
+        "as": [
+          2
+        ],
+        "Paper": [
+          3,
+          6
+        ],
+        "#8,": [
+          4
+        ],
+        "Occasional": [
+          5
+        ],
+        "Series,": [
+          7
+        ],
+        "December,": [
+          8
+        ],
+        "1976*Reprinted": [
+          9
+        ],
+        "with": [
+          10
+        ],
+        "permission": [
+          11
+        ],
+        "of": [
+          12,
+          20,
+          45
+        ],
+        "The": [
+          13
+        ],
+        "Public": [
+          14
+        ],
+        "Affairs": [
+          15
+        ],
+        "Center,": [
+          16
+        ],
+        "Dartmouth": [
+          17
+        ],
+        "College.": [
+          18
+        ],
+        "Preparation": [
+          19
+        ],
+        "this": [
+          21,
+          46
+        ],
+        "paper": [
+          22,
+          47
+        ],
+        "has": [
+          23
+        ],
+        "been": [
+          24
+        ],
+        "supported": [
+          25
+        ],
+        "in": [
+          26
+        ],
+        "part": [
+          27
+        ],
+        "by": [
+          28
+        ],
+        "grants": [
+          29
+        ],
+        "from": [
+          30
+        ],
+        "the": [
+          31,
+          36,
+          51
+        ],
+        "Russell": [
+          32
+        ],
+        "Sage": [
+          33
+        ],
+        "Foundation": [
+          34
+        ],
+        "and": [
+          35
+        ],
+        "National": [
+          37
+        ],
+        "Science": [
+          38
+        ],
+        "Foundation,": [
+          39
+        ],
+        "Grant": [
+          40
+        ],
+        "Number": [
+          41
+        ],
+        "SOC-7103704-03.": [
+          42
+        ],
+        "A": [
+          43
+        ],
+        "version": [
+          44
+        ],
+        "was": [
+          48
+        ],
+        "presented": [
+          49
+        ],
+        "to": [
+          50
+        ],
+        "Visegrad,": [
+          52
+        ],
+        "Hungary,": [
+          53
+        ],
+        "Conference": [
+          54
+        ],
+        "on": [
+          55
+        ],
+        "Social": [
+          56
+        ],
+        "Psychology,": [
+          57
+        ],
+        "May": [
+          58
+        ],
+        "5-10,": [
+          59
+        ],
+        "1974.": [
+          60
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2174688571",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 12
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 3
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 1
+        },
+        {
+          "year": 2023,
+          "cited_by_count": 2
+        },
+        {
+          "year": 2022,
+          "cited_by_count": 3
+        },
+        {
+          "year": 2021,
+          "cited_by_count": 2
+        },
+        {
+          "year": 2020,
+          "cited_by_count": 5
+        },
+        {
+          "year": 2019,
+          "cited_by_count": 5
+        },
+        {
+          "year": 2018,
+          "cited_by_count": 9
+        },
+        {
+          "year": 2017,
+          "cited_by_count": 10
+        },
+        {
+          "year": 2016,
+          "cited_by_count": 5
+        },
+        {
+          "year": 2015,
+          "cited_by_count": 2
+        },
+        {
+          "year": 2014,
+          "cited_by_count": 3
+        },
+        {
+          "year": 2013,
+          "cited_by_count": 1
+        }
+      ],
+      "updated_date": "2026-12-04T08:57:22.847569",
+      "created_date": "2016-06-24T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W2995382404",
+      "doi": "https://doi.org/10.1145/3351095.3372871",
+      "title": "Roles for computing in social change",
+      "display_name": "Roles for computing in social change",
+      "alternate_titles": [],
+      "relevance_score": 28.575676,
+      "publication_year": 2020,
+      "publication_date": "2020-01-27",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W2995382404",
+        "doi": "https://doi.org/10.1145/3351095.3372871",
+        "mag": "2995382404",
+        "arxiv": "https://arxiv.org/abs/1912.04883"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.1145/3351095.3372871",
+        "doi": "https://doi.org/10.1145/3351095.3372871",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3351095.3372871",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3351095.3372871",
+        "source": {
+          "id": "https://openalex.org/S4363608463",
+          "display_name": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency",
+        "raw_type": "proceedings-article"
+      },
+      "parent_works": [
+        {
+          "id": "https://openalex.org/W4241857777",
+          "display_name": "Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency",
+          "relationship": "volume",
+          "link_type": "volume"
+        }
+      ],
+      "lineage": [
+        "https://openalex.org/W2995382404",
+        "https://openalex.org/W4241857777"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "conference-paper",
+      "is_traditional": true,
+      "indexed_in": [
+        "arxiv",
+        "crossref",
+        "datacite"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "hybrid",
+        "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3351095.3372871",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5072647467",
+            "display_name": "Rediet Abebe",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5487-9108",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5487-9108"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I136199984",
+              "display_name": "Harvard University",
+              "ror": "https://ror.org/03vek6s52",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I136199984"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Rediet Abebe",
+          "raw_affiliation_strings": [
+            "Harvard University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Harvard University",
+              "institution_ids": [
+                "https://openalex.org/I136199984"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5074825066",
+            "display_name": "Solon Barocas",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4577-466X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4577-466X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I205783295",
+              "display_name": "Cornell University",
+              "ror": "https://ror.org/05bnh6r87",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Solon Barocas",
+          "raw_affiliation_strings": [
+            "Microsoft Research and Cornell University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Microsoft Research and Cornell University",
+              "institution_ids": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5055710645",
+            "display_name": "Jon Michael Kleinberg",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1929-2512",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1929-2512"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I205783295",
+              "display_name": "Cornell University",
+              "ror": "https://ror.org/05bnh6r87",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jon Kleinberg",
+          "raw_affiliation_strings": [
+            "Cornell University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Cornell University",
+              "institution_ids": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5040228064",
+            "display_name": "Karen E. C. Levy",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3806-9161",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3806-9161"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I205783295",
+              "display_name": "Cornell University",
+              "ror": "https://ror.org/05bnh6r87",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Karen Levy",
+          "raw_affiliation_strings": [
+            "Cornell University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Cornell University",
+              "institution_ids": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5052541789",
+            "display_name": "Manish Raghavan",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-4155-8145",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-4155-8145"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I205783295",
+              "display_name": "Cornell University",
+              "ror": "https://ror.org/05bnh6r87",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Manish Raghavan",
+          "raw_affiliation_strings": [
+            "Cornell University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Cornell University",
+              "institution_ids": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": null,
+            "display_name": "David G. Robinson",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I205783295",
+              "display_name": "Cornell University",
+              "ror": "https://ror.org/05bnh6r87",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "David G. Robinson",
+          "raw_affiliation_strings": [
+            "Cornell University"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Cornell University",
+              "institution_ids": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 2,
+      "corresponding_author_ids": [],
+      "corresponding_institution_ids": [],
+      "apc_list": null,
+      "apc_paid": null,
+      "fwci": 12.3638,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 417,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.99070093,
+        "is_in_top_1_percent": true,
+        "is_in_top_10_percent": true
+      },
+      "cited_by_percentile_year": {
+        "min": 99,
+        "max": 100
+      },
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": "252",
+        "last_page": "260"
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T10883",
+        "display_name": "Ethics and Social Impacts of AI",
+        "score": 0.9980000257492065,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1702",
+          "display_name": "Artificial Intelligence"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/17",
+          "display_name": "Computer Science"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T10883",
+          "display_name": "Ethics and Social Impacts of AI",
+          "score": 0.9980000257492065,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T14389",
+          "display_name": "Innovation, Technology, and Society",
+          "score": 0.0008999999845400453,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3312",
+            "display_name": "Sociology and Political Science"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11024",
+          "display_name": "Information Systems Theories and Implementation",
+          "score": 9.999999747378752e-05,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1404",
+            "display_name": "Management Information Systems"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/14",
+            "display_name": "Business, Management and Accounting"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/social-change",
+          "display_name": "social change",
+          "score": 0.9440000057220459
+        },
+        {
+          "id": "https://openalex.org/keywords/social-problems",
+          "display_name": "social problems",
+          "score": 0.5680000185966492
+        },
+        {
+          "id": "https://openalex.org/keywords/computational-research",
+          "display_name": "computational research",
+          "score": 0.39800000190734863
+        },
+        {
+          "id": "https://openalex.org/keywords/fairness-and-bias",
+          "display_name": "bias and fairness",
+          "score": 0.6859999895095825
+        },
+        {
+          "id": "https://openalex.org/keywords/accountability",
+          "display_name": "accountability",
+          "score": 0.7960000038146973
+        },
+        {
+          "id": "https://openalex.org/keywords/social-diagnosis",
+          "display_name": "social diagnosis",
+          "score": 0.492000013589859
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C44725695",
+          "wikidata": "https://www.wikidata.org/wiki/Q288156",
+          "display_name": "Normative",
+          "level": 2,
+          "score": 0.5024999976158142
+        },
+        {
+          "id": "https://openalex.org/C2776748549",
+          "wikidata": "https://www.wikidata.org/wiki/Q201610",
+          "display_name": "Status quo",
+          "level": 2,
+          "score": 0.4796000123023987
+        },
+        {
+          "id": "https://openalex.org/C2778061430",
+          "wikidata": "https://www.wikidata.org/wiki/Q188823",
+          "display_name": "Scholarship",
+          "level": 2,
+          "score": 0.4790000021457672
+        },
+        {
+          "id": "https://openalex.org/C144024400",
+          "wikidata": "https://www.wikidata.org/wiki/Q21201",
+          "display_name": "Sociology",
+          "level": 0,
+          "score": 0.477400004863739
+        },
+        {
+          "id": "https://openalex.org/C2777310092",
+          "wikidata": "https://www.wikidata.org/wiki/Q1410600",
+          "display_name": "Rebuttal",
+          "level": 2,
+          "score": 0.42080000042915344
+        },
+        {
+          "id": "https://openalex.org/C2780719617",
+          "wikidata": "https://www.wikidata.org/wiki/Q1030752",
+          "display_name": "Salient",
+          "level": 2,
+          "score": 0.3912999927997589
+        },
+        {
+          "id": "https://openalex.org/C2776007630",
+          "wikidata": "https://www.wikidata.org/wiki/Q2798912",
+          "display_name": "Accountability",
+          "level": 2,
+          "score": 0.3783999979496002
+        },
+        {
+          "id": "https://openalex.org/C206836424",
+          "wikidata": "https://www.wikidata.org/wiki/Q1510761",
+          "display_name": "Social change",
+          "level": 2,
+          "score": 0.3601999878883362
+        },
+        {
+          "id": "https://openalex.org/C2776291640",
+          "wikidata": "https://www.wikidata.org/wiki/Q2912517",
+          "display_name": "Value (mathematics)",
+          "level": 2,
+          "score": 0.3537999987602234
+        },
+        {
+          "id": "https://openalex.org/C39549134",
+          "wikidata": "https://www.wikidata.org/wiki/Q133080",
+          "display_name": "Public relations",
+          "level": 1,
+          "score": 0.3492000102996826
+        },
+        {
+          "id": "https://openalex.org/C202269582",
+          "wikidata": "https://www.wikidata.org/wiki/Q2644277",
+          "display_name": "Complementarity (molecular biology)",
+          "level": 2,
+          "score": 0.34209999442100525
+        },
+        {
+          "id": "https://openalex.org/C111472728",
+          "wikidata": "https://www.wikidata.org/wiki/Q9471",
+          "display_name": "Epistemology",
+          "level": 1,
+          "score": 0.3416000008583069
+        },
+        {
+          "id": "https://openalex.org/C153083717",
+          "wikidata": "https://www.wikidata.org/wiki/Q6535263",
+          "display_name": "Leverage (statistics)",
+          "level": 2,
+          "score": 0.33149999380111694
+        },
+        {
+          "id": "https://openalex.org/C169903001",
+          "wikidata": "https://www.wikidata.org/wiki/Q3264987",
+          "display_name": "Reciprocity (cultural anthropology)",
+          "level": 2,
+          "score": 0.32330000400543213
+        },
+        {
+          "id": "https://openalex.org/C2779903281",
+          "wikidata": "https://www.wikidata.org/wiki/Q6888026",
+          "display_name": "Modalities",
+          "level": 2,
+          "score": 0.3091999888420105
+        },
+        {
+          "id": "https://openalex.org/C41008148",
+          "wikidata": "https://www.wikidata.org/wiki/Q21198",
+          "display_name": "Computer science",
+          "level": 0,
+          "score": 0.30799999833106995
+        },
+        {
+          "id": "https://openalex.org/C77805123",
+          "wikidata": "https://www.wikidata.org/wiki/Q161272",
+          "display_name": "Social psychology",
+          "level": 1,
+          "score": 0.3043000102043152
+        },
+        {
+          "id": "https://openalex.org/C539667460",
+          "wikidata": "https://www.wikidata.org/wiki/Q2414942",
+          "display_name": "Management science",
+          "level": 1,
+          "score": 0.30379998683929443
+        },
+        {
+          "id": "https://openalex.org/C2779231336",
+          "wikidata": "https://www.wikidata.org/wiki/Q7534724",
+          "display_name": "Sketch",
+          "level": 2,
+          "score": 0.2996000051498413
+        },
+        {
+          "id": "https://openalex.org/C53001019",
+          "wikidata": "https://www.wikidata.org/wiki/Q1920219",
+          "display_name": "Social issues",
+          "level": 2,
+          "score": 0.2824999988079071
+        },
+        {
+          "id": "https://openalex.org/C2522767166",
+          "wikidata": "https://www.wikidata.org/wiki/Q2374463",
+          "display_name": "Data science",
+          "level": 1,
+          "score": 0.2818000018596649
+        },
+        {
+          "id": "https://openalex.org/C74216064",
+          "wikidata": "https://www.wikidata.org/wiki/Q615684",
+          "display_name": "Social computing",
+          "level": 3,
+          "score": 0.2800999879837036
+        },
+        {
+          "id": "https://openalex.org/C12713177",
+          "wikidata": "https://www.wikidata.org/wiki/Q1900281",
+          "display_name": "Perspective (graphical)",
+          "level": 2,
+          "score": 0.27810001373291016
+        },
+        {
+          "id": "https://openalex.org/C55587333",
+          "wikidata": "https://www.wikidata.org/wiki/Q1133029",
+          "display_name": "Engineering ethics",
+          "level": 1,
+          "score": 0.27000001072883606
+        },
+        {
+          "id": "https://openalex.org/C2164484",
+          "wikidata": "https://www.wikidata.org/wiki/Q5170150",
+          "display_name": "Core (optical fiber)",
+          "level": 2,
+          "score": 0.26969999074935913
+        },
+        {
+          "id": "https://openalex.org/C2776035091",
+          "wikidata": "https://www.wikidata.org/wiki/Q7928819",
+          "display_name": "Viewpoints",
+          "level": 2,
+          "score": 0.26969999074935913
+        },
+        {
+          "id": "https://openalex.org/C130064352",
+          "wikidata": "https://www.wikidata.org/wiki/Q853725",
+          "display_name": "Social relation",
+          "level": 2,
+          "score": 0.26829999685287476
+        },
+        {
+          "id": "https://openalex.org/C2777266375",
+          "wikidata": "https://www.wikidata.org/wiki/Q770480",
+          "display_name": "Injustice",
+          "level": 2,
+          "score": 0.2648000121116638
+        },
+        {
+          "id": "https://openalex.org/C66024118",
+          "wikidata": "https://www.wikidata.org/wiki/Q1122506",
+          "display_name": "Computational model",
+          "level": 2,
+          "score": 0.26429998874664307
+        },
+        {
+          "id": "https://openalex.org/C139475501",
+          "wikidata": "https://www.wikidata.org/wiki/Q17081866",
+          "display_name": "Social heuristics",
+          "level": 4,
+          "score": 0.2599000036716461
+        },
+        {
+          "id": "https://openalex.org/C2780522230",
+          "wikidata": "https://www.wikidata.org/wiki/Q1140419",
+          "display_name": "Ambiguity",
+          "level": 2,
+          "score": 0.2572000026702881
+        }
+      ],
+      "mesh": [],
+      "locations_count": 2,
+      "locations": [
+        {
+          "id": "doi:10.1145/3351095.3372871",
+          "doi": "https://doi.org/10.1145/3351095.3372871",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.1145/3351095.3372871",
+          "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3351095.3372871",
+          "source": {
+            "id": "https://openalex.org/S4363608463",
+            "display_name": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/P4310319798",
+            "host_organization_name": "Association for Computing Machinery",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310319798"
+            ],
+            "host_organization_lineage_names": [
+              "Association for Computing Machinery"
+            ],
+            "type": "conference"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency",
+          "raw_type": "proceedings-article"
+        },
+        {
+          "id": "pmh:oai:arXiv.org:1912.04883",
+          "doi": "https://doi.org/10.48550/arxiv.1912.04883",
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/1912.04883",
+          "pdf_url": "https://arxiv.org/pdf/1912.04883",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I4402554005",
+            "host_organization_name": "arXiv",
+            "host_organization_lineage": [
+              "https://openalex.org/I4402554005"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.1145/3351095.3372871",
+        "doi": "https://doi.org/10.1145/3351095.3372871",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3351095.3372871",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3351095.3372871",
+        "source": {
+          "id": "https://openalex.org/S4363608463",
+          "display_name": "ACM Conference on Fairness, Accountability, and Transparency (FAccT)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency",
+        "raw_type": "proceedings-article"
+      },
+      "sustainable_development_goals": [
+        {
+          "score": 0.7578999996185303,
+          "display_name": "Reduced inequalities",
+          "id": "https://metadata.un.org/sdg/10"
+        }
+      ],
+      "study_designs": [],
+      "awards": [],
+      "funders": [],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W2995382404.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W2995382404.grobid-xml"
+      },
+      "referenced_works_count": 60,
+      "referenced_works": [
+        "https://openalex.org/W1487570029",
+        "https://openalex.org/W1489958209",
+        "https://openalex.org/W1521377555",
+        "https://openalex.org/W1648303880",
+        "https://openalex.org/W1975977486",
+        "https://openalex.org/W2006447892",
+        "https://openalex.org/W2113283831",
+        "https://openalex.org/W2143869283",
+        "https://openalex.org/W2151557482",
+        "https://openalex.org/W2483215953",
+        "https://openalex.org/W2531099434",
+        "https://openalex.org/W2543774860",
+        "https://openalex.org/W2746903696",
+        "https://openalex.org/W2751772126",
+        "https://openalex.org/W2788481061",
+        "https://openalex.org/W2792334037",
+        "https://openalex.org/W2793984024",
+        "https://openalex.org/W2795038878",
+        "https://openalex.org/W2796402109",
+        "https://openalex.org/W2808476417",
+        "https://openalex.org/W2883031304",
+        "https://openalex.org/W2888649985",
+        "https://openalex.org/W2893425640",
+        "https://openalex.org/W2896833840",
+        "https://openalex.org/W2897042519",
+        "https://openalex.org/W2897154134",
+        "https://openalex.org/W2897801388",
+        "https://openalex.org/W2898970033",
+        "https://openalex.org/W2900379068",
+        "https://openalex.org/W2900519473",
+        "https://openalex.org/W2901856814",
+        "https://openalex.org/W2903413184",
+        "https://openalex.org/W2910548926",
+        "https://openalex.org/W2919193235",
+        "https://openalex.org/W2920950073",
+        "https://openalex.org/W2944414993",
+        "https://openalex.org/W2945776595",
+        "https://openalex.org/W2947571590",
+        "https://openalex.org/W2953001331",
+        "https://openalex.org/W2960744125",
+        "https://openalex.org/W2962059918",
+        "https://openalex.org/W2965997714",
+        "https://openalex.org/W2990274073",
+        "https://openalex.org/W2997505991",
+        "https://openalex.org/W3122237971",
+        "https://openalex.org/W3123374861",
+        "https://openalex.org/W3126028293",
+        "https://openalex.org/W3157172840",
+        "https://openalex.org/W3180342177",
+        "https://openalex.org/W4205215749",
+        "https://openalex.org/W4206276518",
+        "https://openalex.org/W4206299995",
+        "https://openalex.org/W4288083801",
+        "https://openalex.org/W4288086175",
+        "https://openalex.org/W4288995270",
+        "https://openalex.org/W6987099695",
+        "https://openalex.org/W7024103744",
+        "https://openalex.org/W7057069156",
+        "https://openalex.org/W7135612227",
+        "https://openalex.org/W7214191129"
+      ],
+      "related_works": [
+        "https://openalex.org/W1968754349",
+        "https://openalex.org/W2069511790",
+        "https://openalex.org/W7165502809",
+        "https://openalex.org/W2051197330",
+        "https://openalex.org/W2029345678",
+        "https://openalex.org/W2144124724",
+        "https://openalex.org/W3114367911",
+        "https://openalex.org/W3013040709",
+        "https://openalex.org/W2908805152",
+        "https://openalex.org/W7166813672"
+      ],
+      "abstract_inverted_index": {
+        "A": [
+          0
+        ],
+        "recent": [
+          1,
+          22
+        ],
+        "normative": [
+          2
+        ],
+        "turn": [
+          3
+        ],
+        "in": [
+          4,
+          65,
+          108,
+          182,
+          201
+        ],
+        "computer": [
+          5
+        ],
+        "science": [
+          6
+        ],
+        "has": [
+          7,
+          24,
+          60
+        ],
+        "brought": [
+          8
+        ],
+        "concerns": [
+          9
+        ],
+        "about": [
+          10
+        ],
+        "fairness,": [
+          11
+        ],
+        "bias,": [
+          12
+        ],
+        "and": [
+          13,
+          41,
+          49,
+          122,
+          128,
+          146
+        ],
+        "accountability": [
+          14
+        ],
+        "to": [
+          15,
+          43,
+          63,
+          120,
+          149,
+          211
+        ],
+        "the": [
+          16,
+          19,
+          36,
+          99,
+          104,
+          160,
+          183,
+          195,
+          202
+        ],
+        "core": [
+          17
+        ],
+        "of": [
+          18,
+          28,
+          35,
+          47,
+          162,
+          198,
+          204
+        ],
+        "field.": [
+          20
+        ],
+        "Yet": [
+          21
+        ],
+        "scholarship": [
+          23
+        ],
+        "warned": [
+          25
+        ],
+        "that": [
+          26,
+          57,
+          80,
+          97,
+          193
+        ],
+        "much": [
+          27
+        ],
+        "this": [
+          29,
+          87
+        ],
+        "technical": [
+          30,
+          167
+        ],
+        "work": [
+          31,
+          200
+        ],
+        "treats": [
+          32
+        ],
+        "problematic": [
+          33
+        ],
+        "features": [
+          34
+        ],
+        "status": [
+          37
+        ],
+        "quo": [
+          38
+        ],
+        "as": [
+          39,
+          101,
+          103,
+          115,
+          155,
+          172,
+          191
+        ],
+        "fixed,": [
+          40
+        ],
+        "fails": [
+          42
+        ],
+        "address": [
+          44
+        ],
+        "deeper": [
+          45
+        ],
+        "patterns": [
+          46
+        ],
+        "injustice": [
+          48
+        ],
+        "inequality.": [
+          50
+        ],
+        "While": [
+          51
+        ],
+        "acknowledging": [
+          52
+        ],
+        "these": [
+          53,
+          188
+        ],
+        "critiques,": [
+          54
+        ],
+        "we": [
+          55,
+          89
+        ],
+        "posit": [
+          56
+        ],
+        "computational": [
+          58,
+          199
+        ],
+        "research": [
+          59,
+          112
+        ],
+        "valuable": [
+          61
+        ],
+        "roles": [
+          62,
+          70
+        ],
+        "play": [
+          64
+        ],
+        "addressing": [
+          66
+        ],
+        "social": [
+          67,
+          84,
+          124,
+          136,
+          178,
+          205,
+          213
+        ],
+        "problems": [
+          68,
+          125,
+          137,
+          179,
+          214
+        ],
+        "---": [
+          69,
+          141
+        ],
+        "whose": [
+          71
+        ],
+        "value": [
+          72
+        ],
+        "can": [
+          73,
+          113
+        ],
+        "be": [
+          74
+        ],
+        "recognized": [
+          75
+        ],
+        "even": [
+          76
+        ],
+        "from": [
+          77
+        ],
+        "a": [
+          78,
+          116,
+          131
+        ],
+        "perspective": [
+          79
+        ],
+        "aspires": [
+          81
+        ],
+        "toward": [
+          82
+        ],
+        "fundamental": [
+          83
+        ],
+        "change.": [
+          85
+        ],
+        "In": [
+          86
+        ],
+        "paper,": [
+          88
+        ],
+        "articulate": [
+          90
+        ],
+        "four": [
+          91
+        ],
+        "such": [
+          92,
+          109
+        ],
+        "roles,": [
+          93
+        ],
+        "through": [
+          94,
+          166
+        ],
+        "an": [
+          95
+        ],
+        "analysis": [
+          96
+        ],
+        "considers": [
+          98
+        ],
+        "opportunities": [
+          100
+        ],
+        "well": [
+          102
+        ],
+        "significant": [
+          105
+        ],
+        "risks": [
+          106
+        ],
+        "inherent": [
+          107
+        ],
+        "work.": [
+          110
+        ],
+        "Computing": [
+          111,
+          153
+        ],
+        "serve": [
+          114
+        ],
+        "diagnostic,": [
+          117
+        ],
+        "helping": [
+          118
+        ],
+        "us": [
+          119
+        ],
+        "understand": [
+          121
+        ],
+        "measure": [
+          123
+        ],
+        "with": [
+          126
+        ],
+        "precision": [
+          127
+        ],
+        "clarity.": [
+          129
+        ],
+        "As": [
+          130
+        ],
+        "formalizer,": [
+          132
+        ],
+        "computing": [
+          133,
+          170
+        ],
+        "shapes": [
+          134
+        ],
+        "how": [
+          135,
+          143
+        ],
+        "are": [
+          138,
+          151
+        ],
+        "explicitly": [
+          139
+        ],
+        "defined": [
+          140
+        ],
+        "changing": [
+          142
+        ],
+        "those": [
+          144
+        ],
+        "problems,": [
+          145
+        ],
+        "possible": [
+          147,
+          165
+        ],
+        "responses": [
+          148
+        ],
+        "them,": [
+          150
+        ],
+        "understood.": [
+          152
+        ],
+        "serves": [
+          154
+        ],
+        "rebuttal": [
+          156
+        ],
+        "when": [
+          157,
+          174
+        ],
+        "it": [
+          158,
+          175
+        ],
+        "illuminates": [
+          159
+        ],
+        "boundaries": [
+          161
+        ],
+        "what": [
+          163
+        ],
+        "is": [
+          164
+        ],
+        "means.": [
+          168
+        ],
+        "And": [
+          169
+        ],
+        "acts": [
+          171
+        ],
+        "synecdoche": [
+          173
+        ],
+        "makes": [
+          176
+        ],
+        "long-standing": [
+          177
+        ],
+        "newly": [
+          180
+        ],
+        "salient": [
+          181
+        ],
+        "public": [
+          184
+        ],
+        "eye.": [
+          185
+        ],
+        "We": [
+          186
+        ],
+        "offer": [
+          187
+        ],
+        "paths": [
+          189
+        ],
+        "forward": [
+          190
+        ],
+        "modalities": [
+          192
+        ],
+        "leverage": [
+          194
+        ],
+        "particular": [
+          196
+        ],
+        "strengths": [
+          197
+        ],
+        "service": [
+          203
+        ],
+        "change,": [
+          206
+        ],
+        "without": [
+          207
+        ],
+        "overclaiming": [
+          208
+        ],
+        "computing's": [
+          209
+        ],
+        "capacity": [
+          210
+        ],
+        "solve": [
+          212
+        ],
+        "on": [
+          215
+        ],
+        "its": [
+          216
+        ],
+        "own.": [
+          217
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2995382404",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 52
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 63
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 60
+        },
+        {
+          "year": 2023,
+          "cited_by_count": 101
+        },
+        {
+          "year": 2022,
+          "cited_by_count": 73
+        },
+        {
+          "year": 2021,
+          "cited_by_count": 47
+        },
+        {
+          "year": 2020,
+          "cited_by_count": 21
+        }
+      ],
+      "updated_date": "2026-12-02T15:51:56.393564",
+      "created_date": "2019-12-26T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W4231254582",
+      "doi": "https://doi.org/10.2172/6505425",
+      "title": "Social impact assessment and management methodology using social indicators and planning strategies",
+      "display_name": "Social impact assessment and management methodology using social indicators and planning strategies",
+      "alternate_titles": [],
+      "relevance_score": 27.295748,
+      "publication_year": 1978,
+      "publication_date": "1978-08-01",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W4231254582",
+        "doi": "https://doi.org/10.2172/6505425"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.2172/6505425",
+        "doi": "https://doi.org/10.2172/6505425",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.2172/6505425",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4306402487",
+          "display_name": "OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I139351228",
+          "host_organization_name": "Office of Scientific and Technical Information",
+          "host_organization_lineage": [
+            "https://openalex.org/I139351228"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Pacific Northwest National Laboratory (PNNL)",
+        "raw_type": "report"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W4231254582"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "report",
+      "is_traditional": false,
+      "indexed_in": [
+        "crossref"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://www.osti.gov/servlets/purl/6505425",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5081080037",
+            "display_name": "Marvin E. Olsen",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "M. E. Olsen",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5110963657",
+            "display_name": "M.G. Curry",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "M. G. Curry",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5082598864",
+            "display_name": "Marjorie R. Greene",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "M. R. Greene",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5040650885",
+            "display_name": "B.D. Melber",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "B. D. Melber",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": null,
+            "display_name": "D. J. Merwin",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "D. J. Merwin",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 0,
+      "institutions_distinct_count": 0,
+      "corresponding_author_ids": [],
+      "corresponding_institution_ids": [],
+      "apc_list": null,
+      "apc_paid": null,
+      "fwci": null,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 6,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": null,
+      "cited_by_percentile_year": {
+        "min": 74,
+        "max": 76
+      },
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T12227",
+        "display_name": "Environmental and Social Impact Assessments",
+        "score": 1.0,
+        "subfield": {
+          "id": "https://openalex.org/subfields/2308",
+          "display_name": "Management, Monitoring, Policy and Law"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/23",
+          "display_name": "Environmental Science"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T12227",
+          "display_name": "Environmental and Social Impact Assessments",
+          "score": 1.0,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2308",
+            "display_name": "Management, Monitoring, Policy and Law"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/23",
+            "display_name": "Environmental Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T13132",
+          "display_name": "Hydropower, Displacement, Environmental Impact",
+          "score": 0.0,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3312",
+            "display_name": "Sociology and Political Science"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T12414",
+          "display_name": "Coastal and Marine Management",
+          "score": 0.0,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2308",
+            "display_name": "Management, Monitoring, Policy and Law"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/23",
+            "display_name": "Environmental Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/social-impact-assessment",
+          "display_name": "social impact assessment",
+          "score": 1.0
+        },
+        {
+          "id": "https://openalex.org/keywords/social-impact-management",
+          "display_name": "social impact management",
+          "score": 0.8460000157356262
+        },
+        {
+          "id": "https://openalex.org/keywords/social-indicators",
+          "display_name": "social indicators",
+          "score": 0.9079999923706055
+        },
+        {
+          "id": "https://openalex.org/keywords/social-planning",
+          "display_name": "social planning",
+          "score": 0.9010000228881836
+        },
+        {
+          "id": "https://openalex.org/keywords/environmental-impact-statement",
+          "display_name": "environmental impact statement",
+          "score": 0.8259999752044678
+        },
+        {
+          "id": "https://openalex.org/keywords/impact-mitigation",
+          "display_name": "impact mitigation",
+          "score": 0.5619999766349792
+        },
+        {
+          "id": "https://openalex.org/keywords/living-conditions",
+          "display_name": "living conditions",
+          "score": 0.5839999914169312
+        },
+        {
+          "id": "https://openalex.org/keywords/policy-planning",
+          "display_name": "policy planning",
+          "score": 0.31299999356269836
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C2776037993",
+          "wikidata": "https://www.wikidata.org/wiki/Q108582295",
+          "display_name": "Social impact assessment",
+          "level": 2,
+          "score": 0.7521533966064453
+        },
+        {
+          "id": "https://openalex.org/C2780791683",
+          "wikidata": "https://www.wikidata.org/wiki/Q846785",
+          "display_name": "Action (physics)",
+          "level": 2,
+          "score": 0.5288549065589905
+        },
+        {
+          "id": "https://openalex.org/C2778012447",
+          "wikidata": "https://www.wikidata.org/wiki/Q1034415",
+          "display_name": "Scope (computer science)",
+          "level": 2,
+          "score": 0.5230463743209839
+        },
+        {
+          "id": "https://openalex.org/C98045186",
+          "wikidata": "https://www.wikidata.org/wiki/Q205663",
+          "display_name": "Process (computing)",
+          "level": 2,
+          "score": 0.4527370035648346
+        },
+        {
+          "id": "https://openalex.org/C164749845",
+          "wikidata": "https://www.wikidata.org/wiki/Q320389",
+          "display_name": "Environmental impact assessment",
+          "level": 2,
+          "score": 0.44629156589508057
+        },
+        {
+          "id": "https://openalex.org/C206836424",
+          "wikidata": "https://www.wikidata.org/wiki/Q1510761",
+          "display_name": "Social change",
+          "level": 2,
+          "score": 0.4311315417289734
+        },
+        {
+          "id": "https://openalex.org/C100001284",
+          "wikidata": "https://www.wikidata.org/wiki/Q2248246",
+          "display_name": "Public economics",
+          "level": 1,
+          "score": 0.34698739647865295
+        },
+        {
+          "id": "https://openalex.org/C144133560",
+          "wikidata": "https://www.wikidata.org/wiki/Q4830453",
+          "display_name": "Business",
+          "level": 0,
+          "score": 0.3462165892124176
+        },
+        {
+          "id": "https://openalex.org/C17744445",
+          "wikidata": "https://www.wikidata.org/wiki/Q36442",
+          "display_name": "Political science",
+          "level": 0,
+          "score": 0.32809117436408997
+        },
+        {
+          "id": "https://openalex.org/C91375879",
+          "wikidata": "https://www.wikidata.org/wiki/Q15473274",
+          "display_name": "Environmental planning",
+          "level": 1,
+          "score": 0.23972633481025696
+        },
+        {
+          "id": "https://openalex.org/C50522688",
+          "wikidata": "https://www.wikidata.org/wiki/Q189833",
+          "display_name": "Economic growth",
+          "level": 1,
+          "score": 0.1902400553226471
+        },
+        {
+          "id": "https://openalex.org/C162324750",
+          "wikidata": "https://www.wikidata.org/wiki/Q8134",
+          "display_name": "Economics",
+          "level": 0,
+          "score": 0.1557643711566925
+        },
+        {
+          "id": "https://openalex.org/C41008148",
+          "wikidata": "https://www.wikidata.org/wiki/Q21198",
+          "display_name": "Computer science",
+          "level": 0,
+          "score": 0.10545578598976135
+        },
+        {
+          "id": "https://openalex.org/C205649164",
+          "wikidata": "https://www.wikidata.org/wiki/Q1071",
+          "display_name": "Geography",
+          "level": 0,
+          "score": 0.10282346606254578
+        },
+        {
+          "id": "https://openalex.org/C121332964",
+          "wikidata": "https://www.wikidata.org/wiki/Q413",
+          "display_name": "Physics",
+          "level": 0,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C62520636",
+          "wikidata": "https://www.wikidata.org/wiki/Q944",
+          "display_name": "Quantum mechanics",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C111919701",
+          "wikidata": "https://www.wikidata.org/wiki/Q9135",
+          "display_name": "Operating system",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C199360897",
+          "wikidata": "https://www.wikidata.org/wiki/Q9143",
+          "display_name": "Programming language",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C199539241",
+          "wikidata": "https://www.wikidata.org/wiki/Q7748",
+          "display_name": "Law",
+          "level": 1,
+          "score": 0.0
+        }
+      ],
+      "mesh": [],
+      "locations_count": 3,
+      "locations": [
+        {
+          "id": "doi:10.2172/6505425",
+          "doi": "https://doi.org/10.2172/6505425",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.2172/6505425",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306402487",
+            "display_name": "OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I139351228",
+            "host_organization_name": "Office of Scientific and Technical Information",
+            "host_organization_lineage": [
+              "https://openalex.org/I139351228"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Pacific Northwest National Laboratory (PNNL)",
+          "raw_type": "report"
+        },
+        {
+          "id": "pmh:oai:osti.gov:6505425",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://www.osti.gov/biblio/6505425",
+          "pdf_url": "https://www.osti.gov/servlets/purl/6505425",
+          "source": {
+            "id": "https://openalex.org/S4306402487",
+            "display_name": "OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I139351228",
+            "host_organization_name": "Office of Scientific and Technical Information",
+            "host_organization_lineage": [
+              "https://openalex.org/I139351228"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": null
+        },
+        {
+          "id": "pmh:info:ark/67531/metadc1205800",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://digital.library.unt.edu/ark:/67531/metadc1205800/",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306400792",
+            "display_name": "University of North Texas Digital Library (University of North Texas)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I123534392",
+            "host_organization_name": "University of North Texas",
+            "host_organization_lineage": [
+              "https://openalex.org/I123534392"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "Report"
+        }
+      ],
+      "best_oa_location": {
+        "id": "pmh:oai:osti.gov:6505425",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://www.osti.gov/biblio/6505425",
+        "pdf_url": "https://www.osti.gov/servlets/purl/6505425",
+        "source": {
+          "id": "https://openalex.org/S4306402487",
+          "display_name": "OSTI OAI (U.S. Department of Energy Office of Scientific and Technical Information)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I139351228",
+          "host_organization_name": "Office of Scientific and Technical Information",
+          "host_organization_lineage": [
+            "https://openalex.org/I139351228"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": null
+      },
+      "sustainable_development_goals": [],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G7081920182",
+          "display_name": null,
+          "funder_award_id": "EY-76-C-06-1830",
+          "funder_id": "https://openalex.org/F4320306084",
+          "funder_display_name": "U.S. Department of Energy"
+        },
+        {
+          "id": "https://openalex.org/G754964215",
+          "display_name": null,
+          "funder_award_id": "EY-76",
+          "funder_id": "https://openalex.org/F4320306084",
+          "funder_display_name": "U.S. Department of Energy"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320306084",
+          "display_name": "U.S. Department of Energy",
+          "ror": "https://ror.org/01bj3aw27"
+        }
+      ],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4231254582.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4231254582.grobid-xml"
+      },
+      "referenced_works_count": 0,
+      "referenced_works": [],
+      "related_works": [
+        "https://openalex.org/W1504550421",
+        "https://openalex.org/W598212448",
+        "https://openalex.org/W2804709539",
+        "https://openalex.org/W120694774",
+        "https://openalex.org/W2012127071",
+        "https://openalex.org/W4241825317",
+        "https://openalex.org/W1996302963",
+        "https://openalex.org/W3201286154",
+        "https://openalex.org/W1526318335",
+        "https://openalex.org/W2970820720"
+      ],
+      "abstract_inverted_index": {
+        "The": [
+          0
+        ],
+        "scope": [
+          1
+        ],
+        "of": [
+          2,
+          19,
+          110,
+          127,
+          141,
+          144,
+          156,
+          206,
+          273
+        ],
+        "environmental": [
+          3
+        ],
+        "impact": [
+          4,
+          208,
+          240,
+          275
+        ],
+        "statements": [
+          5
+        ],
+        "prepared": [
+          6
+        ],
+        "during": [
+          7
+        ],
+        "the": [
+          8,
+          20,
+          25,
+          90,
+          111,
+          136,
+          204,
+          266
+        ],
+        "past": [
+          9
+        ],
+        "few": [
+          10
+        ],
+        "years": [
+          11
+        ],
+        "has": [
+          12
+        ],
+        "steadily": [
+          13
+        ],
+        "expanded": [
+          14
+        ],
+        "to": [
+          15,
+          63,
+          98,
+          124,
+          211,
+          215,
+          228,
+          262
+        ],
+        "incorporate": [
+          16
+        ],
+        "all": [
+          17,
+          64,
+          118
+        ],
+        "aspects": [
+          18
+        ],
+        "social": [
+          21,
+          38,
+          81,
+          85,
+          95,
+          101,
+          133,
+          145,
+          207,
+          239,
+          252,
+          255,
+          274
+        ],
+        "as": [
+          22,
+          24,
+          79,
+          157,
+          176,
+          265
+        ],
+        "well": [
+          23
+        ],
+        "natural": [
+          26
+        ],
+        "environment,": [
+          27
+        ],
+        "including": [
+          28
+        ],
+        "demographic,": [
+          29
+        ],
+        "economic,": [
+          30
+        ],
+        "social,": [
+          31
+        ],
+        "political,": [
+          32
+        ],
+        "and": [
+          33,
+          57,
+          72,
+          121,
+          123,
+          217,
+          225,
+          242,
+          254,
+          269
+        ],
+        "cultural": [
+          34
+        ],
+        "conditions.": [
+          35
+        ],
+        "Broadly": [
+          36
+        ],
+        "conceived,": [
+          37
+        ],
+        "impacts": [
+          39,
+          96,
+          146,
+          152,
+          172,
+          221
+        ],
+        "are": [
+          40,
+          60,
+          74,
+          97,
+          104,
+          130,
+          147,
+          153,
+          173
+        ],
+        "alterations": [
+          41,
+          102,
+          129
+        ],
+        "in": [
+          42,
+          48,
+          61,
+          93,
+          161,
+          182,
+          191
+        ],
+        "people's": [
+          43
+        ],
+        "living": [
+          44
+        ],
+        "conditions": [
+          45
+        ],
+        "that": [
+          46,
+          58,
+          103,
+          245
+        ],
+        "occur": [
+          47
+        ],
+        "conjunction": [
+          49
+        ],
+        "with": [
+          50,
+          187
+        ],
+        "a": [
+          51,
+          105,
+          192
+        ],
+        "new": [
+          52,
+          235
+        ],
+        "policy,": [
+          53
+        ],
+        "program,": [
+          54
+        ],
+        "or": [
+          55,
+          107,
+          159,
+          168,
+          197,
+          230
+        ],
+        "project,": [
+          56
+        ],
+        "(1)": [
+          59
+        ],
+        "addition": [
+          62
+        ],
+        "other": [
+          65,
+          70,
+          119
+        ],
+        "concurrent": [
+          66
+        ],
+        "changes": [
+          67
+        ],
+        "produced": [
+          68
+        ],
+        "by": [
+          69,
+          76,
+          178,
+          249
+        ],
+        "factors,": [
+          71
+        ],
+        "(2)": [
+          73
+        ],
+        "seen": [
+          75
+        ],
+        "those": [
+          77,
+          100
+        ],
+        "affected": [
+          78
+        ],
+        "significant": [
+          80,
+          132
+        ],
+        "events.": [
+          82
+        ],
+        "Since": [
+          83
+        ],
+        "any": [
+          84
+        ],
+        "environment": [
+          86
+        ],
+        "is": [
+          87,
+          210,
+          258
+        ],
+        "constantly": [
+          88
+        ],
+        "changing,": [
+          89
+        ],
+        "crucial": [
+          91
+        ],
+        "problems": [
+          92
+        ],
+        "analyzing": [
+          94
+        ],
+        "identify": [
+          99
+        ],
+        "direct": [
+          106
+        ],
+        "indirect": [
+          108
+        ],
+        "result": [
+          109
+        ],
+        "specific": [
+          112
+        ],
+        "action": [
+          113
+        ],
+        "under": [
+          114
+        ],
+        "examination,": [
+          115
+        ],
+        "apart": [
+          116
+        ],
+        "from": [
+          117
+        ],
+        "events": [
+          120
+        ],
+        "changes,": [
+          122
+        ],
+        "determine": [
+          125
+        ],
+        "which": [
+          126
+        ],
+        "these": [
+          128
+        ],
+        "having": [
+          131
+        ],
+        "effects": [
+          134
+        ],
+        "on": [
+          135
+        ],
+        "people": [
+          137
+        ],
+        "involved.": [
+          138
+        ],
+        "Three": [
+          139
+        ],
+        "features": [
+          140
+        ],
+        "this": [
+          142
+        ],
+        "conception": [
+          143
+        ],
+        "especially": [
+          148
+        ],
+        "noteworthy.": [
+          149
+        ],
+        "First,": [
+          150
+        ],
+        "although": [
+          151,
+          171
+        ],
+        "often": [
+          154,
+          174
+        ],
+        "thought": [
+          155
+        ],
+        "undesirable": [
+          158
+        ],
+        "detrimental": [
+          160
+        ],
+        "nature,": [
+          162
+        ],
+        "they": [
+          163,
+          184,
+          223
+        ],
+        "may": [
+          164
+        ],
+        "also": [
+          165
+        ],
+        "be": [
+          166
+        ],
+        "desirable": [
+          167
+        ],
+        "beneficial.": [
+          169
+        ],
+        "Second,": [
+          170
+        ],
+        "described": [
+          175
+        ],
+        "caused": [
+          177
+        ],
+        "prior": [
+          179
+        ],
+        "intervening": [
+          180
+        ],
+        "innovations,": [
+          181
+        ],
+        "reality": [
+          183
+        ],
+        "always": [
+          185
+        ],
+        "interact": [
+          186
+        ],
+        "their": [
+          188
+        ],
+        "original": [
+          189
+        ],
+        "causes": [
+          190
+        ],
+        "reciprocal": [
+          193
+        ],
+        "process,": [
+          194
+        ],
+        "either": [
+          195
+        ],
+        "immediately": [
+          196
+        ],
+        "after": [
+          198
+        ],
+        "somemore": [
+          199
+        ],
+        "\u00bb": [
+          200
+        ],
+        "time": [
+          201
+        ],
+        "lag.": [
+          202
+        ],
+        "Third,": [
+          203
+        ],
+        "purpose": [
+          205
+        ],
+        "assessment": [
+          209,
+          241
+        ],
+        "enable": [
+          212
+        ],
+        "policy": [
+          213
+        ],
+        "makers": [
+          214
+        ],
+        "anticipate": [
+          216
+        ],
+        "plan": [
+          218
+        ],
+        "for": [
+          219,
+          237
+        ],
+        "potential": [
+          220
+        ],
+        "before": [
+          222
+        ],
+        "occur,": [
+          224
+        ],
+        "then": [
+          226
+        ],
+        "act": [
+          227
+        ],
+        "prevent": [
+          229
+        ],
+        "mitigate": [
+          231
+        ],
+        "undesired": [
+          232
+        ],
+        "impacts.": [
+          233
+        ],
+        "A": [
+          234
+        ],
+        "methodology": [
+          236
+        ],
+        "performing": [
+          238
+        ],
+        "management": [
+          243
+        ],
+        "studies": [
+          244
+        ],
+        "meet": [
+          246
+        ],
+        "current": [
+          247
+        ],
+        "needs": [
+          248
+        ],
+        "emphasizing": [
+          250
+        ],
+        "standardized": [
+          251
+        ],
+        "indicators": [
+          253
+        ],
+        "planning": [
+          256
+        ],
+        "techniques": [
+          257
+        ],
+        "proposed.": [
+          259
+        ],
+        "We": [
+          260
+        ],
+        "refer": [
+          261
+        ],
+        "our": [
+          263
+        ],
+        "approach": [
+          264
+        ],
+        "Social": [
+          267
+        ],
+        "Impact": [
+          268
+        ],
+        "Planning": [
+          270
+        ],
+        "(SIP)": [
+          271
+        ],
+        "method": [
+          272
+        ],
+        "assessment.": [
+          276
+        ],
+        "(ERB)\u00ab": [
+          277
+        ],
+        "less": [
+          278
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4231254582",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 1
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 1
+        }
+      ],
+      "updated_date": "2026-11-25T09:40:18.809321",
+      "created_date": "2022-05-12T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W2949506841",
+      "doi": "https://doi.org/10.3389/fenvs.2019.00091",
+      "title": "The Global Social and Economic Consequences of Mountain Cryospheric Change",
+      "display_name": "The Global Social and Economic Consequences of Mountain Cryospheric Change",
+      "alternate_titles": [],
+      "relevance_score": 25.741135,
+      "publication_year": 2019,
+      "publication_date": "2019-06-21",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W2949506841",
+        "doi": "https://doi.org/10.3389/fenvs.2019.00091",
+        "mag": "2949506841"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.3389/fenvs.2019.00091",
+        "doi": "https://doi.org/10.3389/fenvs.2019.00091",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.3389/fenvs.2019.00091",
+        "pdf_url": "https://www.frontiersin.org/articles/10.3389/fenvs.2019.00091/pdf",
+        "source": {
+          "id": "https://openalex.org/S2596204836",
+          "display_name": "Frontiers in Environmental Science",
+          "issn_l": "2296-665X",
+          "issn": [
+            "2296-665X"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "jufo-1",
+            "norway-1",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320527",
+          "host_organization_name": "Frontiers Media",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320527"
+          ],
+          "host_organization_lineage_names": [
+            "Frontiers Media"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Frontiers in Environmental Science",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W2949506841"
+      ],
+      "child_works_count": 1,
+      "pull_notice_works": [],
+      "type": "article",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref",
+        "doaj"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "gold",
+        "oa_url": "https://www.frontiersin.org/articles/10.3389/fenvs.2019.00091/pdf",
+        "any_repository_has_fulltext": false
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5073274858",
+            "display_name": "Golam Rasul",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5972-5036",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5972-5036"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I110210549",
+              "display_name": "International Centre for Integrated Mountain Development",
+              "ror": "https://ror.org/024brep87",
+              "country_code": "NP",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I110210549"
+              ]
+            }
+          ],
+          "countries": [
+            "NP"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Golam Rasul",
+          "raw_affiliation_strings": [
+            "International Centre for Integrated Mountain Development, Kathmandu, Nepal"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "International Centre for Integrated Mountain Development, Kathmandu, Nepal",
+              "institution_ids": [
+                "https://openalex.org/I110210549"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5065629342",
+            "display_name": "David James Molden",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3201-9518",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3201-9518"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I110210549",
+              "display_name": "International Centre for Integrated Mountain Development",
+              "ror": "https://ror.org/024brep87",
+              "country_code": "NP",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I110210549"
+              ]
+            }
+          ],
+          "countries": [
+            "NP"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "David Molden",
+          "raw_affiliation_strings": [
+            "International Centre for Integrated Mountain Development, Kathmandu, Nepal"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "International Centre for Integrated Mountain Development, Kathmandu, Nepal",
+              "institution_ids": [
+                "https://openalex.org/I110210549"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 1,
+      "corresponding_author_ids": [
+        "https://openalex.org/A5073274858"
+      ],
+      "corresponding_institution_ids": [
+        "https://openalex.org/I110210549"
+      ],
+      "apc_list": {
+        "value": 1900,
+        "currency": "USD",
+        "value_usd": 1900
+      },
+      "apc_paid": {
+        "value": 1900,
+        "currency": "USD",
+        "value_usd": 1900
+      },
+      "fwci": 4.4053,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 170,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.96113842,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": true
+      },
+      "cited_by_percentile_year": {
+        "min": 98,
+        "max": 99
+      },
+      "biblio": {
+        "volume": "7",
+        "issue": null,
+        "first_page": "91",
+        "last_page": null
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T10644",
+        "display_name": "Cryospheric studies and observations",
+        "score": 0.9848999977111816,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1902",
+          "display_name": "Atmospheric Science"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/19",
+          "display_name": "Earth and Planetary Sciences"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T10644",
+          "display_name": "Cryospheric studies and observations",
+          "score": 0.9848999977111816,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1902",
+            "display_name": "Atmospheric Science"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/19",
+            "display_name": "Earth and Planetary Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11755",
+          "display_name": "Transboundary Water Resource Management",
+          "score": 0.003599999938160181,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3312",
+            "display_name": "Sociology and Political Science"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T13530",
+          "display_name": "Climate Change and Environmental Impact",
+          "score": 0.0008999999845400453,
+          "subfield": {
+            "id": "https://openalex.org/subfields/2306",
+            "display_name": "Global and Planetary Change"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/23",
+            "display_name": "Environmental Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/mountain-cryosphere",
+          "display_name": "mountain cryosphere",
+          "score": 0.9150000214576721
+        },
+        {
+          "id": "https://openalex.org/keywords/glacier-melt",
+          "display_name": "glacier melt",
+          "score": 0.7440000176429749
+        },
+        {
+          "id": "https://openalex.org/keywords/climate-change-impacts",
+          "display_name": "climate change impacts",
+          "score": 0.8040000200271606
+        },
+        {
+          "id": "https://openalex.org/keywords/water-security",
+          "display_name": "water security",
+          "score": 0.8999999761581421
+        },
+        {
+          "id": "https://openalex.org/keywords/energy-security",
+          "display_name": "energy security",
+          "score": 0.8370000123977661
+        },
+        {
+          "id": "https://openalex.org/keywords/food-security",
+          "display_name": "food security",
+          "score": 1.0
+        },
+        {
+          "id": "https://openalex.org/keywords/human-security",
+          "display_name": "human security",
+          "score": 0.7929999828338623
+        },
+        {
+          "id": "https://openalex.org/keywords/ecosystem-services",
+          "display_name": "ecosystem services",
+          "score": 0.6209999918937683
+        },
+        {
+          "id": "https://openalex.org/keywords/adaptation",
+          "display_name": "adaptation",
+          "score": 0.3310000002384186
+        },
+        {
+          "id": "https://openalex.org/keywords/mitigation",
+          "display_name": "mitigation",
+          "score": 0.8799999952316284
+        },
+        {
+          "id": "https://openalex.org/keywords/mountain-communities",
+          "display_name": "mountain communities",
+          "score": 0.5389999747276306
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C197435368",
+          "wikidata": "https://www.wikidata.org/wiki/Q493109",
+          "display_name": "Cryosphere",
+          "level": 3,
+          "score": 0.8658461570739746
+        },
+        {
+          "id": "https://openalex.org/C132651083",
+          "wikidata": "https://www.wikidata.org/wiki/Q7942",
+          "display_name": "Climate change",
+          "level": 2,
+          "score": 0.6977825164794922
+        },
+        {
+          "id": "https://openalex.org/C39432304",
+          "wikidata": "https://www.wikidata.org/wiki/Q188847",
+          "display_name": "Environmental science",
+          "level": 0,
+          "score": 0.5246596336364746
+        },
+        {
+          "id": "https://openalex.org/C100834320",
+          "wikidata": "https://www.wikidata.org/wiki/Q35666",
+          "display_name": "Glacier",
+          "level": 2,
+          "score": 0.5058972239494324
+        },
+        {
+          "id": "https://openalex.org/C2778570914",
+          "wikidata": "https://www.wikidata.org/wiki/Q7973735",
+          "display_name": "Water security",
+          "level": 3,
+          "score": 0.4998624324798584
+        },
+        {
+          "id": "https://openalex.org/C58941895",
+          "wikidata": "https://www.wikidata.org/wiki/Q295865",
+          "display_name": "Ecosystem services",
+          "level": 3,
+          "score": 0.45098811388015747
+        },
+        {
+          "id": "https://openalex.org/C107826830",
+          "wikidata": "https://www.wikidata.org/wiki/Q929380",
+          "display_name": "Environmental resource management",
+          "level": 1,
+          "score": 0.4376695156097412
+        },
+        {
+          "id": "https://openalex.org/C549605437",
+          "wikidata": "https://www.wikidata.org/wiki/Q1229911",
+          "display_name": "Food security",
+          "level": 3,
+          "score": 0.42745882272720337
+        },
+        {
+          "id": "https://openalex.org/C110872660",
+          "wikidata": "https://www.wikidata.org/wiki/Q37813",
+          "display_name": "Ecosystem",
+          "level": 2,
+          "score": 0.3753824234008789
+        },
+        {
+          "id": "https://openalex.org/C153823671",
+          "wikidata": "https://www.wikidata.org/wiki/Q1049799",
+          "display_name": "Water resources",
+          "level": 2,
+          "score": 0.3482448160648346
+        },
+        {
+          "id": "https://openalex.org/C100970517",
+          "wikidata": "https://www.wikidata.org/wiki/Q52107",
+          "display_name": "Physical geography",
+          "level": 1,
+          "score": 0.3334053158760071
+        },
+        {
+          "id": "https://openalex.org/C205649164",
+          "wikidata": "https://www.wikidata.org/wiki/Q1071",
+          "display_name": "Geography",
+          "level": 0,
+          "score": 0.28972306847572327
+        },
+        {
+          "id": "https://openalex.org/C18903297",
+          "wikidata": "https://www.wikidata.org/wiki/Q7150",
+          "display_name": "Ecology",
+          "level": 1,
+          "score": 0.2429557740688324
+        },
+        {
+          "id": "https://openalex.org/C49204034",
+          "wikidata": "https://www.wikidata.org/wiki/Q52139",
+          "display_name": "Climatology",
+          "level": 1,
+          "score": 0.21031329035758972
+        },
+        {
+          "id": "https://openalex.org/C127313418",
+          "wikidata": "https://www.wikidata.org/wiki/Q1069",
+          "display_name": "Geology",
+          "level": 0,
+          "score": 0.10453268885612488
+        },
+        {
+          "id": "https://openalex.org/C136894858",
+          "wikidata": "https://www.wikidata.org/wiki/Q213926",
+          "display_name": "Sea ice",
+          "level": 2,
+          "score": 0.09822526574134827
+        },
+        {
+          "id": "https://openalex.org/C118518473",
+          "wikidata": "https://www.wikidata.org/wiki/Q11451",
+          "display_name": "Agriculture",
+          "level": 2,
+          "score": 0.08502498269081116
+        },
+        {
+          "id": "https://openalex.org/C166957645",
+          "wikidata": "https://www.wikidata.org/wiki/Q23498",
+          "display_name": "Archaeology",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C86803240",
+          "wikidata": "https://www.wikidata.org/wiki/Q420",
+          "display_name": "Biology",
+          "level": 0,
+          "score": 0.0
+        }
+      ],
+      "mesh": [],
+      "locations_count": 2,
+      "locations": [
+        {
+          "id": "doi:10.3389/fenvs.2019.00091",
+          "doi": "https://doi.org/10.3389/fenvs.2019.00091",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.3389/fenvs.2019.00091",
+          "pdf_url": "https://www.frontiersin.org/articles/10.3389/fenvs.2019.00091/pdf",
+          "source": {
+            "id": "https://openalex.org/S2596204836",
+            "display_name": "Frontiers in Environmental Science",
+            "issn_l": "2296-665X",
+            "issn": [
+              "2296-665X"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "doaj",
+              "jufo-1",
+              "norway-1",
+              "poland-100",
+              "russia-white-list-1",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310320527",
+            "host_organization_name": "Frontiers Media",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310320527"
+            ],
+            "host_organization_lineage_names": [
+              "Frontiers Media"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Frontiers in Environmental Science",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmh:oai:doaj.org/article:e2c14a0230034542af722a8f5cea04f2",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://doaj.org/article/e2c14a0230034542af722a8f5cea04f2",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306401280",
+            "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": null,
+            "host_organization_name": null,
+            "host_organization_lineage": [],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "Frontiers in Environmental Science, Vol 7 (2019)",
+          "raw_type": "article"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.3389/fenvs.2019.00091",
+        "doi": "https://doi.org/10.3389/fenvs.2019.00091",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.3389/fenvs.2019.00091",
+        "pdf_url": "https://www.frontiersin.org/articles/10.3389/fenvs.2019.00091/pdf",
+        "source": {
+          "id": "https://openalex.org/S2596204836",
+          "display_name": "Frontiers in Environmental Science",
+          "issn_l": "2296-665X",
+          "issn": [
+            "2296-665X"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "doaj",
+            "jufo-1",
+            "norway-1",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320527",
+          "host_organization_name": "Frontiers Media",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320527"
+          ],
+          "host_organization_lineage_names": [
+            "Frontiers Media"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Frontiers in Environmental Science",
+        "raw_type": "journal-article"
+      },
+      "sustainable_development_goals": [
+        {
+          "score": 0.9786999821662903,
+          "display_name": "Climate action",
+          "id": "https://metadata.un.org/sdg/13"
+        }
+      ],
+      "study_designs": [],
+      "awards": [],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320317285",
+          "display_name": "International Centre for Integrated Mountain Development",
+          "ror": "https://ror.org/024brep87"
+        }
+      ],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W2949506841.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W2949506841.grobid-xml"
+      },
+      "referenced_works_count": 165,
+      "referenced_works": [
+        "https://openalex.org/W179521287",
+        "https://openalex.org/W239814343",
+        "https://openalex.org/W282201720",
+        "https://openalex.org/W382287075",
+        "https://openalex.org/W893106615",
+        "https://openalex.org/W1182295160",
+        "https://openalex.org/W1488000318",
+        "https://openalex.org/W1488838383",
+        "https://openalex.org/W1507445754",
+        "https://openalex.org/W1508894008",
+        "https://openalex.org/W1514614304",
+        "https://openalex.org/W1518431355",
+        "https://openalex.org/W1522507674",
+        "https://openalex.org/W1537423324",
+        "https://openalex.org/W1538572330",
+        "https://openalex.org/W1560807794",
+        "https://openalex.org/W1729109263",
+        "https://openalex.org/W1752626349",
+        "https://openalex.org/W1967991775",
+        "https://openalex.org/W1969947544",
+        "https://openalex.org/W1971285233",
+        "https://openalex.org/W1972042851",
+        "https://openalex.org/W1973700979",
+        "https://openalex.org/W1974276134",
+        "https://openalex.org/W1975429788",
+        "https://openalex.org/W1982228590",
+        "https://openalex.org/W1984074119",
+        "https://openalex.org/W1986514224",
+        "https://openalex.org/W1987311007",
+        "https://openalex.org/W1987955161",
+        "https://openalex.org/W1989459126",
+        "https://openalex.org/W1991779412",
+        "https://openalex.org/W1996489542",
+        "https://openalex.org/W1997530567",
+        "https://openalex.org/W1998490326",
+        "https://openalex.org/W2002841870",
+        "https://openalex.org/W2003348797",
+        "https://openalex.org/W2004171144",
+        "https://openalex.org/W2004602952",
+        "https://openalex.org/W2007173289",
+        "https://openalex.org/W2009151796",
+        "https://openalex.org/W2010248755",
+        "https://openalex.org/W2013065062",
+        "https://openalex.org/W2015922415",
+        "https://openalex.org/W2023301420",
+        "https://openalex.org/W2024341641",
+        "https://openalex.org/W2026566176",
+        "https://openalex.org/W2027995511",
+        "https://openalex.org/W2028179642",
+        "https://openalex.org/W2030266502",
+        "https://openalex.org/W2034617574",
+        "https://openalex.org/W2036047414",
+        "https://openalex.org/W2037340941",
+        "https://openalex.org/W2039268927",
+        "https://openalex.org/W2039871855",
+        "https://openalex.org/W2043451440",
+        "https://openalex.org/W2050368832",
+        "https://openalex.org/W2052137207",
+        "https://openalex.org/W2055010022",
+        "https://openalex.org/W2058924384",
+        "https://openalex.org/W2059851352",
+        "https://openalex.org/W2063970132",
+        "https://openalex.org/W2066907097",
+        "https://openalex.org/W2066997071",
+        "https://openalex.org/W2074224449",
+        "https://openalex.org/W2076354699",
+        "https://openalex.org/W2076703744",
+        "https://openalex.org/W2077807809",
+        "https://openalex.org/W2078024413",
+        "https://openalex.org/W2084089806",
+        "https://openalex.org/W2084936535",
+        "https://openalex.org/W2085585287",
+        "https://openalex.org/W2096498872",
+        "https://openalex.org/W2097621918",
+        "https://openalex.org/W2099037796",
+        "https://openalex.org/W2101178929",
+        "https://openalex.org/W2101434941",
+        "https://openalex.org/W2103497845",
+        "https://openalex.org/W2106902484",
+        "https://openalex.org/W2108614290",
+        "https://openalex.org/W2111157073",
+        "https://openalex.org/W2115684965",
+        "https://openalex.org/W2118849770",
+        "https://openalex.org/W2120526077",
+        "https://openalex.org/W2123637085",
+        "https://openalex.org/W2125195587",
+        "https://openalex.org/W2127800592",
+        "https://openalex.org/W2135858501",
+        "https://openalex.org/W2137446795",
+        "https://openalex.org/W2137508096",
+        "https://openalex.org/W2138662245",
+        "https://openalex.org/W2140146666",
+        "https://openalex.org/W2141610684",
+        "https://openalex.org/W2144962105",
+        "https://openalex.org/W2145345932",
+        "https://openalex.org/W2150680082",
+        "https://openalex.org/W2150756205",
+        "https://openalex.org/W2151627035",
+        "https://openalex.org/W2154613235",
+        "https://openalex.org/W2156385369",
+        "https://openalex.org/W2159200641",
+        "https://openalex.org/W2160628588",
+        "https://openalex.org/W2163783168",
+        "https://openalex.org/W2166861794",
+        "https://openalex.org/W2169256494",
+        "https://openalex.org/W2171964967",
+        "https://openalex.org/W2180092372",
+        "https://openalex.org/W2183241080",
+        "https://openalex.org/W2250360160",
+        "https://openalex.org/W2316057219",
+        "https://openalex.org/W2320263278",
+        "https://openalex.org/W2324641693",
+        "https://openalex.org/W2327334380",
+        "https://openalex.org/W2336712957",
+        "https://openalex.org/W2339307928",
+        "https://openalex.org/W2342639782",
+        "https://openalex.org/W2345491829",
+        "https://openalex.org/W2379514195",
+        "https://openalex.org/W2379988827",
+        "https://openalex.org/W2395118367",
+        "https://openalex.org/W2410132092",
+        "https://openalex.org/W2463681160",
+        "https://openalex.org/W2465353520",
+        "https://openalex.org/W2475207183",
+        "https://openalex.org/W2478415228",
+        "https://openalex.org/W2480521840",
+        "https://openalex.org/W2487344204",
+        "https://openalex.org/W2489684014",
+        "https://openalex.org/W2492084514",
+        "https://openalex.org/W2513922847",
+        "https://openalex.org/W2529332756",
+        "https://openalex.org/W2549361302",
+        "https://openalex.org/W2556406372",
+        "https://openalex.org/W2564456835",
+        "https://openalex.org/W2592104005",
+        "https://openalex.org/W2604372635",
+        "https://openalex.org/W2738868068",
+        "https://openalex.org/W2751190536",
+        "https://openalex.org/W2755224296",
+        "https://openalex.org/W2763082135",
+        "https://openalex.org/W2764054221",
+        "https://openalex.org/W2766899702",
+        "https://openalex.org/W2767817955",
+        "https://openalex.org/W2769214378",
+        "https://openalex.org/W2773206083",
+        "https://openalex.org/W2784513399",
+        "https://openalex.org/W2793228343",
+        "https://openalex.org/W2811282823",
+        "https://openalex.org/W2899761165",
+        "https://openalex.org/W2900123565",
+        "https://openalex.org/W2901074858",
+        "https://openalex.org/W2902777381",
+        "https://openalex.org/W2919575991",
+        "https://openalex.org/W2922189040",
+        "https://openalex.org/W2924528214",
+        "https://openalex.org/W2937893352",
+        "https://openalex.org/W2947810090",
+        "https://openalex.org/W2979520235",
+        "https://openalex.org/W2990208987",
+        "https://openalex.org/W2990700375",
+        "https://openalex.org/W4237723726",
+        "https://openalex.org/W4240541183",
+        "https://openalex.org/W4289253581",
+        "https://openalex.org/W4402456677",
+        "https://openalex.org/W7055687741"
+      ],
+      "related_works": [
+        "https://openalex.org/W4322010508",
+        "https://openalex.org/W2738868068",
+        "https://openalex.org/W4413255761",
+        "https://openalex.org/W3204158439",
+        "https://openalex.org/W6941246558",
+        "https://openalex.org/W4408467754",
+        "https://openalex.org/W7196970100",
+        "https://openalex.org/W2956310931",
+        "https://openalex.org/W4308464393",
+        "https://openalex.org/W4210731414"
+      ],
+      "abstract_inverted_index": {
+        "Mountain": [
+          0
+        ],
+        "cryosphere": [
+          1,
+          17,
+          59,
+          75,
+          113,
+          137
+        ],
+        "provides": [
+          2
+        ],
+        "fresh": [
+          3
+        ],
+        "water": [
+          4,
+          207
+        ],
+        "and": [
+          5,
+          41,
+          61,
+          80,
+          93,
+          99,
+          109,
+          119,
+          138,
+          152,
+          162,
+          165,
+          168,
+          198,
+          202,
+          215,
+          223
+        ],
+        "other": [
+          6
+        ],
+        "ecosystem": [
+          7,
+          167
+        ],
+        "services": [
+          8
+        ],
+        "to": [
+          9,
+          19,
+          35,
+          44,
+          66,
+          88,
+          96,
+          155,
+          182,
+          184,
+          193,
+          209,
+          220
+        ],
+        "half": [
+          10
+        ],
+        "of": [
+          11,
+          15,
+          28,
+          48,
+          73,
+          91,
+          112,
+          176
+        ],
+        "humanity.": [
+          12
+        ],
+        "The": [
+          13,
+          129,
+          174
+        ],
+        "loss": [
+          14
+        ],
+        "mountain": [
+          16,
+          39,
+          124,
+          150
+        ],
+        "due": [
+          18
+        ],
+        "global": [
+          20,
+          92
+        ],
+        "warming": [
+          21
+        ],
+        "is": [
+          22
+        ],
+        "already": [
+          23,
+          144
+        ],
+        "evident": [
+          24
+        ],
+        "in": [
+          25,
+          38,
+          122,
+          126,
+          135,
+          148,
+          171
+        ],
+        "many": [
+          26,
+          210
+        ],
+        "parts": [
+          27
+        ],
+        "the": [
+          29,
+          53,
+          56,
+          89,
+          105,
+          120,
+          127,
+          133,
+          136,
+          139,
+          172
+        ],
+        "world,": [
+          30
+        ],
+        "which": [
+          31
+        ],
+        "has": [
+          32,
+          64,
+          143
+        ],
+        "direct": [
+          33
+        ],
+        "implications": [
+          34
+        ],
+        "people": [
+          36,
+          45,
+          146
+        ],
+        "living": [
+          37,
+          46,
+          147
+        ],
+        "areas": [
+          40,
+          151
+        ],
+        "indirect": [
+          42
+        ],
+        "implication": [
+          43
+        ],
+        "downstream": [
+          47,
+          185
+        ],
+        "glaciated": [
+          49
+        ],
+        "river": [
+          50,
+          186,
+          196
+        ],
+        "basins.": [
+          51
+        ],
+        "Despite": [
+          52
+        ],
+        "growing": [
+          54
+        ],
+        "concerns,": [
+          55
+        ],
+        "relationship": [
+          57
+        ],
+        "between": [
+          58
+        ],
+        "change": [
+          60,
+          76,
+          114,
+          142
+        ],
+        "human": [
+          62,
+          78,
+          81
+        ],
+        "society": [
+          63
+        ],
+        "yet": [
+          65
+        ],
+        "be": [
+          67
+        ],
+        "assessed": [
+          68
+        ],
+        "systematically.": [
+          69
+        ],
+        "A": [
+          70
+        ],
+        "better": [
+          71
+        ],
+        "understanding": [
+          72
+        ],
+        "how": [
+          74
+        ],
+        "affects": [
+          77
+        ],
+        "systems": [
+          79
+        ],
+        "security": [
+          82
+        ],
+        "would": [
+          83
+        ],
+        "provide": [
+          84
+        ],
+        "much": [
+          85
+        ],
+        "needed": [
+          86,
+          219
+        ],
+        "support": [
+          87
+        ],
+        "planning": [
+          90
+        ],
+        "regional": [
+          94
+        ],
+        "actions": [
+          95
+        ],
+        "mitigate": [
+          97
+        ],
+        "impacts": [
+          98,
+          111
+        ],
+        "facilitate": [
+          100
+        ],
+        "adaptation.": [
+          101
+        ],
+        "This": [
+          102
+        ],
+        "paper": [
+          103
+        ],
+        "synthesizes": [
+          104
+        ],
+        "current": [
+          106
+        ],
+        "evidence": [
+          107
+        ],
+        "for": [
+          108,
+          159
+        ],
+        "potential": [
+          110
+        ],
+        "on": [
+          115
+        ],
+        "water,": [
+          116,
+          160
+        ],
+        "energy,": [
+          117,
+          161
+        ],
+        "food,": [
+          118
+        ],
+        "environment": [
+          121
+        ],
+        "different": [
+          123
+        ],
+        "regions": [
+          125
+        ],
+        "world.": [
+          128
+        ],
+        "analysis": [
+          130
+        ],
+        "reveals": [
+          131
+        ],
+        "that": [
+          132
+        ],
+        "changes": [
+          134,
+          178
+        ],
+        "associated": [
+          140
+        ],
+        "environmental": [
+          141,
+          169
+        ],
+        "impacted": [
+          145
+        ],
+        "high": [
+          149
+        ],
+        "are": [
+          153,
+          179,
+          218
+        ],
+        "likely": [
+          154,
+          181
+        ],
+        "introduce": [
+          156
+        ],
+        "new": [
+          157
+        ],
+        "challenges": [
+          158
+        ],
+        "food": [
+          163
+        ],
+        "security,": [
+          164
+        ],
+        "exacerbate": [
+          166
+        ],
+        "degradation": [
+          170
+        ],
+        "future.": [
+          173
+        ],
+        "effects": [
+          175
+        ],
+        "cryospheric": [
+          177
+        ],
+        "also": [
+          180
+        ],
+        "extend": [
+          183
+        ],
+        "basins": [
+          187
+        ],
+        "where": [
+          188
+        ],
+        "glacier": [
+          189
+        ],
+        "melt": [
+          190
+        ],
+        "contributes": [
+          191
+        ],
+        "significantly": [
+          192
+        ],
+        "dry": [
+          194
+        ],
+        "season": [
+          195
+        ],
+        "flows": [
+          197
+        ],
+        "supports": [
+          199
+        ],
+        "irrigation,": [
+          200
+        ],
+        "fisheries,": [
+          201
+        ],
+        "navigation,": [
+          203
+        ],
+        "as": [
+          204,
+          206
+        ],
+        "well": [
+          205
+        ],
+        "supply": [
+          208
+        ],
+        "big": [
+          211
+        ],
+        "cities.": [
+          212
+        ],
+        "Appropriate": [
+          213
+        ],
+        "adaptive": [
+          214
+        ],
+        "mitigative": [
+          216
+        ],
+        "measures": [
+          217
+        ],
+        "prevent": [
+          221
+        ],
+        "risks": [
+          222
+        ],
+        "uncertainties": [
+          224
+        ],
+        "being": [
+          225
+        ],
+        "further": [
+          226
+        ],
+        "compounded": [
+          227
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2949506841",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 33
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 31
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 30
+        },
+        {
+          "year": 2023,
+          "cited_by_count": 21
+        },
+        {
+          "year": 2022,
+          "cited_by_count": 25
+        },
+        {
+          "year": 2021,
+          "cited_by_count": 24
+        },
+        {
+          "year": 2020,
+          "cited_by_count": 6
+        }
+      ],
+      "updated_date": "2026-12-05T11:01:43.913822",
+      "created_date": "2019-06-27T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W2084500249",
+      "doi": "https://doi.org/10.1086/672358",
+      "title": "Framing the Game: Assessing the Impact of Cultural Representations on Consumer Perceptions of Legitimacy",
+      "display_name": "Framing the Game: Assessing the Impact of Cultural Representations on Consumer Perceptions of Legitimacy",
+      "alternate_titles": [],
+      "relevance_score": 24.067575,
+      "publication_year": 2013,
+      "publication_date": "2013-12-01",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W2084500249",
+        "doi": "https://doi.org/10.1086/672358",
+        "mag": "2084500249"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.1086/672358",
+        "doi": "https://doi.org/10.1086/672358",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1086/672358",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S145429826",
+          "display_name": "Journal of Consumer Research",
+          "issn_l": "0093-5301",
+          "issn": [
+            "0093-5301",
+            "1537-5277"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-a-star",
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "erih-plus",
+            "fnege-1-star",
+            "ft50",
+            "jufo-3",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1",
+            "utd24",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310311648",
+          "host_organization_name": "Oxford University Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310311648",
+            "https://openalex.org/P4310311647"
+          ],
+          "host_organization_lineage_names": [
+            "Oxford University Press",
+            "University of Oxford"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of Consumer Research",
+        "raw_type": "journal-article"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W2084500249"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "article",
+      "is_traditional": true,
+      "indexed_in": [
+        "crossref"
+      ],
+      "open_access": {
+        "is_oa": false,
+        "oa_status": "closed",
+        "oa_url": null,
+        "any_repository_has_fulltext": false
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5046031122",
+            "display_name": "Ashlee Humphreys",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3607-4987",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3607-4987"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I111979921",
+              "display_name": "Northwestern University",
+              "ror": "https://ror.org/000e0be47",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I111979921"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ashlee Humphreys",
+          "raw_affiliation_strings": [
+            "Medill School of Journalism , Northwestern University , 1870 S. Campus Drive , Evanston , IL 60202 ",
+            "Medill School of Journalism, Northwestern University, Evanston, IL, US"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Medill School of Journalism , Northwestern University , 1870 S. Campus Drive , Evanston , IL 60202 ",
+              "institution_ids": [
+                "https://openalex.org/I111979921"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Medill School of Journalism, Northwestern University, Evanston, IL, US",
+              "institution_ids": [
+                "https://openalex.org/I111979921"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5058991947",
+            "display_name": "Kathryn A. LaTour",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1356-2075",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1356-2075"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I205783295",
+              "display_name": "Cornell University",
+              "ror": "https://ror.org/05bnh6r87",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Kathryn A. Latour",
+          "raw_affiliation_strings": [
+            "Cornell School of Hotel Administration, Cornell University, Ithaca, NY, US"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Cornell School of Hotel Administration, Cornell University, Ithaca, NY, US",
+              "institution_ids": [
+                "https://openalex.org/I205783295"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 2,
+      "corresponding_author_ids": [],
+      "corresponding_institution_ids": [],
+      "apc_list": {
+        "value": 4224,
+        "currency": "USD",
+        "value_usd": 4224
+      },
+      "apc_paid": null,
+      "fwci": 10.7191,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 235,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.98749974,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": true
+      },
+      "cited_by_percentile_year": {
+        "min": 98,
+        "max": 99
+      },
+      "biblio": {
+        "volume": "40",
+        "issue": "4",
+        "first_page": "773",
+        "last_page": "795"
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T11705",
+        "display_name": "Gambling Behavior and Treatments",
+        "score": 0.3379000127315521,
+        "subfield": {
+          "id": "https://openalex.org/subfields/3203",
+          "display_name": "Clinical Psychology"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/32",
+          "display_name": "Psychology"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/2",
+          "display_name": "Social Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T11705",
+          "display_name": "Gambling Behavior and Treatments",
+          "score": 0.3379000127315521,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3203",
+            "display_name": "Clinical Psychology"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/32",
+            "display_name": "Psychology"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10133",
+          "display_name": "News Media Framing and Political Communication",
+          "score": 0.2985999882221222,
+          "subfield": {
+            "id": "https://openalex.org/subfields/3315",
+            "display_name": "Communication"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/33",
+            "display_name": "Social Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10145",
+          "display_name": "Consumer Behavior in Brand Consumption and Identification",
+          "score": 0.23890000581741333,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1406",
+            "display_name": "Marketing"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/14",
+            "display_name": "Business, Management and Accounting"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/media-framing",
+          "display_name": "media framing",
+          "score": 0.9710000157356262
+        },
+        {
+          "id": "https://openalex.org/keywords/cultural-representation",
+          "display_name": "cultural representation",
+          "score": 0.746999979019165
+        },
+        {
+          "id": "https://openalex.org/keywords/online-gambling",
+          "display_name": "online gambling",
+          "score": 0.8429999947547913
+        },
+        {
+          "id": "https://openalex.org/keywords/normative-legitimacy",
+          "display_name": "normative legitimacy",
+          "score": 0.8270000219345093
+        },
+        {
+          "id": "https://openalex.org/keywords/implicit-associations",
+          "display_name": "implicit associations",
+          "score": 0.8510000109672546
+        },
+        {
+          "id": "https://openalex.org/keywords/implicit-association-test",
+          "display_name": "Implicit Association Test",
+          "score": 0.8820000290870667
+        },
+        {
+          "id": "https://openalex.org/keywords/cognitive-legitimacy",
+          "display_name": "cognitive legitimacy",
+          "score": 0.4059999883174896
+        },
+        {
+          "id": "https://openalex.org/keywords/event-analysis",
+          "display_name": "event analysis",
+          "score": 0.36500000953674316
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C169087156",
+          "wikidata": "https://www.wikidata.org/wiki/Q2131593",
+          "display_name": "Framing (construction)",
+          "level": 2,
+          "score": 0.8862581253051758
+        },
+        {
+          "id": "https://openalex.org/C46295352",
+          "wikidata": "https://www.wikidata.org/wiki/Q207982",
+          "display_name": "Legitimacy",
+          "level": 3,
+          "score": 0.8017320036888123
+        },
+        {
+          "id": "https://openalex.org/C44725695",
+          "wikidata": "https://www.wikidata.org/wiki/Q288156",
+          "display_name": "Normative",
+          "level": 2,
+          "score": 0.7751076221466064
+        },
+        {
+          "id": "https://openalex.org/C26760741",
+          "wikidata": "https://www.wikidata.org/wiki/Q160402",
+          "display_name": "Perception",
+          "level": 2,
+          "score": 0.7000658512115479
+        },
+        {
+          "id": "https://openalex.org/C77805123",
+          "wikidata": "https://www.wikidata.org/wiki/Q161272",
+          "display_name": "Social psychology",
+          "level": 1,
+          "score": 0.6961122751235962
+        },
+        {
+          "id": "https://openalex.org/C196187386",
+          "wikidata": "https://www.wikidata.org/wiki/Q1050187",
+          "display_name": "Sociocultural evolution",
+          "level": 2,
+          "score": 0.6905431747436523
+        },
+        {
+          "id": "https://openalex.org/C15744967",
+          "wikidata": "https://www.wikidata.org/wiki/Q9418",
+          "display_name": "Psychology",
+          "level": 0,
+          "score": 0.6560006737709045
+        },
+        {
+          "id": "https://openalex.org/C136714292",
+          "wikidata": "https://www.wikidata.org/wiki/Q1440683",
+          "display_name": "Framing effect",
+          "level": 3,
+          "score": 0.5670145750045776
+        },
+        {
+          "id": "https://openalex.org/C19891933",
+          "wikidata": "https://www.wikidata.org/wiki/Q9370542",
+          "display_name": "Normative social influence",
+          "level": 3,
+          "score": 0.5157947540283203
+        },
+        {
+          "id": "https://openalex.org/C169900460",
+          "wikidata": "https://www.wikidata.org/wiki/Q2200417",
+          "display_name": "Cognition",
+          "level": 2,
+          "score": 0.4730333983898163
+        },
+        {
+          "id": "https://openalex.org/C146303308",
+          "wikidata": "https://www.wikidata.org/wiki/Q425573",
+          "display_name": "Frame analysis",
+          "level": 3,
+          "score": 0.4388011693954468
+        },
+        {
+          "id": "https://openalex.org/C144024400",
+          "wikidata": "https://www.wikidata.org/wiki/Q21201",
+          "display_name": "Sociology",
+          "level": 0,
+          "score": 0.2726535201072693
+        },
+        {
+          "id": "https://openalex.org/C187029079",
+          "wikidata": "https://www.wikidata.org/wiki/Q958679",
+          "display_name": "Cognitive reframing",
+          "level": 2,
+          "score": 0.20159870386123657
+        },
+        {
+          "id": "https://openalex.org/C111472728",
+          "wikidata": "https://www.wikidata.org/wiki/Q9471",
+          "display_name": "Epistemology",
+          "level": 1,
+          "score": 0.17264500260353088
+        },
+        {
+          "id": "https://openalex.org/C17744445",
+          "wikidata": "https://www.wikidata.org/wiki/Q36442",
+          "display_name": "Political science",
+          "level": 0,
+          "score": 0.16696980595588684
+        },
+        {
+          "id": "https://openalex.org/C2781310500",
+          "wikidata": "https://www.wikidata.org/wiki/Q1231428",
+          "display_name": "Persuasion",
+          "level": 2,
+          "score": 0.1149350106716156
+        },
+        {
+          "id": "https://openalex.org/C94625758",
+          "wikidata": "https://www.wikidata.org/wiki/Q7163",
+          "display_name": "Politics",
+          "level": 2,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C138885662",
+          "wikidata": "https://www.wikidata.org/wiki/Q5891",
+          "display_name": "Philosophy",
+          "level": 0,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C19165224",
+          "wikidata": "https://www.wikidata.org/wiki/Q23404",
+          "display_name": "Anthropology",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C66938386",
+          "wikidata": "https://www.wikidata.org/wiki/Q633538",
+          "display_name": "Structural engineering",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C169760540",
+          "wikidata": "https://www.wikidata.org/wiki/Q207011",
+          "display_name": "Neuroscience",
+          "level": 1,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C127413603",
+          "wikidata": "https://www.wikidata.org/wiki/Q11023",
+          "display_name": "Engineering",
+          "level": 0,
+          "score": 0.0
+        },
+        {
+          "id": "https://openalex.org/C199539241",
+          "wikidata": "https://www.wikidata.org/wiki/Q7748",
+          "display_name": "Law",
+          "level": 1,
+          "score": 0.0
+        }
+      ],
+      "mesh": [],
+      "locations_count": 3,
+      "locations": [
+        {
+          "id": "doi:10.1086/672358",
+          "doi": "https://doi.org/10.1086/672358",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.1086/672358",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S145429826",
+            "display_name": "Journal of Consumer Research",
+            "issn_l": "0093-5301",
+            "issn": [
+              "0093-5301",
+              "1537-5277"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "abdc-a-star",
+              "anvur-class-a",
+              "anvur-scientific",
+              "cwts-core",
+              "erih-plus",
+              "fnege-1-star",
+              "ft50",
+              "jufo-3",
+              "norway-2",
+              "poland-200",
+              "russia-white-list-1",
+              "utd24",
+              "vabb-shw"
+            ],
+            "host_organization": "https://openalex.org/P4310311648",
+            "host_organization_name": "Oxford University Press",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310311648",
+              "https://openalex.org/P4310311647"
+            ],
+            "host_organization_lineage_names": [
+              "Oxford University Press",
+              "University of Oxford"
+            ],
+            "type": "journal"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Journal of Consumer Research",
+          "raw_type": "journal-article"
+        },
+        {
+          "id": "pmh:oai:scholarship.sha.cornell.edu:articles-1596",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://scholarship.sha.cornell.edu/articles/597",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4377196534",
+            "display_name": "Cornell Peter and Stephanie Nolan School of Hotel Administration (Cornell University)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": "Articles and Chapters",
+          "raw_type": "text"
+        },
+        {
+          "id": "pmh:oai:ecommons.cornell.edu:1813/72512",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://hdl.handle.net/1813/72512",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306400757",
+            "display_name": "eCommons (Cornell University)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I205783295",
+            "host_organization_name": "Cornell University",
+            "host_organization_lineage": [
+              "https://openalex.org/I205783295"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "article"
+        }
+      ],
+      "best_oa_location": null,
+      "sustainable_development_goals": [
+        {
+          "score": 0.6601999998092651,
+          "display_name": "Peace, justice, and strong institutions",
+          "id": "https://metadata.un.org/sdg/16"
+        }
+      ],
+      "study_designs": [],
+      "awards": [],
+      "funders": [],
+      "has_content": {
+        "grobid_xml": false,
+        "pdf": false
+      },
+      "content_urls": null,
+      "referenced_works_count": 65,
+      "referenced_works": [
+        "https://openalex.org/W44473056",
+        "https://openalex.org/W131134676",
+        "https://openalex.org/W266716723",
+        "https://openalex.org/W343449583",
+        "https://openalex.org/W1204872092",
+        "https://openalex.org/W1507669637",
+        "https://openalex.org/W1592218466",
+        "https://openalex.org/W1964363948",
+        "https://openalex.org/W1967288024",
+        "https://openalex.org/W1970519141",
+        "https://openalex.org/W1971805457",
+        "https://openalex.org/W1976599136",
+        "https://openalex.org/W1981018178",
+        "https://openalex.org/W1983817407",
+        "https://openalex.org/W1987281765",
+        "https://openalex.org/W1988345431",
+        "https://openalex.org/W1995347160",
+        "https://openalex.org/W2000255081",
+        "https://openalex.org/W2006448367",
+        "https://openalex.org/W2015915031",
+        "https://openalex.org/W2017707396",
+        "https://openalex.org/W2019422872",
+        "https://openalex.org/W2026007504",
+        "https://openalex.org/W2045194912",
+        "https://openalex.org/W2047431989",
+        "https://openalex.org/W2049792501",
+        "https://openalex.org/W2059052306",
+        "https://openalex.org/W2064018034",
+        "https://openalex.org/W2064601539",
+        "https://openalex.org/W2065547032",
+        "https://openalex.org/W2066018628",
+        "https://openalex.org/W2076879021",
+        "https://openalex.org/W2083776151",
+        "https://openalex.org/W2092638330",
+        "https://openalex.org/W2096452841",
+        "https://openalex.org/W2104190044",
+        "https://openalex.org/W2108860923",
+        "https://openalex.org/W2110236542",
+        "https://openalex.org/W2114309334",
+        "https://openalex.org/W2115217290",
+        "https://openalex.org/W2118464615",
+        "https://openalex.org/W2122311065",
+        "https://openalex.org/W2125261476",
+        "https://openalex.org/W2126803795",
+        "https://openalex.org/W2127884779",
+        "https://openalex.org/W2128572242",
+        "https://openalex.org/W2131568786",
+        "https://openalex.org/W2133628890",
+        "https://openalex.org/W2134310663",
+        "https://openalex.org/W2136728252",
+        "https://openalex.org/W2143676914",
+        "https://openalex.org/W2144548174",
+        "https://openalex.org/W2152354174",
+        "https://openalex.org/W2162412465",
+        "https://openalex.org/W2178049727",
+        "https://openalex.org/W2223562046",
+        "https://openalex.org/W2324803269",
+        "https://openalex.org/W2329063762",
+        "https://openalex.org/W2493101627",
+        "https://openalex.org/W2494752452",
+        "https://openalex.org/W2768493217",
+        "https://openalex.org/W3138944265",
+        "https://openalex.org/W4242293675",
+        "https://openalex.org/W4248061457",
+        "https://openalex.org/W7067397765"
+      ],
+      "related_works": [
+        "https://openalex.org/W2152354174",
+        "https://openalex.org/W2108846310",
+        "https://openalex.org/W7095107616",
+        "https://openalex.org/W2049792501",
+        "https://openalex.org/W2629982140",
+        "https://openalex.org/W4238699943",
+        "https://openalex.org/W7134945566",
+        "https://openalex.org/W2270732521",
+        "https://openalex.org/W7169502818",
+        "https://openalex.org/W3185907336"
+      ],
+      "abstract_inverted_index": {
+        "The": [
+          0
+        ],
+        "purpose": [
+          1
+        ],
+        "of": [
+          2,
+          14,
+          43
+        ],
+        "this": [
+          3,
+          32
+        ],
+        "article": [
+          4
+        ],
+        "is": [
+          5,
+          80
+        ],
+        "to": [
+          6,
+          31,
+          111
+        ],
+        "understand": [
+          7
+        ],
+        "how": [
+          8
+        ],
+        "media": [
+          9,
+          45,
+          130
+        ],
+        "frames": [
+          10,
+          17,
+          46,
+          131
+        ],
+        "affect": [
+          11
+        ],
+        "consumer": [
+          12,
+          61
+        ],
+        "judgments": [
+          13,
+          62,
+          100
+        ],
+        "legitimacy.": [
+          15,
+          151
+        ],
+        "Because": [
+          16
+        ],
+        "exist": [
+          18
+        ],
+        "on": [
+          19,
+          70
+        ],
+        "the": [
+          20,
+          35,
+          71,
+          74,
+          87,
+          140
+        ],
+        "sociocultural": [
+          21,
+          36,
+          141
+        ],
+        "and": [
+          22,
+          51,
+          107,
+          120,
+          143,
+          149
+        ],
+        "individual": [
+          23,
+          72
+        ],
+        "level,": [
+          24,
+          37,
+          73
+        ],
+        "our": [
+          25
+        ],
+        "research": [
+          26
+        ],
+        "takes": [
+          27
+        ],
+        "a": [
+          28,
+          40,
+          58,
+          123,
+          133
+        ],
+        "multimethod": [
+          29
+        ],
+        "approach": [
+          30
+        ],
+        "question.": [
+          33
+        ],
+        "On": [
+          34
+        ],
+        "we": [
+          38
+        ],
+        "conduct": [
+          39
+        ],
+        "content": [
+          41
+        ],
+        "analysis": [
+          42
+        ],
+        "operant": [
+          44
+        ],
+        "for": [
+          47,
+          77
+        ],
+        "discussing": [
+          48
+        ],
+        "online": [
+          49
+        ],
+        "gambling": [
+          50
+        ],
+        "perform": [
+          52
+        ],
+        "an": [
+          53,
+          64,
+          83,
+          117
+        ],
+        "event": [
+          54
+        ],
+        "analysis,": [
+          55
+        ],
+        "finding": [
+          56
+        ],
+        "that": [
+          57,
+          95,
+          129,
+          144
+        ],
+        "shift": [
+          59,
+          66
+        ],
+        "in": [
+          60,
+          67,
+          82,
+          136
+        ],
+        "follows": [
+          63
+        ],
+        "abrupt": [
+          65
+        ],
+        "frame.": [
+          68,
+          126
+        ],
+        "Then,": [
+          69
+        ],
+        "causal": [
+          75
+        ],
+        "mechanism": [
+          76
+        ],
+        "these": [
+          78
+        ],
+        "shifts": [
+          79
+        ],
+        "investigated": [
+          81
+        ],
+        "experimental": [
+          84
+        ],
+        "setting": [
+          85
+        ],
+        "using": [
+          86
+        ],
+        "Implicit": [
+          88
+        ],
+        "Association": [
+          89
+        ],
+        "Test": [
+          90
+        ],
+        "(IAT).": [
+          91
+        ],
+        "These": [
+          92
+        ],
+        "experiments": [
+          93
+        ],
+        "show": [
+          94
+        ],
+        "framing": [
+          96,
+          145
+        ],
+        "affects": [
+          97
+        ],
+        "normative": [
+          98,
+          150
+        ],
+        "legitimacy": [
+          99,
+          138
+        ],
+        "by": [
+          101
+        ],
+        "changing": [
+          102
+        ],
+        "implicit": [
+          103
+        ],
+        "associations.": [
+          104
+        ],
+        "Further,": [
+          105
+        ],
+        "users": [
+          106,
+          115
+        ],
+        "nonusers": [
+          108,
+          121
+        ],
+        "respond": [
+          109
+        ],
+        "differently": [
+          110
+        ],
+        "frame": [
+          112,
+          119
+        ],
+        "elements,": [
+          113
+        ],
+        "with": [
+          114
+        ],
+        "favoring": [
+          116,
+          122
+        ],
+        "established": [
+          118
+        ],
+        "novel,": [
+          124
+        ],
+        "legitimating": [
+          125
+        ],
+        "This": [
+          127
+        ],
+        "suggests": [
+          128
+        ],
+        "play": [
+          132
+        ],
+        "critical": [
+          134
+        ],
+        "role": [
+          135
+        ],
+        "establishing": [
+          137
+        ],
+        "at": [
+          139
+        ],
+        "level": [
+          142
+        ],
+        "potentially": [
+          146
+        ],
+        "bridges": [
+          147
+        ],
+        "cognitive": [
+          148
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2084500249",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 18
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 21
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 25
+        },
+        {
+          "year": 2023,
+          "cited_by_count": 22
+        },
+        {
+          "year": 2022,
+          "cited_by_count": 23
+        },
+        {
+          "year": 2021,
+          "cited_by_count": 19
+        },
+        {
+          "year": 2020,
+          "cited_by_count": 17
+        },
+        {
+          "year": 2019,
+          "cited_by_count": 20
+        },
+        {
+          "year": 2018,
+          "cited_by_count": 15
+        },
+        {
+          "year": 2017,
+          "cited_by_count": 15
+        },
+        {
+          "year": 2016,
+          "cited_by_count": 22
+        },
+        {
+          "year": 2015,
+          "cited_by_count": 14
+        },
+        {
+          "year": 2014,
+          "cited_by_count": 4
+        }
+      ],
+      "updated_date": "2026-12-03T09:09:56.398399",
+      "created_date": "2016-06-24T00:00:00"
+    }
+  ],
+  "group_by": []
+}

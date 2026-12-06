@@ -1,0 +1,43 @@
+{
+  "status": "success",
+  "results_count": 3,
+  "papers": [
+    {
+      "id": "2608.18324v2",
+      "title": "Governance Records as Supervision: Verifier-Selected Self-Training for Structured Workflow Repair",
+      "pdf_url": "https://arxiv.org/pdf/2608.18324v2",
+      "summary": "Machine-verifiable workflows produce governance records linking a task contract, model attempt, verifier decision, accepted output, and target origin. We test whether verifier-admitted outputs can supervise a bounded model by consolidating occasional or expensive capability into reliable one-shot execution.   On fresh, structure-disjoint PlanBench replanning cases, Qwen3-14B thinking produced 24 plans admitted by independently authored VAL. They trained the same checkpoint for non-thinking execution, without oracle targets or a stronger teacher. VAL acceptance rose from 1/80 to 57/80. A prospective replication held targets, model revision, recipe, and evaluation corpus fixed across eight LoRA seeds and three inference realizations per seed. Every seed produced a clear lift: adapters reached 45/80 to 70/80 against 1/80 for every matched base report; the exact seed-level sign-flip test gave p=0.0078125.   Target-selection performance was less stable. An initial matched seed gave 102/160 accepted plans after VAL selection versus 69/160 after blinded model self-selection. Across eight prospective seeds, the contrast was seed-dependent, included one clear reverse seed, and did not replicate (p=0.3672). VAL also had a positive descriptive aggregate over schema-only selection but failed its preregistered seed-level reliability gate (p=0.0703). The verifier remains the admission authority; no reliable downstream capability advantage of semantic selection is established.   A complementary Phi arm supports stronger-teacher distillation. Earlier synthetic studies bound teachability, cumulative learning, transfer, and stopping. The evidence supports robust consolidation of one fixed, machine-checkable capability, not arbitrary planning, enterprise validity, or unrestricted self-improvement.",
+      "published": "2026-08-18T21:16:43Z",
+      "comment": "28 pages, 7 figures, 13 tables. v2 adds prospective eight-seed replications: the Self-24 lift replicates, while selector capability advantages do not pass seed-level reliability gates; claims and discussion revised accordingly",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Jesus Salas"
+      ]
+    },
+    {
+      "id": "2611.38977v1",
+      "title": "Success Can Still Fail: Objective Choice in Recursive Self-Training",
+      "pdf_url": "https://arxiv.org/pdf/2611.38977v1",
+      "summary": "In recursive self-training, training exclusively on verified successes can still fail--yet the same retained data that yields a weak checkpoint under one objective can train a strong agent under another. We study this feedback loop on a file-cleanup task, fitting a fresh LoRA adapter on a frozen Qwen2.5-Coder-7B-Instruct base each round from up to three recent selected collections and a fixed rehearsal corpus. Across three starting datasets, we compare supervised fine-tuning (SFT) and probability-weighted Dynamic Fine-Tuning (DFT), each with and without a base-model forward-KL penalty. Both SFT variants halt between rounds 6 and 8 because they collect too few successful examples. DFT loses much of its early success, although two of its three runs reach round 10. Anchored Supervised Fine-Tuning (ASFT), which combines weighting and anchoring, completes all ten rounds in all three runs and reaches 92.3% mean success on a fixed 200-item evaluation panel. Yet weak checkpoints coexist with useful buffers: DFT's round-6 checkpoints average 22.2% success, while fresh ASFT fits on those same buffers reach 66.8%, and mid-run switches from SFT or DFT to ASFT recover high late-round performance. In an idealized population model, we derive a sufficient condition for retained data distributions to move closer over a full buffer turnover. Empirically, however, round-3 DFT-to-ASFT switches nearly match ASFT throughout at round 9 (85.5% vs. 85.8%) even as their retained buffers grow farther apart in all three matched pairs. Recursive objectives should therefore be evaluated by how well their agents perform, whether they sustain collection, and what later agents can learn from their data.",
+      "published": "2026-11-28T17:06:58Z",
+      "comment": "32 pages, 20 figures (9 in the main text and 11 in the appendix)",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Elijah Ng",
+        "Jennifer Dodgson"
+      ]
+    },
+    {
+      "id": "2606.21884v1",
+      "title": "A Verifiable Search Is Not a Learnable Chain-of-Thought",
+      "pdf_url": "https://arxiv.org/pdf/2606.21884v1",
+      "summary": "It is tempting to assume any task solvable by a short program can be taught to a model as its chain-of-thought: write the steps out, fine-tune, and the model follows. This paper shows the assumption fails for an identifiable class of procedures. The testbed is nine reasoning tasks, each from a deterministic generator; public and hidden splits share generators, so held-out data proxies test accuracy. I reverse-engineer the generators into Python solvers, render them as chain-of-thought, and distill into a rank-<= 32 LoRA over a 30B (3.5B-active) Nemotron model. Forward-computable tasks install readily: lookup/arithmetic and an 8-bit boolean task transfer (>= 0.99 and 0.68). Cryptarithm does not: distilling its backtracking search holds at 0.01-0.07 across eleven chain-of-thought designs, RL from verifiable rewards, and self-training, even though a search solver answers 71% of instances. This is not a capability gap. The model does the arithmetic on 97-100% of lines and ranks the correct cipher in its top eight on 71%; it cannot carry the search forward as a left-to-right derivation. Fine-tuning learns the shape of a verifiable elimination step while its verdicts become unconditional templates, correct only 16-57% of the time (\"verdict-as-token\"). The ceiling holds across backbones from 3B to 671B and across fine-tuning and prompting; a controlled intervention isolates the cause: revealing the cipher key, which turns the derivation forward, lifts the same instances from 0.03 to 0.57. When a procedure's only solution is search over information-free structure, no faithful forward chain-of-thought exists to imitate. The task becomes learnable only by removing the search, precomputing its combinatorial core into a catalog and reducing the trace to recall plus verification; the 1st-place solution reaches Private LB 0.92 this way. What distills is memorization and verification, not search.",
+      "published": "2026-06-20T04:52:14Z",
+      "comment": "31 pages, 6 figures, 16 tables; Interactive walkthrough: https://nemotron.harshpatel.live ; Code, solvers, and per-row eval data: https://github.com/harshpatel1692/search-not-learnable",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Harsh Patel"
+      ]
+    }
+  ]
+}

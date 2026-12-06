@@ -1,0 +1,247 @@
+{
+  "status": "success",
+  "results_count": 15,
+  "papers": [
+    {
+      "id": "2511.03407v2",
+      "title": "Overcoming the Generalization Limits of SLM Finetuning for Shape-Based Extraction of Datatype and Object Properties",
+      "pdf_url": "https://arxiv.org/pdf/2511.03407v2",
+      "summary": "Small language models (SLMs) have shown promises for relation extraction (RE) when extracting RDF triples guided by SHACL shapes focused on common datatype properties. This paper investigates how SLMs handle both datatype and object properties for a complete RDF graph extraction. We show that the key bottleneck is related to long-tail distribution of rare properties. To solve this issue, we evaluate several strategies: stratified sampling, weighted loss, dataset scaling, and template-based synthetic data augmentation. We show that the best strategy to perform equally well over unbalanced target properties is to build a training set where the number of occurrences of each property exceeds a given threshold. To enable reproducibility, we publicly released our datasets, experimental results and code. Our findings offer practical guidance for training shape-aware SLMs and highlight promising directions for future work in semantic RE.",
+      "published": "2025-11-05T12:16:51Z",
+      "comment": "Accepted at KCAP 2025",
+      "primary_category": "cs.CL",
+      "doi": "10.1145/3731443.3771342",
+      "authors": [
+        "C\u00e9lian Ringwald",
+        "Fabien Gandon",
+        "Catherine Faron",
+        "Franck Michel",
+        "Hanna Abi Akl"
+      ]
+    },
+    {
+      "id": "2606.26180v1",
+      "title": "Orchestrating Black-Box Schema Converters: An Empirical Study of Automated, Quality-Ranked Conversion Across Heterogeneous Schema Languages",
+      "pdf_url": "https://arxiv.org/pdf/2606.26180v1",
+      "summary": "Modern software systems routinely need the same data model in several schema languages: a model may exist as JSON Schema for a web API, as XSD for data exchange, and as SHACL for a knowledge graph. Keeping these representations consistent as the model evolves is a recurring construction and maintenance burden, because converters between schema languages are hard to find, scattered across ecosystems, of uneven quality, and frequently lossy. We study, empirically, to what extent such imperfect, heterogeneous converters can be orchestrated into automated, reproducible, and quality-ranked conversions, and where the current converter landscape reaches its limits. Our approach models schema languages as nodes and converters, treated as black boxes, as directed edges, so that conversions become paths that are discovered, executed, ranked, and reported with full per-step provenance, with failures handled by trying alternatives. We realize it as the open-source Schema Conversion Orchestrator, integrate it into MetaConfigurator, and evaluate it on 60 conversion tasks built from real-world schemas across five schema languages, using agent-assisted, human-reviewed quality annotations. Orchestration surfaces a usable result for 43 of 60 tasks; the remaining failures localize concrete gaps in the converter landscape. We discuss implications for tool builders and for measuring conversion quality.",
+      "published": "2026-06-24T12:37:19Z",
+      "comment": "12 pages",
+      "primary_category": "cs.SE",
+      "authors": [
+        "Felix Neubauer",
+        "Giridhar Chinnikkaramadom Govindan",
+        "J\u00fcrgen Pleiss",
+        "Benjamin Uekermann"
+      ]
+    },
+    {
+      "id": "2606.07856v1",
+      "title": "Teacher-Free Self-Training Amplifies but Does Not Compound: A Pass@$K$ Crossover on a Free-Verifier Domain",
+      "pdf_url": "https://arxiv.org/pdf/2606.07856v1",
+      "summary": "When a language model trains on its own verified outputs, does it acquire capability beyond its base, or merely get better at expressing capability the base already had? We make the question decidable with a teacher-free \"constellation\" -- a generator, a learned critic, and a free exact verifier -- on a FlashFill-style \"trapdoor\" DSL, where verified (problem, solution) pairs are cheap to synthesize, hard to invert, and free to check exactly. Everything runs on one 4-bit Qwen3-4B on a single 24 GB GPU, with no model in the loop larger than the base. We report three findings. (i) Critic-guided selection beats verifier-filtered best-of-$k$ by $+9.1$ pp ($6/6$ seeds), with the entire gain localized to tasks where candidates disagree on held-out inputs. (ii) Per-round STaR self-training raises the ceiling but never accelerates -- the gain tracks remaining headroom and decelerates across $K=4$ independent training trajectories. (iii) The domain has no clean zero-capability frontier, so the usual \"$0\\% \\to$ climb $=$ emergence\" test is invalid here. A measured pass@$K$ crossover settles the diagnosis: the trained model wins at the operating budget (pass@$8$) but the base overtakes it at a large budget (pass@$64$) on every trajectory, so self-training concentrates probability mass rather than expanding reach. This is amplification, not compounding. ($K=4$ is indicative, not yet a robust across-trajectory CI.)",
+      "published": "2026-06-05T21:37:49Z",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Igor Lima Strozzi"
+      ]
+    },
+    {
+      "id": "2608.07530v2",
+      "title": "NL2SHACL-Bench: A Benchmark Suite for Natural Language to SHACL Translation",
+      "pdf_url": "https://arxiv.org/pdf/2608.07530v2",
+      "summary": "SHACL is a core technology for validating the conformance of RDF knowledge graphs (KGs). Yet, authoring SHACL shapes requires technical expertise that most domain experts lack. Translating natural language requirements into SHACL (NL2SHACL) would lower this barrier. However, there is no dedicated benchmark for NL2SHACL, and evaluating generated shapes requires methods beyond string comparison, as semantically equivalent shapes can differ in serialisation and structure. To tackle these challenges, we present NL2SHACL-Bench, a benchmark suite for natural language to SHACL translation. Using NL2SHACL-Bench, we evaluate four state-of-the-art large language models (LLMs) for this task. Our results show that current LLMs are highly capable of generating syntactically valid SHACL, but still struggle to produce semantically equivalent constraints for complex logical and structural patterns. This indicates that NL2SHACL-Bench provides a meaningful basis for measuring advances in the NL2SHACL state of the art.",
+      "published": "2026-07-24T10:25:35Z",
+      "comment": "Accepted at ISWC 2026; 18 pages, 8 figures, 2 tables",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Yuchen Zhou",
+        "Niels Bobet",
+        "Maribel Acosta"
+      ]
+    },
+    {
+      "id": "2606.29054v2",
+      "title": "When Can Conformal Risk Control Certify LLM Outputs? Bounds, Impossibility, and Adaptation for Structured Generation",
+      "pdf_url": "https://arxiv.org/pdf/2606.29054v2",
+      "summary": "Large language models (LLMs) deployed for structured generation (NER, JSON extraction, QA, and classification) lack formal reliability guarantees, and standard heuristic abstention policies violate user-specified risk targets on 7.5--12.5% of settings, with no per-deployment guarantee. We characterize when conformal risk control (CRC) can certify structured LLM outputs and when it provably cannot. First, we prove a sharpened, attained feasibility frontier: when base risk \u03bcexceeds target \u03b1, any distribution-free method must abstain on at least (\u03bc-\u03b1)/(M-\u03b1) of inputs, yielding a closed-form feasibility test that decides whether CRC can work before running it. Second, we establish a proven certification phase diagram across Hoeffding, empirical Bernstein, and a betting-based e-CRC bound, verified over 716 configurations (six open-weight models 3B--72B, eight datasets, six scores): at strict targets (\u03b1<= 0.20) the certified sets are nested (51/72/80 certified; Hoeffding-to-Bernstein the largest upgrade, +41%; e-CRC best under calibration scarcity), while at relaxed targets the Hoeffding-Bernstein ordering reverses at a closed-form frontier. Third, we show a negative shift result with a constructive counterpart: under cross-dataset shift the target is violated on 14 of 16 transfers by static CRC and every tested adaptive-conformal-inference (ACI) step size, yet a full-feedback anytime-valid monitor certifies 0 of 16 while remaining non-vacuous. Relaxing the target to \u03b1= 0.40 unlocks practical certification (28% NER, 13% QA, 19% CLS). The framework gives a three-step deployment recipe: check feasibility, select the bound and score, then re-check under shift.",
+      "published": "2026-06-27T19:25:07Z",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Varun Kotte"
+      ]
+    },
+    {
+      "id": "2607.08268v1",
+      "title": "Different Teachers, Different Capabilities: Sub-1B On-Device Distillation for Structured Text Enrichment",
+      "pdf_url": "https://arxiv.org/pdf/2607.08268v1",
+      "summary": "High-volume structured extraction pays a large model's latency on every item, so distilling the task into a small on-device model is attractive: comparable output at a fraction of the time and cost. We measure what that distillation actually delivers, per sub-task. Each news article is mapped to one JSON object with a short summary and five categorical labels. We distill an 8B reasoning teacher (deepseek-r1:8b) into a 0.6B student (Qwen3-0.6B; QLoRA, three seeds), and add two teacher controls: a same-size non-reasoning teacher and a larger managed pipeline. A blinded, reference-free, three-judge panel scores every arm against the full article, alongside two non-distillation baselines, few-shot prompting and constrained decoding. The student runs at about 0.8 s per article against the teacher's 39 s, and recovers 58% of the base-to-teacher gap on summary quality, beating its primary baseline (constrained decoding) by +16.8 points and few-shot prompting by a secondary +4.9. A same-size non-reasoning teacher trains a student no better than the untuned base, so the summary gain follows from the teacher's reasoning nature rather than its scale. Capabilities then split by teacher: the reasoning teacher transfers writing quality and the managed pipeline transfers label diversity, while a same-size instruction teacher's students stay more grounded on the 22 short, thin-source articles in the 93-item test set (74 versus 55 faithful), where the reasoning-lineage student fabricates. That grounding difference is a consistent ordering rather than a significant aggregate effect, and the subgroup is small, so we report it as a direction. Because no single engine wins every field, the deliverable is a per-field routing map for on-device enrichment.",
+      "published": "2026-07-09T09:10:49Z",
+      "comment": "12 pages, 5 figures. has a same-size non-reasoning-teacher control, a three-judge LLM-as-a-judge panel with a negative control, full-source faithfulness grading, and a per-field routing analysis",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Vinay Kumar Chaganti"
+      ]
+    },
+    {
+      "id": "2608.18324v2",
+      "title": "Governance Records as Supervision: Verifier-Selected Self-Training for Structured Workflow Repair",
+      "pdf_url": "https://arxiv.org/pdf/2608.18324v2",
+      "summary": "Machine-verifiable workflows produce governance records linking a task contract, model attempt, verifier decision, accepted output, and target origin. We test whether verifier-admitted outputs can supervise a bounded model by consolidating occasional or expensive capability into reliable one-shot execution.   On fresh, structure-disjoint PlanBench replanning cases, Qwen3-14B thinking produced 24 plans admitted by independently authored VAL. They trained the same checkpoint for non-thinking execution, without oracle targets or a stronger teacher. VAL acceptance rose from 1/80 to 57/80. A prospective replication held targets, model revision, recipe, and evaluation corpus fixed across eight LoRA seeds and three inference realizations per seed. Every seed produced a clear lift: adapters reached 45/80 to 70/80 against 1/80 for every matched base report; the exact seed-level sign-flip test gave p=0.0078125.   Target-selection performance was less stable. An initial matched seed gave 102/160 accepted plans after VAL selection versus 69/160 after blinded model self-selection. Across eight prospective seeds, the contrast was seed-dependent, included one clear reverse seed, and did not replicate (p=0.3672). VAL also had a positive descriptive aggregate over schema-only selection but failed its preregistered seed-level reliability gate (p=0.0703). The verifier remains the admission authority; no reliable downstream capability advantage of semantic selection is established.   A complementary Phi arm supports stronger-teacher distillation. Earlier synthetic studies bound teachability, cumulative learning, transfer, and stopping. The evidence supports robust consolidation of one fixed, machine-checkable capability, not arbitrary planning, enterprise validity, or unrestricted self-improvement.",
+      "published": "2026-08-18T21:16:43Z",
+      "comment": "28 pages, 7 figures, 13 tables. v2 adds prospective eight-seed replications: the Self-24 lift replicates, while selector capability advantages do not pass seed-level reliability gates; claims and discussion revised accordingly",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Jesus Salas"
+      ]
+    },
+    {
+      "id": "2507.22419v2",
+      "title": "A Formal Diagnostic Framework for Graph Repair Systems",
+      "pdf_url": "https://arxiv.org/pdf/2507.22419v2",
+      "summary": "Graph-based data representations excel at capturing relations among entities, e.g., for semantic web, artificial intelligence, or database applications, and their utility depends critically on their quality, usually enforced via graph schemas. These schemas are often violated, e.g., during data ingestion, calling for repair actions to achieve compliance. This paper presents a formal diagnostic framework for graph repair methods. Current methods often lack rigor and generality, since they rely on ad hoc test datasets. Our method starts, instead, from a compliant graph and uses an abstract rewriting system to systematically introduce schema violations while ensuring provable coverage of the constraints in the schema. We apply the framework to several repair methods, including those based on large language models, and assess their performance across multiple metrics. Results show that our framework effectively differentiates the performance of different methods across various constraints, highlighting the importance of fine-grained, systematic tools for graph repair.",
+      "published": "2025-07-30T06:46:30Z",
+      "primary_category": "cs.DB",
+      "authors": [
+        "Tung-Wei Lin",
+        "Gabe Fierro",
+        "Han Li",
+        "Tianzhen Hong",
+        "Pierluigi Nuzzo",
+        "Alberto Sangiovanni-Vinentelli"
+      ]
+    },
+    {
+      "id": "2106.00170v3",
+      "title": "Adaptive Conformal Inference Under Distribution Shift",
+      "pdf_url": "https://arxiv.org/pdf/2106.00170v3",
+      "summary": "We develop methods for forming prediction sets in an online setting where the data generating distribution is allowed to vary over time in an unknown fashion. Our framework builds on ideas from conformal inference to provide a general wrapper that can be combined with any black box method that produces point predictions of the unseen label or estimated quantiles of its distribution. While previous conformal inference methods rely on the assumption that the data points are exchangeable, our adaptive approach provably achieves the desired coverage frequency over long-time intervals irrespective of the true data generating process. We accomplish this by modelling the distribution shift as a learning problem in a single parameter whose optimal value is varying over time and must be continuously re-estimated. We test our method, adaptive conformal inference, on two real world datasets and find that its predictions are robust to visible and significant distribution shifts.",
+      "published": "2021-06-01T01:37:32Z",
+      "comment": "25 pages, 9 figures",
+      "primary_category": "stat.ME",
+      "authors": [
+        "Isaac Gibbs",
+        "Emmanuel Cand\u00e8s"
+      ]
+    },
+    {
+      "id": "2603.23611v1",
+      "title": "LLMORPH: Automated Metamorphic Testing of Large Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2603.23611v1",
+      "summary": "Automated testing is essential for evaluating and improving the reliability of Large Language Models (LLMs), yet the lack of automated oracles for verifying output correctness remains a key challenge. We present LLMORPH, an automated testing tool specifically designed for LLMs performing NLP tasks, which leverages Metamorphic Testing (MT) to uncover faulty behaviors without relying on human-labeled data. MT uses Metamorphic Relations (MRs) to generate follow-up inputs from source test input, enabling detection of inconsistencies in model outputs without the need of expensive labelled data. LLMORPH is aimed at researchers and developers who want to evaluate the robustness of LLM-based NLP systems. In this paper, we detail the design, implementation, and practical usage of LLMORPH, demonstrating how it can be easily extended to any LLM, NLP task, and set of MRs. In our evaluation, we applied 36 MRs across four NLP benchmarks, testing three state-of-the-art LLMs: GPT-4, LLAMA3, and HERMES 2. This produced over 561,000 test executions. Results demonstrate LLMORPH's effectiveness in automatically exposing inconsistencies.",
+      "published": "2026-03-24T18:01:02Z",
+      "comment": "Accepted for publication in the 40th IEEE/ACM International Conference on Automated Software Engineering (ASE 2025). This arXiv version is the authors' accepted manuscript. DOI: 10.1109/ASE63991.2025.00385 Code: github.com/steven-b-cho/llmorph",
+      "primary_category": "cs.SE",
+      "journal_ref": "40th IEEE/ACM International Conference on Automated Software Engineering (ASE 2025)",
+      "doi": "10.1109/ASE63991.2025.00385",
+      "authors": [
+        "Steven Cho",
+        "Stefano Ruberto",
+        "Valerio Terragni"
+      ]
+    },
+    {
+      "id": "2511.06073v1",
+      "title": "Stemming Hallucination in Language Models Using a Licensing Oracle",
+      "pdf_url": "https://arxiv.org/pdf/2511.06073v1",
+      "summary": "Language models exhibit remarkable natural language generation capabilities but remain prone to hallucinations, generating factually incorrect information despite producing syntactically coherent responses. This study introduces the Licensing Oracle, an architectural solution designed to stem hallucinations in LMs by enforcing truth constraints through formal validation against structured knowledge graphs. Unlike statistical approaches that rely on data scaling or fine-tuning, the Licensing Oracle embeds a deterministic validation step into the model's generative process, ensuring that only factually accurate claims are made. We evaluated the effectiveness of the Licensing Oracle through experiments comparing it with several state-of-the-art methods, including baseline language model generation, fine-tuning for factual recall, fine-tuning for abstention behavior, and retrieval-augmented generation (RAG). Our results demonstrate that although RAG and fine-tuning improve performance, they fail to eliminate hallucinations. In contrast, the Licensing Oracle achieved perfect abstention precision (AP = 1.0) and zero false answers (FAR-NE = 0.0), ensuring that only valid claims were generated with 89.1% accuracy in factual responses. This work shows that architectural innovations, such as the Licensing Oracle, offer a necessary and sufficient solution for hallucinations in domains with structured knowledge representations, offering guarantees that statistical methods cannot match. Although the Licensing Oracle is specifically designed to address hallucinations in fact-based domains, its framework lays the groundwork for truth-constrained generation in future AI systems, providing a new path toward reliable, epistemically grounded models.",
+      "published": "2025-11-08T17:07:57Z",
+      "comment": "23 pages, 4 figures, 8 tables. Introduces the Licensing Oracle, an architectural solution for eliminating hallucinations in language models through formal SHACL validation against knowledge graphs. All datasets and models are available at https://huggingface.co/collections/s-emanuilov/licensing-oracle-experiments",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Simeon Emanuilov",
+        "Richard Ackermann"
+      ]
+    },
+    {
+      "id": "2511.02108v1",
+      "title": "Metamorphic Testing of Large Language Models for Natural Language Processing",
+      "pdf_url": "https://arxiv.org/pdf/2511.02108v1",
+      "summary": "Using large language models (LLMs) to perform natural language processing (NLP) tasks has become increasingly pervasive in recent times. The versatile nature of LLMs makes them applicable to a wide range of such tasks. While the performance of recent LLMs is generally outstanding, several studies have shown that they can often produce incorrect results. Automatically identifying these faulty behaviors is extremely useful for improving the effectiveness of LLMs. One obstacle to this is the limited availability of labeled datasets, which necessitates an oracle to determine the correctness of LLM behaviors. Metamorphic testing (MT) is a popular testing approach that alleviates this oracle problem. At the core of MT are metamorphic relations (MRs), which define relationships between the outputs of related inputs. MT can expose faulty behaviors without the need for explicit oracles (e.g., labeled datasets). This paper presents the most comprehensive study of MT for LLMs to date. We conducted a literature review and collected 191 MRs for NLP tasks. We implemented a representative subset (36 MRs) to conduct a series of experiments with three popular LLMs, running approximately 560,000 metamorphic tests. The results shed light on the capabilities and opportunities of MT for LLMs, as well as its limitations.",
+      "published": "2025-11-03T22:48:19Z",
+      "primary_category": "cs.SE",
+      "journal_ref": "Proc. 2025 IEEE Int. Conf. on Software Maintenance and Evolution (ICSME), pp. 174-186, 2025",
+      "doi": "10.1109/ICSME64153.2025.00025",
+      "authors": [
+        "Steven Cho",
+        "Stefano Ruberto",
+        "Valerio Terragni"
+      ]
+    },
+    {
+      "id": "2511.03466v1",
+      "title": "Kastor: Fine-tuned Small Language Models for Shape-based Active Relation Extraction",
+      "pdf_url": "https://arxiv.org/pdf/2511.03466v1",
+      "summary": "RDF pattern-based extraction is a compelling approach for fine-tuning small language models (SLMs) by focusing a relation extraction task on a specified SHACL shape. This technique enables the development of efficient models trained on limited text and RDF data. In this article, we introduce Kastor, a framework that advances this approach to meet the demands for completing and refining knowledge bases in specialized domains. Kastor reformulates the traditional validation task, shifting from single SHACL shape validation to evaluating all possible combinations of properties derived from the shape. By selecting the optimal combination for each training example, the framework significantly enhances model generalization and performance. Additionally, Kastor employs an iterative learning process to refine noisy knowledge bases, enabling the creation of robust models capable of uncovering new, relevant facts",
+      "published": "2025-11-05T13:43:47Z",
+      "comment": "Accepted at ESWC 2025",
+      "primary_category": "cs.CL",
+      "journal_ref": "The Semantic Web: 22nd European Semantic Web Conference, ESWC 2025, Portoroz, Slovenia, June 1 5, 2025, Proceedings, Part I",
+      "doi": "10.1007/978-3-031-94575-5_6",
+      "authors": [
+        "Ringwald Celian",
+        "Gandon Fabien",
+        "Faron Catherine",
+        "Michel Franck",
+        "Abi Akl Hanna"
+      ]
+    },
+    {
+      "id": "2607.27955v1",
+      "title": "SciSchema.org: A Multidisciplinary Collection of Schemas for Structured Scientific Process Descriptions",
+      "pdf_url": "https://arxiv.org/pdf/2607.27955v1",
+      "summary": "Scientific processes are often described in heterogeneous article discourse, with details needed for comparison, reproducibility, reuse, and automation dispersed across prose, tables, figures, protocols, and supplementary files. We present the first release of SciSchema.org, a multidisciplinary collection of 16 expert-annotated schemas spanning Biology & Biotechnology, Materials & Chemistry, Imaging & Measurement, Physics, and Psychology. Each schema defines reusable fields for describing process instances, including inputs, outputs, materials, instruments or software, parameters, conditions, procedural steps, measurements, and provenance-related information. The schemas were created through a human-in-the-loop schema-mining workflow in which large language models generated candidate structures from process specifications, scientific articles, and expert feedback, followed by domain-expert construction of final master schemas. The dataset contains final schemas in JSON Schema and SHACL formats, intermediate model-generated schemas, expert-feedback records, source-paper metadata, community-development materials, and analysis scripts. Technical validation assessed schema structure, development provenance, expert review, and syntactic conformance. The collection supports structured annotation, metadata enrichment, scientific knowledge graphs, information extraction, semantic publishing, and cross-study comparison.",
+      "published": "2026-07-30T10:04:05Z",
+      "comment": "25 pages, 9 figures, Submitted for peer review to Nature Scientific Data",
+      "primary_category": "cs.DL",
+      "authors": [
+        "Jennifer D'Souza",
+        "Sameer Sadruddin",
+        "Anisa Rula",
+        "Ana Bossler",
+        "Andr\u00e9s Fullana",
+        "Enric Bas",
+        "Syed Ather",
+        "Defne Circi",
+        "Anlan Chen",
+        "L. Catherine Brinson",
+        "Alyssa Columbus",
+        "George Demetriou",
+        "Dongjun Jeong",
+        "Tarun Kumar",
+        "Frank Kr\u00fcger",
+        "Sascha Genehr",
+        "Kai Budde-Sagert",
+        "Anamaria Leonescu",
+        "Francesco Lodola",
+        "Chiara Florindi",
+        "Gagana Balasubramanya Murthy",
+        "Samson Oluwapelumi Olagbile",
+        "Nazia Riasat",
+        "Yan Sha",
+        "Kevin Shen",
+        "Shaokai Yang"
+      ]
+    },
+    {
+      "id": "2612.04731v1",
+      "title": "A Neuro-Symbolic Framework for Knowledge Graph Construction from Text",
+      "pdf_url": "https://arxiv.org/pdf/2612.04731v1",
+      "summary": "Large Language Models have recently shown to be able to generate fluent and consistent triples from text. However, the Knowledge Graph Construction task remains challenging with an underlying ontology and knowledge graph. In this paper, we present the Neural Extraction Framework (NEF), a hybrid neuro-symbolic pipeline for extracting grounded RDF triples from unstructured text. NEF decomposes the task into four stages: LLM-based triple extraction, deterministic entity linking through a surface-form index, embedding-based predicate retrieval over the ontology, and an ontology-aware disambiguation step that selects the final grounded triple from validated candidates. We evaluate NEF on the DBpedia-WebNLG task from the Text2KGBench benchmark, where it achieves a macro F1 of 0.628, outperforming the matched GPT-4o six-shot baseline as well as all the other systems considered in our comparison. By combining relevant few-shot retrieval, symbolic grounding, and bounded self-correction, our approach yields a practical and reproducible architecture for knowledge graph augmentation.",
+      "published": "2026-12-02T23:08:17Z",
+      "comment": "Best Paper Award at KGSWC 2026",
+      "primary_category": "cs.CL",
+      "journal_ref": "8th International Knowledge Graph and Semantic Web Conference, 2026",
+      "authors": [
+        "Gandharva Naveen",
+        "Abdulsobur Oyewale",
+        "Ronit Banerjee",
+        "Aakash Thatte",
+        "Ananya Ananya",
+        "Ziwei Xu",
+        "Diego Moussallem",
+        "Yogesh Kulkarni",
+        "Tommaso Soru"
+      ]
+    }
+  ]
+}

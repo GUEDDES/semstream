@@ -1,0 +1,2351 @@
+{
+  "id": "https://openalex.org/W3010336026",
+  "doi": "https://doi.org/10.1145/3447772",
+  "title": "Knowledge Graphs",
+  "display_name": "Knowledge Graphs",
+  "alternate_titles": [],
+  "publication_year": 2021,
+  "publication_date": "2021-07-02",
+  "publication_date_precision": "day",
+  "ids": {
+    "openalex": "https://openalex.org/W3010336026",
+    "doi": "https://doi.org/10.1145/3447772",
+    "mag": "3010336026",
+    "arxiv": "https://arxiv.org/abs/2003.02320"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.1145/3447772",
+    "doi": "https://doi.org/10.1145/3447772",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1145/3447772",
+    "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3447772",
+    "source": {
+      "id": "https://openalex.org/S157921468",
+      "display_name": "ACM Computing Surveys",
+      "issn_l": "0360-0300",
+      "issn": [
+        "0360-0300",
+        "1557-7341"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "cwts-core",
+        "dongbi-a",
+        "jufo-3",
+        "ki-jl-2",
+        "norway-2",
+        "poland-200",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310319798",
+      "host_organization_name": "Association for Computing Machinery",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310319798"
+      ],
+      "host_organization_lineage_names": [
+        "Association for Computing Machinery"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "ACM Computing Surveys",
+    "raw_type": "journal-article"
+  },
+  "parent_works": [],
+  "lineage": [
+    "https://openalex.org/W3010336026"
+  ],
+  "child_works_count": 0,
+  "pull_notice_works": [],
+  "type": "article",
+  "is_traditional": true,
+  "indexed_in": [
+    "arxiv",
+    "crossref",
+    "datacite"
+  ],
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "bronze",
+    "oa_url": "https://dl.acm.org/doi/pdf/10.1145/3447772",
+    "any_repository_has_fulltext": true
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": "https://openalex.org/A5070504151",
+        "display_name": "Aidan Hogan",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0001-9482-1982",
+        "observed_orcids": [
+          "https://orcid.org/0000-0001-9482-1982"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I69737025",
+          "display_name": "Universidad de Chile",
+          "ror": "https://ror.org/047gc3g35",
+          "country_code": "CL",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I69737025"
+          ]
+        }
+      ],
+      "countries": [
+        "CL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Aidan Hogan",
+      "raw_affiliation_strings": [
+        "DCC, Universidad de Chile; IMFD, Chile",
+        "IMFD, Chile"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0001-9482-1982",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "DCC, Universidad de Chile; IMFD, Chile",
+          "institution_ids": [
+            "https://openalex.org/I69737025"
+          ]
+        },
+        {
+          "raw_affiliation_string": "IMFD, Chile",
+          "institution_ids": []
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5074737251",
+        "display_name": "Eva Blomqvist",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0003-0036-6662",
+        "observed_orcids": [
+          "https://orcid.org/0000-0003-0036-6662"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I102134673",
+          "display_name": "Link\u00f6ping University",
+          "ror": "https://ror.org/05ynxx418",
+          "country_code": "SE",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I102134673"
+          ]
+        }
+      ],
+      "countries": [
+        "SE"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Eva Blomqvist",
+      "raw_affiliation_strings": [
+        "Link\u00f6ping University, Sweden"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Link\u00f6ping University, Sweden",
+          "institution_ids": [
+            "https://openalex.org/I102134673"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5041317183",
+        "display_name": "Michael Cochez",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0001-5726-4638",
+        "observed_orcids": [
+          "https://orcid.org/0000-0001-5726-4638"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Michael Cochez",
+      "raw_affiliation_strings": [
+        "Vrije Universiteit and Discovery Lab, Elsevier, The Netherlands"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Vrije Universiteit and Discovery Lab, Elsevier, The Netherlands",
+          "institution_ids": []
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5008611990",
+        "display_name": "Claudia d\u2019Amato",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-3385-987X",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-3385-987X"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I5561750",
+          "display_name": "University of Bari Aldo Moro",
+          "ror": "https://ror.org/027ynra39",
+          "country_code": "IT",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I5561750"
+          ]
+        }
+      ],
+      "countries": [
+        "IT"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Claudia D\u2019amato",
+      "raw_affiliation_strings": [
+        "University of Bari, Italy"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "University of Bari, Italy",
+          "institution_ids": [
+            "https://openalex.org/I5561750"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5085818578",
+        "display_name": "Gerard de Melo",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-2930-2059",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-2930-2059"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I102322142",
+          "display_name": "Rutgers, The State University of New Jersey",
+          "ror": "https://ror.org/05vt9qd57",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I102322142"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Gerard De Melo",
+      "raw_affiliation_strings": [
+        "Rutgers University, USA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Rutgers University, USA",
+          "institution_ids": [
+            "https://openalex.org/I102322142"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5041698136",
+        "display_name": "Claudio Guti\u00e9rrez",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-4559-6544",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-4559-6544"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I69737025",
+          "display_name": "Universidad de Chile",
+          "ror": "https://ror.org/047gc3g35",
+          "country_code": "CL",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I69737025"
+          ]
+        }
+      ],
+      "countries": [
+        "CL"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Claudio Gutierrez",
+      "raw_affiliation_strings": [
+        "DCC, Universidad de Chile; IMFD, Chile",
+        "IMFD, Chile"
+      ],
+      "raw_orcid": "https://orcid.org/0000-0002-4559-6544",
+      "affiliations": [
+        {
+          "raw_affiliation_string": "DCC, Universidad de Chile; IMFD, Chile",
+          "institution_ids": [
+            "https://openalex.org/I69737025"
+          ]
+        },
+        {
+          "raw_affiliation_string": "IMFD, Chile",
+          "institution_ids": []
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5084740363",
+        "display_name": "Sabrina Kirrane",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-6955-7718",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-6955-7718"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I102248843",
+          "display_name": "Vienna University of Economics and Business",
+          "ror": "https://ror.org/03yn8s215",
+          "country_code": "AT",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I102248843"
+          ]
+        }
+      ],
+      "countries": [
+        "AT"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Sabrina Kirrane",
+      "raw_affiliation_strings": [
+        "WU Vienna, Austria"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "WU Vienna, Austria",
+          "institution_ids": [
+            "https://openalex.org/I102248843"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5017967454",
+        "display_name": "Jos\u00e9 Emilio Labra Gayo",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0001-8907-5348",
+        "observed_orcids": [
+          "https://orcid.org/0000-0001-8907-5348"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I165339363",
+          "display_name": "Universidad de Oviedo",
+          "ror": "https://ror.org/006gksa02",
+          "country_code": "ES",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I165339363"
+          ]
+        }
+      ],
+      "countries": [
+        "ES"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Jos\u00e9 Emilio Labra Gayo",
+      "raw_affiliation_strings": [
+        "Universidad de Oviedo, Spain"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Universidad de Oviedo, Spain",
+          "institution_ids": [
+            "https://openalex.org/I165339363"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5026648049",
+        "display_name": "Roberto Navigli",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0003-3831-9706",
+        "observed_orcids": [
+          "https://orcid.org/0000-0003-3831-9706"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I861853513",
+          "display_name": "Sapienza University of Rome",
+          "ror": "https://ror.org/02be6w209",
+          "country_code": "IT",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I861853513"
+          ]
+        }
+      ],
+      "countries": [
+        "IT"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Roberto Navigli",
+      "raw_affiliation_strings": [
+        "Sapienza University of Rome, Italy"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Sapienza University of Rome, Italy",
+          "institution_ids": [
+            "https://openalex.org/I861853513"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5081979968",
+        "display_name": "Sebastian Neumaier",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-9804-4882",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-9804-4882"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I102248843",
+          "display_name": "Vienna University of Economics and Business",
+          "ror": "https://ror.org/03yn8s215",
+          "country_code": "AT",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I102248843"
+          ]
+        }
+      ],
+      "countries": [
+        "AT"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Sebastian Neumaier",
+      "raw_affiliation_strings": [
+        "WU Vienna, Austria"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "WU Vienna, Austria",
+          "institution_ids": [
+            "https://openalex.org/I102248843"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5038745720",
+        "display_name": "Axel-Cyrille Ngonga Ngomo",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0001-7112-3516",
+        "observed_orcids": [
+          "https://orcid.org/0000-0001-7112-3516"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I206945453",
+          "display_name": "Paderborn University",
+          "ror": "https://ror.org/058kzsd48",
+          "country_code": "DE",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I206945453"
+          ]
+        }
+      ],
+      "countries": [
+        "DE"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Axel-Cyrille Ngonga Ngomo",
+      "raw_affiliation_strings": [
+        "DICE, Universit\u00e4t Paderborn, Germany"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "DICE, Universit\u00e4t Paderborn, Germany",
+          "institution_ids": [
+            "https://openalex.org/I206945453"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5076886839",
+        "display_name": "Axel Polleres",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0001-5670-1146",
+        "observed_orcids": [
+          "https://orcid.org/0000-0001-5670-1146"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I102248843",
+          "display_name": "Vienna University of Economics and Business",
+          "ror": "https://ror.org/03yn8s215",
+          "country_code": "AT",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I102248843"
+          ]
+        }
+      ],
+      "countries": [
+        "AT"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Axel Polleres",
+      "raw_affiliation_strings": [
+        "WU Vienna, Austria"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "WU Vienna, Austria",
+          "institution_ids": [
+            "https://openalex.org/I102248843"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5072382690",
+        "display_name": "Sabbir M. Rashid",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-4162-8334",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-4162-8334"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I165799507",
+          "display_name": "Rensselaer Polytechnic Institute",
+          "ror": "https://ror.org/01rtyzb94",
+          "country_code": "US",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I165799507"
+          ]
+        }
+      ],
+      "countries": [
+        "US"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Sabbir M. Rashid",
+      "raw_affiliation_strings": [
+        "Tetherless World Constellation, Rensselaer Polytechnic Institute, USA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Tetherless World Constellation, Rensselaer Polytechnic Institute, USA",
+          "institution_ids": [
+            "https://openalex.org/I165799507"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5009175421",
+        "display_name": "Anisa Rula",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-8046-7502",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-8046-7502"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I135140700",
+          "display_name": "University of Bonn",
+          "ror": "https://ror.org/041nas322",
+          "country_code": "DE",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I135140700"
+          ]
+        },
+        {
+          "id": "https://openalex.org/I66752286",
+          "display_name": "University of Milano-Bicocca",
+          "ror": "https://ror.org/01ynf4891",
+          "country_code": "IT",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I66752286"
+          ]
+        }
+      ],
+      "countries": [
+        "DE",
+        "IT"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Anisa Rula",
+      "raw_affiliation_strings": [
+        "University of Milano\u2013Bicocca, Italy and University of Bonn, Germany"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "University of Milano\u2013Bicocca, Italy and University of Bonn, Germany",
+          "institution_ids": [
+            "https://openalex.org/I135140700",
+            "https://openalex.org/I66752286"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5074699134",
+        "display_name": "Lukas Schmelzeisen",
+        "type": null,
+        "orcid": null,
+        "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I100066346",
+          "display_name": "University of Stuttgart",
+          "ror": "https://ror.org/04vnq7t77",
+          "country_code": "DE",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I100066346"
+          ]
+        }
+      ],
+      "countries": [
+        "DE"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Lukas Schmelzeisen",
+      "raw_affiliation_strings": [
+        "Universit\u00e4t Stuttgart, Germany"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Universit\u00e4t Stuttgart, Germany",
+          "institution_ids": [
+            "https://openalex.org/I100066346"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5014287041",
+        "display_name": "Juan Sequeda",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0003-3112-9299",
+        "observed_orcids": [
+          "https://orcid.org/0000-0003-3112-9299"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [],
+      "countries": [],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Juan Sequeda",
+      "raw_affiliation_strings": [
+        "data.world, USA"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "data.world, USA",
+          "institution_ids": []
+        }
+      ]
+    },
+    {
+      "author_position": "middle",
+      "author": {
+        "id": "https://openalex.org/A5062807811",
+        "display_name": "Steffen Staab",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0002-0780-4154",
+        "observed_orcids": [
+          "https://orcid.org/0000-0002-0780-4154"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I100066346",
+          "display_name": "University of Stuttgart",
+          "ror": "https://ror.org/04vnq7t77",
+          "country_code": "DE",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I100066346"
+          ]
+        },
+        {
+          "id": "https://openalex.org/I43439940",
+          "display_name": "University of Southampton",
+          "ror": "https://ror.org/01ryk1543",
+          "country_code": "GB",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I43439940"
+          ]
+        }
+      ],
+      "countries": [
+        "DE",
+        "GB"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Steffen Staab",
+      "raw_affiliation_strings": [
+        "Universit\u00e4t Stuttgart, Germany and University of Southampton, UK"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Universit\u00e4t Stuttgart, Germany and University of Southampton, UK",
+          "institution_ids": [
+            "https://openalex.org/I100066346",
+            "https://openalex.org/I43439940"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "last",
+      "author": {
+        "id": "https://openalex.org/A5044171839",
+        "display_name": "Antoine Zimmermann",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0003-1502-6986",
+        "observed_orcids": [
+          "https://orcid.org/0000-0003-1502-6986"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I3019848993",
+          "display_name": "Mines Saint-\u00c9tienne",
+          "ror": "https://ror.org/05a1dws80",
+          "country_code": "FR",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I203339264",
+            "https://openalex.org/I205703379",
+            "https://openalex.org/I3019848993"
+          ]
+        }
+      ],
+      "countries": [
+        "FR"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Antoine Zimmermann",
+      "raw_affiliation_strings": [
+        "\u00c9cole des mines de Saint-\u00c9tienne, France"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "\u00c9cole des mines de Saint-\u00c9tienne, France",
+          "institution_ids": [
+            "https://openalex.org/I3019848993"
+          ]
+        }
+      ]
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 9,
+  "institutions_distinct_count": 14,
+  "corresponding_author_ids": [],
+  "corresponding_institution_ids": [],
+  "apc_list": null,
+  "apc_paid": null,
+  "fwci": 96.6156,
+  "has_fulltext": true,
+  "cited_by_count": 4087,
+  "reviewed_by_count": 0,
+  "citation_normalized_percentile": {
+    "value": 0.99962561,
+    "is_in_top_1_percent": true,
+    "is_in_top_10_percent": true
+  },
+  "cited_by_percentile_year": {
+    "min": 99,
+    "max": 100
+  },
+  "biblio": {
+    "volume": "54",
+    "issue": "4",
+    "first_page": "1",
+    "last_page": "37"
+  },
+  "is_retracted": false,
+  "is_pulled": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T10215",
+    "display_name": "Semantic Web and Ontologies",
+    "score": 0.7832000255584717,
+    "subfield": {
+      "id": "https://openalex.org/subfields/1702",
+      "display_name": "Artificial Intelligence"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/17",
+      "display_name": "Computer Science"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T10215",
+      "display_name": "Semantic Web and Ontologies",
+      "score": 0.7832000255584717,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1702",
+        "display_name": "Artificial Intelligence"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T11273",
+      "display_name": "Advanced Graph Neural Networks",
+      "score": 0.16329999268054962,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1702",
+        "display_name": "Artificial Intelligence"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T12292",
+      "display_name": "Graph Theory and Algorithms",
+      "score": 0.015300000086426735,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1703",
+        "display_name": "Computational Theory and Mathematics"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/knowledge-graphs",
+      "display_name": "knowledge graphs",
+      "score": 1.0
+    },
+    {
+      "id": "https://openalex.org/keywords/graph-based-data-model",
+      "display_name": "graph-based data model",
+      "score": 0.9399999976158142
+    },
+    {
+      "id": "https://openalex.org/keywords/knowledge-graph-validation",
+      "display_name": "knowledge graph validation",
+      "score": 0.9430000185966492
+    },
+    {
+      "id": "https://openalex.org/keywords/knowledge-representation",
+      "display_name": "knowledge representation",
+      "score": 0.9309999942779541
+    },
+    {
+      "id": "https://openalex.org/keywords/knowledge-extraction",
+      "display_name": "knowledge extraction",
+      "score": 0.9639999866485596
+    },
+    {
+      "id": "https://openalex.org/keywords/inductive-and-deductive-reasoning",
+      "display_name": "inductive and deductive reasoning",
+      "score": 0.6859999895095825
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C41008148",
+      "wikidata": "https://www.wikidata.org/wiki/Q21198",
+      "display_name": "Computer science",
+      "level": 0,
+      "score": 0.8847801089286804
+    },
+    {
+      "id": "https://openalex.org/C2987255567",
+      "wikidata": "https://www.wikidata.org/wiki/Q33002955",
+      "display_name": "Knowledge graph",
+      "level": 2,
+      "score": 0.533454179763794
+    },
+    {
+      "id": "https://openalex.org/C154945302",
+      "wikidata": "https://www.wikidata.org/wiki/Q11660",
+      "display_name": "Artificial intelligence",
+      "level": 1,
+      "score": 0.3346618711948395
+    }
+  ],
+  "mesh": [],
+  "locations_count": 13,
+  "locations": [
+    {
+      "id": "doi:10.1145/3447772",
+      "doi": "https://doi.org/10.1145/3447772",
+      "is_oa": true,
+      "landing_page_url": "https://doi.org/10.1145/3447772",
+      "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3447772",
+      "source": {
+        "id": "https://openalex.org/S157921468",
+        "display_name": "ACM Computing Surveys",
+        "issn_l": "0360-0300",
+        "issn": [
+          "0360-0300",
+          "1557-7341"
+        ],
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": true,
+        "is_suspected_hijacked": false,
+        "listed_in": [
+          "cwts-core",
+          "dongbi-a",
+          "jufo-3",
+          "ki-jl-2",
+          "norway-2",
+          "poland-200",
+          "russia-white-list-1",
+          "vabb-shw"
+        ],
+        "host_organization": "https://openalex.org/P4310319798",
+        "host_organization_name": "Association for Computing Machinery",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310319798"
+        ],
+        "host_organization_lineage_names": [
+          "Association for Computing Machinery"
+        ],
+        "type": "journal"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "ACM Computing Surveys",
+      "raw_type": "journal-article"
+    },
+    {
+      "id": "pmh:oai:research.wu.ac.at:openaire/b7feecc2-3a20-4fdf-ab11-82b6fc6289c1",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "https://research.wu.ac.at/de/publications/b7feecc2-3a20-4fdf-ab11-82b6fc6289c1",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S7407055123",
+        "display_name": "WU Research",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "other-oa",
+      "license_id": "https://openalex.org/licenses/other-oa",
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Hogan, A, Blomqvist, E, Cochez, M, de Melo, G, Gutierrez, C, Kirrane, S, Labra Gayo, J E, Navigli, R, Neumaier, S, Ngonga Ngomo, A-C, Polleres, A, Rashid, S M, Rula, A, Schmelzeisen, L, Sequeda, J, Staab, S, Zimmermann, A & d Amato, C 2021, 'Knowledge Graphs', ACM Computing Surveys, vol. 54, pp. 1 - 37. https://doi.org/10.1145/3447772",
+      "raw_type": "info:eu-repo/semantics/article"
+    },
+    {
+      "id": "pmh:oai:arXiv.org:2003.02320",
+      "doi": "https://doi.org/10.48550/arxiv.2003.02320",
+      "is_oa": true,
+      "landing_page_url": "http://arxiv.org/abs/2003.02320",
+      "pdf_url": "https://arxiv.org/pdf/2003.02320",
+      "source": {
+        "id": "https://openalex.org/S4306400194",
+        "display_name": "arXiv",
+        "issn_l": "2331-8422",
+        "issn": [
+          "2331-8422"
+        ],
+        "is_oa": true,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I4402554005",
+        "host_organization_name": "arXiv",
+        "host_organization_lineage": [
+          "https://openalex.org/I4402554005"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "public-domain",
+      "license_id": "https://openalex.org/licenses/public-domain",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "text"
+    },
+    {
+      "id": "pmh:oai:ricerca.uniba.it:11586/286628",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "http://hdl.handle.net/11586/286628",
+      "pdf_url": "https://arxiv.org/abs/2003.02320v3",
+      "source": {
+        "id": "https://openalex.org/S4377196296",
+        "display_name": "CINECA IRIS Institutional Research Information System (University of Bari Aldo Moro)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I5561750",
+        "host_organization_name": "University of Bari Aldo Moro",
+        "host_organization_lineage": [
+          "https://openalex.org/I5561750"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "public-domain",
+      "license_id": "https://openalex.org/licenses/public-domain",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "",
+      "raw_type": "info:eu-repo/semantics/other"
+    },
+    {
+      "id": "pmh:oai:epub.wu-wien.ac.at:8214",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "https://epub.wu.ac.at/8214/1/3447772.pdf",
+      "pdf_url": "https://epub.wu.ac.at/8214/1/3447772.pdf",
+      "source": {
+        "id": "https://openalex.org/S4306400052",
+        "display_name": "ePubWU Institutional Repository (Wirtschaftsuniversit\u00e4t Wien)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "",
+      "raw_type": "Article"
+    },
+    {
+      "id": "pmh:oai:DiVA.org:liu-179959",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "http://urn.kb.se/resolve?urn=urn:nbn:se:liu:diva-179959",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306400838",
+        "display_name": "DiVA (Linkoping University)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I102134673",
+        "host_organization_name": "Link\u00f6ping University",
+        "host_organization_lineage": [
+          "https://openalex.org/I102134673"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "other-oa",
+      "license_id": "https://openalex.org/licenses/other-oa",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "",
+      "raw_type": "info:eu-repo/semantics/article"
+    },
+    {
+      "id": "pmh:oai:HAL:emse-03313702v1",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://hal-emse.ccsd.cnrs.fr/emse-03313702",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306402512",
+        "display_name": "HAL",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I4405252976",
+        "host_organization_name": "Centre pour la Communication Scientifique Directe",
+        "host_organization_lineage": [
+          "https://openalex.org/I4405252976"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "ACM Computing Surveys, 2021, 54 (4), pp.1-37. &#x27E8;10.1145/3447772&#x27E9;",
+      "raw_type": "info:eu-repo/semantics/article"
+    },
+    {
+      "id": "pmh:oai:boa.unimib.it:10281/395836",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://hdl.handle.net/10281/395836",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306401259",
+        "display_name": "BOA (University of Milano-Bicocca)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I66752286",
+        "host_organization_name": "University of Milano-Bicocca",
+        "host_organization_lineage": [
+          "https://openalex.org/I66752286"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "info:eu-repo/semantics/article"
+    },
+    {
+      "id": "pmh:oai:iris.unibs.it:11379/551223",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "https://hdl.handle.net/11379/551223",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306400804",
+        "display_name": "Institutional Research Information System (Universit\u00e0 degli Studi di Brescia)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I66752286",
+        "host_organization_name": "University of Milano-Bicocca",
+        "host_organization_lineage": [
+          "https://openalex.org/I66752286"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "other-oa",
+      "license_id": "https://openalex.org/licenses/other-oa",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "info:eu-repo/semantics/article"
+    },
+    {
+      "id": "pmh:oai:iris.uniroma1.it:11573/1589077",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "http://hdl.handle.net/11573/1589077",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4377196107",
+        "display_name": "IRIS Research product catalog (Sapienza University of Rome)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "cc-by-nc-nd",
+      "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "info:eu-repo/semantics/article"
+    },
+    {
+      "id": "pmh:oai:kobv.de-opus4-uni-potsdam:68428",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://publishup.uni-potsdam.de/frontdoor/index/index/docId/68428",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4306400594",
+        "display_name": "publish.UP (University of Potsdam)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I176453806",
+        "host_organization_name": "University of Potsdam",
+        "host_organization_lineage": [
+          "https://openalex.org/I176453806"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "article"
+    },
+    {
+      "id": "pmh:oai:research.wu.ac.at:openaire_cris_publications/853d62c1-f4a0-4208-844a-8a85713a961e",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "https://research.wu.ac.at/de/publications/853d62c1-f4a0-4208-844a-8a85713a961e",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S7407055123",
+        "display_name": "WU Research",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": null,
+        "host_organization_name": null,
+        "host_organization_lineage": [],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "Hogan, A, Blomqvist, E, Cochez, M, d Amato, C, de Melo, G, Gutierrez, C, Kirrane, S, Labra Gayo, J E, Navigli, R, Neumaier, S, Ngonga Ngomo, A-C, Polleres, A, M. Rashid, S, Rula, A, Schmelzeisen, L, Sequeda, J, Staab, S & Zimmermann, A 2021, Knowledge Graphs. Morgan and Claypool Publishers, USA. < https://arxiv.org/abs/2003.02320 >",
+      "raw_type": "info:eu-repo/semantics/book"
+    },
+    {
+      "id": "pmh:oai:ricerca.uniba.it:11586/378451",
+      "doi": null,
+      "is_oa": true,
+      "landing_page_url": "https://dl.acm.org/doi/epdf/10.1145/3447772",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4377196296",
+        "display_name": "CINECA IRIS Institutional Research Information System (University of Bari Aldo Moro)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I5561750",
+        "host_organization_name": "University of Bari Aldo Moro",
+        "host_organization_lineage": [
+          "https://openalex.org/I5561750"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": "cc-by-nc-nd",
+      "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": null,
+      "raw_type": "info:eu-repo/semantics/article"
+    }
+  ],
+  "best_oa_location": {
+    "id": "doi:10.1145/3447772",
+    "doi": "https://doi.org/10.1145/3447772",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1145/3447772",
+    "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3447772",
+    "source": {
+      "id": "https://openalex.org/S157921468",
+      "display_name": "ACM Computing Surveys",
+      "issn_l": "0360-0300",
+      "issn": [
+        "0360-0300",
+        "1557-7341"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "cwts-core",
+        "dongbi-a",
+        "jufo-3",
+        "ki-jl-2",
+        "norway-2",
+        "poland-200",
+        "russia-white-list-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310319798",
+      "host_organization_name": "Association for Computing Machinery",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310319798"
+      ],
+      "host_organization_lineage_names": [
+        "Association for Computing Machinery"
+      ],
+      "type": "journal"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "ACM Computing Surveys",
+    "raw_type": "journal-article"
+  },
+  "sustainable_development_goals": [],
+  "study_designs": [],
+  "awards": [
+    {
+      "id": "https://openalex.org/G1908137712",
+      "display_name": "MANAGING DYNAMIC BEHAVIOUR IN SPARQL QUERY SERVICES",
+      "funder_award_id": "1181896",
+      "funder_id": "https://openalex.org/F4320331146",
+      "funder_display_name": "Agencia Nacional de Investigaci\u00f3n y Desarrollo"
+    },
+    {
+      "id": "https://openalex.org/G2814619737",
+      "display_name": "Knowledge Graphs at Scale",
+      "funder_award_id": "860801",
+      "funder_id": "https://openalex.org/F4320320300",
+      "funder_display_name": "European Commission"
+    },
+    {
+      "id": "https://openalex.org/G3604576971",
+      "display_name": null,
+      "funder_award_id": "Code ICN17_002",
+      "funder_id": "https://openalex.org/F4320331146",
+      "funder_display_name": "Agencia Nacional de Investigaci\u00f3n y Desarrollo"
+    },
+    {
+      "id": "https://openalex.org/G434337789",
+      "display_name": null,
+      "funder_award_id": "HORIZON2020",
+      "funder_id": "https://openalex.org/F4320320300",
+      "funder_display_name": "European Commission"
+    },
+    {
+      "id": "https://openalex.org/G4444378302",
+      "display_name": "Scalable Policy-awarE linked data arChitecture for prIvacy, trAnsparency and compLiance",
+      "funder_award_id": "731601",
+      "funder_id": "https://openalex.org/F4320320300",
+      "funder_display_name": "European Commission"
+    },
+    {
+      "id": "https://openalex.org/G4645492539",
+      "display_name": null,
+      "funder_award_id": "ICN17 002",
+      "funder_id": "https://openalex.org/F4320331146",
+      "funder_display_name": "Agencia Nacional de Investigaci\u00f3n y Desarrollo"
+    },
+    {
+      "id": "https://openalex.org/G6179961974",
+      "display_name": null,
+      "funder_award_id": "TIN2017-88877-R",
+      "funder_id": "https://openalex.org/F4320321837",
+      "funder_display_name": "Ministerio de Econom\u00eda y Competitividad"
+    },
+    {
+      "id": "https://openalex.org/G8122187303",
+      "display_name": null,
+      "funder_award_id": "STA 572/18-1",
+      "funder_id": "https://openalex.org/F4320320879",
+      "funder_display_name": "Deutsche Forschungsgemeinschaft"
+    },
+    {
+      "id": "https://openalex.org/G911423695",
+      "display_name": "Multilingual, Open-text Unified Syntax-independent SEmantics",
+      "funder_award_id": "726487",
+      "funder_id": "https://openalex.org/F4320338335",
+      "funder_display_name": "H2020 European Research Council"
+    }
+  ],
+  "funders": [
+    {
+      "id": "https://openalex.org/F4320320300",
+      "display_name": "European Commission",
+      "ror": "https://ror.org/00k4n6c32"
+    },
+    {
+      "id": "https://openalex.org/F4320320879",
+      "display_name": "Deutsche Forschungsgemeinschaft",
+      "ror": "https://ror.org/018mejw64"
+    },
+    {
+      "id": "https://openalex.org/F4320321837",
+      "display_name": "Ministerio de Econom\u00eda y Competitividad",
+      "ror": "https://ror.org/034900433"
+    },
+    {
+      "id": "https://openalex.org/F4320331146",
+      "display_name": "Agencia Nacional de Investigaci\u00f3n y Desarrollo",
+      "ror": "https://ror.org/05btm5233"
+    },
+    {
+      "id": "https://openalex.org/F4320338335",
+      "display_name": "H2020 European Research Council",
+      "ror": "https://ror.org/0472cxd90"
+    }
+  ],
+  "has_content": {
+    "grobid_xml": true,
+    "pdf": true
+  },
+  "content_urls": {
+    "pdf": "https://content.openalex.org/works/W3010336026.pdf",
+    "grobid_xml": "https://content.openalex.org/works/W3010336026.grobid-xml"
+  },
+  "referenced_works_count": 479,
+  "referenced_works": [
+    "https://openalex.org/W12711134",
+    "https://openalex.org/W23305702",
+    "https://openalex.org/W31497229",
+    "https://openalex.org/W34507090",
+    "https://openalex.org/W48001396",
+    "https://openalex.org/W68132019",
+    "https://openalex.org/W92812941",
+    "https://openalex.org/W98609384",
+    "https://openalex.org/W102708294",
+    "https://openalex.org/W103049419",
+    "https://openalex.org/W103340358",
+    "https://openalex.org/W126779699",
+    "https://openalex.org/W136734405",
+    "https://openalex.org/W140982117",
+    "https://openalex.org/W153886719",
+    "https://openalex.org/W156285755",
+    "https://openalex.org/W160339868",
+    "https://openalex.org/W160495388",
+    "https://openalex.org/W174427690",
+    "https://openalex.org/W192652968",
+    "https://openalex.org/W202389787",
+    "https://openalex.org/W217162355",
+    "https://openalex.org/W273449305",
+    "https://openalex.org/W277886906",
+    "https://openalex.org/W291570921",
+    "https://openalex.org/W309516578",
+    "https://openalex.org/W340632675",
+    "https://openalex.org/W606031861",
+    "https://openalex.org/W655798354",
+    "https://openalex.org/W776871969",
+    "https://openalex.org/W1485300360",
+    "https://openalex.org/W1485390280",
+    "https://openalex.org/W1491110638",
+    "https://openalex.org/W1491268609",
+    "https://openalex.org/W1493490255",
+    "https://openalex.org/W1500035319",
+    "https://openalex.org/W1509849758",
+    "https://openalex.org/W1517340936",
+    "https://openalex.org/W1518959137",
+    "https://openalex.org/W1520377376",
+    "https://openalex.org/W1529533208",
+    "https://openalex.org/W1531734295",
+    "https://openalex.org/W1532503642",
+    "https://openalex.org/W1533230146",
+    "https://openalex.org/W1535992660",
+    "https://openalex.org/W1552847225",
+    "https://openalex.org/W1555476679",
+    "https://openalex.org/W1561599337",
+    "https://openalex.org/W1565763308",
+    "https://openalex.org/W1567298333",
+    "https://openalex.org/W1568922413",
+    "https://openalex.org/W1569313105",
+    "https://openalex.org/W1602395689",
+    "https://openalex.org/W1604644367",
+    "https://openalex.org/W1614298861",
+    "https://openalex.org/W1637994882",
+    "https://openalex.org/W1641913512",
+    "https://openalex.org/W1645894569",
+    "https://openalex.org/W1653383105",
+    "https://openalex.org/W1662382123",
+    "https://openalex.org/W1665997306",
+    "https://openalex.org/W1667830255",
+    "https://openalex.org/W1669615674",
+    "https://openalex.org/W1672891595",
+    "https://openalex.org/W1789081391",
+    "https://openalex.org/W1808554854",
+    "https://openalex.org/W1809515864",
+    "https://openalex.org/W1854214752",
+    "https://openalex.org/W1860880244",
+    "https://openalex.org/W1863416455",
+    "https://openalex.org/W1870959433",
+    "https://openalex.org/W1885389775",
+    "https://openalex.org/W1893177189",
+    "https://openalex.org/W1898874593",
+    "https://openalex.org/W1918413956",
+    "https://openalex.org/W1928967339",
+    "https://openalex.org/W1942169943",
+    "https://openalex.org/W1973653891",
+    "https://openalex.org/W1975542494",
+    "https://openalex.org/W1975563293",
+    "https://openalex.org/W1976367266",
+    "https://openalex.org/W1976823128",
+    "https://openalex.org/W1977515256",
+    "https://openalex.org/W1978210737",
+    "https://openalex.org/W1982003698",
+    "https://openalex.org/W1984258898",
+    "https://openalex.org/W1990662002",
+    "https://openalex.org/W1995950372",
+    "https://openalex.org/W1997520998",
+    "https://openalex.org/W1998091733",
+    "https://openalex.org/W1999348851",
+    "https://openalex.org/W2002698722",
+    "https://openalex.org/W2004190499",
+    "https://openalex.org/W2004763266",
+    "https://openalex.org/W2006633017",
+    "https://openalex.org/W2013667086",
+    "https://openalex.org/W2015917093",
+    "https://openalex.org/W2016465393",
+    "https://openalex.org/W2016753842",
+    "https://openalex.org/W2017369466",
+    "https://openalex.org/W2020278455",
+    "https://openalex.org/W2022166150",
+    "https://openalex.org/W2024830695",
+    "https://openalex.org/W2027855916",
+    "https://openalex.org/W2029249040",
+    "https://openalex.org/W2029344051",
+    "https://openalex.org/W2029832576",
+    "https://openalex.org/W2030035054",
+    "https://openalex.org/W2034330846",
+    "https://openalex.org/W2035331133",
+    "https://openalex.org/W2037087310",
+    "https://openalex.org/W2038368651",
+    "https://openalex.org/W2043253351",
+    "https://openalex.org/W2044266499",
+    "https://openalex.org/W2051496057",
+    "https://openalex.org/W2051687086",
+    "https://openalex.org/W2053238041",
+    "https://openalex.org/W2054763087",
+    "https://openalex.org/W2066018628",
+    "https://openalex.org/W2068606814",
+    "https://openalex.org/W2068737686",
+    "https://openalex.org/W2070491211",
+    "https://openalex.org/W2072692971",
+    "https://openalex.org/W2080133951",
+    "https://openalex.org/W2085529678",
+    "https://openalex.org/W2085888662",
+    "https://openalex.org/W2086457680",
+    "https://openalex.org/W2088723712",
+    "https://openalex.org/W2090845456",
+    "https://openalex.org/W2092336114",
+    "https://openalex.org/W2094598697",
+    "https://openalex.org/W2096296626",
+    "https://openalex.org/W2096544401",
+    "https://openalex.org/W2096765155",
+    "https://openalex.org/W2099218891",
+    "https://openalex.org/W2100408869",
+    "https://openalex.org/W2100515808",
+    "https://openalex.org/W2100965097",
+    "https://openalex.org/W2104511295",
+    "https://openalex.org/W2107306718",
+    "https://openalex.org/W2107391405",
+    "https://openalex.org/W2107598941",
+    "https://openalex.org/W2107658650",
+    "https://openalex.org/W2107712241",
+    "https://openalex.org/W2108223890",
+    "https://openalex.org/W2108309071",
+    "https://openalex.org/W2108714528",
+    "https://openalex.org/W2109425985",
+    "https://openalex.org/W2111869785",
+    "https://openalex.org/W2113596997",
+    "https://openalex.org/W2114507260",
+    "https://openalex.org/W2114544510",
+    "https://openalex.org/W2114849531",
+    "https://openalex.org/W2115198423",
+    "https://openalex.org/W2115461474",
+    "https://openalex.org/W2115969784",
+    "https://openalex.org/W2116341502",
+    "https://openalex.org/W2116502002",
+    "https://openalex.org/W2116587674",
+    "https://openalex.org/W2117302808",
+    "https://openalex.org/W2118388899",
+    "https://openalex.org/W2118776984",
+    "https://openalex.org/W2119332773",
+    "https://openalex.org/W2120552021",
+    "https://openalex.org/W2120699290",
+    "https://openalex.org/W2125382278",
+    "https://openalex.org/W2125956440",
+    "https://openalex.org/W2127289991",
+    "https://openalex.org/W2127426251",
+    "https://openalex.org/W2127795553",
+    "https://openalex.org/W2128248866",
+    "https://openalex.org/W2128407051",
+    "https://openalex.org/W2129842875",
+    "https://openalex.org/W2130204178",
+    "https://openalex.org/W2131413626",
+    "https://openalex.org/W2132679783",
+    "https://openalex.org/W2133134975",
+    "https://openalex.org/W2133837166",
+    "https://openalex.org/W2136114025",
+    "https://openalex.org/W2137428218",
+    "https://openalex.org/W2138556038",
+    "https://openalex.org/W2139072600",
+    "https://openalex.org/W2140267275",
+    "https://openalex.org/W2142738471",
+    "https://openalex.org/W2144366621",
+    "https://openalex.org/W2145465694",
+    "https://openalex.org/W2145544171",
+    "https://openalex.org/W2148317291",
+    "https://openalex.org/W2148417939",
+    "https://openalex.org/W2148738951",
+    "https://openalex.org/W2150588363",
+    "https://openalex.org/W2151502664",
+    "https://openalex.org/W2153225416",
+    "https://openalex.org/W2153279156",
+    "https://openalex.org/W2153689444",
+    "https://openalex.org/W2154658848",
+    "https://openalex.org/W2155814345",
+    "https://openalex.org/W2156774188",
+    "https://openalex.org/W2157027735",
+    "https://openalex.org/W2159296364",
+    "https://openalex.org/W2159525276",
+    "https://openalex.org/W2159675343",
+    "https://openalex.org/W2161098784",
+    "https://openalex.org/W2163362093",
+    "https://openalex.org/W2163580425",
+    "https://openalex.org/W2163605009",
+    "https://openalex.org/W2166335268",
+    "https://openalex.org/W2166559705",
+    "https://openalex.org/W2166673623",
+    "https://openalex.org/W2166681504",
+    "https://openalex.org/W2167187514",
+    "https://openalex.org/W2167429959",
+    "https://openalex.org/W2167685423",
+    "https://openalex.org/W2170616854",
+    "https://openalex.org/W2176027998",
+    "https://openalex.org/W2184957013",
+    "https://openalex.org/W2191246356",
+    "https://openalex.org/W2219197765",
+    "https://openalex.org/W2226235235",
+    "https://openalex.org/W2226975844",
+    "https://openalex.org/W2234575251",
+    "https://openalex.org/W2239873446",
+    "https://openalex.org/W2244992438",
+    "https://openalex.org/W2250265269",
+    "https://openalex.org/W2250342289",
+    "https://openalex.org/W2250539671",
+    "https://openalex.org/W2251264718",
+    "https://openalex.org/W2251405440",
+    "https://openalex.org/W2251559320",
+    "https://openalex.org/W2251958415",
+    "https://openalex.org/W2258054274",
+    "https://openalex.org/W2259600099",
+    "https://openalex.org/W2260244611",
+    "https://openalex.org/W2266221055",
+    "https://openalex.org/W2274308990",
+    "https://openalex.org/W2280869227",
+    "https://openalex.org/W2283196293",
+    "https://openalex.org/W2285302901",
+    "https://openalex.org/W2290320465",
+    "https://openalex.org/W2292253565",
+    "https://openalex.org/W2293391698",
+    "https://openalex.org/W2294676859",
+    "https://openalex.org/W2295437155",
+    "https://openalex.org/W2295473351",
+    "https://openalex.org/W2295684855",
+    "https://openalex.org/W2296157284",
+    "https://openalex.org/W2296283641",
+    "https://openalex.org/W2300469216",
+    "https://openalex.org/W2306830220",
+    "https://openalex.org/W2309189658",
+    "https://openalex.org/W2339329611",
+    "https://openalex.org/W2340939347",
+    "https://openalex.org/W2341748398",
+    "https://openalex.org/W2343460353",
+    "https://openalex.org/W2380592701",
+    "https://openalex.org/W2397994241",
+    "https://openalex.org/W2400725254",
+    "https://openalex.org/W2405066551",
+    "https://openalex.org/W2405466911",
+    "https://openalex.org/W2406854268",
+    "https://openalex.org/W2406945108",
+    "https://openalex.org/W2432356473",
+    "https://openalex.org/W2436001372",
+    "https://openalex.org/W2460053120",
+    "https://openalex.org/W2470348663",
+    "https://openalex.org/W2470728525",
+    "https://openalex.org/W2471349142",
+    "https://openalex.org/W2471366537",
+    "https://openalex.org/W2471601082",
+    "https://openalex.org/W2480868904",
+    "https://openalex.org/W2484237927",
+    "https://openalex.org/W2491983741",
+    "https://openalex.org/W2509893387",
+    "https://openalex.org/W2511049606",
+    "https://openalex.org/W2517489125",
+    "https://openalex.org/W2519887557",
+    "https://openalex.org/W2520650528",
+    "https://openalex.org/W2521441617",
+    "https://openalex.org/W2523022347",
+    "https://openalex.org/W2523679382",
+    "https://openalex.org/W2524949478",
+    "https://openalex.org/W2528861271",
+    "https://openalex.org/W2532421496",
+    "https://openalex.org/W2537475616",
+    "https://openalex.org/W2538979775",
+    "https://openalex.org/W2539469848",
+    "https://openalex.org/W2546499891",
+    "https://openalex.org/W2546510339",
+    "https://openalex.org/W2546689575",
+    "https://openalex.org/W2547900451",
+    "https://openalex.org/W2548195627",
+    "https://openalex.org/W2553850906",
+    "https://openalex.org/W2558460151",
+    "https://openalex.org/W2563063592",
+    "https://openalex.org/W2567275786",
+    "https://openalex.org/W2572147858",
+    "https://openalex.org/W2584261443",
+    "https://openalex.org/W2589936699",
+    "https://openalex.org/W2599292739",
+    "https://openalex.org/W2604255113",
+    "https://openalex.org/W2604877937",
+    "https://openalex.org/W2605268732",
+    "https://openalex.org/W2606035295",
+    "https://openalex.org/W2614130269",
+    "https://openalex.org/W2614668372",
+    "https://openalex.org/W2616819423",
+    "https://openalex.org/W2617995259",
+    "https://openalex.org/W2620968868",
+    "https://openalex.org/W2622701666",
+    "https://openalex.org/W2631303910",
+    "https://openalex.org/W2633025274",
+    "https://openalex.org/W2668736619",
+    "https://openalex.org/W2725395424",
+    "https://openalex.org/W2728059831",
+    "https://openalex.org/W2737727228",
+    "https://openalex.org/W2737852505",
+    "https://openalex.org/W2739999456",
+    "https://openalex.org/W2741119268",
+    "https://openalex.org/W2745405023",
+    "https://openalex.org/W2748606298",
+    "https://openalex.org/W2750298146",
+    "https://openalex.org/W2755436673",
+    "https://openalex.org/W2756441516",
+    "https://openalex.org/W2757034290",
+    "https://openalex.org/W2759136286",
+    "https://openalex.org/W2761081518",
+    "https://openalex.org/W2762598093",
+    "https://openalex.org/W2763142542",
+    "https://openalex.org/W2764161090",
+    "https://openalex.org/W2767267899",
+    "https://openalex.org/W2767852553",
+    "https://openalex.org/W2767865716",
+    "https://openalex.org/W2771362234",
+    "https://openalex.org/W2773126525",
+    "https://openalex.org/W2782437235",
+    "https://openalex.org/W2785349534",
+    "https://openalex.org/W2786660442",
+    "https://openalex.org/W2786737603",
+    "https://openalex.org/W2788661231",
+    "https://openalex.org/W2788704322",
+    "https://openalex.org/W2788793836",
+    "https://openalex.org/W2788996745",
+    "https://openalex.org/W2795857897",
+    "https://openalex.org/W2797309124",
+    "https://openalex.org/W2798736886",
+    "https://openalex.org/W2798869889",
+    "https://openalex.org/W2799059383",
+    "https://openalex.org/W2800882209",
+    "https://openalex.org/W2803238753",
+    "https://openalex.org/W2803437449",
+    "https://openalex.org/W2804927761",
+    "https://openalex.org/W2805596906",
+    "https://openalex.org/W2806790384",
+    "https://openalex.org/W2808142148",
+    "https://openalex.org/W2808240130",
+    "https://openalex.org/W2810572311",
+    "https://openalex.org/W2838709227",
+    "https://openalex.org/W2840777946",
+    "https://openalex.org/W2852434548",
+    "https://openalex.org/W2884555938",
+    "https://openalex.org/W2885711033",
+    "https://openalex.org/W2887396876",
+    "https://openalex.org/W2888351258",
+    "https://openalex.org/W2888572441",
+    "https://openalex.org/W2888666945",
+    "https://openalex.org/W2889294310",
+    "https://openalex.org/W2889605044",
+    "https://openalex.org/W2890036314",
+    "https://openalex.org/W2890273554",
+    "https://openalex.org/W2890592029",
+    "https://openalex.org/W2890790624",
+    "https://openalex.org/W2890810742",
+    "https://openalex.org/W2891146220",
+    "https://openalex.org/W2891192261",
+    "https://openalex.org/W2891669388",
+    "https://openalex.org/W2892043356",
+    "https://openalex.org/W2895337427",
+    "https://openalex.org/W2896161497",
+    "https://openalex.org/W2897855864",
+    "https://openalex.org/W2898256678",
+    "https://openalex.org/W2898280289",
+    "https://openalex.org/W2898617749",
+    "https://openalex.org/W2898844580",
+    "https://openalex.org/W2899298991",
+    "https://openalex.org/W2901387348",
+    "https://openalex.org/W2902810976",
+    "https://openalex.org/W2903336577",
+    "https://openalex.org/W2907492528",
+    "https://openalex.org/W2908230750",
+    "https://openalex.org/W2908603268",
+    "https://openalex.org/W2909137510",
+    "https://openalex.org/W2911286998",
+    "https://openalex.org/W2911978475",
+    "https://openalex.org/W2912132818",
+    "https://openalex.org/W2913547658",
+    "https://openalex.org/W2913650309",
+    "https://openalex.org/W2914592219",
+    "https://openalex.org/W2918428907",
+    "https://openalex.org/W2922694593",
+    "https://openalex.org/W2922945166",
+    "https://openalex.org/W2933602294",
+    "https://openalex.org/W2936210189",
+    "https://openalex.org/W2943906147",
+    "https://openalex.org/W2945213407",
+    "https://openalex.org/W2945594170",
+    "https://openalex.org/W2945688618",
+    "https://openalex.org/W2945699121",
+    "https://openalex.org/W2945743139",
+    "https://openalex.org/W2946628180",
+    "https://openalex.org/W2949972983",
+    "https://openalex.org/W2952286769",
+    "https://openalex.org/W2952809546",
+    "https://openalex.org/W2953301988",
+    "https://openalex.org/W2954058339",
+    "https://openalex.org/W2954695338",
+    "https://openalex.org/W2954862069",
+    "https://openalex.org/W2955317723",
+    "https://openalex.org/W2962850650",
+    "https://openalex.org/W2962936633",
+    "https://openalex.org/W2962982640",
+    "https://openalex.org/W2963359213",
+    "https://openalex.org/W2969359345",
+    "https://openalex.org/W2970243403",
+    "https://openalex.org/W2970823335",
+    "https://openalex.org/W2972787468",
+    "https://openalex.org/W2973285702",
+    "https://openalex.org/W2975408721",
+    "https://openalex.org/W2977355011",
+    "https://openalex.org/W2977533930",
+    "https://openalex.org/W2979531373",
+    "https://openalex.org/W2980434064",
+    "https://openalex.org/W2980473675",
+    "https://openalex.org/W2980544058",
+    "https://openalex.org/W2980727235",
+    "https://openalex.org/W2981001018",
+    "https://openalex.org/W2981120761",
+    "https://openalex.org/W2981756269",
+    "https://openalex.org/W2982411382",
+    "https://openalex.org/W2983389028",
+    "https://openalex.org/W2994765302",
+    "https://openalex.org/W2996471083",
+    "https://openalex.org/W3003265726",
+    "https://openalex.org/W3006227201",
+    "https://openalex.org/W3015285715",
+    "https://openalex.org/W3015927337",
+    "https://openalex.org/W3019863187",
+    "https://openalex.org/W3029880852",
+    "https://openalex.org/W3036776523",
+    "https://openalex.org/W3087065515",
+    "https://openalex.org/W3093877078",
+    "https://openalex.org/W3111697876",
+    "https://openalex.org/W3136296618",
+    "https://openalex.org/W3145628468",
+    "https://openalex.org/W4206811307",
+    "https://openalex.org/W4211178461",
+    "https://openalex.org/W4211217667",
+    "https://openalex.org/W4213168938",
+    "https://openalex.org/W4231424809",
+    "https://openalex.org/W4235920935",
+    "https://openalex.org/W4239696231",
+    "https://openalex.org/W4244275182",
+    "https://openalex.org/W4245777981",
+    "https://openalex.org/W4248331483",
+    "https://openalex.org/W4252064021",
+    "https://openalex.org/W4292425665",
+    "https://openalex.org/W4293249558",
+    "https://openalex.org/W4300012252",
+    "https://openalex.org/W4300635244",
+    "https://openalex.org/W4388147587",
+    "https://openalex.org/W6922108917",
+    "https://openalex.org/W6932209838",
+    "https://openalex.org/W6950194991",
+    "https://openalex.org/W6996432069",
+    "https://openalex.org/W6996533802",
+    "https://openalex.org/W7034044146",
+    "https://openalex.org/W7043990331",
+    "https://openalex.org/W7095802757",
+    "https://openalex.org/W7099436493",
+    "https://openalex.org/W7218307137"
+  ],
+  "related_works": [
+    "https://openalex.org/W3093877078",
+    "https://openalex.org/W4320153655",
+    "https://openalex.org/W3004461546",
+    "https://openalex.org/W4387559455",
+    "https://openalex.org/W2524949478",
+    "https://openalex.org/W2786447266",
+    "https://openalex.org/W6910426277",
+    "https://openalex.org/W3175812295",
+    "https://openalex.org/W4293211330",
+    "https://openalex.org/W3003265726"
+  ],
+  "abstract_inverted_index": {
+    "In": [
+      0
+    ],
+    "this": [
+      1
+    ],
+    "article,": [
+      2
+    ],
+    "we": [
+      3,
+      37
+    ],
+    "provide": [
+      4
+    ],
+    "a": [
+      5,
+      66
+    ],
+    "comprehensive": [
+      6
+    ],
+    "introduction": [
+      7
+    ],
+    "to": [
+      8,
+      50
+    ],
+    "knowledge": [
+      9,
+      54,
+      59,
+      81
+    ],
+    "graphs,": [
+      10
+    ],
+    "which": [
+      11
+    ],
+    "have": [
+      12
+    ],
+    "recently": [
+      13
+    ],
+    "garnered": [
+      14
+    ],
+    "significant": [
+      15
+    ],
+    "attention": [
+      16
+    ],
+    "from": [
+      17
+    ],
+    "both": [
+      18
+    ],
+    "industry": [
+      19
+    ],
+    "and": [
+      20,
+      39,
+      52,
+      63,
+      70
+    ],
+    "academia": [
+      21
+    ],
+    "in": [
+      22
+    ],
+    "scenarios": [
+      23
+    ],
+    "that": [
+      24
+    ],
+    "require": [
+      25
+    ],
+    "exploiting": [
+      26
+    ],
+    "diverse,": [
+      27
+    ],
+    "dynamic,": [
+      28
+    ],
+    "large-scale": [
+      29
+    ],
+    "collections": [
+      30
+    ],
+    "of": [
+      31,
+      68
+    ],
+    "data.": [
+      32
+    ],
+    "After": [
+      33
+    ],
+    "some": [
+      34
+    ],
+    "opening": [
+      35
+    ],
+    "remarks,": [
+      36
+    ],
+    "motivate": [
+      38
+    ],
+    "contrast": [
+      40
+    ],
+    "various": [
+      41
+    ],
+    "graph-based": [
+      42
+    ],
+    "data": [
+      43
+    ],
+    "models,": [
+      44
+    ],
+    "as": [
+      45,
+      47
+    ],
+    "well": [
+      46
+    ],
+    "languages": [
+      48
+    ],
+    "used": [
+      49
+    ],
+    "query": [
+      51
+    ],
+    "validate": [
+      53
+    ],
+    "graphs.": [
+      55,
+      82
+    ],
+    "We": [
+      56,
+      73
+    ],
+    "explain": [
+      57
+    ],
+    "how": [
+      58
+    ],
+    "can": [
+      60
+    ],
+    "be": [
+      61
+    ],
+    "represented": [
+      62
+    ],
+    "extracted": [
+      64
+    ],
+    "using": [
+      65
+    ],
+    "combination": [
+      67
+    ],
+    "deductive": [
+      69
+    ],
+    "inductive": [
+      71
+    ],
+    "techniques.": [
+      72
+    ],
+    "conclude": [
+      74
+    ],
+    "with": [
+      75
+    ],
+    "high-level": [
+      76
+    ],
+    "future": [
+      77
+    ],
+    "research": [
+      78
+    ],
+    "directions": [
+      79
+    ],
+    "for": [
+      80
+    ]
+  },
+  "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W3010336026",
+  "counts_by_year": [
+    {
+      "year": 2026,
+      "cited_by_count": 1596
+    },
+    {
+      "year": 2025,
+      "cited_by_count": 866
+    },
+    {
+      "year": 2024,
+      "cited_by_count": 676
+    },
+    {
+      "year": 2023,
+      "cited_by_count": 516
+    },
+    {
+      "year": 2022,
+      "cited_by_count": 222
+    },
+    {
+      "year": 2021,
+      "cited_by_count": 150
+    },
+    {
+      "year": 2020,
+      "cited_by_count": 59
+    },
+    {
+      "year": 2019,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2014,
+      "cited_by_count": 1
+    }
+  ],
+  "updated_date": "2026-12-05T11:01:43.913822",
+  "created_date": "2020-03-13T00:00:00"
+}

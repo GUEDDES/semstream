@@ -1,0 +1,830 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 51,
+    "db_response_time_ms": 55,
+    "page": 1,
+    "per_page": 5,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (WDC Products benchmark entity matching schema.org) in the title, abstract, or full text",
+      "x_new_oql": "get works with (WDC Products benchmark entity matching schema.org) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "WDC Products benchmark entity matching schema.org",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:WDC Products benchmark entity matching schema.org&per_page=5&page=1",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W4317951181",
+      "doi": "https://doi.org/10.48550/arxiv.2301.09521",
+      "display_name": "WDC Products: A Multi-Dimensional Entity Matching Benchmark",
+      "publication_year": 2023,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5082603069",
+            "display_name": "Ralph Peeters",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3174-2616",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3174-2616"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Peeters, Ralph",
+          "raw_affiliation_strings": [
+            "Data and Web Science Group University of Mannheim Mannheim , Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Data and Web Science Group University of Mannheim Mannheim , Germany",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5074455959",
+            "display_name": "Reng Chiz Der",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Der, Reng Chiz",
+          "raw_affiliation_strings": [
+            "Data and Web Science Group University of Mannheim Mannheim , Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Data and Web Science Group University of Mannheim Mannheim , Germany",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5076876024",
+            "display_name": "Christian Bizer",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2367-0237",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2367-0237"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Bizer, Christian",
+          "raw_affiliation_strings": [
+            "Data and Web Science Group University of Mannheim Mannheim , Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Data and Web Science Group University of Mannheim Mannheim , Germany",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2301.09521",
+        "doi": "https://doi.org/10.48550/arxiv.2301.09521",
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/2301.09521",
+        "pdf_url": "https://arxiv.org/pdf/2301.09521",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "cited_by_count": 40
+    },
+    {
+      "id": "https://openalex.org/W2945883855",
+      "doi": "https://doi.org/10.1145/3308560.3316609",
+      "display_name": "The WDC Training Dataset and Gold Standard for Large-Scale Product Matching",
+      "publication_year": 2019,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5010968230",
+            "display_name": "Anna Primpeli",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1783-2482",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1783-2482"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Anna Primpeli",
+          "raw_affiliation_strings": [
+            "University of Mannheim"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Mannheim",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5082603069",
+            "display_name": "Ralph Peeters",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3174-2616",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3174-2616"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ralph Peeters",
+          "raw_affiliation_strings": [
+            "University of Mannheim"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Mannheim",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5076876024",
+            "display_name": "Christian Bizer",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2367-0237",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2367-0237"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Christian Bizer",
+          "raw_affiliation_strings": [
+            "University of Mannheim"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Mannheim",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1145/3308560.3316609",
+        "doi": "https://doi.org/10.1145/3308560.3316609",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3308560.3316609",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S7407088480",
+          "display_name": "International World Wide Web Conference (WWW)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Companion Proceedings of The 2019 World Wide Web Conference",
+        "raw_type": "proceedings-article"
+      },
+      "cited_by_count": 124
+    },
+    {
+      "id": "https://openalex.org/W7239528278",
+      "doi": null,
+      "display_name": "SOTAB: The WDC Schema.org Table Annotation Benchmark",
+      "publication_year": 2023,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5092081622",
+            "display_name": "Keti Korini",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2158-0070",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2158-0070"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Keti Korini",
+          "raw_affiliation_strings": [
+            "Data and Web Science Group , University of Mannheim , Mannheim , Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Data and Web Science Group , University of Mannheim , Mannheim , Germany",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5082603069",
+            "display_name": "Ralph Peeters",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3174-2616",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3174-2616"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ralph Peeters",
+          "raw_affiliation_strings": [
+            "Data and Web Science Group , University of Mannheim , Mannheim , Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Data and Web Science Group , University of Mannheim , Mannheim , Germany",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5076876024",
+            "display_name": "Christian Bizer",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2367-0237",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2367-0237"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Christian Bizer",
+          "raw_affiliation_strings": [
+            "Data and Web Science Group , University of Mannheim , Mannheim , Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Data and Web Science Group , University of Mannheim , Mannheim , Germany",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "pmh:oai:ceur-ws.org:Vol-3320/paper1",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://ceur-ws.org/Vol-3320/paper1.pdf",
+        "pdf_url": "https://ceur-ws.org/Vol-3320/paper1.pdf",
+        "source": {
+          "id": "https://openalex.org/S4210204615",
+          "display_name": "CEUR Workshop Proceedings",
+          "issn_l": "1613-0073",
+          "issn": [
+            "1613-0073"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/I4210134436",
+          "host_organization_name": "German Informatics Society",
+          "host_organization_lineage": [
+            "https://openalex.org/I4210134436"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "CEUR Workshop Proceedings",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "cited_by_count": 2
+    },
+    {
+      "id": "https://openalex.org/W7214940453",
+      "doi": "https://doi.org/10.48550/arxiv.2609.37713",
+      "display_name": "Billiger.de Products: A Bilingual Entity Matching Benchmark",
+      "publication_year": 2026,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5128894384",
+            "display_name": "Aaron Steiner",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0006-6946-7057",
+            "observed_orcids": [
+              "https://orcid.org/0009-0006-6946-7057"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Steiner, Aaron",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5153643309",
+            "display_name": "Ksenia Elagin",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Elagin, Ksenia",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5082603069",
+            "display_name": "Ralph Peeters",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3174-2616",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3174-2616"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Peeters, Ralph",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5034585886",
+            "display_name": "Johannes Knopp",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Knopp, Johannes",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5076876024",
+            "display_name": "Christian Bizer",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2367-0237",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2367-0237"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Bizer, Christian",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "primary_location": {
+        "id": "pmh:oai:arXiv.org:2609.37713",
+        "doi": "https://doi.org/10.48550/arxiv.2609.37713",
+        "is_oa": true,
+        "landing_page_url": "https://arxiv.org/abs/2609.37713",
+        "pdf_url": "https://arxiv.org/pdf/2609.37713",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "cited_by_count": 1
+    },
+    {
+      "id": "https://openalex.org/W3174836606",
+      "doi": "https://doi.org/10.14778/3467861.3467878",
+      "display_name": "Dual-objective fine-tuning of BERT for entity matching",
+      "publication_year": 2021,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5082603069",
+            "display_name": "Ralph Peeters",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3174-2616",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3174-2616"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ralph Peeters",
+          "raw_affiliation_strings": [
+            "University of Mannheim, Mannheim, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Mannheim, Mannheim, Germany",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5076876024",
+            "display_name": "Christian Bizer",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2367-0237",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2367-0237"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I177802217",
+              "display_name": "University of Mannheim",
+              "ror": "https://ror.org/031bsb921",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Christian Bizer",
+          "raw_affiliation_strings": [
+            "University of Mannheim, Mannheim, Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Mannheim, Mannheim, Germany",
+              "institution_ids": [
+                "https://openalex.org/I177802217"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.14778/3467861.3467878",
+        "doi": "https://doi.org/10.14778/3467861.3467878",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.14778/3467861.3467878",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210226185",
+          "display_name": "Proceedings of the VLDB Endowment",
+          "issn_l": "2150-8097",
+          "issn": [
+            "2150-8097"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-b",
+            "norway-2",
+            "poland-20",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the VLDB Endowment",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 113
+    }
+  ],
+  "group_by": []
+}

@@ -261,3 +261,27 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
 - **Constats matériels honnêtes (règle 10 & décision B8) :**
   1. Sur des exemples multi-classes longs (`zenodo`/`lever`, `max_length = 1024`), l'allocation pic PyTorch pendant la rétropropagation QLoRA a atteint `6,02–6,57 Go` (pagination WDDM sur le GPU portable 6 Go, contre `5,35 Go` en E10 sur WDC). Réduire `max_length` à `928` ou exécuter la phase confirmatoire P5 sur un GPU loué `16–24 Go` élimine toute pagination.
   2. Budget de calcul extrapolé depuis le pilote réel (`results/pilot_v1/measured_compute_budget.json`) : `A0 = 6,58 h`, `A1 = 4,83 h`, `A2 ≤ 11,17 h` pour `3 360` entités → plan minimal `phi4-mini` 6 graines `≈ 212,4 h` (`8,9 j` sur RTX 4050) et plan principal 8 graines `≈ 496,7 h` (`20,7 j` sur RTX 4050), justifiant l'arbitrage GPU loué en P5 (décision B8).
+
+
+---
+
+## Vérification GPU B7 & Phase D (R1–R8) — Recherche systématique, manuscrit *KBS*, PDF & Audit des citations (6 décembre 2026)
+
+- **Vérification matérielle B7 des modèles de réplication (`results/pilot/b7_replication_models_check.json`) :**
+  - `HuggingFaceTB/SmolLM2-1.7B-Instruct` (Apache-2.0) : pic VRAM **`1,5938 Go < 6 Go`**, **`4/4`** formes conformes SHACL E02 sous `llguidance` (`0` troncature, `0` défaut de solidité).
+  - `Qwen/Qwen2.5-3B-Instruct` (Apache-2.0) : pic VRAM **`2,0823 Go < 6 Go`**, **`3/3`** conformes SHACL E02 sur sorties complètes (`1` troncature sur le budget court de test `220` jetons contre `320` en étude, `0` défaut de solidité).
+- **Recherche bibliographique systématique (R1–R5) :**
+  - Exécution des 14 requêtes arXiv de `05_protocole_redaction_skill.md` (`search_arxiv.py`, 1 req / 3 s), 3 lots `--id_list` et 24 requêtes/résolutions OpenAlex (`openalex_cli.py`) + spécifications officielles W3C SHACL (2017) et JSON-LD 1.1 (2020).
+  - Création de `paper/literature/search_log.md`, `paper/literature/verified_urls.md`, `50` fiches de lecture ancrées dans `paper/literature/notes/*.md` et `paper/refs.bib` généré uniquement depuis les sorties JSON vérifiées (`50` entrées pure ASCII).
+- **Taxonomie exploratoire des erreurs valides mais infidèles (`results/pilot_v1/pilot_error_taxonomy.json` + `tab10_error_taxonomy.tex`) :**
+  - `A1` (`292` valides) : `233` omissions (`1 090` triplets), `203` écarts format/valeur (`543`), `217` confusions de rôle ancrées (`406`), `138` fabrications non ancrées (`179`).
+  - `A6` (`293` valides) : réduit les confusions de rôle à `258` triplets (`−36,5 %`) et les fabrications à `148`.
+  - `BMAP` (`184` valides) : **`0` fabrication non ancrée** (`0` triplet), mais `166/184` entités valides présentent une confusion de rôle (`309` triplets).
+- **Rédaction complète & compilation *Knowledge-Based Systems* (R6, R8) :**
+  - Manuscrit Elsevier natif (`elsarticle`, `3p`, `elsarticle-num-names`) dans `paper/main.tex` + `paper/sections/01_introduction.tex`..`11_appendices.tex` (10 sections + Déclarations + 6 annexes dont preuve complète de solidité par récurrence structurelle, diagramme TikZ Figure 1, exemple réel CC0 `datacite:10.7910/dvn/4ajdvo/uoh87x` Figure 2, Algorithme 1, Tableau 1 comparatif).
+  - `uv run semstream report --study build/pilot_9arms.yaml --results-dir results --out paper/generated` → **`225` macros** dans `paper/generated/numbers.tex` et tous tableaux/figures vectorielles.
+  - `uv run semstream verify-claims paper` → **`OK: 0 hardcoded result numbers or undefined macros in paper`**.
+  - Compilation `pdflatex` + `bibtex` + `pdflatex` ×2 → `paper/main.pdf` (**37 pages**, `798 842` octets, `0` erreur LaTeX, `0` citation/référence indéfinie).
+- **Audit complet par `citation-checker` & `citation-check-viewer` (R7, archivé dans `paper/literature/citation_audit/`) :**
+  - Passe 1 : détection et correction immédiate de 3 écarts bibliographiques (`castedo2026blinkg` qui pointait vers un doublon Hofer, coquille de nom sur `lin2025graphrepair`, année ICLR 2022 sur `hu2021lora`) + resserrement de 14 formulations d'affirmations au vu des 46 PDF plein texte téléchargés via `paper-finder`.
+  - Passe finale validée par schéma (`extraction.json`, `verification.json`, `fact_check.json`) : **`46/50` `CORRECT`**, **`4/50` `MINOR_INCONSISTENCY`** (prépublication vs actes ou édition W3C), **`0` `MAJOR_INCONSISTENCY`**, **`0` référence fabriquée**, **`46/48`** articles récupérés en PDF plein texte (`sim = 1,000`), **`142/152` (`93,4 %`)** affirmations avec plein texte **`SUPPORTED`** (`10` `INCONCLUSIVE` mineures de formulation en cellule de tableau, `16` `NO_FULLTEXT` sur spécifications W3C / articles classiques fermés 1979 & 1997), chargé dans le Citations Viewer (`load_audit`).

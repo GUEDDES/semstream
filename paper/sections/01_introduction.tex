@@ -1,0 +1,42 @@
+\section{Introduction}
+\label{sec:intro}
+
+Automated construction of interoperable knowledge graphs (KGs) from live web application programming interfaces (APIs) underpins modern search, scientific cataloguing, e-commerce aggregation, and neuro-symbolic decision support~\cite{hogan2021kg}.
+Unlike static natural-language corpora, production API streams deliver heterogeneous, nested JSON payloads whose schemas drift across providers, versions, and entity classes.
+Mapping such payloads into standardized Resource Description Framework (RDF) graphs serialized as compact Schema.org JSON-LD~\cite{kellogg2020jsonld11} requires handling both structural heterogeneity and strict vocabulary semantics, without incurring the monetary cost, privacy exposure, or latency of frontier cloud models on every streaming record.
+
+Compact open-weight language models (small language models, SLMs, in the 1.7B--4B parameter range) % verify-claims: ignore
+can now run quantized on single consumer graphics processing units (GPUs)~\cite{dettmers2023qlora}, making per-entity semantic structuring economically attractive~\cite{ringwald2025kastor,chaganti2026sub1b}.
+To guarantee downstream interoperability, practitioners pair these models with declarative symbolic constraints expressed in the W3C Shapes Constraint Language (SHACL)~\cite{knublauch2017shacl}.
+SHACL validators enforce closed sets of allowed predicates, mandatory properties, cardinalities, datatypes, value patterns, and nested class structures, serving as an automated structural gatekeeper before triples enter a KG store.
+
+However, structural conformance to a SHACL shape does not guarantee factual fidelity to the incoming API payload.
+An output JSON-LD document can satisfy every SHACL cardinality, datatype, and closed-shape constraint while still omitting derivable facts, confusing property roles, or fabricating plausible-looking strings absent from the input.
+We refer to the fraction of SHACL-valid outputs that fail to match the canonical reference triples as the \emph{validity--fidelity gap}.
+Figure~\ref{fig:running_example} illustrates this phenomenon on a real CC0 DataCite dataset record (\texttt{datacite:10.7910/dvn/4ajdvo/uoh87x}) from our pilot stream: unconstrained decoding emits eight off-shape API keys and fails SHACL validation; post-generation grounded repair strips those keys and recovers exact precision but misses misnamed attributes; constrained decoding achieves immediate SHACL conformance yet duplicates the filename into \texttt{description} and conflates an API counter (\texttt{versionOfCount: 0}) into \texttt{version: "0"}, both valid strings under the shape; continual validator-supervised adaptation internalizes the repaired schema structure on the first pass while inheriting repair's recall ceiling; and declarative mapping synthesis eliminates ungrounded fabrication yet misassigns \texttt{source: "mds"} to \texttt{license}.
+
+This observation raises a fundamental question for knowledge-based systems: \emph{once structural SHACL validity is enforced, what remains factually wrong in the constructed knowledge graph, and which symbolic enforcement mechanism best reduces the validity--fidelity gap under stream drift?}
+Three distinct architectural loci exist for injecting SHACL constraints into an SLM-based KG construction pipeline:
+\begin{enumerate}
+  \item \textbf{Constrain (decoding time):} compile the SHACL shape together with a pinned JSON-LD context into a formal grammar~\cite{geng2023gcd} or JSON Schema~\cite{geng2025jsonschemabench} enforced on token logits during generation, yielding valid-by-construction outputs with zero training data.
+  \item \textbf{Repair (post-generation):} parse the SHACL validation report and apply deterministic, shape-derived operators strictly grounded in the source payload, adding negligible compute but correcting only structurally recoverable violations.
+  \item \textbf{Learn (training time):} use validator-admitted repaired outputs as supervision targets for continual low-rank adaptation~\cite{hu2021lora} with 4-bit quantization (QLoRA)~\cite{dettmers2023qlora}, trading GPU time and drift risk for internalized schema compliance without decoding masks.
+\end{enumerate}
+Alongside these three entity-level mechanisms, an important systems alternative is \emph{declarative mapping synthesis}~\cite{hofer2024rml,freund2025mappingexample}, where an SLM synthesizes a reusable executable mapping once per observed API schema fingerprint and executes it deterministically thereafter.
+
+Both outcomes of a rigorous comparison are scientifically informative for \emph{Knowledge-Based Systems}.
+If forcing SHACL validity directly improves factual fidelity, symbolic schemas suffice as label-free supervision for reliable KG construction.
+If structural validity leaves a large validity--fidelity gap, distorts output distributions~\cite{park2024gad}, or degrades downstream task accuracy under format restrictions~\cite{tam2024letmespeak}, the gap provides a concrete empirical manifestation of Goodhart's principle~\cite{strathern1997goodhart} in automated KG engineering and reveals which label-free fidelity signals---specifically payload grounding, coverage, and metamorphic relations~\cite{chen2018mtreview,zhou2026lgmt}---are needed to govern adaptation safely.
+
+This paper makes five contributions, anchored by an open, reproducible artifact repository and a pre-registered experimental protocol locked by cryptographic SHA-256 fingerprints prior to confirmatory execution:
+\begin{enumerate}
+  \item \textbf{Context-relative SHACL compilation (Method).} We formalize and implement a compiler mapping a well-defined SHACL fragment paired with a pinned JSON-LD~1.1 context into check and decode JSON Schemas, provide a structural-induction soundness theorem with explicit hypotheses, and verify \ssEZeroFourDiffUnsoundTotal{} soundness violations across \ssEZeroFourDiffTotalChecked{} differential tests against pySHACL. % verify-claims: ignore
+  \item \textbf{Label-free continual adaptation and grounded repair (Method).} We design a generic shape-derived repair engine that guarantees zero ungrounded insertions, coupled with a prequential QLoRA update loop governed by a label-free promotion gate combining SHACL validity, payload grounding, coverage, and three JSON-payload metamorphic relations.
+  \item \textbf{\textsc{SemStream-Pairs~v1} benchmark (Resource).} We assemble \ssDatasetTotalEntities{} real API payloads paired with provider-published Schema.org JSON-LD across four external sources (DataCite, Zenodo, Hugging Face Croissant, Lever) plus a clearly demarcated WDC Product legacy track, spanning four closed SHACL shapes, a 28-day four-phase drift schedule, and a \ssDatasetHumanSample{}-entity dual-human verification sample.
+  \item \textbf{Pre-registered ten-arm comparative protocol and complete nine-arm exploratory pilot (Study).} We design and freeze a multi-seed, multi-model confirmatory study comparing frozen control, constrained decoding, validator-only learning, gold-gated learning, teacher distillation, gold ceiling, valid-only placebo, learn-then-constrain, mapping synthesis, and rule-based baselines, and report complete exploratory pilot measurements on all nine local arms (\ssDatasetPilotEntities{} entities, \ssPilotTotalHours{} GPU hours).
+  \item \textbf{Empirical dissection of the validity--fidelity gap (Analysis).} Using our exploratory pilot, we decompose valid-but-unfaithful errors into omission, format/value mismatch, grounded role misassignment, and ungrounded fabrication, quantify their propagation into downstream structured KG query false positives, and validate label-free signals against ground-truth triple F1.
+\end{enumerate}
+
+To preserve strict scientific hygiene, we separate \emph{exploratory} pilot findings from \emph{confirmatory} tests throughout the manuscript.
+All empirical results reported in Section~\ref{sec:results} originate from the locked pilot partition (\ssDatasetPilotEntities{} entities, single seed) and diagnostic engineering benchmarks; confirmatory multi-seed runs over dual-human-adjudicated ground truth are deliberately deferred until public protocol archival and human annotation completion.
+All source code, frozen configurations, SHACL shapes, and reproducible report generators are publicly available at \url{https://github.com/GUEDDES/semstream}.

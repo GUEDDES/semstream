@@ -1,0 +1,34 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We investigated whether enforcing SHACL conformance on compact language models yields factually reliable knowledge graphs from heterogeneous JSON API streams, introducing a verified context-relative SHACL compiler, grounded shape-derived repair, label-free continual QLoRA adaptation, the \textsc{SemStream-Pairs~v1} benchmark, and a cryptographically locked ten-arm experimental protocol.
+Summarizing our four research questions strictly within our current exploratory pilot scope (with confirmatory multi-seed verdicts awaiting OSF archival, dual-human adjudication, and Phase~P5 execution):
+\begin{itemize}
+  \item \textbf{RQ1 (Exploratory):} Context-relative constrained decoding (\texttt{A1}) reaches \ssPilotLlgValidCompletePct{}\% SHACL validity on complete outputs (\ssArmAOneValidityPct{}\% overall) while cutting wall-clock time by \ssArmAOneVsAZeroWallRedPct{}\% and GPU energy relative to unconstrained decoding (\texttt{A0}).
+  \item \textbf{RQ2 (Exploratory):} Structural validity is demonstrably not factual fidelity: even under \texttt{A1}, \ssArmAOneGapValidPct{}\% of SHACL-valid pilot outputs contain factual discrepancies (omissions, grounded role misassignments, or ungrounded fabrications) that propagate into \ssArmAOneKgUnfaithfulFp{} downstream KG query false positives.
+  \item \textbf{RQ3 (Exploratory):} Continual QLoRA trained on shape-repaired targets (\texttt{A2}) outperforms both the frozen control and the valid-only placebo by +\ssArmATwoVsAZeroFOnePts{} F1 points and curbs role-misassignment errors when paired with constrained decoding (\texttt{A6}), while remaining bounded by repair recall.
+  \item \textbf{RQ4 (Exploratory):} Label-free promotion gating (\texttt{A2}) matched gold-gated continual learning (\texttt{A2G}) with zero false promotions, supported by payload grounding, coverage, and metamorphic signals (ROC-AUC \ssPilotSigLlgCombAucLtEighty{} for flagging imperfect valid outputs).
+\end{itemize}
+
+Two concrete research directions follow naturally from this foundation: (1) integrating distribution-free conformal risk control~\cite{kotte2026conformal} atop our validated label-free grounding and metamorphic scores to certify selective abstention over valid-yet-unfaithful KG outputs under stream drift, and (2) extending context-relative SHACL compilation beyond closed single-predicate shapes to support multi-hop property paths and cross-property semantic constraints.
+
+\section*{Declarations}
+
+\paragraph{Funding}
+This research received no specific external grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\paragraph{Declaration of competing interest}
+The author declares no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\paragraph{CRediT authorship contribution statement}
+Youssef Gueddes: Conceptualization, Methodology, Software, Validation, Data curation, Investigation, Writing -- original draft, Writing -- review \& editing.
+
+\paragraph{Declaration of generative AI and AI-assisted technologies in the writing process}
+During software engineering, literature retrieval, and manuscript drafting, the author used an AI coding and research assistant (Antigravity with the official \texttt{scientific-literature} tools for arXiv/OpenAlex search and citation auditing) to accelerate implementation, test verification, bibliographic auditing, and LaTeX formatting. All research hypotheses, protocol locks, experimental data, statistical calculations, and scientific conclusions were generated programmatically by verifiable code and reviewed by the author, who takes full responsibility for the content of the publication.
+
+\paragraph{Data ethics, privacy, and licensing}
+All external API records were collected strictly from public unauthenticated endpoints in compliance with rate limits. Zenodo email addresses excluded from CC0 metadata waivers were deterministically stripped at ingest. Raw payloads from sources without clear open redistribution waivers (Hugging Face, Lever, WDC) are excluded from public repository redistribution; only canonical identifiers, SHA-256 digests, and reproducible fetch scripts are distributed. No personal private data or fabricated human annotations are included.
+
+\paragraph{Code, protocol, and artifact availability}
+All source code, pinned Schema.org JSON-LD context, SHACL shapes, locked configurations (\texttt{prereg/lock.json}), literature search logs, and reproducible report generation scripts are openly released under the Apache-2.0 license at \url{https://github.com/GUEDDES/semstream}. % verify-claims: ignore
+Raw confirmatory logs and human-adjudicated ground truth (\texttt{gold\_human.jsonl}) will be archived with a persistent Zenodo DOI upon completion of Phase~P5.

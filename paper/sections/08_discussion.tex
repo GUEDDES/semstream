@@ -1,0 +1,28 @@
+\section{Discussion}
+\label{sec:discussion}
+
+We structure this discussion strictly within the boundaries supported by our theoretical soundness proof, our locked benchmark design, and our exploratory pilot measurements, avoiding premature claims ahead of confirmatory Phase~P5 results.
+
+\subsection{What Each SHACL Enforcement Mechanism Fixes---and Cannot Fix}
+Our exploratory evidence reveals a clean division of labor across the three SHACL enforcement loci in automated knowledge graph construction:
+\begin{itemize}
+  \item \textbf{Constrain (\texttt{A1}) solves structural syntax and closed-shape conformance decisively---but not semantic grounding.} Context-relative SHACL compilation eliminates off-shape keys and truncation failures while cutting latency (\ssArmAOneVsAZeroWallRedPct{}\% wall-clock reduction vs.\ \texttt{A0}). Yet because any payload string or invented literal matching a datatype pattern satisfies SHACL, constrained decoding cannot prevent grounded role misassignments (\ssTaxAOneRoleTriples{} triples in the pilot) or ungrounded fabrications (\ssTaxAOneFabTriples{} triples).
+  \item \textbf{Repair (\texttt{A0}--\texttt{A4} materialized) provides a safe, near-zero-cost structural floor without hallucination.} Strictly grounded shape-derived repair recovered \ssPilotRepairRecoveryPct{}\% of parsed free-decoding failures with \ssPilotRepairUngroundedAdded{} ungrounded insertions. However, deterministic repair can only transform or prune keys the model already emitted; it cannot invent missing semantic alignments when the model misnames an attribute (as seen for \texttt{author} and \texttt{datePublished} in Figure~\ref{fig:running_example}).
+  \item \textbf{Learn (\texttt{A2}, \texttt{A6}) internalizes structural discipline into model weights and reduces role confusion, but inherits its target builder's recall ceiling.} Continual QLoRA trained on shape-repaired targets lifted first-pass Macro-F1 by +\ssArmATwoVsAZeroFOnePts{} points over both the frozen control and valid-only placebo, and combining learned adapters with constrained decoding (\texttt{A6}) cut role-misassignment triples from \ssTaxAOneRoleTriples{} to \ssTaxASixRoleTriples{}. At the same time, consistent with recent findings on teacher-free self-training~\cite{strozzi2026teacherfree}, validator-only targets cannot teach properties that repair never recovered---making the upcoming confirmatory contrast against teacher supervision (\texttt{A3}) and gold (\texttt{A4}) particularly decisive.
+\end{itemize}
+
+\subsection{Entity-Level Generation Versus Declarative Mapping Synthesis}
+A core practical contribution for knowledge-based systems engineering is quantifying when per-entity neural decoding is warranted versus when declarative mapping synthesis (\texttt{B-map}) suffices.
+In the exploratory pilot, \texttt{B-map} delivered the highest overall Macro-F1 (\ssArmBmapMacroFOne{}), lowest neural energy (\ssArmBmapEnergyWh{}~Wh), and \ssTaxBmapFabTriples{} ungrounded fabrications, yet failed SHACL conformance on nearly two-fifths of records (\ssArmBmapValidityPct{}\% first-pass validity) and exhibited pervasive schema-role misassignments (\ssTaxBmapRoleEnt{}/\ssTaxBmapValid{} valid entities).
+This points naturally toward a hybrid production routing rule: use deterministic declarative mappings (ideally human-reviewed once per schema fingerprint) for stable, high-volume API schemas where schema drift is rare, and reserve constrained SLM decoding (\texttt{A1}/\texttt{A6}) for long-tail, volatile, or semi-structured payloads where per-entity contextual disambiguation is required.
+
+\subsection{Production Implications for Knowledge-Based Systems}
+For deployed knowledge-based systems ingesting external API feeds under SHACL governance, our findings carry three concrete operational lessons:
+\begin{enumerate}
+  \item \textbf{Never treat pySHACL conformance as a sufficient ingestion quality gate.} Even at \ssPilotLlgValidCompletePct{}\% validity among complete outputs, \ssArmAOneGapValidPct{}\% of valid pilot outputs remained imperfect, causing \ssArmAOneKgUnfaithfulFp{} false-positive matches in downstream structured KG filter queries.
+  \item \textbf{Pair SHACL with zero-cost payload grounding and coverage checks.} Computing grounding and coverage requires no ground-truth labels and zero extra GPU inference, yet achieved ROC-AUC \ssPilotSigLlgCombAucLtEighty{} for flagging valid-but-unfaithful outputs in the pilot. Flagged outputs can be routed to human curation or conformal abstention~\cite{kotte2026conformal} rather than silently polluting the KG store.
+  \item \textbf{Pin the JSON-LD context alongside every SHACL shape.} Context-dependent keyword aliases (\texttt{type}, \texttt{id}) and IRI/datatype coercions silently alter RDF expansion; decoupling shapes from a cryptographically pinned context compromises both compiler soundness and longitudinal reproducibility.
+\end{enumerate}
+
+\subsection{What Our Current Results Do Not Establish}
+To uphold strict scientific discipline, we highlight four claims that our current exploratory measurements do \emph{not} yet establish: (i) statistically significant confirmatory superiority or non-inferiority across multiple random seeds (requiring Phase~P5); (ii) whether validator-only learning (\texttt{A2}) matches frontier teacher distillation (\texttt{A3}); (iii) how much of the observed pilot gap stems from genuine model errors versus residual defects in provider-published JSON-LD (to be quantified once dual-human adjudication of \texttt{gold\_human.jsonl} is complete); and (iv) generalization across model families until full four-seed replication runs on \texttt{Qwen2.5-3B-Instruct} and \texttt{SmolLM2-1.7B-Instruct} conclude.

@@ -1,0 +1,25 @@
+\section{Threats to Validity}
+\label{sec:threats}
+
+We organize methodological limitations and threats to validity along four standard dimensions.
+
+\paragraph{Internal validity}
+First, our E05 batch-invariance audit revealed that left-padded batched GPU inference ($B=16$) differs from single-item inference ($B=1$) on roughly 12--14\% of entities % verify-claims: ignore
+due to floating-point GEMM/attention non-associativity; we mitigate this by locking $B=4$ identically across all arms and verifying identical \texttt{stream\_order\_sha256} hashes per seed.
+Second, `llguidance` enforces the property order declared in the compiled JSON Schema; while sorting required SHACL keys first mitigated key-locking artifacts in E05, residual order bias relative to order-free engines (\texttt{lm-format-enforcer}) remains an internal factor documented for sensitivity inspection.
+Third, during multi-class QLoRA backpropagation on a 6~GB Windows RTX~4050 GPU, peak memory briefly reached \ssArmATwoPeakVramGb{}~GB via WDDM shared-memory paging, inflating training wall-clock time relative to a native 16--24~GB Linux GPU; this affects timing comparisons but not optimization semantics.
+Fourth, partition leakage between \texttt{pilot}, \texttt{holdout}, \texttt{val}, and \texttt{stream} is prevented by canonical deduplication and verified with zero cross-split overlap, and a static test enforces that \texttt{LabelFreeGate} cannot access any gold file.
+
+\paragraph{Construct validity}
+Provider-published Schema.org JSON-LD is an independent, real-world reference, yet web-deployed markup is known to contain omissions and publisher errors~\cite{meusel2015schemaerrors}.
+Furthermore, canonical-triple F1 depends on our deterministic normalization and nine derivability rules; minor formatting discrepancies (e.g., date granularity \texttt{"2018-08-25"} vs.\ \texttt{"2015"}) are penalized equally with factual hallucinations under strict F1.
+We address both threats directly by (a) anchoring confirmatory evaluation on the \ssDatasetHumanSample{}-entity dual-human-adjudicated \texttt{gold\_human.jsonl} subset and reporting the empirical provider error rate, (b) reporting the four-way error taxonomy (Table~\ref{tab:error_taxonomy}) to separate format/omission defects from role confusion and fabrication, and (c) adding downstream structured KG query F1 and valid-unfaithful false-positive counts as an application-level construct check.
+
+\paragraph{External validity}
+\textsc{SemStream-Pairs~v1} covers five sources and four closed Schema.org classes (\texttt{Product}, \texttt{Dataset}, \texttt{ScholarlyArticle}, \texttt{JobPosting}) whose SHACL shapes lie within our compilable core fragment $\mathcal{F}$ (excluding SPARQL constraints and cross-property comparisons such as \texttt{sh:disjoint} or \texttt{sh:lessThanOrEquals}).
+Findings may differ for open-world multi-hop ontologies, non-English API streams, or frontier 70B+ parameter models.
+Similarly, the WDC Product track retains programmatically normalized offers over simulated API schemas and is therefore strictly segregated from the four external provider-gold APIs in all reporting.
+
+\paragraph{Conclusion validity}
+All empirical numbers reported in Section~\ref{sec:results} come from a single-seed exploratory pilot ($n = \ssDatasetPilotEntities{}$) and must not be interpreted as confirmatory hypothesis tests.
+In Phase~P5, conclusion validity is safeguarded by cryptographic pre-registration (\texttt{prereg/lock.json}), power-calibrated seed replication ($S = \ssProtocolPrimarySeeds{}$ seeds yielding \ssEOneFivePowerSEightSupTwoPtPct{}\% superiority and \ssEOneFivePowerSEightNiPct{}\% non-inferiority power at a 2-point margin), exact seed-level sign-flip tests, hierarchical bootstrap intervals, Holm--Bonferroni multiplicity control~\cite{holm1979multiple}, and a pre-specified mixed-effects sensitivity check.

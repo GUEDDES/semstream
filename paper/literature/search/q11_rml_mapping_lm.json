@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "results_count": 2,
+  "papers": [
+    {
+      "id": "2506.10678v1",
+      "title": "Automated Validation of Textual Constraints Against AutomationML via LLMs and SHACL",
+      "pdf_url": "https://arxiv.org/pdf/2506.10678v1",
+      "summary": "AutomationML (AML) enables standardized data exchange in engineering, yet existing recommendations for proper AML modeling are typically formulated as informal and textual constraints. These constraints cannot be validated automatically within AML itself. This work-in-progress paper introduces a pipeline to formalize and verify such constraints. First, AML models are mapped to OWL ontologies via RML and SPARQL. In addition, a Large Language Model translates textual rules into SHACL constraints, which are then validated against the previously generated AML ontology. Finally, SHACL validation results are automatically interpreted in natural language. The approach is demonstrated on a sample AML recommendation. Results show that even complex modeling rules can be semi-automatically checked -- without requiring users to understand formal methods or ontology technologies.",
+      "published": "2025-06-12T13:14:33Z",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Tom Westermann",
+        "Aljosha K\u00f6cher",
+        "Felix Gehlhoff"
+      ]
+    },
+    {
+      "id": "2605.19518v1",
+      "title": "BLINKG: A Benchmark for LLM-Integrated Knowledge Graph Generation",
+      "pdf_url": "https://arxiv.org/pdf/2605.19518v1",
+      "summary": "Generating Knowledge Graphs (KGs) remains one of the most time-consuming and labor-intensive tasks for knowledge engineers, as they need to identify semantic equivalences between input data sources and ontology terms. While declarative solutions (e.g., RML, SPARQL-Anything) have helped to generalize this process, aligning input schema elements with ontology terms still involves intricate transformations and requires considerable manual effort. With the advent of Large Language Models (LLMs), there is growing interest in leveraging their capabilities to assist KG engineers. Although some studies have explored using LLMs to automate KG construction, there is still no standardized framework for assessing how effectively they establish correspondences between data schemes and ontology concepts. Therefore, in this paper, we propose BLINKG, a benchmark designed to evaluate the mapping capabilities of LLMs in constructing KGs from heterogeneous data sources. The benchmark includes a set of scenarios with increasing complexity, based on real-world use cases. We conduct an extensive experimental evaluation of several stateof-the-art LLMs using BLINK and observe that they already offer promising solutions. However, their performance remains limited in complex scenarios. Thanks to this benchmark, we can already assess the current capabilities of LLMs for KG construction. Additionally, we define a set of requirements for achieving (semi)automated (LLM-driven) KG construction, opening new research lines in this area.",
+      "published": "2026-05-19T08:15:53Z",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Carla Castedo",
+        "Enrique Iglesias",
+        "Manuel Lama",
+        "Alberto Bugarin-Diz",
+        "Maria-Esther Vidal",
+        "David Chaves-Fraga"
+      ]
+    }
+  ]
+}

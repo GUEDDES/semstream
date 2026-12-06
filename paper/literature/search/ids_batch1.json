@@ -1,0 +1,269 @@
+{
+  "status": "success",
+  "results_count": 15,
+  "papers": [
+    {
+      "id": "2308.02357v1",
+      "title": "Text2KGBench: A Benchmark for Ontology-Driven Knowledge Graph Generation from Text",
+      "pdf_url": "https://arxiv.org/pdf/2308.02357v1",
+      "summary": "The recent advances in large language models (LLM) and foundation models with emergent capabilities have been shown to improve the performance of many NLP tasks. LLMs and Knowledge Graphs (KG) can complement each other such that LLMs can be used for KG construction or completion while existing KGs can be used for different tasks such as making LLM outputs explainable or fact-checking in Neuro-Symbolic manner. In this paper, we present Text2KGBench, a benchmark to evaluate the capabilities of language models to generate KGs from natural language text guided by an ontology. Given an input ontology and a set of sentences, the task is to extract facts from the text while complying with the given ontology (concepts, relations, domain/range constraints) and being faithful to the input sentences. We provide two datasets (i) Wikidata-TekGen with 10 ontologies and 13,474 sentences and (ii) DBpedia-WebNLG with 19 ontologies and 4,860 sentences. We define seven evaluation metrics to measure fact extraction performance, ontology conformance, and hallucinations by LLMs. Furthermore, we provide results for two baseline models, Vicuna-13B and Alpaca-LoRA-13B using automatic prompt generation from test cases. The baseline results show that there is room for improvement using both Semantic Web and Natural Language Processing techniques.",
+      "published": "2023-08-04T14:47:15Z",
+      "comment": "15 pages, 3 figures, 4 tables. Accepted at ISWC 2023 (Resources Track)",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Nandana Mihindukulasooriya",
+        "Sanju Tiwari",
+        "Carlos F. Enguix",
+        "Kusum Lata"
+      ]
+    },
+    {
+      "id": "2304.02711v2",
+      "title": "Structured prompt interrogation and recursive extraction of semantics (SPIRES): A method for populating knowledge bases using zero-shot learning",
+      "pdf_url": "https://arxiv.org/pdf/2304.02711v2",
+      "summary": "Creating knowledge bases and ontologies is a time consuming task that relies on a manual curation. AI/NLP approaches can assist expert curators in populating these knowledge bases, but current approaches rely on extensive training data, and are not able to populate arbitrary complex nested knowledge schemas.   Here we present Structured Prompt Interrogation and Recursive Extraction of Semantics (SPIRES), a Knowledge Extraction approach that relies on the ability of Large Language Models (LLMs) to perform zero-shot learning (ZSL) and general-purpose query answering from flexible prompts and return information conforming to a specified schema. Given a detailed, user-defined knowledge schema and an input text, SPIRES recursively performs prompt interrogation against GPT-3+ to obtain a set of responses matching the provided schema. SPIRES uses existing ontologies and vocabularies to provide identifiers for all matched elements.   We present examples of use of SPIRES in different domains, including extraction of food recipes, multi-species cellular signaling pathways, disease treatments, multi-step drug mechanisms, and chemical to disease causation graphs. Current SPIRES accuracy is comparable to the mid-range of existing Relation Extraction (RE) methods, but has the advantage of easy customization, flexibility, and, crucially, the ability to perform new tasks in the absence of any training data. This method supports a general strategy of leveraging the language interpreting capabilities of LLMs to assemble knowledge bases, assisting manual knowledge curation and acquisition while supporting validation with publicly-available databases and ontologies external to the LLM.   SPIRES is available as part of the open source OntoGPT package: https://github.com/ monarch-initiative/ontogpt.",
+      "published": "2023-04-05T19:07:04Z",
+      "comment": "Updated 2023-12-22",
+      "primary_category": "cs.AI",
+      "journal_ref": "Bioinformatics, 2024 Mar 4;40(3)",
+      "doi": "10.1093/bioinformatics/btae104",
+      "authors": [
+        "J. Harry Caufield",
+        "Harshad Hegde",
+        "Vincent Emonet",
+        "Nomi L. Harris",
+        "Marcin P. Joachimiak",
+        "Nicolas Matentzoglu",
+        "HyeongSik Kim",
+        "Sierra A. T. Moxon",
+        "Justin T. Reese",
+        "Melissa A. Haendel",
+        "Peter N. Robinson",
+        "Christopher J. Mungall"
+      ]
+    },
+    {
+      "id": "2412.20942v1",
+      "title": "Ontology-grounded Automatic Knowledge Graph Construction by LLM under Wikidata schema",
+      "pdf_url": "https://arxiv.org/pdf/2412.20942v1",
+      "summary": "We propose an ontology-grounded approach to Knowledge Graph (KG) construction using Large Language Models (LLMs) on a knowledge base. An ontology is authored by generating Competency Questions (CQ) on knowledge base to discover knowledge scope, extracting relations from CQs, and attempt to replace equivalent relations by their counterpart in Wikidata. To ensure consistency and interpretability in the resulting KG, we ground generation of KG with the authored ontology based on extracted relations. Evaluation on benchmark datasets demonstrates competitive performance in knowledge graph construction task. Our work presents a promising direction for scalable KG construction pipeline with minimal human intervention, that yields high quality and human-interpretable KGs, which are interoperable with Wikidata semantics for potential knowledge base expansion.",
+      "published": "2024-12-30T13:36:05Z",
+      "comment": "Presented at HI-AI@KDD, Human-Interpretable AI Workshop at the KDD 2024, 26th of August 2024, Barcelona, Spain",
+      "primary_category": "cs.AI",
+      "journal_ref": "CEUR Workshop Proceedings 3841 (2024) 117-135",
+      "authors": [
+        "Xiaohan Feng",
+        "Xixin Wu",
+        "Helen Meng"
+      ]
+    },
+    {
+      "id": "2305.13971v6",
+      "title": "Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning",
+      "pdf_url": "https://arxiv.org/pdf/2305.13971v6",
+      "summary": "Despite their impressive performance, large language models (LMs) still struggle with reliably generating complex output structures when not finetuned to follow the required output format exactly. To address this issue, grammar-constrained decoding (GCD) can be used to control the generation of LMs, guaranteeing that the output follows a given structure. Most existing GCD methods are, however, limited to specific tasks, such as parsing or code generation. In this work, we demonstrate that formal grammars can describe the output space for a much wider range of tasks and argue that GCD can serve as a unified framework for structured NLP tasks in general. For increased flexibility, we introduce input-dependent grammars, which allow the grammar to depend on the input and thus enable the generation of different output structures for different inputs. We then empirically demonstrate the power and flexibility of GCD-enhanced LMs on (1) information extraction, (2) entity disambiguation, and (3) constituency parsing. Our results indicate that grammar-constrained LMs substantially outperform unconstrained LMs or even beat task-specific finetuned models. Grammar constraints thus hold great promise for harnessing off-the-shelf LMs for a wide range of structured NLP tasks, especially where training data is scarce or finetuning is expensive. Code and data: https://github.com/epfl-dlab/GCD.",
+      "published": "2023-05-23T11:54:37Z",
+      "comment": "Accepted at EMNLP 2023 Main Conference",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Saibo Geng",
+        "Martin Josifoski",
+        "Maxime Peyrard",
+        "Robert West"
+      ]
+    },
+    {
+      "id": "2305.14314v1",
+      "title": "QLoRA: Efficient Finetuning of Quantized LLMs",
+      "pdf_url": "https://arxiv.org/pdf/2305.14314v1",
+      "summary": "We present QLoRA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance. QLoRA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters~(LoRA). Our best model family, which we name Guanaco, outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU. QLoRA introduces a number of innovations to save memory without sacrificing performance: (a) 4-bit NormalFloat (NF4), a new data type that is information theoretically optimal for normally distributed weights (b) double quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) paged optimziers to manage memory spikes. We use QLoRA to finetune more than 1,000 models, providing a detailed analysis of instruction following and chatbot performance across 8 instruction datasets, multiple model types (LLaMA, T5), and model scales that would be infeasible to run with regular finetuning (e.g. 33B and 65B parameter models). Our results show that QLoRA finetuning on a small high-quality dataset leads to state-of-the-art results, even when using smaller models than the previous SoTA. We provide a detailed analysis of chatbot performance based on both human and GPT-4 evaluations showing that GPT-4 evaluations are a cheap and reasonable alternative to human evaluation. Furthermore, we find that current chatbot benchmarks are not trustworthy to accurately evaluate the performance levels of chatbots. A lemon-picked analysis demonstrates where Guanaco fails compared to ChatGPT. We release all of our models and code, including CUDA kernels for 4-bit training.",
+      "published": "2023-05-23T17:50:33Z",
+      "comment": "Extended NeurIPS submission",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Tim Dettmers",
+        "Artidoro Pagnoni",
+        "Ari Holtzman",
+        "Luke Zettlemoyer"
+      ]
+    },
+    {
+      "id": "2303.17651v2",
+      "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+      "pdf_url": "https://arxiv.org/pdf/2303.17651v2",
+      "summary": "Like humans, large language models (LLMs) do not always generate the best output on their first try. Motivated by how humans refine their written text, we introduce Self-Refine, an approach for improving initial outputs from LLMs through iterative feedback and refinement. The main idea is to generate an initial output using an LLMs; then, the same LLMs provides feedback for its output and uses it to refine itself, iteratively. Self-Refine does not require any supervised training data, additional training, or reinforcement learning, and instead uses a single LLM as the generator, refiner, and feedback provider. We evaluate Self-Refine across 7 diverse tasks, ranging from dialog response generation to mathematical reasoning, using state-of-the-art (GPT-3.5, ChatGPT, and GPT-4) LLMs. Across all evaluated tasks, outputs generated with Self-Refine are preferred by humans and automatic metrics over those generated with the same LLM using conventional one-step generation, improving by ~20% absolute on average in task performance. Our work demonstrates that even state-of-the-art LLMs like GPT-4 can be further improved at test time using our simple, standalone approach.",
+      "published": "2023-03-30T18:30:01Z",
+      "comment": "Code, data, and demo at https://selfrefine.info/",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Aman Madaan",
+        "Niket Tandon",
+        "Prakhar Gupta",
+        "Skyler Hallinan",
+        "Luyu Gao",
+        "Sarah Wiegreffe",
+        "Uri Alon",
+        "Nouha Dziri",
+        "Shrimai Prabhumoye",
+        "Yiming Yang",
+        "Shashank Gupta",
+        "Bodhisattwa Prasad Majumder",
+        "Katherine Hermann",
+        "Sean Welleck",
+        "Amir Yazdanbakhsh",
+        "Peter Clark"
+      ]
+    },
+    {
+      "id": "2303.11366v4",
+      "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+      "pdf_url": "https://arxiv.org/pdf/2303.11366v4",
+      "summary": "Large language models (LLMs) have been increasingly used to interact with external environments (e.g., games, compilers, APIs) as goal-driven agents. However, it remains challenging for these language agents to quickly and efficiently learn from trial-and-error as traditional reinforcement learning methods require extensive training samples and expensive model fine-tuning. We propose Reflexion, a novel framework to reinforce language agents not by updating weights, but instead through linguistic feedback. Concretely, Reflexion agents verbally reflect on task feedback signals, then maintain their own reflective text in an episodic memory buffer to induce better decision-making in subsequent trials. Reflexion is flexible enough to incorporate various types (scalar values or free-form language) and sources (external or internally simulated) of feedback signals, and obtains significant improvements over a baseline agent across diverse tasks (sequential decision-making, coding, language reasoning). For example, Reflexion achieves a 91% pass@1 accuracy on the HumanEval coding benchmark, surpassing the previous state-of-the-art GPT-4 that achieves 80%. We also conduct ablation and analysis studies using different feedback signals, feedback incorporation methods, and agent types, and provide insights into how they affect performance.",
+      "published": "2023-03-20T18:08:50Z",
+      "comment": "v4 contains a few additional experiments",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Noah Shinn",
+        "Federico Cassano",
+        "Edward Berman",
+        "Ashwin Gopinath",
+        "Karthik Narasimhan",
+        "Shunyu Yao"
+      ]
+    },
+    {
+      "id": "2301.09521v2",
+      "title": "WDC Products: A Multi-Dimensional Entity Matching Benchmark",
+      "pdf_url": "https://arxiv.org/pdf/2301.09521v2",
+      "summary": "The difficulty of an entity matching task depends on a combination of multiple factors such as the amount of corner-case pairs, the fraction of entities in the test set that have not been seen during training, and the size of the development set. Current entity matching benchmarks usually represent single points in the space along such dimensions or they provide for the evaluation of matching methods along a single dimension, for instance the amount of training data. This paper presents WDC Products, an entity matching benchmark which provides for the systematic evaluation of matching systems along combinations of three dimensions while relying on real-world data. The three dimensions are (i) amount of corner-cases (ii) generalization to unseen entities, and (iii) development set size (training set plus validation set). Generalization to unseen entities is a dimension not covered by any of the existing English-language benchmarks yet but is crucial for evaluating the robustness of entity matching systems. Instead of learning how to match entity pairs, entity matching can also be formulated as a multi-class classification task that requires the matcher to recognize individual entities. WDC Products is the first benchmark that provides a pair-wise and a multi-class formulation of the same tasks. We evaluate WDC Products using several state-of-the-art matching systems, including Ditto, HierGAT, and R-SupCon. The evaluation shows that all matching systems struggle with unseen entities to varying degrees. It also shows that for entity matching contrastive learning is more training data efficient compared to cross-encoders.",
+      "published": "2023-01-23T16:12:18Z",
+      "comment": "Accepted and to be published in Proceedings of EDBT 2024 (https://dastlab.github.io/edbticdt2024/)",
+      "primary_category": "cs.LG",
+      "authors": [
+        "Ralph Peeters",
+        "Reng Chiz Der",
+        "Christian Bizer"
+      ]
+    },
+    {
+      "id": "2507.08432v1",
+      "title": "xpSHACL: Explainable SHACL Validation using Retrieval-Augmented Generation and Large Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2507.08432v1",
+      "summary": "Shapes Constraint Language (SHACL) is a powerful language for validating RDF data. Given the recent industry attention to Knowledge Graphs (KGs), more users need to validate linked data properly. However, traditional SHACL validation engines often provide terse reports in English that are difficult for non-technical users to interpret and act upon. This paper presents xpSHACL, an explainable SHACL validation system that addresses this issue by combining rule-based justification trees with retrieval-augmented generation (RAG) and large language models (LLMs) to produce detailed, multilanguage, human-readable explanations for constraint violations. A key feature of xpSHACL is its usage of a Violation KG to cache and reuse explanations, improving efficiency and consistency.",
+      "published": "2025-07-11T09:18:41Z",
+      "comment": "Accepted for publication in the 2nd LLM+Graph Workshop, colocated at VLDB'25",
+      "primary_category": "cs.DB",
+      "authors": [
+        "Gustavo Correa Publio",
+        "Jos\u00e9 Emilio Labra Gayo"
+      ]
+    },
+    {
+      "id": "2505.13098v1",
+      "title": "LLM-KG-Bench 3.0: A Compass for SemanticTechnology Capabilities in the Ocean of LLMs",
+      "pdf_url": "https://arxiv.org/pdf/2505.13098v1",
+      "summary": "Current Large Language Models (LLMs) can assist developing program code beside many other things, but can they support working with Knowledge Graphs (KGs) as well? Which LLM is offering the best capabilities in the field of Semantic Web and Knowledge Graph Engineering (KGE)? Is this possible to determine without checking many answers manually? The LLM-KG-Bench framework in Version 3.0 is designed to answer these questions. It consists of an extensible set of tasks for automated evaluation of LLM answers and covers different aspects of working with semantic technologies. In this paper the LLM-KG-Bench framework is presented in Version 3 along with a dataset of prompts, answers and evaluations generated with it and several state-of-the-art LLMs. Significant enhancements have been made to the framework since its initial release, including an updated task API that offers greater flexibility in handling evaluation tasks, revised tasks, and extended support for various open models through the vllm library, among other improvements. A comprehensive dataset has been generated using more than 30 contemporary open and proprietary LLMs, enabling the creation of exemplary model cards that demonstrate the models' capabilities in working with RDF and SPARQL, as well as comparing their performance on Turtle and JSON-LD RDF serialization tasks.",
+      "published": "2025-05-19T13:29:27Z",
+      "comment": "Peer reviewed publication at ESWC 2025 Resources Track",
+      "primary_category": "cs.AI",
+      "journal_ref": "Lecture Notes in Computer Science, Vol 15719(2025), ESWC25 Proceedings Part II, pp 280-296",
+      "doi": "10.1007/978-3-031-94578-6_16",
+      "authors": [
+        "Lars-Peter Meyer",
+        "Johannes Frey",
+        "Desiree Heim",
+        "Felix Brei",
+        "Claus Stadler",
+        "Kurt Junghanns",
+        "Michael Martin"
+      ]
+    },
+    {
+      "id": "2501.10868v3",
+      "title": "JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2501.10868v3",
+      "summary": "Reliably generating structured outputs has become a critical capability for modern language model (LM) applications. Constrained decoding has emerged as the dominant technology across sectors for enforcing structured outputs during generation. Despite its growing adoption, little has been done with the systematic evaluation of the behaviors and performance of constrained decoding. Constrained decoding frameworks have standardized around JSON Schema as a structured data format, with most uses guaranteeing constraint compliance given a schema. However, there is poor understanding of the effectiveness of the methods in practice. We present an evaluation framework to assess constrained decoding approaches across three critical dimensions: efficiency in generating constraint-compliant outputs, coverage of diverse constraint types, and quality of the generated outputs. To facilitate this evaluation, we introduce JSONSchemaBench, a benchmark for constrained decoding comprising 10K real-world JSON schemas that encompass a wide range of constraints with varying complexity. We pair the benchmark with the existing official JSON Schema Test Suite and evaluate six state-of-the-art constrained decoding frameworks, including Guidance, Outlines, Llamacpp, XGrammar, OpenAI, and Gemini. Through extensive experiments, we gain insights into the capabilities and limitations of constrained decoding on structured generation with real-world JSON schemas. Our work provides actionable insights for improving constrained decoding frameworks and structured generation tasks, setting a new standard for evaluating constrained decoding and structured generation. We release JSONSchemaBench at https://github.com/guidance-ai/jsonschemabench",
+      "published": "2025-01-18T20:26:00Z",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Saibo Geng",
+        "Hudson Cooper",
+        "Micha\u0142 Moskal",
+        "Samuel Jenkins",
+        "Julian Berman",
+        "Nathan Ranchin",
+        "Robert West",
+        "Eric Horvitz",
+        "Harsha Nori"
+      ]
+    },
+    {
+      "id": "2506.04512v2",
+      "title": "Schema Generation for Large Knowledge Graphs Using Large Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2506.04512v2",
+      "summary": "Schemas play a vital role in ensuring data quality and supporting usability in the Semantic Web and natural language processing. Traditionally, their creation demands substantial involvement from knowledge engineers and domain experts. Leveraging the impressive capabilities of large language models (LLMs) in tasks like ontology engineering, we explore schema generation using LLMs. To bridge the resource gap, we introduce two datasets: YAGO Schema and Wikidata EntitySchema, along with novel evaluation metrics. The LLM-based pipelines utilize local and global information from knowledge graphs (KGs) to generate schemas in Shape Expressions (ShEx). Experiments demonstrate LLMs' strong potential in producing high-quality ShEx schemas, paving the way for scalable, automated schema generation for large KGs. Furthermore, our benchmark introduces a new challenge for structured generation, pushing the limits of LLMs on syntactically rich formalisms.",
+      "published": "2025-06-04T23:25:16Z",
+      "comment": "EMNLP 2025 Findings",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Bohui Zhang",
+        "Yuan He",
+        "Lydia Pintscher",
+        "Albert Mero\u00f1o Pe\u00f1uela",
+        "Elena Simperl"
+      ]
+    },
+    {
+      "id": "2405.21047v4",
+      "title": "Grammar-Aligned Decoding",
+      "pdf_url": "https://arxiv.org/pdf/2405.21047v4",
+      "summary": "Large Language Models (LLMs) struggle with reliably generating highly structured outputs, such as program code, mathematical formulas, or well-formed markup. Constrained decoding approaches mitigate this problem by greedily restricting what tokens an LLM can output at each step to guarantee that the output matches a given constraint. Specifically, in grammar-constrained decoding (GCD), the LLM's output must follow a given grammar. In this paper, we demonstrate that GCD techniques (and in general constrained decoding techniques) can distort the LLM's distribution, leading to outputs that are grammatical but appear with likelihoods that are not proportional to the ones given by the LLM, and so ultimately are low-quality. We call the problem of aligning sampling with a grammar constraint, grammar-aligned decoding (GAD), and propose adaptive sampling with approximate expected futures (ASAp), a decoding algorithm that guarantees the output to be grammatical while provably producing outputs that match the conditional probability of the LLM's distribution conditioned on the given grammar constraint. Our algorithm uses prior sample outputs to soundly overapproximate the future grammaticality of different output prefixes. Our evaluation on code generation and structured NLP tasks shows how ASAp often produces outputs with higher likelihood (according to the LLM's distribution) than existing GCD techniques, while still enforcing the desired grammatical constraints.",
+      "published": "2024-05-31T17:39:15Z",
+      "comment": "Accepted to NeurIPS 2024",
+      "primary_category": "cs.AI",
+      "authors": [
+        "Kanghee Park",
+        "Jiayu Wang",
+        "Taylor Berg-Kirkpatrick",
+        "Nadia Polikarpova",
+        "Loris D'Antoni"
+      ]
+    },
+    {
+      "id": "2106.09685v2",
+      "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2106.09685v2",
+      "summary": "An important paradigm of natural language processing consists of large-scale pre-training on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -- deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pre-trained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than fine-tuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.",
+      "published": "2021-06-17T17:37:18Z",
+      "comment": "Draft V2 includes better baselines, experiments on GLUE, and more on adapter latency",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Edward J. Hu",
+        "Yelong Shen",
+        "Phillip Wallis",
+        "Zeyuan Allen-Zhu",
+        "Yuanzhi Li",
+        "Shean Wang",
+        "Lu Wang",
+        "Weizhu Chen"
+      ]
+    },
+    {
+      "id": "2408.02442v3",
+      "title": "Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models",
+      "pdf_url": "https://arxiv.org/pdf/2408.02442v3",
+      "summary": "Structured generation, the process of producing content in standardized formats like JSON and XML, is widely utilized in real-world applications to extract key output information from large language models (LLMs). This study investigates whether such constraints on generation space impact LLMs abilities, including reasoning and domain knowledge comprehension. Specifically, we evaluate LLMs performance when restricted to adhere to structured formats versus generating free-form responses across various common tasks. Surprisingly, we observe a significant decline in LLMs reasoning abilities under format restrictions. Furthermore, we find that stricter format constraints generally lead to greater performance degradation in reasoning tasks.",
+      "published": "2024-08-05T13:08:24Z",
+      "comment": "18 pages",
+      "primary_category": "cs.CL",
+      "authors": [
+        "Zhi Rui Tam",
+        "Cheng-Kuang Wu",
+        "Yi-Lin Tsai",
+        "Chieh-Yen Lin",
+        "Hung-yi Lee",
+        "Yun-Nung Chen"
+      ]
+    }
+  ]
+}

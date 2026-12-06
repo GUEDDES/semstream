@@ -1,0 +1,616 @@
+{
+  "id": "https://openalex.org/W2160024037",
+  "doi": "https://doi.org/10.1007/978-3-319-18818-8_10",
+  "title": "Heuristics for Fixing Common Errors in Deployed schema.org Microdata",
+  "display_name": "Heuristics for Fixing Common Errors in Deployed schema.org Microdata",
+  "alternate_titles": [],
+  "publication_year": 2015,
+  "publication_date": "2015-05-21",
+  "publication_date_precision": "day",
+  "ids": {
+    "openalex": "https://openalex.org/W2160024037",
+    "doi": "https://doi.org/10.1007/978-3-319-18818-8_10",
+    "mag": "2160024037"
+  },
+  "language": "en",
+  "primary_location": {
+    "id": "doi:10.1007/978-3-319-18818-8_10",
+    "doi": "https://doi.org/10.1007/978-3-319-18818-8_10",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1007/978-3-319-18818-8_10",
+    "pdf_url": "https://link.springer.com/content/pdf/10.1007/978-3-319-18818-8_10.pdf",
+    "source": {
+      "id": "https://openalex.org/S106296714",
+      "display_name": "Lecture notes in computer science",
+      "issn_l": "0302-9743",
+      "issn": [
+        "0302-9743",
+        "1611-3349"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "cwts-core",
+        "jufo-1",
+        "ki-jl-1",
+        "norway-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310319900",
+      "host_organization_name": "Springer Science+Business Media",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310319900",
+        "https://openalex.org/P4310319965"
+      ],
+      "host_organization_lineage_names": [
+        "Springer Science+Business Media",
+        "Springer Nature"
+      ],
+      "type": "book series"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Lecture Notes in Computer Science",
+    "raw_type": "book-chapter"
+  },
+  "parent_works": [
+    {
+      "id": "https://openalex.org/W2198797269",
+      "display_name": "The Semantic Web. Latest Advances and New Domains: 12th European Semantic Web Conference, ESWC 2015, Portoroz, Slovenia, May 31 -- June 4, 2015. Proceedings",
+      "relationship": "volume",
+      "link_type": "volume"
+    }
+  ],
+  "lineage": [
+    "https://openalex.org/W2160024037",
+    "https://openalex.org/W2198797269"
+  ],
+  "child_works_count": 0,
+  "pull_notice_works": [],
+  "type": "conference-paper",
+  "is_traditional": true,
+  "indexed_in": [
+    "crossref"
+  ],
+  "open_access": {
+    "is_oa": true,
+    "oa_status": "bronze",
+    "oa_url": "https://link.springer.com/content/pdf/10.1007/978-3-319-18818-8_10.pdf",
+    "any_repository_has_fulltext": false
+  },
+  "authorships": [
+    {
+      "author_position": "first",
+      "author": {
+        "id": "https://openalex.org/A5047915112",
+        "display_name": "Robert Meusel",
+        "type": null,
+        "orcid": null,
+        "observed_orcids": []
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I177802217",
+          "display_name": "University of Mannheim",
+          "ror": "https://ror.org/031bsb921",
+          "country_code": "DE",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I177802217"
+          ]
+        }
+      ],
+      "countries": [
+        "DE"
+      ],
+      "is_corresponding": true,
+      "contributor_roles": [],
+      "raw_author_name": "Robert Meusel",
+      "raw_affiliation_strings": [
+        "Research Group Data and Web Science, University of Mannheim, Mannheim, Germany"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Research Group Data and Web Science, University of Mannheim, Mannheim, Germany",
+          "institution_ids": [
+            "https://openalex.org/I177802217"
+          ]
+        }
+      ]
+    },
+    {
+      "author_position": "last",
+      "author": {
+        "id": "https://openalex.org/A5040542771",
+        "display_name": "Heiko Paulheim",
+        "type": null,
+        "orcid": "https://orcid.org/0000-0003-4386-8195",
+        "observed_orcids": [
+          "https://orcid.org/0000-0003-4386-8195"
+        ]
+      },
+      "acted_on_behalf_of": [],
+      "institutions": [
+        {
+          "id": "https://openalex.org/I177802217",
+          "display_name": "University of Mannheim",
+          "ror": "https://ror.org/031bsb921",
+          "country_code": "DE",
+          "type": "education",
+          "lineage": [
+            "https://openalex.org/I177802217"
+          ]
+        }
+      ],
+      "countries": [
+        "DE"
+      ],
+      "is_corresponding": false,
+      "contributor_roles": [],
+      "raw_author_name": "Heiko Paulheim",
+      "raw_affiliation_strings": [
+        "Research Group Data and Web Science, University of Mannheim, Mannheim, Germany"
+      ],
+      "raw_orcid": null,
+      "affiliations": [
+        {
+          "raw_affiliation_string": "Research Group Data and Web Science, University of Mannheim, Mannheim, Germany",
+          "institution_ids": [
+            "https://openalex.org/I177802217"
+          ]
+        }
+      ]
+    }
+  ],
+  "institutions": [],
+  "countries_distinct_count": 1,
+  "institutions_distinct_count": 1,
+  "corresponding_author_ids": [
+    "https://openalex.org/A5047915112"
+  ],
+  "corresponding_institution_ids": [
+    "https://openalex.org/I177802217"
+  ],
+  "apc_list": {
+    "value": 5000,
+    "currency": "EUR",
+    "value_usd": 5392
+  },
+  "apc_paid": null,
+  "fwci": 2.8862,
+  "has_fulltext": true,
+  "cited_by_count": 35,
+  "reviewed_by_count": 0,
+  "citation_normalized_percentile": {
+    "value": 0.9341254,
+    "is_in_top_1_percent": false,
+    "is_in_top_10_percent": true
+  },
+  "cited_by_percentile_year": {
+    "min": 91,
+    "max": 92
+  },
+  "biblio": {
+    "volume": null,
+    "issue": null,
+    "first_page": "152",
+    "last_page": "168"
+  },
+  "is_retracted": false,
+  "is_pulled": false,
+  "is_paratext": false,
+  "is_xpac": false,
+  "primary_topic": {
+    "id": "https://openalex.org/T10215",
+    "display_name": "Semantic Web and Ontologies",
+    "score": 0.961899995803833,
+    "subfield": {
+      "id": "https://openalex.org/subfields/1702",
+      "display_name": "Artificial Intelligence"
+    },
+    "field": {
+      "id": "https://openalex.org/fields/17",
+      "display_name": "Computer Science"
+    },
+    "domain": {
+      "id": "https://openalex.org/domains/3",
+      "display_name": "Physical Sciences"
+    }
+  },
+  "topics": [
+    {
+      "id": "https://openalex.org/T10215",
+      "display_name": "Semantic Web and Ontologies",
+      "score": 0.961899995803833,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1702",
+        "display_name": "Artificial Intelligence"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T12016",
+      "display_name": "Web Data Mining and Analysis",
+      "score": 0.02419999986886978,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1710",
+        "display_name": "Information Systems"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    },
+    {
+      "id": "https://openalex.org/T14330",
+      "display_name": "Library Science and Information Systems",
+      "score": 0.0020000000949949026,
+      "subfield": {
+        "id": "https://openalex.org/subfields/1710",
+        "display_name": "Information Systems"
+      },
+      "field": {
+        "id": "https://openalex.org/fields/17",
+        "display_name": "Computer Science"
+      },
+      "domain": {
+        "id": "https://openalex.org/domains/3",
+        "display_name": "Physical Sciences"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "https://openalex.org/keywords/schema-org",
+      "display_name": "Schema.org",
+      "score": 0.6970000267028809
+    },
+    {
+      "id": "https://openalex.org/keywords/microdata",
+      "display_name": "microdata",
+      "score": 0.925000011920929
+    },
+    {
+      "id": "https://openalex.org/keywords/knowledge-base-construction",
+      "display_name": "knowledge base construction",
+      "score": 0.8270000219345093
+    },
+    {
+      "id": "https://openalex.org/keywords/data-extraction",
+      "display_name": "data extraction",
+      "score": 0.3479999899864197
+    }
+  ],
+  "concepts": [
+    {
+      "id": "https://openalex.org/C2778355071",
+      "wikidata": "https://www.wikidata.org/wiki/Q1933849",
+      "display_name": "Microdata (statistics)",
+      "level": 4,
+      "score": 0.9362461566925049
+    },
+    {
+      "id": "https://openalex.org/C127705205",
+      "wikidata": "https://www.wikidata.org/wiki/Q5748245",
+      "display_name": "Heuristics",
+      "level": 2,
+      "score": 0.8218446373939514
+    },
+    {
+      "id": "https://openalex.org/C41008148",
+      "wikidata": "https://www.wikidata.org/wiki/Q21198",
+      "display_name": "Computer science",
+      "level": 0,
+      "score": 0.8098130822181702
+    },
+    {
+      "id": "https://openalex.org/C52146309",
+      "wikidata": "https://www.wikidata.org/wiki/Q7431116",
+      "display_name": "Schema (genetic algorithms)",
+      "level": 2,
+      "score": 0.5648967623710632
+    },
+    {
+      "id": "https://openalex.org/C23123220",
+      "wikidata": "https://www.wikidata.org/wiki/Q816826",
+      "display_name": "Information retrieval",
+      "level": 1,
+      "score": 0.5644281506538391
+    },
+    {
+      "id": "https://openalex.org/C124101348",
+      "wikidata": "https://www.wikidata.org/wiki/Q172491",
+      "display_name": "Data mining",
+      "level": 1,
+      "score": 0.43733111023902893
+    },
+    {
+      "id": "https://openalex.org/C136764020",
+      "wikidata": "https://www.wikidata.org/wiki/Q466",
+      "display_name": "World Wide Web",
+      "level": 1,
+      "score": 0.3781491219997406
+    },
+    {
+      "id": "https://openalex.org/C2522767166",
+      "wikidata": "https://www.wikidata.org/wiki/Q2374463",
+      "display_name": "Data science",
+      "level": 1,
+      "score": 0.36446624994277954
+    },
+    {
+      "id": "https://openalex.org/C77088390",
+      "wikidata": "https://www.wikidata.org/wiki/Q8513",
+      "display_name": "Database",
+      "level": 1,
+      "score": 0.3285469114780426
+    },
+    {
+      "id": "https://openalex.org/C111919701",
+      "wikidata": "https://www.wikidata.org/wiki/Q9135",
+      "display_name": "Operating system",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C149923435",
+      "wikidata": "https://www.wikidata.org/wiki/Q37732",
+      "display_name": "Demography",
+      "level": 1,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C2908647359",
+      "wikidata": "https://www.wikidata.org/wiki/Q2625603",
+      "display_name": "Population",
+      "level": 2,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C144024400",
+      "wikidata": "https://www.wikidata.org/wiki/Q21201",
+      "display_name": "Sociology",
+      "level": 0,
+      "score": 0.0
+    },
+    {
+      "id": "https://openalex.org/C52130261",
+      "wikidata": "https://www.wikidata.org/wiki/Q39825",
+      "display_name": "Census",
+      "level": 3,
+      "score": 0.0
+    }
+  ],
+  "mesh": [],
+  "locations_count": 2,
+  "locations": [
+    {
+      "id": "doi:10.1007/978-3-319-18818-8_10",
+      "doi": "https://doi.org/10.1007/978-3-319-18818-8_10",
+      "is_oa": true,
+      "landing_page_url": "https://doi.org/10.1007/978-3-319-18818-8_10",
+      "pdf_url": "https://link.springer.com/content/pdf/10.1007/978-3-319-18818-8_10.pdf",
+      "source": {
+        "id": "https://openalex.org/S106296714",
+        "display_name": "Lecture notes in computer science",
+        "issn_l": "0302-9743",
+        "issn": [
+          "0302-9743",
+          "1611-3349"
+        ],
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": true,
+        "is_suspected_hijacked": false,
+        "listed_in": [
+          "cwts-core",
+          "jufo-1",
+          "ki-jl-1",
+          "norway-1",
+          "vabb-shw"
+        ],
+        "host_organization": "https://openalex.org/P4310319900",
+        "host_organization_name": "Springer Science+Business Media",
+        "host_organization_lineage": [
+          "https://openalex.org/P4310319900",
+          "https://openalex.org/P4310319965"
+        ],
+        "host_organization_lineage_names": [
+          "Springer Science+Business Media",
+          "Springer Nature"
+        ],
+        "type": "book series"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "publishedVersion",
+      "is_accepted": true,
+      "is_published": true,
+      "raw_source_name": "Lecture Notes in Computer Science",
+      "raw_type": "book-chapter"
+    },
+    {
+      "id": "pmh:oai:ub-madoc.bib.uni-mannheim.de:38824",
+      "doi": null,
+      "is_oa": false,
+      "landing_page_url": "http://de.slideshare.net/RobertMeusel/heuristics-for-fixing-common-errors-in-deployed-schemaorg-microdata",
+      "pdf_url": null,
+      "source": {
+        "id": "https://openalex.org/S4377196315",
+        "display_name": "MADOC (University of Mannheim)",
+        "issn_l": null,
+        "issn": null,
+        "is_oa": false,
+        "is_in_doaj": false,
+        "is_core": false,
+        "is_suspected_hijacked": false,
+        "listed_in": [],
+        "host_organization": "https://openalex.org/I177802217",
+        "host_organization_name": "University of Mannheim",
+        "host_organization_lineage": [
+          "https://openalex.org/I177802217"
+        ],
+        "host_organization_lineage_names": [],
+        "type": "repository"
+      },
+      "license": null,
+      "license_id": null,
+      "version": "submittedVersion",
+      "is_accepted": false,
+      "is_published": false,
+      "raw_source_name": "",
+      "raw_type": "Konferenzver\u00f6ffentlichung"
+    }
+  ],
+  "best_oa_location": {
+    "id": "doi:10.1007/978-3-319-18818-8_10",
+    "doi": "https://doi.org/10.1007/978-3-319-18818-8_10",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1007/978-3-319-18818-8_10",
+    "pdf_url": "https://link.springer.com/content/pdf/10.1007/978-3-319-18818-8_10.pdf",
+    "source": {
+      "id": "https://openalex.org/S106296714",
+      "display_name": "Lecture notes in computer science",
+      "issn_l": "0302-9743",
+      "issn": [
+        "0302-9743",
+        "1611-3349"
+      ],
+      "is_oa": false,
+      "is_in_doaj": false,
+      "is_core": true,
+      "is_suspected_hijacked": false,
+      "listed_in": [
+        "cwts-core",
+        "jufo-1",
+        "ki-jl-1",
+        "norway-1",
+        "vabb-shw"
+      ],
+      "host_organization": "https://openalex.org/P4310319900",
+      "host_organization_name": "Springer Science+Business Media",
+      "host_organization_lineage": [
+        "https://openalex.org/P4310319900",
+        "https://openalex.org/P4310319965"
+      ],
+      "host_organization_lineage_names": [
+        "Springer Science+Business Media",
+        "Springer Nature"
+      ],
+      "type": "book series"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Lecture Notes in Computer Science",
+    "raw_type": "book-chapter"
+  },
+  "sustainable_development_goals": [],
+  "study_designs": [],
+  "awards": [],
+  "funders": [],
+  "has_content": {
+    "pdf": true,
+    "grobid_xml": true
+  },
+  "content_urls": {
+    "pdf": "https://content.openalex.org/works/W2160024037.pdf",
+    "grobid_xml": "https://content.openalex.org/works/W2160024037.grobid-xml"
+  },
+  "referenced_works_count": 15,
+  "referenced_works": [
+    "https://openalex.org/W104552425",
+    "https://openalex.org/W109245773",
+    "https://openalex.org/W126779699",
+    "https://openalex.org/W140982117",
+    "https://openalex.org/W155236017",
+    "https://openalex.org/W178136164",
+    "https://openalex.org/W1577899347",
+    "https://openalex.org/W1583544304",
+    "https://openalex.org/W1988497694",
+    "https://openalex.org/W1998412421",
+    "https://openalex.org/W2076618134",
+    "https://openalex.org/W2155249637",
+    "https://openalex.org/W2295639288",
+    "https://openalex.org/W2402098033",
+    "https://openalex.org/W2588321426"
+  ],
+  "related_works": [
+    "https://openalex.org/W2538092964",
+    "https://openalex.org/W1931120965",
+    "https://openalex.org/W2794904803",
+    "https://openalex.org/W3046014080",
+    "https://openalex.org/W2949848226",
+    "https://openalex.org/W155236017",
+    "https://openalex.org/W2262562434",
+    "https://openalex.org/W7135769517",
+    "https://openalex.org/W3175897735",
+    "https://openalex.org/W2730667139"
+  ],
+  "abstract_inverted_index": null,
+  "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W2160024037",
+  "counts_by_year": [
+    {
+      "year": 2026,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2024,
+      "cited_by_count": 3
+    },
+    {
+      "year": 2023,
+      "cited_by_count": 1
+    },
+    {
+      "year": 2021,
+      "cited_by_count": 2
+    },
+    {
+      "year": 2020,
+      "cited_by_count": 5
+    },
+    {
+      "year": 2019,
+      "cited_by_count": 4
+    },
+    {
+      "year": 2018,
+      "cited_by_count": 5
+    },
+    {
+      "year": 2017,
+      "cited_by_count": 3
+    },
+    {
+      "year": 2016,
+      "cited_by_count": 6
+    },
+    {
+      "year": 2015,
+      "cited_by_count": 5
+    }
+  ],
+  "updated_date": "2026-11-27T09:11:17.138145",
+  "created_date": "2016-06-24T00:00:00"
+}

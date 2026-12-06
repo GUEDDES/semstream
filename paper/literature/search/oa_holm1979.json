@@ -1,0 +1,509 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 18556,
+    "db_response_time_ms": 162,
+    "page": 1,
+    "per_page": 5,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (A Simple Sequentially Rejective Multiple Test Procedure Holm 1979) in the title, abstract, or full text",
+      "x_new_oql": "get works with (A Simple Sequentially Rejective Multiple Test Procedure Holm 1979) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "A Simple Sequentially Rejective Multiple Test Procedure Holm 1979",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:A Simple Sequentially Rejective Multiple Test Procedure Holm 1979&per_page=5&page=1",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W2025126377",
+      "doi": "https://doi.org/10.1080/01621459.1986.10478341",
+      "display_name": "Modified Sequentially Rejective Multiple Test Procedures",
+      "publication_year": 1986,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5060566973",
+            "display_name": "Juliet Popper Shaffer",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I95457486",
+              "display_name": "University of California, Berkeley",
+              "ror": "https://ror.org/01an7q238",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I95457486"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Juliet Popper Shaffer",
+          "raw_affiliation_strings": [
+            "University of California, USA",
+            "Department of Statistics, University of California, Berkeley, CA 94720 USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of California, USA",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "Department of Statistics, University of California, Berkeley, CA 94720 USA",
+              "institution_ids": [
+                "https://openalex.org/I95457486"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1080/01621459.1986.10478341",
+        "doi": "https://doi.org/10.1080/01621459.1986.10478341",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1080/01621459.1986.10478341",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4394736638",
+          "display_name": "Journal of the American Statistical Association",
+          "issn_l": "0162-1459",
+          "issn": [
+            "0162-1459",
+            "1537-274X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-a-star",
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-a",
+            "doyens",
+            "jufo-3",
+            "ki-jl-3",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320547",
+          "host_organization_name": "Taylor & Francis",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320547",
+            "https://openalex.org/P4310320449"
+          ],
+          "host_organization_lineage_names": [
+            "Taylor & Francis",
+            "Informa"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Journal of the American Statistical Association",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 873
+    },
+    {
+      "id": "https://openalex.org/W2115012618",
+      "doi": "https://doi.org/10.1093/biomet/75.4.800",
+      "display_name": "A Sharper Bonferroni Procedure for Multiple Tests of Significance",
+      "publication_year": 1988,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5111786816",
+            "display_name": "Yosef Hochberg",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I16391192",
+              "display_name": "Tel Aviv University",
+              "ror": "https://ror.org/04mhzgx49",
+              "country_code": "IL",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I16391192"
+              ]
+            }
+          ],
+          "countries": [
+            "IL"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "YOSEF HOCHBERG",
+          "raw_affiliation_strings": [
+            "Department of Statistics, School of Mathematical Sciences, Tel Aviv University Ramat-Aviv, 69978, Israel"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Statistics, School of Mathematical Sciences, Tel Aviv University Ramat-Aviv, 69978, Israel",
+              "institution_ids": [
+                "https://openalex.org/I16391192"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1093/biomet/75.4.800",
+        "doi": "https://doi.org/10.1093/biomet/75.4.800",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1093/biomet/75.4.800",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S172180718",
+          "display_name": "Biometrika",
+          "issn_l": "0006-3444",
+          "issn": [
+            "0006-3444",
+            "1464-3510"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-a-star",
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-a",
+            "doyens",
+            "jufo-3",
+            "ki-jl-2",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310311648",
+          "host_organization_name": "Oxford University Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310311648",
+            "https://openalex.org/P4310311647"
+          ],
+          "host_organization_lineage_names": [
+            "Oxford University Press",
+            "University of Oxford"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Biometrika",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 5269
+    },
+    {
+      "id": "https://openalex.org/W2017903413",
+      "doi": "https://doi.org/10.2307/2531823",
+      "display_name": "An Improved Sequentially Rejective Bonferroni Test Procedure",
+      "publication_year": 1987,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5064350970",
+            "display_name": "Burt S. Holland",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I84392919",
+              "display_name": "Temple University",
+              "ror": "https://ror.org/00kx1jb78",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I84392919"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Burt S. Holland",
+          "raw_affiliation_strings": [
+            "Department of Statistics, Temple University, Philadelphia, Pennsylvania 19122, U.S.A"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Statistics, Temple University, Philadelphia, Pennsylvania 19122, U.S.A",
+              "institution_ids": [
+                "https://openalex.org/I84392919"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5007503276",
+            "display_name": "Margaret DiPonzio Copenhaver",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Margaret DiPonzio Copenhaver",
+          "raw_affiliation_strings": [
+            "Wyeth Laboratories, P.O. Box 8299, Philadelphia, Pennsylvania 19101, U.S.A"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Wyeth Laboratories, P.O. Box 8299, Philadelphia, Pennsylvania 19101, U.S.A",
+              "institution_ids": []
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.2307/2531823",
+        "doi": "https://doi.org/10.2307/2531823",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.2307/2531823",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S8265502",
+          "display_name": "Biometrics",
+          "issn_l": "0006-341X",
+          "issn": [
+            "0006-341X",
+            "1541-0420"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-b",
+            "doyens",
+            "jufo-2",
+            "ki-jl-2",
+            "medline",
+            "norway-2",
+            "poland-100",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310311648",
+          "host_organization_name": "Oxford University Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310311648",
+            "https://openalex.org/P4310311647"
+          ],
+          "host_organization_lineage_names": [
+            "Oxford University Press",
+            "University of Oxford"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Biometrics",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 418
+    },
+    {
+      "id": "https://openalex.org/W2304564178",
+      "doi": null,
+      "display_name": "A Modified Holm\u2019s Stepwise Rejective Multiple Test Procedure",
+      "publication_year": 2006,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5022402404",
+            "display_name": "Dariusz Parys",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Parys, Dariusz",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "primary_location": {
+        "id": "pmh:oai:dspace.uni.lodz.pl:11089/17552",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "http://hdl.handle.net/11089/17552",
+        "pdf_url": "http://dspace.uni.lodz.pl:8080/xmlui/bitstream/11089/17552/1/foe196_Dariusz_Parys_41_46.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306401347",
+          "display_name": "University of Lodz Repository (University of \u0141\u00f3d\u017a)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I34250744",
+          "host_organization_name": "University of \u0141\u00f3d\u017a",
+          "host_organization_lineage": [
+            "https://openalex.org/I34250744"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": "",
+        "raw_type": "Article"
+      },
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W2035345073",
+      "doi": "https://doi.org/10.2105/ajph.86.5.628",
+      "display_name": "On the Holm, Simes, and Hochberg multiple test procedures.",
+      "publication_year": 1996,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": null,
+            "display_name": "B Levin",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "B Levin",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.2105/ajph.86.5.628",
+        "doi": "https://doi.org/10.2105/ajph.86.5.628",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.2105/ajph.86.5.628",
+        "pdf_url": "https://ajph.aphapublications.org/doi/pdf/10.2105/AJPH.86.5.628",
+        "source": {
+          "id": "https://openalex.org/S168049282",
+          "display_name": "American Journal of Public Health",
+          "issn_l": "0090-0036",
+          "issn": [
+            "0090-0036",
+            "0271-4353",
+            "1541-0048",
+            "2330-9687"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-a-star",
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "dongbi-a",
+            "doyens",
+            "jufo-2",
+            "ki-jl-2",
+            "medline",
+            "norway-1",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320277",
+          "host_organization_name": "American Public Health Association",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320277"
+          ],
+          "host_organization_lineage_names": [
+            "American Public Health Association"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "American Journal of Public Health",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 61
+    }
+  ],
+  "group_by": []
+}

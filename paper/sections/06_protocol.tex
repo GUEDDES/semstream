@@ -1,0 +1,56 @@
+\section{Experimental Protocol}
+\label{sec:protocol}
+
+\subsection{Pre-Registration Lock and Integrity Controls}
+To prevent post-hoc hypothesis drift or selective reporting, all experimental arms, model specifications, dataset splits, SHACL shapes, and statistical hypotheses are serialized into YAML configurations and locked via cryptographic SHA-256 manifests (\texttt{prereg/protocol.md} and \texttt{prereg/lock.json}, freezing 22 configuration and shape files summarized in Appendix~\ref{app:lock}).
+The stream runner enforces a programmatic write guard: any attempt to execute a confirmatory study automatically invokes \texttt{semstream prereg check}, aborting immediately if any frozen configuration differs from \texttt{prereg/lock.json} or if uncommitted modifications exist in the git working tree.
+Public archival of \texttt{prereg/protocol.md} (e.g., on the Open Science Framework) together with a signed git release tag is required immediately before launching Phase~P5 confirmatory runs.
+
+\subsection{Experimental Arms, Models, and Replication Seeds}
+Table~\ref{tab:arms} lists the ten experimental arms designed to isolate each enforcement mechanism and rule out confounding explanations:
+\texttt{A0} (frozen free control) isolates stream-order effects;
+\texttt{A1} (\texttt{llguidance} constrained decoding) isolates \textbf{Constrain};
+\texttt{A2} (shape-repair targets + \texttt{LabelFreeGate}) isolates label-free \textbf{Learn};
+\texttt{A2G} (\texttt{GoldGate}) isolates the cost of operating without labeled validation;
+\texttt{A3} (cached external frontier teacher filtered by pySHACL) benchmarks label-free repair against teacher distillation;
+\texttt{A4} (reference targets) establishes the learnable ceiling under identical QLoRA hyperparameters;
+\texttt{A5} (same update count trained on already-valid first-pass outputs) serves as a causal placebo;
+\texttt{A6} (replaying \texttt{A2} adapters under \texttt{llguidance}) evaluates \textbf{Learn + Constrain};
+\texttt{BMAP} evaluates declarative mapping synthesis; and
+\texttt{BRULES} provides a legacy rule-based floor.
+Post-generation \textbf{Repair} is evaluated identically across every arm via its materialized outputs without extra model inference.
+
+\input{generated/tables/tab04_arms.tex}
+
+The primary confirmatory model is \texttt{unsloth/Phi-4-mini-instruct-bnb-4bit} (3.8B parameters, 4-bit NF4, MIT license), % verify-claims: ignore
+evaluated across $S = \ssProtocolPrimarySeeds{}$ independent seeds (\texttt{[11, 23, 37, 41, 53, 67, 79, 97]}).
+To establish cross-architecture generality, the protocol specifies two additional ungated Apache-2.0 small language models from distinct families: \texttt{Qwen/Qwen2.5-3B-Instruct} (3.0B) and \texttt{HuggingFaceTB/SmolLM2-1.7B-Instruct} (1.7B), % verify-claims: ignore
+replicated on core arms (\texttt{A0}, \texttt{A1}, \texttt{A2}, \texttt{A6}, \texttt{BMAP}) across four seeds each (128 sequential GPU runs total in the full confirmatory queue).
+
+\subsection{Controlled Inference, Prompts, and Evaluation Criteria}
+All neural arms share identical greedy decoding (\texttt{do\_sample=False}, \texttt{temperature=0.0}, \texttt{repetition\_penalty=1.0}, \texttt{max\_new\_tokens=320}, % verify-claims: ignore
+fixed batch size $B=4$ to prevent floating-point batch-size variance documented in our E05 invariance audit) and an identical \texttt{ShapePromptBuilder} prompt derived solely from the active SHACL \texttt{.ttl} file and a single canonical example (Appendix~\ref{app:prompts}).
+Within each seed, all arms process the exact same entity order verified by an identical \texttt{stream\_order\_sha256} digest.
+
+\paragraph{Primary and secondary criteria}
+The unique pre-registered \textbf{primary confirmatory criterion} is first-pass canonical-triple fidelity Macro-F1 on the dual-human-adjudicated subset (\texttt{gold\_human.jsonl}, $n = \ssDatasetHumanSample{}$), averaged over the confirmatory stream.
+Secondary criteria reported alongside every arm include: (i) first-pass and materialized SHACL validity and truncation rate, (ii) validity--fidelity gap $\mathrm{Gap}_{\text{valid}}$, (iii) drift recovery time (days to return within 2 F1 points of pre-drift level) and forgetting on \texttt{val}, (iv) compute/energy cost (wall-clock seconds, peak NVML VRAM, GPU energy in Wh), and (v) \textbf{downstream structured KG query F1 and valid-unfaithful false-positive count}---a deterministic, GPU-free evaluation executing class-specific structured filter queries (e.g., price-band product search, publication-year/publisher dataset filtering, and author/date article retrieval) over the materialized RDF graphs to quantify real application impact for knowledge-based systems.
+
+\subsection{Pre-Registered Hypotheses and Statistical Analysis Plan}
+Table~\ref{tab:hypotheses} summarizes the eight pre-registered hypotheses spanning RQ1--RQ4 at family-wise significance level $\alpha = \ssProtocolAlpha{}$ with Holm--Bonferroni multiplicity correction~\cite{holm1979multiple}:
+\begin{itemize}
+  \item \textbf{RQ1 (Validity \& Cost):} \texttt{H1a} tests zero SHACL violations among complete \texttt{A1} outputs via exact count and Wilson confidence interval; \texttt{H1b} tests whether median per-token latency overhead of \texttt{A1} over \texttt{A0} stays at or below $2.0\times$ via paired entity bootstrap. % verify-claims: ignore
+  \item \textbf{RQ2 (Fidelity Under Forced Validity):} \texttt{H2a} tests a two-sided paired difference in first-pass fidelity F1 between \texttt{A1} and \texttt{A0}; \texttt{H2b} tests whether $\mathrm{Gap}_{\text{valid}}$ in \texttt{A1} remains strictly above a 10\% threshold via one-sided Wilson interval. % verify-claims: ignore
+  \item \textbf{RQ3 (Continual Learning \& Supervision Source):} \texttt{H3a} (\texttt{A2} $>$ \texttt{A0}) and \texttt{H3b} (\texttt{A2} $>$ \texttt{A5} placebo) are tested by exact seed-level sign-flip tests ($2^8 = 256$ permutations) paired with hierarchical seed--entity bootstrap and difference-in-differences (DiD) over drift phases; \texttt{H3c} tests non-inferiority of \texttt{A2} relative to teacher arm \texttt{A3} within a 2.0-F1-point margin. % verify-claims: ignore
+  \item \textbf{RQ4 (Label-Free Gating):} \texttt{H4} tests non-inferiority of \texttt{A2} (\texttt{LabelFreeGate}) relative to \texttt{A2G} (\texttt{GoldGate}) within a 2.0-F1-point margin, supplemented by gate decision agreement and confusion matrix (TP/FP/TN/FN). % verify-claims: ignore
+\end{itemize}
+A linear mixed-effects model (random intercepts for seed and entity) serves as a pre-specified sensitivity analysis.
+Using the observed exploratory pilot entity standard deviation ($\sigma_{\text{ent}} = \ssEOneFivePilotEntitySd{}$) and conservative between-seed SD ($0.008$), % verify-claims: ignore
+a 1,000-trial Monte Carlo power simulation confirms that $S = \ssProtocolPrimarySeeds{}$ seeds on $n = \ssDatasetHumanSample{}$ human-audited entities achieves \ssEOneFivePowerSEightSupTwoPtPct{}\% superiority power for a 2-point F1 effect and \ssEOneFivePowerSEightNiPct{}\% non-inferiority power at a 2-point margin (versus \ssEOneFivePowerSSixSupTwoPtPct{}\% and \ssEOneFivePowerSSixNiPct{}\% at $S = 6$, justifying our choice of $S = \ssProtocolPrimarySeeds{}$).
+
+\input{generated/tables/tab05_hypotheses.tex}
+
+\subsection{Hardware, Software Stack, Energy Measurement, and Deviations}
+All exploratory pilot experiments ran on a single consumer laptop GPU (NVIDIA GeForce RTX~4050 Laptop, 6~GB dedicated VRAM, Windows~11, Python~3.11.9, PyTorch~2.8.0+cu126, \texttt{transformers}~4.57.6, \texttt{bitsandbytes}~0.49.2, \texttt{llguidance}~1.9.1, \texttt{pyshacl}~0.31.0). % verify-claims: ignore
+GPU energy consumption (Wh) and peak memory (GB) are sampled continuously via NVIDIA Management Library (NVML) polling per run and written to \texttt{cost.json}.
+Every exploratory run supports day-level resumable checkpointing verified by bit-exact crash-recovery tests, and any hardware incident or protocol adjustment during confirmatory execution must be appended with UTC timestamp to \texttt{prereg/deviations.md} (Appendix~\ref{app:deviations}).

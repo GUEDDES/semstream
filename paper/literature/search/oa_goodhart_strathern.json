@@ -1,0 +1,675 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 1039,
+    "db_response_time_ms": 95,
+    "page": 1,
+    "per_page": 5,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (Improving Ratings Audit in the British University System Strathern 1997) in the title, abstract, or full text",
+      "x_new_oql": "get works with (Improving Ratings Audit in the British University System Strathern 1997) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "Improving Ratings Audit in the British University System Strathern 1997",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:Improving Ratings Audit in the British University System Strathern 1997&per_page=5&page=1",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W2258362977",
+      "doi": "https://doi.org/10.1086/681534",
+      "display_name": "Audit Culture Revisited: Rankings, Ratings, and the Reassembling of Society",
+      "publication_year": 2015,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5032334152",
+            "display_name": "Cris Shore",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3117-9843",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3117-9843"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I154130895",
+              "display_name": "University of Auckland",
+              "ror": "https://ror.org/03b94tp07",
+              "country_code": "NZ",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I154130895"
+              ]
+            }
+          ],
+          "countries": [
+            "NZ"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Cris Shore",
+          "raw_affiliation_strings": [
+            "Educational Anthropology in the",
+            "Professor of Social Anthropology in the Anthropol-ogy Department of the University of Auckland (Human Sciences Building-East, 10 Symonds Street, Auckland 1010, New Zealand)"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Educational Anthropology in the",
+              "institution_ids": []
+            },
+            {
+              "raw_affiliation_string": "Professor of Social Anthropology in the Anthropol-ogy Department of the University of Auckland (Human Sciences Building-East, 10 Symonds Street, Auckland 1010, New Zealand)",
+              "institution_ids": [
+                "https://openalex.org/I154130895"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5074292967",
+            "display_name": "Susan Wright",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8124-4335",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8124-4335"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I154130895",
+              "display_name": "University of Auckland",
+              "ror": "https://ror.org/03b94tp07",
+              "country_code": "NZ",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I154130895"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I204337017",
+              "display_name": "Aarhus University",
+              "ror": "https://ror.org/01aj84f44",
+              "country_code": "DK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I204337017"
+              ]
+            }
+          ],
+          "countries": [
+            "DK",
+            "NZ"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Susan Wright",
+          "raw_affiliation_strings": [
+            "Department of Education, Aarhus University (Tuborgvej 164, 2400 K\u00f8benhavn Nordvest, Denmark",
+            "Professor of Social Anthropology in the Anthropol-ogy Department of the University of Auckland (Human Sciences Building-East, 10 Symonds Street, Auckland 1010, New Zealand)"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Education, Aarhus University (Tuborgvej 164, 2400 K\u00f8benhavn Nordvest, Denmark",
+              "institution_ids": [
+                "https://openalex.org/I204337017"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Professor of Social Anthropology in the Anthropol-ogy Department of the University of Auckland (Human Sciences Building-East, 10 Symonds Street, Auckland 1010, New Zealand)",
+              "institution_ids": [
+                "https://openalex.org/I154130895"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1086/681534",
+        "doi": "https://doi.org/10.1086/681534",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1086/681534",
+        "pdf_url": "https://www.journals.uchicago.edu/doi/epdf/10.1086/681534",
+        "source": {
+          "id": "https://openalex.org/S165709033",
+          "display_name": "Current Anthropology",
+          "issn_l": "0011-3204",
+          "issn": [
+            "0011-3204",
+            "1537-5382"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "erih-plus",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310315672",
+          "host_organization_name": "University of Chicago Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310315672",
+            "https://openalex.org/P4310315690"
+          ],
+          "host_organization_lineage_names": [
+            "University of Chicago Press",
+            "University of Chicago"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Current Anthropology",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 812
+    },
+    {
+      "id": "https://openalex.org/W2921147271",
+      "doi": "https://doi.org/10.5465/amr.2017.0212",
+      "display_name": "Modelling the Micro-Foundations of the Audit Society: Organizations and the Logic of the Audit Trail",
+      "publication_year": 2019,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5020348117",
+            "display_name": "Michael Power",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8148-3953",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8148-3953"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I909854389",
+              "display_name": "London School of Economics and Political Science",
+              "ror": "https://ror.org/0090zs177",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I124357947",
+                "https://openalex.org/I909854389"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Michael Power",
+          "raw_affiliation_strings": [
+            "London School of Economics and Political Science"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "London School of Economics and Political Science",
+              "institution_ids": [
+                "https://openalex.org/I909854389"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.5465/amr.2017.0212",
+        "doi": "https://doi.org/10.5465/amr.2017.0212",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.5465/amr.2017.0212",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S46763546",
+          "display_name": "Academy of Management Review",
+          "issn_l": "0363-7425",
+          "issn": [
+            "0363-7425",
+            "1930-3807"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-a-star",
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "erih-plus",
+            "fnege-1-star",
+            "ft50",
+            "jufo-3",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1",
+            "utd24",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310316266",
+          "host_organization_name": "Academy of Management",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310316266"
+          ],
+          "host_organization_lineage_names": [
+            "Academy of Management"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Academy of Management Review",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 228
+    },
+    {
+      "id": "https://openalex.org/W1908757958",
+      "doi": "https://doi.org/10.1177/0170840615585336",
+      "display_name": "Can Audit (Still) be Trusted?",
+      "publication_year": 2015,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5017196377",
+            "display_name": "Frank U. Mueller",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0891-3261",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0891-3261"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I84884186",
+              "display_name": "Newcastle University",
+              "ror": "https://ror.org/01kj2bm70",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I84884186"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Frank Mueller",
+          "raw_affiliation_strings": [
+            "Newcastle University, UK"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Newcastle University, UK",
+              "institution_ids": [
+                "https://openalex.org/I84884186"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5023102310",
+            "display_name": "Chris Carter",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1610-7577",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1610-7577"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I98677209",
+              "display_name": "University of Edinburgh",
+              "ror": "https://ror.org/01nrxwf90",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I98677209"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Chris Carter",
+          "raw_affiliation_strings": [
+            "University of Edinburgh, UK"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Edinburgh, UK",
+              "institution_ids": [
+                "https://openalex.org/I98677209"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5066548920",
+            "display_name": "Andrea Whittle",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0837-7403",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0837-7403"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I84884186",
+              "display_name": "Newcastle University",
+              "ror": "https://ror.org/01kj2bm70",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I84884186"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Andrea Whittle",
+          "raw_affiliation_strings": [
+            "Newcastle University, UK"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Newcastle University, UK",
+              "institution_ids": [
+                "https://openalex.org/I84884186"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1177/0170840615585336",
+        "doi": "https://doi.org/10.1177/0170840615585336",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1177/0170840615585336",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S28882882",
+          "display_name": "Organization Studies",
+          "issn_l": "0170-8406",
+          "issn": [
+            "0170-8406",
+            "1741-3044"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "abdc-a-star",
+            "anvur-class-a",
+            "anvur-scientific",
+            "cwts-core",
+            "erih-plus",
+            "fnege-1",
+            "jufo-3",
+            "ki-jl-1",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310320017",
+          "host_organization_name": "SAGE Publishing",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320017"
+          ],
+          "host_organization_lineage_names": [
+            "SAGE Publishing"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Organization Studies",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 100
+    },
+    {
+      "id": "https://openalex.org/W7117131907",
+      "doi": "https://doi.org/10.52836/sayistay.1731625",
+      "display_name": "Algorithmic Systems and Democratic Oversight in Public Auditing",
+      "publication_year": 2025,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5016651806",
+            "display_name": "Hamza Ate\u015f",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0975-0062",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0975-0062"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I57913696",
+              "display_name": "Istanbul Medeniyet University",
+              "ror": "https://ror.org/05j1qpr59",
+              "country_code": "TR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I57913696"
+              ]
+            }
+          ],
+          "countries": [
+            "TR"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Hamza Ate\u015f",
+          "raw_affiliation_strings": [
+            "\u0130STANBUL MEDEN\u0130YET \u00dcN\u0130VERS\u0130TES\u0130"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "\u0130STANBUL MEDEN\u0130YET \u00dcN\u0130VERS\u0130TES\u0130",
+              "institution_ids": [
+                "https://openalex.org/I57913696"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.52836/sayistay.1731625",
+        "doi": "https://doi.org/10.52836/sayistay.1731625",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.52836/sayistay.1731625",
+        "pdf_url": "https://dergipark.org.tr/en/download/article-file/5009762",
+        "source": {
+          "id": "https://openalex.org/S4210192058",
+          "display_name": "Say\u0131\u015ftay Dergisi",
+          "issn_l": "1300-1981",
+          "issn": [
+            "1300-1981"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "doaj",
+            "erih-plus",
+            "tr-dizin"
+          ],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "journal"
+        },
+        "license": "public-domain",
+        "license_id": "https://openalex.org/licenses/public-domain",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Say\u0131\u015ftay Dergisi",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 5
+    },
+    {
+      "id": "https://openalex.org/W4323033620",
+      "doi": "https://doi.org/10.30676/jfas.127474",
+      "display_name": "Auditing War",
+      "publication_year": 2023,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5109064431",
+            "display_name": "Sari Wastell",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I55521800",
+              "display_name": "Goldsmiths University of London",
+              "ror": "https://ror.org/01khx4a30",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I124357947",
+                "https://openalex.org/I55521800"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Sari Wastell",
+          "raw_affiliation_strings": [
+            "Goldsmiths, University of London"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Goldsmiths, University of London",
+              "institution_ids": [
+                "https://openalex.org/I55521800"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.30676/jfas.127474",
+        "doi": "https://doi.org/10.30676/jfas.127474",
+        "is_oa": true,
+        "landing_page_url": "http://dx.doi.org/10.30676/jfas.127474",
+        "pdf_url": "https://journal.fi/suomenantropologi/article/download/127474/76820",
+        "source": {
+          "id": "https://openalex.org/S4210188030",
+          "display_name": "Suomen Antropologi Journal of the Finnish Anthropological Society",
+          "issn_l": "0355-3930",
+          "issn": [
+            "0355-3930",
+            "1799-8972"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "ddh",
+            "doaj",
+            "erih-plus",
+            "jufo-2",
+            "norway-1",
+            "poland-40",
+            "russia-white-list-3",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/I4405261837",
+          "host_organization_name": "Finnish Anthropological Society",
+          "host_organization_lineage": [
+            "https://openalex.org/I4405261837"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "journal"
+        },
+        "license": "cc-by-nc",
+        "license_id": "https://openalex.org/licenses/cc-by-nc",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Suomen Antropologi: Journal of the Finnish Anthropological Society",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 0
+    }
+  ],
+  "group_by": []
+}

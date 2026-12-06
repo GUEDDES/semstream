@@ -1,0 +1,3977 @@
+{
+  "references": [
+    {
+      "id": "ref-1",
+      "title": "Knowledge graphs",
+      "authors": [
+        [
+          "A.",
+          "Hogan",
+          "person"
+        ],
+        [
+          "E.",
+          "Blomqvist",
+          "person"
+        ],
+        [
+          "M.",
+          "Cochez",
+          "person"
+        ],
+        [
+          "C.",
+          "d'Amato",
+          "person"
+        ],
+        [
+          "G.",
+          "de Melo",
+          "person"
+        ],
+        [
+          "C.",
+          "Gutiérrez",
+          "person"
+        ],
+        [
+          "S.",
+          "Kirrane",
+          "person"
+        ],
+        [
+          "J. E. L.",
+          "Gayo",
+          "person"
+        ],
+        [
+          "R.",
+          "Navigli",
+          "person"
+        ],
+        [
+          "S.",
+          "Neumaier",
+          "person"
+        ],
+        [
+          "A.-C. N.",
+          "Ngomo",
+          "person"
+        ],
+        [
+          "A.",
+          "Polleres",
+          "person"
+        ],
+        [
+          "S. M.",
+          "Rashid",
+          "person"
+        ],
+        [
+          "A.",
+          "Rula",
+          "person"
+        ],
+        [
+          "L.",
+          "Schmelzeisen",
+          "person"
+        ],
+        [
+          "J.",
+          "Sequeda",
+          "person"
+        ],
+        [
+          "S.",
+          "Staab",
+          "person"
+        ],
+        [
+          "A.",
+          "Zimmermann",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2021",
+      "journal": "ACM Computing Surveys",
+      "volume": "54",
+      "pages": "1-37",
+      "doi": "10.1145/3447772",
+      "urls": [
+        "https://doi.org/10.1145/3447772",
+        "http://dx.doi.org/10.1145/3447772"
+      ]
+    },
+    {
+      "id": "ref-2",
+      "title": "JSON-LD 1.1: A JSON-based Serialization for Linked Data",
+      "authors": [
+        [
+          "G.",
+          "Kellogg",
+          "person"
+        ],
+        [
+          "P.-A.",
+          "Champin",
+          "person"
+        ],
+        [
+          "D.",
+          "Longley",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2020",
+      "journal": "W3C Recommendation",
+      "publisher": "W3C",
+      "urls": [
+        "https://www.w3.org/TR/json-ld11/"
+      ]
+    },
+    {
+      "id": "ref-3",
+      "title": "QLoRA: Efficient finetuning of quantized LLMs",
+      "authors": [
+        [
+          "T.",
+          "Dettmers",
+          "person"
+        ],
+        [
+          "A.",
+          "Pagnoni",
+          "person"
+        ],
+        [
+          "A.",
+          "Holtzman",
+          "person"
+        ],
+        [
+          "L.",
+          "Zettlemoyer",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2023",
+      "urls": [
+        "https://arxiv.org/abs/2305.14314",
+        "http://arxiv.org/abs/2305.14314"
+      ]
+    },
+    {
+      "id": "ref-4",
+      "title": "Kastor: Fine-tuned small language models for shape-based active relation extraction",
+      "authors": [
+        [
+          "C.",
+          "Ringwald",
+          "person"
+        ],
+        [
+          "F.",
+          "Gandon",
+          "person"
+        ],
+        [
+          "C.",
+          "Faron",
+          "person"
+        ],
+        [
+          "F.",
+          "Michel",
+          "person"
+        ],
+        [
+          "H. A.",
+          "Akl",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "journal": "The Semantic Web (ESWC 2025)",
+      "doi": "10.1007/978-3-031-94575-5_6",
+      "urls": [
+        "https://arxiv.org/abs/2511.03466",
+        "http://dx.doi.org/10.1007/978-3-031-94575-5_6"
+      ]
+    },
+    {
+      "id": "ref-5",
+      "title": "Different teachers, different capabilities: Sub-1b on-device distillation for structured text enrichment",
+      "authors": [
+        [
+          "V. K.",
+          "Chaganti",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "urls": [
+        "https://arxiv.org/abs/2607.08268",
+        "http://arxiv.org/abs/2607.08268"
+      ]
+    },
+    {
+      "id": "ref-6",
+      "title": "Shapes Constraint Language (SHACL)",
+      "authors": [
+        [
+          "H.",
+          "Knublauch",
+          "person"
+        ],
+        [
+          "D.",
+          "Kontokostas",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2017",
+      "journal": "W3C Recommendation",
+      "publisher": "W3C",
+      "urls": [
+        "https://www.w3.org/TR/shacl/"
+      ]
+    },
+    {
+      "id": "ref-7",
+      "title": "Grammar-constrained decoding for structured NLP tasks without finetuning",
+      "authors": [
+        [
+          "S.",
+          "Geng",
+          "person"
+        ],
+        [
+          "M.",
+          "Josifoski",
+          "person"
+        ],
+        [
+          "M.",
+          "Peyrard",
+          "person"
+        ],
+        [
+          "R.",
+          "West",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2023",
+      "journal": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP 2023)",
+      "urls": [
+        "https://arxiv.org/abs/2305.13971"
+      ]
+    },
+    {
+      "id": "ref-8",
+      "title": "JSONSchemaBench: A rigorous benchmark of structured outputs for language models",
+      "authors": [
+        [
+          "S.",
+          "Geng",
+          "person"
+        ],
+        [
+          "H.",
+          "Cooper",
+          "person"
+        ],
+        [
+          "M.",
+          "Moskal",
+          "person"
+        ],
+        [
+          "S.",
+          "Jenkins",
+          "person"
+        ],
+        [
+          "J.",
+          "Berman",
+          "person"
+        ],
+        [
+          "N.",
+          "Ranchin",
+          "person"
+        ],
+        [
+          "R.",
+          "West",
+          "person"
+        ],
+        [
+          "E.",
+          "Horvitz",
+          "person"
+        ],
+        [
+          "H.",
+          "Nori",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "urls": [
+        "https://arxiv.org/abs/2501.10868",
+        "http://arxiv.org/abs/2501.10868"
+      ]
+    },
+    {
+      "id": "ref-9",
+      "title": "LoRA: Low-rank adaptation of large language models",
+      "authors": [
+        [
+          "E. J.",
+          "Hu",
+          "person"
+        ],
+        [
+          "Y.",
+          "Shen",
+          "person"
+        ],
+        [
+          "P.",
+          "Wallis",
+          "person"
+        ],
+        [
+          "Z.",
+          "Allen-Zhu",
+          "person"
+        ],
+        [
+          "Y.",
+          "Li",
+          "person"
+        ],
+        [
+          "S.",
+          "Wang",
+          "person"
+        ],
+        [
+          "L.",
+          "Wang",
+          "person"
+        ],
+        [
+          "W.",
+          "Chen",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2022",
+      "journal": "International Conference on Learning Representations (ICLR 2022)",
+      "doi": "10.48550/arxiv.2106.09685",
+      "urls": [
+        "https://arxiv.org/abs/2106.09685",
+        "http://dx.doi.org/10.48550/arxiv.2106.09685"
+      ]
+    },
+    {
+      "id": "ref-10",
+      "title": "Towards self-configuring knowledge graph construction pipelines using LLMs - a case study with RML",
+      "authors": [
+        [
+          "M.",
+          "Hofer",
+          "person"
+        ],
+        [
+          "J.",
+          "Frey",
+          "person"
+        ],
+        [
+          "E.",
+          "Rahm",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2024",
+      "journal": "CEUR Workshop Proceedings (KGCW 2024)",
+      "urls": [
+        "https://ceur-ws.org/Vol-3718/paper6.pdf"
+      ]
+    },
+    {
+      "id": "ref-11",
+      "title": "Mapping by example: Towards an RML mapping reverse engineering pipeline",
+      "authors": [
+        [
+          "M.",
+          "Freund",
+          "person"
+        ],
+        [
+          "R.",
+          "Dorsch",
+          "person"
+        ],
+        [
+          "S.",
+          "Schmid",
+          "person"
+        ],
+        [
+          "A.",
+          "Hart",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "journal": "CEUR Workshop Proceedings",
+      "urls": [
+        "https://ceur-ws.org/Vol-3999/paper5.pdf"
+      ]
+    },
+    {
+      "id": "ref-12",
+      "title": "Grammar-aligned decoding",
+      "authors": [
+        [
+          "K.",
+          "Park",
+          "person"
+        ],
+        [
+          "J.",
+          "Wang",
+          "person"
+        ],
+        [
+          "T.",
+          "Berg-Kirkpatrick",
+          "person"
+        ],
+        [
+          "N.",
+          "Polikarpova",
+          "person"
+        ],
+        [
+          "L.",
+          "D'Antoni",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2024",
+      "journal": "Advances in Neural Information Processing Systems (NeurIPS 2024)",
+      "urls": [
+        "https://arxiv.org/abs/2405.21047"
+      ]
+    },
+    {
+      "id": "ref-13",
+      "title": "Let me speak freely? a study on the impact of format restrictions on performance of large language models",
+      "authors": [
+        [
+          "Z. R.",
+          "Tam",
+          "person"
+        ],
+        [
+          "C.-K.",
+          "Wu",
+          "person"
+        ],
+        [
+          "Y.-L.",
+          "Tsai",
+          "person"
+        ],
+        [
+          "C.-Y.",
+          "Lin",
+          "person"
+        ],
+        [
+          "H. yi",
+          "Lee",
+          "person"
+        ],
+        [
+          "Y.-N.",
+          "Chen",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2024",
+      "urls": [
+        "https://arxiv.org/abs/2408.02442",
+        "http://arxiv.org/abs/2408.02442"
+      ]
+    },
+    {
+      "id": "ref-14",
+      "title": "`improving ratings': audit in the british university system",
+      "authors": [
+        [
+          "M.",
+          "Strathern",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "1997",
+      "journal": "European Review",
+      "volume": "5",
+      "pages": "305-321",
+      "doi": "10.1017/s1062798700002660",
+      "urls": [
+        "https://doi.org/10.1017/s1062798700002660",
+        "http://dx.doi.org/10.1017/s1062798700002660"
+      ]
+    },
+    {
+      "id": "ref-15",
+      "title": "Metamorphic testing: A review of challenges and opportunities",
+      "authors": [
+        [
+          "T. Y.",
+          "Chen",
+          "person"
+        ],
+        [
+          "F.-C.",
+          "Kuo",
+          "person"
+        ],
+        [
+          "H.",
+          "Liu",
+          "person"
+        ],
+        [
+          "P.-L.",
+          "Poon",
+          "person"
+        ],
+        [
+          "D.",
+          "Towey",
+          "person"
+        ],
+        [
+          "T.",
+          "Tse",
+          "person"
+        ],
+        [
+          "Z. Q.",
+          "Zhou",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2018",
+      "journal": "ACM Computing Surveys",
+      "volume": "51",
+      "pages": "1-27",
+      "doi": "10.1145/3143561",
+      "urls": [
+        "https://doi.org/10.1145/3143561",
+        "http://dx.doi.org/10.1145/3143561"
+      ]
+    },
+    {
+      "id": "ref-16",
+      "title": "LGMT: Logic-grounded metamorphic testing for evaluating the reasoning reliability of LLMs",
+      "authors": [
+        [
+          "Z.",
+          "Zhou",
+          "person"
+        ],
+        [
+          "M.",
+          "Li",
+          "person"
+        ],
+        [
+          "X.",
+          "Fang",
+          "person"
+        ],
+        [
+          "X.",
+          "Zhou",
+          "person"
+        ],
+        [
+          "W.",
+          "Lin",
+          "person"
+        ],
+        [
+          "Z.",
+          "Zheng",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "journal": "Knowledge-Based Systems",
+      "doi": "10.1016/j.knosys.2026.116324",
+      "urls": [
+        "https://arxiv.org/abs/2605.23965",
+        "http://dx.doi.org/10.1016/j.knosys.2026.116324"
+      ]
+    },
+    {
+      "id": "ref-17",
+      "title": "Assessing the impact of planned social change*",
+      "authors": [
+        [
+          "D. T.",
+          "Campbell",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2011",
+      "journal": "Journal of MultiDisciplinary Evaluation",
+      "volume": "7",
+      "pages": "3-43",
+      "doi": "10.56645/jmde.v7i15.297",
+      "urls": [
+        "https://doi.org/10.56645/jmde.v7i15.297",
+        "http://dx.doi.org/10.56645/jmde.v7i15.297"
+      ]
+    },
+    {
+      "id": "ref-18",
+      "title": "Beyond goodhart's law: A dynamic benchmark for evaluating compliance in multi-agent systems",
+      "authors": [
+        [
+          "Y.",
+          "Zhao",
+          "person"
+        ],
+        [
+          "Z.",
+          "Zhang",
+          "person"
+        ],
+        [
+          "Q.",
+          "Le",
+          "person"
+        ],
+        [
+          "L.",
+          "Qu",
+          "person"
+        ],
+        [
+          "Z.",
+          "Xu",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "doi": "10.1145/3770855.3817590",
+      "urls": [
+        "https://arxiv.org/abs/2606.07805",
+        "http://dx.doi.org/10.1145/3770855.3817590",
+        "http://arxiv.org/abs/2606.07805"
+      ]
+    },
+    {
+      "id": "ref-19",
+      "title": "On evaluating stream learning algorithms",
+      "authors": [
+        [
+          "J. M. P.",
+          "da Gama",
+          "person"
+        ],
+        [
+          "R.",
+          "Sebastião",
+          "person"
+        ],
+        [
+          "P. P.",
+          "Rodrigues",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2013",
+      "journal": "Machine Learning",
+      "volume": "90",
+      "pages": "317-346",
+      "doi": "10.1007/s10994-012-5320-9",
+      "urls": [
+        "https://doi.org/10.1007/s10994-012-5320-9",
+        "http://dx.doi.org/10.1007/s10994-012-5320-9"
+      ]
+    },
+    {
+      "id": "ref-20",
+      "title": "LLM4Schema.org: Generating Schema.org markups with large language models",
+      "authors": [
+        [
+          "M.-H.",
+          "Dang",
+          "person"
+        ],
+        [
+          "T. H. T.",
+          "Pham",
+          "person"
+        ],
+        [
+          "P.",
+          "Molli",
+          "person"
+        ],
+        [
+          "H.",
+          "Skaf-Molli",
+          "person"
+        ],
+        [
+          "A.",
+          "Gaignard",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "journal": "Semantic Web",
+      "volume": "16",
+      "doi": "10.1177/22104968251382172",
+      "urls": [
+        "https://doi.org/10.1177/22104968251382172",
+        "http://dx.doi.org/10.1177/22104968251382172"
+      ]
+    },
+    {
+      "id": "ref-21",
+      "title": "Text2KGBench: A benchmark for ontology-driven knowledge graph generation from text",
+      "authors": [
+        [
+          "N.",
+          "Mihindukulasooriya",
+          "person"
+        ],
+        [
+          "S.",
+          "Tiwari",
+          "person"
+        ],
+        [
+          "C. F.",
+          "Enguix",
+          "person"
+        ],
+        [
+          "K.",
+          "Lata",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2023",
+      "journal": "Proceedings of the 22nd International Semantic Web Conference (ISWC 2023)",
+      "urls": [
+        "https://arxiv.org/abs/2308.02357"
+      ]
+    },
+    {
+      "id": "ref-22",
+      "title": "Structured prompt interrogation and recursive extraction of semantics (SPIRES): A method for populating knowledge bases using zero-shot learning",
+      "authors": [
+        [
+          "J. H.",
+          "Caufield",
+          "person"
+        ],
+        [
+          "H.",
+          "Hegde",
+          "person"
+        ],
+        [
+          "V.",
+          "Emonet",
+          "person"
+        ],
+        [
+          "N. L.",
+          "Harris",
+          "person"
+        ],
+        [
+          "M. P.",
+          "Joachimiak",
+          "person"
+        ],
+        [
+          "N.",
+          "Matentzoglu",
+          "person"
+        ],
+        [
+          "H.",
+          "Kim",
+          "person"
+        ],
+        [
+          "S. A. T.",
+          "Moxon",
+          "person"
+        ],
+        [
+          "J. T.",
+          "Reese",
+          "person"
+        ],
+        [
+          "M. A.",
+          "Haendel",
+          "person"
+        ],
+        [
+          "P. N.",
+          "Robinson",
+          "person"
+        ],
+        [
+          "C. J.",
+          "Mungall",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2024",
+      "journal": "Bioinformatics",
+      "doi": "10.1093/bioinformatics/btae104",
+      "urls": [
+        "https://arxiv.org/abs/2304.02711",
+        "http://dx.doi.org/10.1093/bioinformatics/btae104"
+      ]
+    },
+    {
+      "id": "ref-23",
+      "title": "Ontology-grounded automatic knowledge graph construction by LLM under wikidata schema",
+      "authors": [
+        [
+          "X.",
+          "Feng",
+          "person"
+        ],
+        [
+          "X.",
+          "Wu",
+          "person"
+        ],
+        [
+          "H.",
+          "Meng",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2024",
+      "journal": "HI-AI@KDD Workshop",
+      "urls": [
+        "https://arxiv.org/abs/2412.20942"
+      ]
+    },
+    {
+      "id": "ref-24",
+      "title": "A neuro-symbolic framework for knowledge graph construction from text",
+      "authors": [
+        [
+          "G.",
+          "Naveen",
+          "person"
+        ],
+        [
+          "A.",
+          "Oyewale",
+          "person"
+        ],
+        [
+          "R.",
+          "Banerjee",
+          "person"
+        ],
+        [
+          "A.",
+          "Thatte",
+          "person"
+        ],
+        [
+          "A.",
+          "Ananya",
+          "person"
+        ],
+        [
+          "Z.",
+          "Xu",
+          "person"
+        ],
+        [
+          "D.",
+          "Moussallem",
+          "person"
+        ],
+        [
+          "Y.",
+          "Kulkarni",
+          "person"
+        ],
+        [
+          "T.",
+          "Soru",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "urls": [
+        "https://arxiv.org/abs/2612.04731",
+        "http://arxiv.org/abs/2612.04731"
+      ]
+    },
+    {
+      "id": "ref-25",
+      "title": "SciSchema.org: A multidisciplinary collection of schemas for structured scientific process descriptions",
+      "authors": [
+        [
+          "J.",
+          "D'Souza",
+          "person"
+        ],
+        [
+          "S.",
+          "Sadruddin",
+          "person"
+        ],
+        [
+          "A.",
+          "Rula",
+          "person"
+        ],
+        [
+          "A.",
+          "Bossler",
+          "person"
+        ],
+        [
+          "A.",
+          "Fullana",
+          "person"
+        ],
+        [
+          "E.",
+          "Bas",
+          "person"
+        ],
+        [
+          "S.",
+          "Ather",
+          "person"
+        ],
+        [
+          "D.",
+          "Circi",
+          "person"
+        ],
+        [
+          "A.",
+          "Chen",
+          "person"
+        ],
+        [
+          "L. C.",
+          "Brinson",
+          "person"
+        ],
+        [
+          "A.",
+          "Columbus",
+          "person"
+        ],
+        [
+          "G.",
+          "Demetriou",
+          "person"
+        ],
+        [
+          "D.",
+          "Jeong",
+          "person"
+        ],
+        [
+          "T.",
+          "Kumar",
+          "person"
+        ],
+        [
+          "F.",
+          "Krüger",
+          "person"
+        ],
+        [
+          "S.",
+          "Genehr",
+          "person"
+        ],
+        [
+          "K.",
+          "Budde-Sagert",
+          "person"
+        ],
+        [
+          "A.",
+          "Leonescu",
+          "person"
+        ],
+        [
+          "F.",
+          "Lodola",
+          "person"
+        ],
+        [
+          "C.",
+          "Florindi",
+          "person"
+        ],
+        [
+          "G. B.",
+          "Murthy",
+          "person"
+        ],
+        [
+          "S. O.",
+          "Olagbile",
+          "person"
+        ],
+        [
+          "N.",
+          "Riasat",
+          "person"
+        ],
+        [
+          "Y.",
+          "Sha",
+          "person"
+        ],
+        [
+          "K.",
+          "Shen",
+          "person"
+        ],
+        [
+          "S.",
+          "Yang",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "urls": [
+        "https://arxiv.org/abs/2607.27955",
+        "http://arxiv.org/abs/2607.27955"
+      ]
+    },
+    {
+      "id": "ref-26",
+      "title": "Overcoming the generalization limits of SLM finetuning for shape-based extraction of datatype and object properties",
+      "authors": [
+        [
+          "C.",
+          "Ringwald",
+          "person"
+        ],
+        [
+          "F.",
+          "Gandon",
+          "person"
+        ],
+        [
+          "C.",
+          "Faron",
+          "person"
+        ],
+        [
+          "F.",
+          "Michel",
+          "person"
+        ],
+        [
+          "H. A.",
+          "Akl",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "journal": "Proceedings of the 13th Knowledge Capture Conference (K-CAP 2025)",
+      "doi": "10.1145/3731443.3771342",
+      "urls": [
+        "https://arxiv.org/abs/2511.03407",
+        "http://dx.doi.org/10.1145/3731443.3771342"
+      ]
+    },
+    {
+      "id": "ref-27",
+      "title": "LLM-KG-bench 3.0: A compass for semantictechnology capabilities in the ocean of LLMs",
+      "authors": [
+        [
+          "L.-P.",
+          "Meyer",
+          "person"
+        ],
+        [
+          "J.",
+          "Frey",
+          "person"
+        ],
+        [
+          "D.",
+          "Heim",
+          "person"
+        ],
+        [
+          "F.",
+          "Brei",
+          "person"
+        ],
+        [
+          "C.",
+          "Stadler",
+          "person"
+        ],
+        [
+          "K.",
+          "Junghanns",
+          "person"
+        ],
+        [
+          "M.",
+          "Martin",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "journal": "The Semantic Web (ESWC 2025)",
+      "doi": "10.1007/978-3-031-94578-6_16",
+      "urls": [
+        "https://arxiv.org/abs/2505.13098",
+        "http://dx.doi.org/10.1007/978-3-031-94578-6_16"
+      ]
+    },
+    {
+      "id": "ref-28",
+      "title": "Schema generation for large knowledge graphs using large language models",
+      "authors": [
+        [
+          "B.",
+          "Zhang",
+          "person"
+        ],
+        [
+          "Y.",
+          "He",
+          "person"
+        ],
+        [
+          "L.",
+          "Pintscher",
+          "person"
+        ],
+        [
+          "A. M.",
+          "Peñuela",
+          "person"
+        ],
+        [
+          "E.",
+          "Simperl",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "journal": "Findings of the Association for Computational Linguistics: EMNLP 2025",
+      "urls": [
+        "https://arxiv.org/abs/2506.04512"
+      ]
+    },
+    {
+      "id": "ref-29",
+      "title": "NL2SHACL-Bench: A benchmark suite for natural language to SHACL translation",
+      "authors": [
+        [
+          "Y.",
+          "Zhou",
+          "person"
+        ],
+        [
+          "N.",
+          "Bobet",
+          "person"
+        ],
+        [
+          "M.",
+          "Acosta",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "urls": [
+        "https://arxiv.org/abs/2608.07530",
+        "http://arxiv.org/abs/2608.07530"
+      ]
+    },
+    {
+      "id": "ref-30",
+      "title": "xpSHACL: Explainable SHACL validation using retrievalaugmented generation and large language models",
+      "authors": [
+        [
+          "G. C.",
+          "Publio",
+          "person"
+        ],
+        [
+          "J. E. L.",
+          "Gayo",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "journal": "2nd LLM+Graph Workshop at VLDB 2025",
+      "urls": [
+        "https://arxiv.org/abs/2507.08432"
+      ]
+    },
+    {
+      "id": "ref-31",
+      "title": "A formal diagnostic framework for graph repair systems",
+      "authors": [
+        [
+          "T.-W.",
+          "Lin",
+          "person"
+        ],
+        [
+          "G.",
+          "Fierro",
+          "person"
+        ],
+        [
+          "H.",
+          "Li",
+          "person"
+        ],
+        [
+          "T.",
+          "Hong",
+          "person"
+        ],
+        [
+          "P.",
+          "Nuzzo",
+          "person"
+        ],
+        [
+          "A.",
+          "Sangiovanni-Vincentelli",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "urls": [
+        "https://arxiv.org/abs/2507.22419",
+        "http://arxiv.org/abs/2507.22419"
+      ]
+    },
+    {
+      "id": "ref-32",
+      "title": "E cient guided generation for large language models",
+      "authors": [
+        [
+          "B. T.",
+          "Willard",
+          "person"
+        ],
+        [
+          "R.",
+          "Louf",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2023",
+      "urls": [
+        "https://arxiv.org/abs/2307.09702",
+        "http://arxiv.org/abs/2307.09702"
+      ]
+    },
+    {
+      "id": "ref-33",
+      "title": "XGrammar: Flexible and e cient structured generation engine for large language models",
+      "authors": [
+        [
+          "Y.",
+          "Dong",
+          "person"
+        ],
+        [
+          "C. F.",
+          "Ruan",
+          "person"
+        ],
+        [
+          "Y.",
+          "Cai",
+          "person"
+        ],
+        [
+          "R.",
+          "Lai",
+          "person"
+        ],
+        [
+          "Z.",
+          "Xu",
+          "person"
+        ],
+        [
+          "Y.",
+          "Zhao",
+          "person"
+        ],
+        [
+          "T.",
+          "Chen",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2024",
+      "urls": [
+        "https://arxiv.org/abs/2411.15100",
+        "http://arxiv.org/abs/2411.15100"
+      ]
+    },
+    {
+      "id": "ref-34",
+      "title": "When correct isn't usable: Improving structured output reliability in small language models",
+      "authors": [
+        [
+          "C.",
+          "Galeone",
+          "person"
+        ],
+        [
+          "M.",
+          "Park",
+          "person"
+        ],
+        [
+          "G.",
+          "Ettorre",
+          "person"
+        ],
+        [
+          "D.",
+          "Ligorio",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "urls": [
+        "https://arxiv.org/abs/2605.02363",
+        "http://arxiv.org/abs/2605.02363"
+      ]
+    },
+    {
+      "id": "ref-35",
+      "title": "Orchestrating black-box schema converters: An empirical study of automated, quality-ranked conversion across heterogeneous schema languages",
+      "authors": [
+        [
+          "F.",
+          "Neubauer",
+          "person"
+        ],
+        [
+          "G. C.",
+          "Govindan",
+          "person"
+        ],
+        [
+          "J.",
+          "Pleiss",
+          "person"
+        ],
+        [
+          "B.",
+          "Uekermann",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "urls": [
+        "https://arxiv.org/abs/2606.26180",
+        "http://arxiv.org/abs/2606.26180"
+      ]
+    },
+    {
+      "id": "ref-36",
+      "title": "Re exion: Language agents with verbal reinforcement learning",
+      "authors": [
+        [
+          "N.",
+          "Shinn",
+          "person"
+        ],
+        [
+          "F.",
+          "Cassano",
+          "person"
+        ],
+        [
+          "E.",
+          "Berman",
+          "person"
+        ],
+        [
+          "A.",
+          "Gopinath",
+          "person"
+        ],
+        [
+          "K.",
+          "Narasimhan",
+          "person"
+        ],
+        [
+          "S.",
+          "Yao",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2023",
+      "urls": [
+        "https://arxiv.org/abs/2303.11366",
+        "http://arxiv.org/abs/2303.11366"
+      ]
+    },
+    {
+      "id": "ref-37",
+      "title": "Self-re ne: Iterative re nement with self-feedback",
+      "authors": [
+        [
+          "A.",
+          "Madaan",
+          "person"
+        ],
+        [
+          "N.",
+          "Tandon",
+          "person"
+        ],
+        [
+          "P.",
+          "Gupta",
+          "person"
+        ],
+        [
+          "S.",
+          "Hallinan",
+          "person"
+        ],
+        [
+          "L.",
+          "Gao",
+          "person"
+        ],
+        [
+          "S.",
+          "Wiegre e",
+          "person"
+        ],
+        [
+          "U.",
+          "Alon",
+          "person"
+        ],
+        [
+          "N.",
+          "Dziri",
+          "person"
+        ],
+        [
+          "S.",
+          "Prabhumoye",
+          "person"
+        ],
+        [
+          "Y.",
+          "Yang",
+          "person"
+        ],
+        [
+          "S.",
+          "Gupta",
+          "person"
+        ],
+        [
+          "B. P.",
+          "Majumder",
+          "person"
+        ],
+        [
+          "K.",
+          "Hermann",
+          "person"
+        ],
+        [
+          "S.",
+          "Welleck",
+          "person"
+        ],
+        [
+          "A.",
+          "Yazdanbakhsh",
+          "person"
+        ],
+        [
+          "P.",
+          "Clark",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2023",
+      "urls": [
+        "https://arxiv.org/abs/2303.17651",
+        "http://arxiv.org/abs/2303.17651"
+      ]
+    },
+    {
+      "id": "ref-38",
+      "title": "Online-LoRA: Task-free online continual learning via low rank adaptation",
+      "authors": [
+        [
+          "X.",
+          "Wei",
+          "person"
+        ],
+        [
+          "G.",
+          "Li",
+          "person"
+        ],
+        [
+          "R.",
+          "Marculescu",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "journal": "Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2025)",
+      "urls": [
+        "https://arxiv.org/abs/2411.05663"
+      ]
+    },
+    {
+      "id": "ref-39",
+      "title": "Stemming hallucination in language models using a licensing oracle",
+      "authors": [
+        [
+          "S.",
+          "Emanuilov",
+          "person"
+        ],
+        [
+          "R.",
+          "Ackermann",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "urls": [
+        "https://arxiv.org/abs/2511.06073",
+        "http://arxiv.org/abs/2511.06073"
+      ]
+    },
+    {
+      "id": "ref-40",
+      "title": "Teacher-free self-training ampli es but does not compound: A pass@k crossover on a free-veri er domain",
+      "authors": [
+        [
+          "I. L.",
+          "Strozzi",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "urls": [
+        "https://arxiv.org/abs/2606.07856",
+        "http://arxiv.org/abs/2606.07856"
+      ]
+    },
+    {
+      "id": "ref-41",
+      "title": "Governance records as supervision: Veri er-selected self-training for structured work- ow repair",
+      "authors": [
+        [
+          "J.",
+          "Salas",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "urls": [
+        "https://arxiv.org/abs/2608.18324",
+        "http://arxiv.org/abs/2608.18324"
+      ]
+    },
+    {
+      "id": "ref-42",
+      "title": "A survey on metamorphic testing",
+      "authors": [
+        [
+          "S.",
+          "Segura",
+          "person"
+        ],
+        [
+          "G.",
+          "Fraser",
+          "person"
+        ],
+        [
+          "A. B.",
+          "Sánchez",
+          "person"
+        ],
+        [
+          "A.",
+          "Ruiz-Cortés",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2016",
+      "journal": "IEEE Transactions on Software Engineering",
+      "volume": "42",
+      "pages": "805-824",
+      "doi": "10.1109/tse.2016.2532875",
+      "urls": [
+        "https://doi.org/10.1109/tse.2016.2532875",
+        "http://dx.doi.org/10.1109/tse.2016.2532875"
+      ]
+    },
+    {
+      "id": "ref-43",
+      "title": "Drowzee: Metamorphic testing for factcon icting hallucination detection in large language models",
+      "authors": [
+        [
+          "N.",
+          "Li",
+          "person"
+        ],
+        [
+          "Y.",
+          "Li",
+          "person"
+        ],
+        [
+          "Y.",
+          "Liu",
+          "person"
+        ],
+        [
+          "L.",
+          "Shi",
+          "person"
+        ],
+        [
+          "K.",
+          "Wang",
+          "person"
+        ],
+        [
+          "H.",
+          "Wang",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2024",
+      "journal": "Proceedings of the ACM on Programming Languages (OOPSLA)",
+      "urls": [
+        "https://arxiv.org/abs/2405.00648"
+      ]
+    },
+    {
+      "id": "ref-44",
+      "title": "Metamorphic testing of large language models for natural language processing",
+      "authors": [
+        [
+          "S.",
+          "Cho",
+          "person"
+        ],
+        [
+          "S.",
+          "Ruberto",
+          "person"
+        ],
+        [
+          "V.",
+          "Terragni",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "journal": "IEEE International Conference on Software Maintenance and Evolution (ICSME 2025)",
+      "doi": "10.1109/ICSME64153.2025.00025",
+      "urls": [
+        "https://arxiv.org/abs/2511.02108",
+        "http://dx.doi.org/10.1109/ICSME64153.2025.00025"
+      ]
+    },
+    {
+      "id": "ref-45",
+      "title": "LLMORPH: Automated metamorphic testing of large language models",
+      "authors": [
+        [
+          "S.",
+          "Cho",
+          "person"
+        ],
+        [
+          "S.",
+          "Ruberto",
+          "person"
+        ],
+        [
+          "V.",
+          "Terragni",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2025",
+      "journal": "40th IEEE/ACM International Conference on Automated Software Engineering (ASE 2025)",
+      "doi": "10.1109/ASE63991.2025.00385",
+      "urls": [
+        "https://arxiv.org/abs/2603.23611",
+        "http://dx.doi.org/10.1109/ASE63991.2025.00385"
+      ]
+    },
+    {
+      "id": "ref-46",
+      "title": "BLINKG: A benchmark for LLM-integrated knowledge graph generation",
+      "authors": [
+        [
+          "C.",
+          "Castedo",
+          "person"
+        ],
+        [
+          "E.",
+          "Iglesias",
+          "person"
+        ],
+        [
+          "M.",
+          "Lama",
+          "person"
+        ],
+        [
+          "A.",
+          "Bugarin-Diz",
+          "person"
+        ],
+        [
+          "M.-E.",
+          "Vidal",
+          "person"
+        ],
+        [
+          "D.",
+          "Chaves-Fraga",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "journal": "Transactions on Graph Data and Knowledge",
+      "doi": "10.4230/tgdk.4.2.9",
+      "urls": [
+        "https://arxiv.org/abs/2605.19518",
+        "http://dx.doi.org/10.4230/tgdk.4.2.9"
+      ]
+    },
+    {
+      "id": "ref-47",
+      "title": "Heuristics for xing common errors in deployed schema.org microdata",
+      "authors": [
+        [
+          "R.",
+          "Meusel",
+          "person"
+        ],
+        [
+          "H.",
+          "Paulheim",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2015",
+      "journal": "The Semantic Web: Latest Advances and New Domains (ESWC 2015)",
+      "pages": "152-168",
+      "doi": "10.1007/978-3-319-18818-8_10",
+      "urls": [
+        "https://doi.org/10.1007/978-3-319-18818-8_10",
+        "http://dx.doi.org/10.1007/978-3-319-18818-8_10"
+      ]
+    },
+    {
+      "id": "ref-48",
+      "title": "WDC products: A multi-dimensional entity matching benchmark",
+      "authors": [
+        [
+          "R.",
+          "Peeters",
+          "person"
+        ],
+        [
+          "R. C.",
+          "Der",
+          "person"
+        ],
+        [
+          "C.",
+          "Bizer",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2024",
+      "journal": "Proceedings of the 27th International Conference on Extending Database Technology (EDBT 2024)",
+      "urls": [
+        "https://arxiv.org/abs/2301.09521"
+      ]
+    },
+    {
+      "id": "ref-49",
+      "title": "A simple sequentially rejective multiple test procedure",
+      "authors": [
+        [
+          "S.",
+          "Holm",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "1979",
+      "journal": "Scandinavian Journal of Statistics",
+      "volume": "6",
+      "pages": "65-70",
+      "urls": [
+        "https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf"
+      ]
+    },
+    {
+      "id": "ref-50",
+      "title": "When can conformal risk control certify LLM outputs? bounds, impossibility, and adaptation for structured generation",
+      "authors": [
+        [
+          "V.",
+          "Kotte",
+          "person"
+        ]
+      ],
+      "guessed_type": "paper",
+      "year": "2026",
+      "urls": [
+        "https://arxiv.org/abs/2606.29054",
+        "http://arxiv.org/abs/2606.29054"
+      ]
+    }
+  ],
+  "citations": [
+    {
+      "attributed_points": [
+        {
+          "text": "Knowledge graphs (KGs)",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Automated construction of interoperable knowledge graphs (KGs) from live web application programming interfaces (APIs) underpins modern search.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        },
+        {
+          "text": "Automated construction of interoperable knowledge graphs (KGs) from live web application programming interfaces (APIs) underpins scientific cataloguing.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        },
+        {
+          "text": "Automated construction of interoperable knowledge graphs (KGs) from live web application programming interfaces (APIs) underpins e-commerce aggregation.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        },
+        {
+          "text": "Automated construction of interoperable knowledge graphs (KGs) from live web application programming interfaces (APIs) underpins neuro-symbolic decision support.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-1"
+      ],
+      "snippets": [
+        "Automated construction of interoperable knowledge graphs (KGs) from live web application\nprogramming interfaces (APIs) underpins modern search, scienti c cataloguing, e-commerce aggregation, and neuro-symbolic decision support [1]."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "JSON-LD",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "JSON-LD is a serialization format for Resource Description Framework (RDF) graphs.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Resource Description Framework (RDF) graphs can be serialized as compact Schema.org JSON-LD.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-2"
+      ],
+      "snippets": [
+        "Mapping such payloads into standardized Resource Description Framework (RDF) graphs serialized as compact Schema.org JSON-LD [2]"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Quantization enables language models to run on single consumer graphics processing units (GPUs).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Compact open-weight language models (small language models, SLMs, in the 1.7B-4B parameter range) can run quantized on single consumer graphics processing units (GPUs).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-3"
+      ],
+      "snippets": [
+        "Compact open-weight language models (small language models, SLMs, in the 1.7B 4B parameter range) can now run quantized on single consumer graphics processing units (GPUs) [3]"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Compact open-weight language models (small language models, SLMs) can be used for per-entity semantic structuring.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Per-entity semantic structuring using compact open-weight language models (small language models, SLMs) is economically attractive.",
+          "directly_verifiable": false,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-4",
+        "ref-5"
+      ],
+      "snippets": [
+        "Compact open-weight language models (small language models, SLMs, in the 1.7B 4B parameter range) can now run quantized on single consumer graphics processing units (GPUs) [3], making per-entity semantic structuring economically attractive [4, 5]."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "W3C Shapes Constraint Language (SHACL)",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Shapes Constraint Language (SHACL) expresses declarative symbolic constraints.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "SHACL validators enforce closed sets of allowed predicates.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "SHACL validators enforce mandatory properties.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "SHACL validators enforce cardinalities.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "SHACL validators enforce datatypes.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "SHACL validators enforce value patterns.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "SHACL validators enforce nested class structures.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "SHACL validators can serve as an automated structural gatekeeper before triples enter a knowledge graph (KG) store.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-6"
+      ],
+      "snippets": [
+        "practitioners pair these models with declarative symbolic constraints expressed in the W3C\nShapes Constraint Language (SHACL) [6]. SHACL validators enforce closed sets of allowed predicates, mandatory properties, cardinalities, datatypes, value patterns, and nested class structures,\nserving as an automated structural gatekeeper before triples enter a KG store."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "A formal grammar can be enforced on token logits during generation.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Enforcing a formal grammar on token logits during generation yields valid-by-construction outputs with zero training data.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-7"
+      ],
+      "snippets": [
+        "compile the SHACL shape together with a pinned JSONLD context into a formal grammar [7] or JSON Schema [8] enforced on token logits during\ngeneration, yielding valid-by-construction outputs with zero training data."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "JSON Schema",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "A JSON Schema can be enforced on token logits during generation.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Enforcing a JSON Schema on token logits during generation yields valid-by-construction outputs with zero training data.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-8"
+      ],
+      "snippets": [
+        "compile the SHACL shape together with a pinned JSONLD context into a formal grammar [7] or JSON Schema [8] enforced on token logits during\ngeneration, yielding valid-by-construction outputs with zero training data."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Low-rank adaptation (LoRA)",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-9"
+      ],
+      "snippets": [
+        "continual low-rank adaptation [9] with 4-bit quantization (QLoRA) [3]"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "4-bit quantization (QLoRA)",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Low-rank adaptation can be combined with 4-bit quantization (QLoRA).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-3"
+      ],
+      "snippets": [
+        "continual low-rank adaptation [9] with 4-bit quantization (QLoRA) [3]"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Declarative mapping synthesis",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "In declarative mapping synthesis, a small language model (SLM) synthesizes a reusable executable mapping once per observed API schema fingerprint and executes it deterministically thereafter.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-10",
+        "ref-11"
+      ],
+      "snippets": [
+        "an important systems alternative is declarative mapping synthesis [10, 11], where an SLM synthesizes a reusable executable mapping once per observed\nAPI schema  ngerprint and executes it deterministically thereafter."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Enforcing structural validity can distort output distributions.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-12"
+      ],
+      "snippets": [
+        "If structural validity leaves a large validity  delity gap, distorts output distributions [12]"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Format restrictions can degrade downstream task accuracy.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-13"
+      ],
+      "snippets": [
+        "or degrades downstream task accuracy under format restrictions [13]"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Goodhart's principle",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-14"
+      ],
+      "snippets": [
+        "the gap provides a concrete empirical manifestation of Goodhart's principle [14]"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Metamorphic relations",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Metamorphic relations can serve as label-free fidelity signals.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-15",
+        "ref-16"
+      ],
+      "snippets": [
+        "and reveals which label-free  delity signals speci cally payload\ngrounding, coverage, and metamorphic relations [15, 16] are needed to govern adaptation safely."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "SHACL validates RDF graphs, not raw JSON trees.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-6",
+        "ref-2"
+      ],
+      "snippets": [
+        "A critical subtlety often overlooked in schema-constrained JSON generation is that SHACL\nvalidates RDF graphs, not raw JSON trees [6, 2]."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Goodhart's principle",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Optimizing an observable indicator can decouple it from the underlying goal.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-14"
+      ],
+      "snippets": [
+        "Goodhart's principle [14] and Campbell's law [17] warn that optimizing an observable indicator can decouple it from the underlying goal"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Campbell's law",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Optimizing an observable indicator can decouple it from the underlying goal.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-17"
+      ],
+      "snippets": [
+        "Goodhart's principle [14] and Campbell's law [17] warn that optimizing an observable indicator can decouple it from the underlying goal"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Task success metrics and procedural compliance can decouple in multi-agent benchmarks.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-18"
+      ],
+      "snippets": [
+        "analogous to the decoupling between\ntask success metrics and procedural compliance documented in recent multi-agent benchmarks [18]."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Prequential (test-then-train) evaluation paradigm for evolving data streams",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-19"
+      ],
+      "snippets": [
+        "Following the prequential (test-then-train) paradigm for evolving data streams [19]"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Knowledge graph representations are formalized.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Knowledge graph validation is formalized.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Knowledge graph construction pipelines are formalized.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "It is a foundational survey on knowledge graphs.",
+          "directly_verifiable": false,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-1"
+      ],
+      "snippets": [
+        "Foundational surveys formalize knowledge graph representations, validation, and construction pipelines [1]"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "LLM4Schema.org",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Generating Schema.org markup using large language models (LLMs) is investigated.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-20"
+      ],
+      "snippets": [
+        "LLM4Schema.org [20] investigates generating Schema.org markup using large LLMs"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Text2KGBench",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Ontology-driven knowledge graph (KG) generation from text is benchmarked.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Ontology conformance is tracked.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Hallucination metrics are tracked.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-21"
+      ],
+      "snippets": [
+        "while\nText2KGBench [21] benchmarks ontology-driven KG generation from text and tracks ontology\nconformance alongside hallucination metrics."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "SPIRES",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Complex nested knowledge schemas are populated zero-shot via recursive structured prompt interrogation.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-22"
+      ],
+      "snippets": [
+        "SPIRES [22] populates complex nested knowledge\nschemas zero-shot via recursive structured prompt interrogation"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Large language model (LLM) knowledge graph (KG) extraction is grounded in Wikidata via competency questions.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-23"
+      ],
+      "snippets": [
+        "Feng et al. [23] ground LLM KG\nextraction in Wikidata via competency questions"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "NEF",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Large language models (LLMs) are paired with symbolic ontologies in a hybrid text-to-KG framework.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-24"
+      ],
+      "snippets": [
+        "NEF [24] pairs LLMs with symbolic ontologies\nin a hybrid text-to-KG framework"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "SciSchema.org",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "A multidisciplinary collection of community schemas for structured scientific process descriptions is curated.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-25"
+      ],
+      "snippets": [
+        "and SciSchema.org [25] curates a multidisciplinary collection\nof community schemas for structured scienti c process descriptions."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Kastor",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Small language models are fine-tuned for shape-based active relation extraction guided by SHACL.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-4"
+      ],
+      "snippets": [
+        "Closest to\nour setting, Kastor [4]  ne-tunes small language models for shape-based active relation extraction\nguided by SHACL"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Generalization bottlenecks over long-tail datatype properties when training shape-aware small language models (SLMs) are analyzed.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Generalization bottlenecks over long-tail object properties when training shape-aware small language models (SLMs) are analyzed.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-26"
+      ],
+      "snippets": [
+        "and follow-up work by the same authors [26] analyzes generalization bottlenecks\nover long-tail datatype and object properties when training shape-aware SLMs."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "LLM-KG-Bench 3.0",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Large language model (LLM) proficiency across Semantic Web tasks spanning RDF serialization is evaluated.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Large language model (LLM) proficiency across Semantic Web tasks spanning RDF graph tasks is evaluated.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Large language model (LLM) proficiency across Semantic Web tasks spanning SPARQL queries is evaluated.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-27"
+      ],
+      "snippets": [
+        "LLM-KG-Bench 3.0 [27] evaluates LLM pro ciency across Semantic Web tasks spanning RDF serialization, RDF graph tasks, and SPARQL queries"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Generating ShEx schemas for large knowledge graphs is studied.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Generating SHACL schemas for large knowledge graphs is studied.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-28"
+      ],
+      "snippets": [
+        "Zhang et al. [28] study generating\nShEx/SHACL schemas for large knowledge graphs"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "NL2SHACL-Bench",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Natural-language requirements paired with ontology snippets are translated into SHACL shapes.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Syntactic SHACL validity diverges from semantic equivalence.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-29"
+      ],
+      "snippets": [
+        "whereas NL2SHACL-Bench [29] translates\nnatural-language requirements paired with ontology snippets into SHACL shapes notably observing that syntactic SHACL validity diverges from semantic equivalence"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "xpSHACL",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "SHACL violation reports are translated into human explanations via retrieval-augmented generation (RAG).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-30"
+      ],
+      "snippets": [
+        "while xpSHACL [30]\ntranslates SHACL violation reports into human explanations via RAG"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "A diagnostic framework for graph repair systems is formalized.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-31"
+      ],
+      "snippets": [
+        "and Lin et al. [31] formalize\na diagnostic framework for graph repair systems."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Kastor",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Relies on supervised text-to-RDF training datasets.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-4"
+      ],
+      "snippets": [
+        "Unlike Kastor [4] and its followup study [26], which rely on supervised text-to-RDF training datasets"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Relies on supervised text-to-RDF training datasets.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-26"
+      ],
+      "snippets": [
+        "Unlike Kastor [4] and its followup study [26], which rely on supervised text-to-RDF training datasets"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Grammar-constrained decoding (GCD)",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Grammar-constrained decoding (GCD) enforces context-free grammars via incremental token pruning.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-7"
+      ],
+      "snippets": [
+        "Grammar-constrained decoding (GCD) [7] enforces context-free grammars via incremental token\npruning"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Outlines",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Outlines is a high-throughput engine that enforces JSON Schemas via per-step token masks.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-32"
+      ],
+      "snippets": [
+        "and high-throughput engines such as Outlines [32], XGrammar [33], and the Guidance framework benchmarked in JSONSchemaBench [8] (alongside its open-source Rust backend llguidance) enforce JSON Schemas via per-step token masks."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "XGrammar",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "XGrammar is a high-throughput engine that enforces JSON Schemas via per-step token masks.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-33"
+      ],
+      "snippets": [
+        "and high-throughput engines such as Outlines [32], XGrammar [33], and the Guidance framework benchmarked in JSONSchemaBench [8] (alongside its open-source Rust backend llguidance) enforce JSON Schemas via per-step token masks."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "JSONSchemaBench",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "The Guidance framework is benchmarked.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "The Guidance framework (alongside its open-source Rust backend llguidance) enforces JSON Schemas via per-step token masks.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-8"
+      ],
+      "snippets": [
+        "and high-throughput engines such as Outlines [32], XGrammar [33], and the Guidance framework benchmarked in JSONSchemaBench [8] (alongside its open-source Rust backend llguidance) enforce JSON Schemas via per-step token masks."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Grammar-Aligned Decoding",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "The Grammar-Aligned Decoding problem is formalized.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Myopic token masking distorts the model's conditional distribution.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-12"
+      ],
+      "snippets": [
+        "Park et al. [12] formalize the Grammar-Aligned Decoding problem and show that myopic token masking distorts the\nmodel's conditional distribution"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Rigid JSON formatting restrictions can degrade large language model (LLM) reasoning accuracy.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-13"
+      ],
+      "snippets": [
+        "Tam et al. [13] show that rigid JSON formatting restrictions can\ndegrade LLM reasoning accuracy"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "JSONSchemaBench",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Efficiency is evaluated across 10K real-world JSON Schemas.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Empirical coverage is evaluated across 10K real-world JSON Schemas.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-8"
+      ],
+      "snippets": [
+        "JSONSchemaBench [8] evaluates e ciency and empirical coverage across 10K real-world JSON Schemas"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "The usability gap of structured small language model (SLM) outputs is studied.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-34"
+      ],
+      "snippets": [
+        "and Galeone et al. [34] study the usability gap of\nstructured SLM outputs."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Orchestrating black-box converters across heterogeneous schema languages is empirically studied.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Existing SHACL-to-JSON-Schema converters are highlighted.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-35"
+      ],
+      "snippets": [
+        "On the schema translation side, Neubauer et al. [35] empirically study\norchestrating black-box converters across heterogeneous schema languages, highlighting existing\nSHACL-to-JSON-Schema converters."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Reflexion",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Reflexion is an inference-time verbal self-improvement method.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Reflexion iteratively edits outputs without updating parameters.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-36"
+      ],
+      "snippets": [
+        "Inference-time verbal self-improvement methods such as Reflexion [36] and Self-Refine [37]\niteratively edit outputs without updating parameters"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Self-Refine",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Self-Refine is an inference-time verbal self-improvement method.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Self-Refine iteratively edits outputs without updating parameters.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-37"
+      ],
+      "snippets": [
+        "Inference-time verbal self-improvement methods such as Reflexion [36] and Self-Refine [37]\niteratively edit outputs without updating parameters"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "LoRA",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Parameter-efficient fine-tuning via LoRA reduces training memory.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-9"
+      ],
+      "snippets": [
+        "whereas parameter-e cient  ne-tuning via LoRA [9] and 4-bit QLoRA [3] reduces training memory"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "4-bit QLoRA",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Parameter-efficient fine-tuning via 4-bit QLoRA reduces training memory.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-3"
+      ],
+      "snippets": [
+        "whereas parameter-e cient  ne-tuning via LoRA [9] and 4-bit QLoRA [3] reduces training memory"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Online-LoRA",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Online-LoRA adapts LoRA for task-free online continual learning.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-38"
+      ],
+      "snippets": [
+        "and Online-LoRA [38] adapts LoRA for\ntask-free online continual learning."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "A symbolic licensing oracle is employed to stem hallucinations.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-39"
+      ],
+      "snippets": [
+        "Emanuilov and Ackermann [39] employ a symbolic licensing oracle to stem hallucinations"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Teacher-free self-training on a free verifier amplifies existing model capability without compounding indefinitely.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-40"
+      ],
+      "snippets": [
+        "Strozzi [40] show that teacher-free self-training on a free veri er ampli es existing model capability without\ncompounding inde nitely"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Teacher choices for sub-1B structured text enrichment are compared.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-5"
+      ],
+      "snippets": [
+        "Chaganti [5] compare teacher choices for sub-1B structured text enrichment"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Verifier-selected governance records for structured workflow repair are evaluated across eight random seeds.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-41"
+      ],
+      "snippets": [
+        "and Salas [41] evaluate veri er-selected governance records for structured work ow repair\nacross eight random seeds."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Metamorphic testing",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Metamorphic testing alleviates the test-oracle problem by checking expected metamorphic relations across systematically transformed inputs.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-42",
+        "ref-15"
+      ],
+      "snippets": [
+        "Metamorphic testing alleviates the test-oracle problem by checking expected metamorphic relations across systematically transformed inputs [42, 15]."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Drowzee",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Knowledge-backed metamorphic testing is used to uncover fact-conflicting hallucinations in large language models (LLMs).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-43"
+      ],
+      "snippets": [
+        "In LLM reliability evaluation, Drowzee [43]\nuses knowledge-backed metamorphic testing to uncover fact-con icting hallucinations"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Metamorphic testing is automated for natural language processing (NLP) tasks.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-44"
+      ],
+      "snippets": [
+        "Cho et al.\n[44] and LLMORPH [45] automate metamorphic testing for NLP tasks"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "LLMORPH",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Metamorphic testing is automated for natural language processing (NLP) tasks.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-45"
+      ],
+      "snippets": [
+        "Cho et al.\n[44] and LLMORPH [45] automate metamorphic testing for NLP tasks"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "LGMT",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Logic-grounded metamorphic testing is applied to audit reasoning robustness.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-16"
+      ],
+      "snippets": [
+        "and LGMT [16] applies\nlogic-grounded metamorphic testing in Knowledge-Based Systems to audit reasoning robustness."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "LLM4Schema.org",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Maps web pages to Schema.org.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses prompting with a large language model (LLM).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses filtered markup and human evaluation.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses static evaluation.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Does not use a mapping baseline.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        },
+        {
+          "text": "Does not include frozen or placebo controls.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-20"
+      ],
+      "snippets": [
+        "LLM4Schema.org [20] Web\npages →\nSchema.org\nPrompting /\nLLM\nNo Filtered\nmarkup /\nhuman eval\nStatic No"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Kastor",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Maps text to SHACL RDF.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses learning via a supervised small language model (SLM).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses expert-curated RDF.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses an active loop.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Does not use a placebo control.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-4"
+      ],
+      "snippets": [
+        "Kastor [4] Text →\nSHACL\nRDF\nLearn (supervised\nSLM)\nNo Expertcurated\nRDF\nActive loop No placebo"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "JSONSchemaBench",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses 10K JSON Schemas and prompts as input.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Evaluates constrained decoding only.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Evaluates on a schema suite.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses a single-pass suite.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-8"
+      ],
+      "snippets": [
+        "JSONSchemaBench [8] 10K JSON\nSchemas +\nprompts\nConstrain\nonly\nNo Schema suite Single-pass\nsuite\nN/A"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Targets workflows and PDDL plans.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses repair and verifier-based learning.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses verifier-only evaluation without oracle targets.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Evaluates across 8 seeds in a non-streaming setting.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Includes a control condition.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-41"
+      ],
+      "snippets": [
+        "Salas [41] Work ows /\nPDDL plans\nRepair +\nLearn (veri- er)\nNo Veri er-only\n(no oracle\ntargets)\n8 seeds, nonstreaming\nControl"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Maps data and schema to RML/KG.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses mapping synthesis (RML).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Evaluates against a curated knowledge graph (KG).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses static evaluation.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-10"
+      ],
+      "snippets": [
+        "Hofer et al. [10] Data +\nschema →\nRML/KG\nMapping\nsynthesis\nYes (RML) Curated KG Static N/A"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "BLINKG",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Maps data and ontology to a knowledge graph (KG).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses prompted large language model (LLM) tables rather than executable RML.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Evaluates against a curated knowledge graph (KG).",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Uses static evaluation.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-46"
+      ],
+      "snippets": [
+        "BLINKG [46] Data + ontology → KG\nPrompted\nLLM tables\nNo executable\nRML\nCurated KG Static N/A"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Self-configuring RML knowledge graph (KG) construction pipelines driven by large language models (LLMs) are examined.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-10"
+      ],
+      "snippets": [
+        "Hofer et al. [10] examine self-con guring RML KG construction pipelines driven by LLMs"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Mapping by Example",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "RML mappings are reverse-engineered from input-output examples.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-11"
+      ],
+      "snippets": [
+        "Freund et al. [11] reverse-engineer RML mappings from input output\nexamples (Mapping by Example)"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "BLINKG",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Large language models (LLMs) are benchmarked on structured knowledge graph (KG) generation tasks motivated by declarative mapping features and ontology alignment.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Tabular large language model (LLM) outputs are evaluated rather than executable RML syntax directly.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-46"
+      ],
+      "snippets": [
+        "and BLINKG [46] benchmarks LLMs on structured KG generation tasks motivated by declarative mapping features and ontology alignment (evaluating tabular\nLLM outputs rather than executable RML syntax directly)."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Empirical audits of web-scale structured data show that publisher-deployed Schema.org microdata contains widespread semantic defects.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Empirical audits of web-scale structured data show that publisher-deployed Schema.org microdata contains widespread syntactic defects.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-47"
+      ],
+      "snippets": [
+        "Empirical audits of web-scale structured data have long established that publisher-deployed\nSchema.org microdata contains widespread semantic and syntactic defects [47]."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Web Data Commons (WDC) Products benchmark",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "The Web Data Commons (WDC) Products benchmark leverages Common Crawl Schema.org product offers for multi-dimensional entity matching.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Has been repurposed for structured extraction prototypes.",
+          "directly_verifiable": false,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-48"
+      ],
+      "snippets": [
+        "The Web Data\nCommons (WDC) Products benchmark [48] leverages Common Crawl Schema.org product o ers\nfor multi-dimensional entity matching and has frequently been repurposed for structured extraction\nprototypes."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Deployed web markup is noisy.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-47"
+      ],
+      "snippets": [
+        "Aware that deployed web markup is noisy [47]"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Schema-conversion orchestrators treat SHACL-to-JSON-Schema tools as black-box translators.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "RDF expansion soundness under a pinned JSON-LD 1.1 context is not verified.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-35"
+      ],
+      "snippets": [
+        "Existing schema-conversion orchestrators treat SHACL-to-JSON-Schema tools as opaque blackbox translators [35] without verifying RDF expansion soundness under a pinned JSON-LD 1.1 context."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Outlines",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Outlines is a constrained-decoding backend.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-32"
+      ],
+      "snippets": [
+        "In a counterbalanced warm benchmark at batch size B = 16 (n = 48 entities; Section 7.1), the llguidance constrained-decoding backend achieved a per-step ratio of 1.007× relative to free decoding (schema compilation 0.0125 s, 4.338 GB\nVRAM, zero Triton dependency via vectorized PyTorch bitmask unpacking), outperforming Outlines [32] (1.072×, 1.8045 s compilation) and lm-format-enforcer (1.793×)."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Generic weight perturbation or exposure may account for gains when training on already valid outputs without a corrective signal.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        },
+        {
+          "text": "Training on already valid outputs without a corrective signal is investigated.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-40"
+      ],
+      "snippets": [
+        "In A5 (placebo), the same update count is constructed solely from already SHACLvalid  rst-pass outputs without any corrective signal, testing whether generic weight perturbation or exposure accounts for gains [40]."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Software metamorphic testing",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Metamorphic testing",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-42",
+        "ref-15"
+      ],
+      "snippets": [
+        "3. Metamorphic consistency smeta(x, y) ∈ [0, 1]: inspired by software and LLM metamorphic testing [42, 15, 45, 16], we evaluate three deterministic payload transformations x 7→ x\n′\nwithout labels:"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Metamorphic testing of large language models (LLMs)",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Metamorphic testing",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-45",
+        "ref-16"
+      ],
+      "snippets": [
+        "3. Metamorphic consistency smeta(x, y) ∈ [0, 1]: inspired by software and LLM metamorphic testing [42, 15, 45, 16], we evaluate three deterministic payload transformations x 7→ x\n′\nwithout labels:"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "A reusable declarative mapping can be synthesized.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Executing a per-entity neural model can be wasteful compared to synthesizing a single reusable declarative mapping when an API stream repeats a stable JSON schema across many entities.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-10",
+        "ref-11"
+      ],
+      "snippets": [
+        "Whenever an API stream repeats a stable JSON schema across many entities, executing a per-entity neural model can be wasteful compared to synthesizing a single reusable declarative mapping [10, 11]."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Deployed web markup contains publisher errors.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-47"
+      ],
+      "snippets": [
+        "Deployed web markup is known to contain publisher errors [47]."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "WDC Products benchmark",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-48"
+      ],
+      "snippets": [
+        "Unlike the four external API sources, the WDC Product track (using the archived English product offer corpus alongside the WDC Products benchmark tradition [48]) uses programmatically normalized Schema.org offers over simulated API payload schemas to preserve comparability with prior work."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Holm-Bonferroni multiplicity correction",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Holm-Bonferroni multiplicity correction can be used for controlling family-wise significance level.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-49"
+      ],
+      "snippets": [
+        "Table 7 summarizes the eight pre-registered hypotheses spanning RQ1 RQ4 at family-wise significance level α = 0.05 with Holm Bonferroni multiplicity correction [49]:"
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "teacher-free self-training",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-40"
+      ],
+      "snippets": [
+        "At the same time, consistent with recent findings on teacher-free self-training [40], validator-only targets cannot teach properties that repair never recovered making the upcoming confirmatory contrast against teacher supervision (A3) and gold (A4) particularly decisive."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "conformal abstention",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-50"
+      ],
+      "snippets": [
+        "Flagged outputs can be routed to human curation or conformal abstention [50] rather than silently polluting the KG store."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Web-deployed markup can contain omissions.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Web-deployed markup can contain publisher errors.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Schema.org",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-47"
+      ],
+      "snippets": [
+        "Provider-published Schema.org JSON-LD is an independent, real-world reference, yet web-deployed markup is known to contain omissions and publisher errors [47]."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "Holm-Bonferroni multiplicity control",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-49"
+      ],
+      "snippets": [
+        "In Phase P5, conclusion validity is safeguarded by cryptographic pre-registration (prereg/lock.json), power-calibrated seed replication (S = 8 seeds yielding 94.5% superiority and 94.4% non-inferiority power at a 2-point margin), exact seed-level sign-flip tests, hierarchical bootstrap intervals, Holm Bonferroni multiplicity control [49], and a pre-specified mixed-effects sensitivity check."
+      ]
+    },
+    {
+      "attributed_points": [
+        {
+          "text": "distribution-free conformal risk control",
+          "directly_verifiable": true,
+          "unambiguously_attributed": true,
+          "snippet_index": 0
+        },
+        {
+          "text": "Conformal risk control can certify selective abstention.",
+          "directly_verifiable": true,
+          "unambiguously_attributed": false,
+          "snippet_index": 0
+        }
+      ],
+      "reference_ids": [
+        "ref-50"
+      ],
+      "snippets": [
+        "Two concrete research directions follow naturally from this foundation: (1) integrating distribution-free conformal risk control [50] atop our validated label-free grounding and metamorphic scores to certify selective abstention over valid-yet-unfaithful KG outputs under stream drift, and (2) extending context-relative SHACL compilation beyond closed single-predicate shapes to support multi-hop property paths and cross-property semantic constraints."
+      ]
+    }
+  ],
+  "general_context": [
+    "KG: knowledge graph",
+    "API: application programming interface",
+    "RDF: Resource Description Framework",
+    "SLM: small language model",
+    "GPU: graphics processing unit",
+    "SHACL: Shapes Constraint Language",
+    "QLoRA: quantized low-rank adaptation",
+    "LoRA: low-rank adaptation",
+    "LLM: large language model",
+    "GCD: Grammar-constrained decoding",
+    "WDC: Web Data Commons",
+    "Knowledge graph construction",
+    "SHACL validation",
+    "Constrained decoding",
+    "Continual learning",
+    "Small language models",
+    "Validity fidelity gap",
+    "Schema.org JSON-LD",
+    "Grounded repair",
+    "Declarative mapping synthesis",
+    "Metamorphic testing",
+    "constrained decoding",
+    "JSON Schema",
+    "SHACL",
+    "JSON-LD",
+    "metamorphic testing",
+    "declarative mapping synthesis",
+    "continual learning",
+    "Schema.org",
+    "WDC Products benchmark",
+    "Holm-Bonferroni multiplicity correction",
+    "NVIDIA Management Library (NVML)",
+    "knowledge graph construction",
+    "teacher-free self-training",
+    "conformal risk control",
+    "multiplicity control"
+  ]
+}

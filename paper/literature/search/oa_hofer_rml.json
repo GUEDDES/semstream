@@ -1,0 +1,5418 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 26,
+    "db_response_time_ms": 51,
+    "page": 1,
+    "per_page": 5,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (Hofer Frey Rahm RML knowledge graph) in the title, abstract, or full text",
+      "x_new_oql": "get works with (Hofer Frey Rahm RML knowledge graph) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "Hofer Frey Rahm RML knowledge graph",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:Hofer Frey Rahm RML knowledge graph&per_page=5&page=1",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W7239640081",
+      "doi": null,
+      "title": "Towards self-configuring Knowledge Graph Construction Pipelines using LLMs - A Case Study with RML",
+      "display_name": "Towards self-configuring Knowledge Graph Construction Pipelines using LLMs - A Case Study with RML",
+      "alternate_titles": [],
+      "relevance_score": 48.789993,
+      "publication_year": 2024,
+      "publication_date": "2024-07-03",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W7239640081"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "pmh:oai:ceur-ws.org:Vol-3718/paper6",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://ceur-ws.org/Vol-3718/paper6.pdf",
+        "pdf_url": "https://ceur-ws.org/Vol-3718/paper6.pdf",
+        "source": {
+          "id": "https://openalex.org/S4210204615",
+          "display_name": "CEUR Workshop Proceedings",
+          "issn_l": "1613-0073",
+          "issn": [
+            "1613-0073"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/I4210134436",
+          "host_organization_name": "German Informatics Society",
+          "host_organization_lineage": [
+            "https://openalex.org/I4210134436"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "CEUR Workshop Proceedings",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W7239640081"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "conference-paper",
+      "is_traditional": true,
+      "indexed_in": [],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://ceur-ws.org/Vol-3718/paper6.pdf",
+        "any_repository_has_fulltext": false
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5039821674",
+            "display_name": "Marvin Hofer",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-4667-5743",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-4667-5743"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4401726909",
+              "display_name": "Center for Scalable Data Analytics and Artificial Intelligence",
+              "ror": "https://ror.org/01t4ttr56",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I4401726909",
+                "https://openalex.org/I78650965",
+                "https://openalex.org/I926574661"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I926574661",
+              "display_name": "Leipzig University",
+              "ror": "https://ror.org/03s7gtk40",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I926574661"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Marvin Hofer",
+          "raw_affiliation_strings": [
+            "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) , Dresden / Leipzig , Germany,",
+            "Institute of Computer Science , Leipzig University , Germany ,"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Center for Scalable Data Analytics and Artificial Intelligence (ScaDS.AI) , Dresden / Leipzig , Germany,",
+              "institution_ids": [
+                "https://openalex.org/I4401726909"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Institute of Computer Science , Leipzig University , Germany ,",
+              "institution_ids": [
+                "https://openalex.org/I926574661"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5053761025",
+            "display_name": "Johannes Frey",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3127-0815",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3127-0815"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I926574661",
+              "display_name": "Leipzig University",
+              "ror": "https://ror.org/03s7gtk40",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I926574661"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Johannes Frey",
+          "raw_affiliation_strings": [
+            "Institute of Computer Science , Leipzig University , Germany ,",
+            "KMI Competence Center @"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Institute of Computer Science , Leipzig University , Germany ,",
+              "institution_ids": [
+                "https://openalex.org/I926574661"
+              ]
+            },
+            {
+              "raw_affiliation_string": "KMI Competence Center @",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5075756237",
+            "display_name": "Erhard Rahm",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2665-1114",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2665-1114"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Erhard Rahm",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 2,
+      "corresponding_author_ids": [],
+      "corresponding_institution_ids": [],
+      "apc_list": null,
+      "apc_paid": null,
+      "fwci": 0.6462,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 10,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.75234893,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 88,
+        "max": 89
+      },
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T10215",
+        "display_name": "Semantic Web and Ontologies",
+        "score": 0.9916999936103821,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1702",
+          "display_name": "Artificial Intelligence"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/17",
+          "display_name": "Computer Science"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T10215",
+          "display_name": "Semantic Web and Ontologies",
+          "score": 0.9916999936103821,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10028",
+          "display_name": "Topic Modeling",
+          "score": 0.003800000064074993,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T14330",
+          "display_name": "Library Science and Information Systems",
+          "score": 0.000699999975040555,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1710",
+            "display_name": "Information Systems"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/large-language-models",
+          "display_name": "large language models",
+          "score": 0.8809999823570251
+        },
+        {
+          "id": "https://openalex.org/keywords/rdf-mapping-language",
+          "display_name": "RDF Mapping Language",
+          "score": 0.8709999918937683
+        },
+        {
+          "id": "https://openalex.org/keywords/rdf-turtle",
+          "display_name": "RDF Turtle",
+          "score": 0.7120000123977661
+        },
+        {
+          "id": "https://openalex.org/keywords/knowledge-graph-construction",
+          "display_name": "knowledge graph construction",
+          "score": 0.9350000023841858
+        },
+        {
+          "id": "https://openalex.org/keywords/zero-shot-learning",
+          "display_name": "zero-shot learning",
+          "score": 0.6729999780654907
+        },
+        {
+          "id": "https://openalex.org/keywords/imdb",
+          "display_name": "IMDB",
+          "score": 0.8949999809265137
+        },
+        {
+          "id": "https://openalex.org/keywords/commercial-llms",
+          "display_name": "commercial LLMs",
+          "score": 0.8240000009536743
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C41008148",
+          "wikidata": "https://www.wikidata.org/wiki/Q21198",
+          "display_name": "Computer science",
+          "level": 0,
+          "score": 0.5019999742507935
+        },
+        {
+          "id": "https://openalex.org/C56739046",
+          "wikidata": "https://www.wikidata.org/wiki/Q192060",
+          "display_name": "Knowledge management",
+          "level": 1,
+          "score": 0.35420000553131104
+        },
+        {
+          "id": "https://openalex.org/C144133560",
+          "wikidata": "https://www.wikidata.org/wiki/Q4830453",
+          "display_name": "Business",
+          "level": 0,
+          "score": 0.3424000144004822
+        },
+        {
+          "id": "https://openalex.org/C132525143",
+          "wikidata": "https://www.wikidata.org/wiki/Q141488",
+          "display_name": "Graph",
+          "level": 2,
+          "score": 0.335999995470047
+        },
+        {
+          "id": "https://openalex.org/C175309249",
+          "wikidata": "https://www.wikidata.org/wiki/Q725864",
+          "display_name": "Pipeline transport",
+          "level": 2,
+          "score": 0.3303000032901764
+        },
+        {
+          "id": "https://openalex.org/C115925183",
+          "wikidata": "https://www.wikidata.org/wiki/Q1412694",
+          "display_name": "Knowledge-based systems",
+          "level": 2,
+          "score": 0.3163999915122986
+        },
+        {
+          "id": "https://openalex.org/C26517878",
+          "wikidata": "https://www.wikidata.org/wiki/Q228039",
+          "display_name": "Key (lock)",
+          "level": 2,
+          "score": 0.299699991941452
+        },
+        {
+          "id": "https://openalex.org/C112930515",
+          "wikidata": "https://www.wikidata.org/wiki/Q4389547",
+          "display_name": "Risk analysis (engineering)",
+          "level": 1,
+          "score": 0.2890999913215637
+        },
+        {
+          "id": "https://openalex.org/C43521106",
+          "wikidata": "https://www.wikidata.org/wiki/Q2165493",
+          "display_name": "Pipeline (software)",
+          "level": 2,
+          "score": 0.287200003862381
+        },
+        {
+          "id": "https://openalex.org/C38652104",
+          "wikidata": "https://www.wikidata.org/wiki/Q3510521",
+          "display_name": "Computer security",
+          "level": 1,
+          "score": 0.28060001134872437
+        },
+        {
+          "id": "https://openalex.org/C154945302",
+          "wikidata": "https://www.wikidata.org/wiki/Q11660",
+          "display_name": "Artificial intelligence",
+          "level": 1,
+          "score": 0.27239999175071716
+        },
+        {
+          "id": "https://openalex.org/C4554734",
+          "wikidata": "https://www.wikidata.org/wiki/Q593744",
+          "display_name": "Knowledge base",
+          "level": 2,
+          "score": 0.2635999917984009
+        },
+        {
+          "id": "https://openalex.org/C161301231",
+          "wikidata": "https://www.wikidata.org/wiki/Q3478658",
+          "display_name": "Knowledge representation and reasoning",
+          "level": 2,
+          "score": 0.26190000772476196
+        },
+        {
+          "id": "https://openalex.org/C127413603",
+          "wikidata": "https://www.wikidata.org/wiki/Q11023",
+          "display_name": "Engineering",
+          "level": 0,
+          "score": 0.26170000433921814
+        },
+        {
+          "id": "https://openalex.org/C2779343474",
+          "wikidata": "https://www.wikidata.org/wiki/Q3109175",
+          "display_name": "Context (archaeology)",
+          "level": 2,
+          "score": 0.2590000033378601
+        }
+      ],
+      "mesh": [],
+      "locations_count": 1,
+      "locations": [
+        {
+          "id": "pmh:oai:ceur-ws.org:Vol-3718/paper6",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://ceur-ws.org/Vol-3718/paper6.pdf",
+          "pdf_url": "https://ceur-ws.org/Vol-3718/paper6.pdf",
+          "source": {
+            "id": "https://openalex.org/S4210204615",
+            "display_name": "CEUR Workshop Proceedings",
+            "issn_l": "1613-0073",
+            "issn": [
+              "1613-0073"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "jufo-1",
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/I4210134436",
+            "host_organization_name": "German Informatics Society",
+            "host_organization_lineage": [
+              "https://openalex.org/I4210134436"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "conference"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "CEUR Workshop Proceedings",
+          "raw_type": "info:eu-repo/semantics/conferenceObject"
+        }
+      ],
+      "best_oa_location": {
+        "id": "pmh:oai:ceur-ws.org:Vol-3718/paper6",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://ceur-ws.org/Vol-3718/paper6.pdf",
+        "pdf_url": "https://ceur-ws.org/Vol-3718/paper6.pdf",
+        "source": {
+          "id": "https://openalex.org/S4210204615",
+          "display_name": "CEUR Workshop Proceedings",
+          "issn_l": "1613-0073",
+          "issn": [
+            "1613-0073"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/I4210134436",
+          "host_organization_name": "German Informatics Society",
+          "host_organization_lineage": [
+            "https://openalex.org/I4210134436"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "CEUR Workshop Proceedings",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "sustainable_development_goals": [],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G9000788821",
+          "display_name": "Verbundprojekt: KISS - KI-gest\u00fctztes Rapid Supply Network - Eine KI-basierte semantische Plattform zur rapiden Etablierung von Wertsch\u00f6pfungsnetzwerken, Teilvorhaben: Gestaltung der SEMPER-KI Plattform - von der Prozesskette \u00fcber die Wertsch\u00f6pfung zur KI-basierten Plattform",
+          "funder_award_id": "01MK22001A",
+          "funder_id": "https://openalex.org/F4320321114",
+          "funder_display_name": "Bundesministerium f\u00fcr Forschung, Technologie und Raumfahrt"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4303701741",
+          "display_name": "Bundesministerium f\u00fcr Wirtschaft und Klimaschutz",
+          "ror": "https://ror.org/02vgg2808"
+        },
+        {
+          "id": "https://openalex.org/F4320321114",
+          "display_name": "Bundesministerium f\u00fcr Forschung, Technologie und Raumfahrt",
+          "ror": "https://ror.org/04pz7b180"
+        }
+      ],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W7239640081.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W7239640081.grobid-xml"
+      },
+      "referenced_works_count": 19,
+      "referenced_works": [
+        "https://openalex.org/W857684163",
+        "https://openalex.org/W1870959433",
+        "https://openalex.org/W2254692220",
+        "https://openalex.org/W3101861361",
+        "https://openalex.org/W3122830973",
+        "https://openalex.org/W4293581410",
+        "https://openalex.org/W4321448364",
+        "https://openalex.org/W4386876236",
+        "https://openalex.org/W4387294150",
+        "https://openalex.org/W4387436681",
+        "https://openalex.org/W4387789903",
+        "https://openalex.org/W4388144216",
+        "https://openalex.org/W4388514671",
+        "https://openalex.org/W4389539730",
+        "https://openalex.org/W4390784304",
+        "https://openalex.org/W4392619039",
+        "https://openalex.org/W4401754921",
+        "https://openalex.org/W4401807469",
+        "https://openalex.org/W7239619749"
+      ],
+      "related_works": [
+        "https://openalex.org/W7239647035",
+        "https://openalex.org/W7239508716",
+        "https://openalex.org/W7222167411",
+        "https://openalex.org/W7239626092",
+        "https://openalex.org/W7222239062",
+        "https://openalex.org/W7239626013",
+        "https://openalex.org/W7239691687",
+        "https://openalex.org/W7239661914",
+        "https://openalex.org/W7239584441",
+        "https://openalex.org/W7239670904"
+      ],
+      "abstract_inverted_index": {
+        "This": [
+          0
+        ],
+        "paper": [
+          1
+        ],
+        "explores": [
+          2
+        ],
+        "using": [
+          3,
+          75
+        ],
+        "large": [
+          4
+        ],
+        "language": [
+          5,
+          12
+        ],
+        "models": [
+          6
+        ],
+        "(LLMs)": [
+          7
+        ],
+        "to": [
+          8,
+          64
+        ],
+        "generate": [
+          9
+        ],
+        "RDF": [
+          10,
+          17,
+          26
+        ],
+        "mapping": [
+          11,
+          35,
+          69
+        ],
+        "(RML)": [
+          13
+        ],
+        "files": [
+          14,
+          70
+        ],
+        "in": [
+          15,
+          44,
+          91
+        ],
+        "the": [
+          16,
+          39,
+          67,
+          72,
+          83,
+          87
+        ],
+        "turtle": [
+          18
+        ],
+        "format": [
+          19,
+          46
+        ],
+        "as": [
+          20
+        ],
+        "a": [
+          21,
+          36,
+          48,
+          76,
+          92
+        ],
+        "key": [
+          22
+        ],
+        "step": [
+          23
+        ],
+        "towards": [
+          24
+        ],
+        "self-configuring": [
+          25
+        ],
+        "knowledge": [
+          27
+        ],
+        "graph": [
+          28,
+          74
+        ],
+        "construction": [
+          29
+        ],
+        "pipelines.": [
+          30
+        ],
+        "Our": [
+          31,
+          80
+        ],
+        "case": [
+          32
+        ],
+        "study": [
+          33
+        ],
+        "involves": [
+          34
+        ],
+        "subset": [
+          37
+        ],
+        "of": [
+          38,
+          53,
+          86
+        ],
+        "Internet": [
+          40
+        ],
+        "Movie": [
+          41,
+          50
+        ],
+        "Database": [
+          42
+        ],
+        "(IMDB)": [
+          43
+        ],
+        "JSON": [
+          45
+        ],
+        "given": [
+          47
+        ],
+        "target": [
+          49
+        ],
+        "ontology": [
+          51
+        ],
+        "(selection": [
+          52
+        ],
+        "DBpedia": [
+          54
+        ],
+        "Ontology": [
+          55
+        ],
+        "OWL": [
+          56
+        ],
+        "statements).": [
+          57
+        ],
+        "We": [
+          58
+        ],
+        "define": [
+          59
+        ],
+        "and": [
+          60,
+          71
+        ],
+        "compute": [
+          61
+        ],
+        "several": [
+          62
+        ],
+        "scores": [
+          63
+        ],
+        "assess": [
+          65
+        ],
+        "both": [
+          66
+        ],
+        "generated": [
+          68
+        ],
+        "resulting": [
+          73
+        ],
+        "manually": [
+          77
+        ],
+        "created": [
+          78
+        ],
+        "reference.": [
+          79
+        ],
+        "findings": [
+          81
+        ],
+        "demonstrate": [
+          82
+        ],
+        "promising": [
+          84
+        ],
+        "potential": [
+          85
+        ],
+        "state-of-the-art": [
+          88
+        ],
+        "commercial": [
+          89
+        ],
+        "LLMs": [
+          90
+        ],
+        "zero-shot": [
+          93
+        ],
+        "scenario.": [
+          94
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7239640081",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 6
+        },
+        {
+          "year": 2025,
+          "cited_by_count": 3
+        },
+        {
+          "year": 2024,
+          "cited_by_count": 1
+        }
+      ],
+      "updated_date": "2026-12-03T09:09:56.398399",
+      "created_date": "2026-11-25T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W7239510354",
+      "doi": null,
+      "title": "Mapping by Example: Towards an RML Mapping Reverse Engineering Pipeline",
+      "display_name": "Mapping by Example: Towards an RML Mapping Reverse Engineering Pipeline",
+      "alternate_titles": [],
+      "relevance_score": 31.611528,
+      "publication_year": 2025,
+      "publication_date": "2025-07-19",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W7239510354"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "pmh:oai:ceur-ws.org:Vol-3999/paper5",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://ceur-ws.org/Vol-3999/paper5.pdf",
+        "pdf_url": "https://ceur-ws.org/Vol-3999/paper5.pdf",
+        "source": {
+          "id": "https://openalex.org/S4210204615",
+          "display_name": "CEUR Workshop Proceedings",
+          "issn_l": "1613-0073",
+          "issn": [
+            "1613-0073"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/I4210134436",
+          "host_organization_name": "German Informatics Society",
+          "host_organization_lineage": [
+            "https://openalex.org/I4210134436"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "CEUR Workshop Proceedings",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W7239510354"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "conference-paper",
+      "is_traditional": true,
+      "indexed_in": [],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://ceur-ws.org/Vol-3999/paper5.pdf",
+        "any_repository_has_fulltext": false
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5051065782",
+            "display_name": "Michael Freund",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1601-9331",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1601-9331"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210124274",
+              "display_name": "Fraunhofer Institute for Integrated Circuits",
+              "ror": "https://ror.org/024ape423",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I4210124274",
+                "https://openalex.org/I4923324"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Michael Freund",
+          "raw_affiliation_strings": [
+            "Fraunhofer Institute for Integrated Circuits IIS , N\u00fcrnberg , Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Fraunhofer Institute for Integrated Circuits IIS , N\u00fcrnberg , Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210124274"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5060390798",
+            "display_name": "Rene Dorsch",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-6857-7314",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-6857-7314"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210124274",
+              "display_name": "Fraunhofer Institute for Integrated Circuits",
+              "ror": "https://ror.org/024ape423",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I4210124274",
+                "https://openalex.org/I4923324"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Rene Dorsch",
+          "raw_affiliation_strings": [
+            "Fraunhofer Institute for Integrated Circuits IIS , N\u00fcrnberg , Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Fraunhofer Institute for Integrated Circuits IIS , N\u00fcrnberg , Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210124274"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5102009761",
+            "display_name": "Sebastian Schmid",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-5836-3029",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-5836-3029"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I181369854",
+              "display_name": "Friedrich-Alexander-Universit\u00e4t Erlangen-N\u00fcrnberg",
+              "ror": "https://ror.org/00f7hpc57",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I181369854"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Sebastian Schmid",
+          "raw_affiliation_strings": [
+            "Friedrich-Alexander-Universit\u00e4t Erlangen-N\u00fcrnberg , N\u00fcrnberg , Germany"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Friedrich-Alexander-Universit\u00e4t Erlangen-N\u00fcrnberg , N\u00fcrnberg , Germany",
+              "institution_ids": [
+                "https://openalex.org/I181369854"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5005541483",
+            "display_name": "Andreas Hart",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Andreas Hart",
+          "raw_affiliation_strings": [],
+          "raw_orcid": null,
+          "affiliations": []
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 2,
+      "corresponding_author_ids": [],
+      "corresponding_institution_ids": [],
+      "apc_list": null,
+      "apc_paid": null,
+      "fwci": 0.0,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 0,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.0,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": null,
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T10215",
+        "display_name": "Semantic Web and Ontologies",
+        "score": 0.9824000000953674,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1702",
+          "display_name": "Artificial Intelligence"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/17",
+          "display_name": "Computer Science"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T10215",
+          "display_name": "Semantic Web and Ontologies",
+          "score": 0.9824000000953674,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T14330",
+          "display_name": "Library Science and Information Systems",
+          "score": 0.002300000051036477,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1710",
+            "display_name": "Information Systems"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11450",
+          "display_name": "Model-Driven Software Engineering Techniques",
+          "score": 0.002099999925121665,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1712",
+            "display_name": "Software"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/reverse-engineering",
+          "display_name": "reverse engineering",
+          "score": 0.9269999861717224
+        },
+        {
+          "id": "https://openalex.org/keywords/large-language-models",
+          "display_name": "large language models",
+          "score": 0.7440000176429749
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C43521106",
+          "wikidata": "https://www.wikidata.org/wiki/Q2165493",
+          "display_name": "Pipeline (software)",
+          "level": 2,
+          "score": 0.558899998664856
+        },
+        {
+          "id": "https://openalex.org/C207850805",
+          "wikidata": "https://www.wikidata.org/wiki/Q269608",
+          "display_name": "Reverse engineering",
+          "level": 2,
+          "score": 0.5220999717712402
+        },
+        {
+          "id": "https://openalex.org/C41008148",
+          "wikidata": "https://www.wikidata.org/wiki/Q21198",
+          "display_name": "Computer science",
+          "level": 0,
+          "score": 0.49779999256134033
+        },
+        {
+          "id": "https://openalex.org/C98045186",
+          "wikidata": "https://www.wikidata.org/wiki/Q205663",
+          "display_name": "Process (computing)",
+          "level": 2,
+          "score": 0.2867000102996826
+        },
+        {
+          "id": "https://openalex.org/C127413603",
+          "wikidata": "https://www.wikidata.org/wiki/Q11023",
+          "display_name": "Engineering",
+          "level": 0,
+          "score": 0.2840999960899353
+        },
+        {
+          "id": "https://openalex.org/C199639397",
+          "wikidata": "https://www.wikidata.org/wiki/Q1788588",
+          "display_name": "Engineering drawing",
+          "level": 1,
+          "score": 0.2782000005245209
+        },
+        {
+          "id": "https://openalex.org/C201995342",
+          "wikidata": "https://www.wikidata.org/wiki/Q682496",
+          "display_name": "Systems engineering",
+          "level": 1,
+          "score": 0.27090001106262207
+        },
+        {
+          "id": "https://openalex.org/C115901376",
+          "wikidata": "https://www.wikidata.org/wiki/Q184199",
+          "display_name": "Automation",
+          "level": 2,
+          "score": 0.26570001244544983
+        },
+        {
+          "id": "https://openalex.org/C133462117",
+          "wikidata": "https://www.wikidata.org/wiki/Q4929239",
+          "display_name": "Data collection",
+          "level": 2,
+          "score": 0.260699987411499
+        },
+        {
+          "id": "https://openalex.org/C116834253",
+          "wikidata": "https://www.wikidata.org/wiki/Q2039217",
+          "display_name": "Identification (biology)",
+          "level": 2,
+          "score": 0.24889999628067017
+        }
+      ],
+      "mesh": [],
+      "locations_count": 1,
+      "locations": [
+        {
+          "id": "pmh:oai:ceur-ws.org:Vol-3999/paper5",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://ceur-ws.org/Vol-3999/paper5.pdf",
+          "pdf_url": "https://ceur-ws.org/Vol-3999/paper5.pdf",
+          "source": {
+            "id": "https://openalex.org/S4210204615",
+            "display_name": "CEUR Workshop Proceedings",
+            "issn_l": "1613-0073",
+            "issn": [
+              "1613-0073"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "jufo-1",
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/I4210134436",
+            "host_organization_name": "German Informatics Society",
+            "host_organization_lineage": [
+              "https://openalex.org/I4210134436"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "conference"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "CEUR Workshop Proceedings",
+          "raw_type": "info:eu-repo/semantics/conferenceObject"
+        }
+      ],
+      "best_oa_location": {
+        "id": "pmh:oai:ceur-ws.org:Vol-3999/paper5",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://ceur-ws.org/Vol-3999/paper5.pdf",
+        "pdf_url": "https://ceur-ws.org/Vol-3999/paper5.pdf",
+        "source": {
+          "id": "https://openalex.org/S4210204615",
+          "display_name": "CEUR Workshop Proceedings",
+          "issn_l": "1613-0073",
+          "issn": [
+            "1613-0073"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/I4210134436",
+          "host_organization_name": "German Informatics Society",
+          "host_organization_lineage": [
+            "https://openalex.org/I4210134436"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "CEUR Workshop Proceedings",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "sustainable_development_goals": [],
+      "study_designs": [],
+      "awards": [],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4303701741",
+          "display_name": "Bundesministerium f\u00fcr Wirtschaft und Klimaschutz",
+          "ror": "https://ror.org/02vgg2808"
+        }
+      ],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W7239510354.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W7239510354.grobid-xml"
+      },
+      "referenced_works_count": 27,
+      "referenced_works": [
+        "https://openalex.org/W1559742199",
+        "https://openalex.org/W2024958874",
+        "https://openalex.org/W2282077562",
+        "https://openalex.org/W2295890767",
+        "https://openalex.org/W2470559282",
+        "https://openalex.org/W2529049456",
+        "https://openalex.org/W2886942038",
+        "https://openalex.org/W2946734970",
+        "https://openalex.org/W2948163032",
+        "https://openalex.org/W2963174348",
+        "https://openalex.org/W3010336026",
+        "https://openalex.org/W3030163527",
+        "https://openalex.org/W3049725509",
+        "https://openalex.org/W3205592248",
+        "https://openalex.org/W3208057978",
+        "https://openalex.org/W4293124870",
+        "https://openalex.org/W4307475884",
+        "https://openalex.org/W4388144216",
+        "https://openalex.org/W4392240262",
+        "https://openalex.org/W4392822465",
+        "https://openalex.org/W4397048913",
+        "https://openalex.org/W4405737431",
+        "https://openalex.org/W6930369005",
+        "https://openalex.org/W6967372651",
+        "https://openalex.org/W6980141488",
+        "https://openalex.org/W7017410842",
+        "https://openalex.org/W7239640081"
+      ],
+      "related_works": [
+        "https://openalex.org/W2569272437",
+        "https://openalex.org/W7147017801",
+        "https://openalex.org/W1606501571",
+        "https://openalex.org/W6987719183",
+        "https://openalex.org/W1989017179",
+        "https://openalex.org/W619178908",
+        "https://openalex.org/W2767211095",
+        "https://openalex.org/W2503686459",
+        "https://openalex.org/W2575712260",
+        "https://openalex.org/W6922534863"
+      ],
+      "abstract_inverted_index": {
+        "We": [
+          0,
+          22
+        ],
+        "introduce": [
+          1
+        ],
+        "a": [
+          2,
+          13,
+          41,
+          110,
+          114,
+          138,
+          170
+        ],
+        "reverse": [
+          3,
+          33,
+          48
+        ],
+        "engineering": [
+          4,
+          34,
+          49
+        ],
+        "pipeline": [
+          5,
+          74
+        ],
+        "to": [
+          6,
+          30,
+          53,
+          98,
+          109,
+          149
+        ],
+        "generate": [
+          7
+        ],
+        "an": [
+          8,
+          18,
+          63,
+          77,
+          155
+        ],
+        "RML": [
+          9,
+          78,
+          103,
+          120
+        ],
+        "mapping": [
+          10,
+          79,
+          121
+        ],
+        "document": [
+          11,
+          80,
+          122
+        ],
+        "from": [
+          12,
+          180
+        ],
+        "given": [
+          14
+        ],
+        "non-RDF": [
+          15,
+          55,
+          70,
+          84,
+          193
+        ],
+        "source": [
+          16
+        ],
+        "and": [
+          17,
+          24,
+          36,
+          72,
+          107,
+          134,
+          196
+        ],
+        "expected": [
+          19
+        ],
+        "RDF": [
+          20,
+          58,
+          65,
+          89,
+          203,
+          208
+        ],
+        "graph.": [
+          21,
+          90,
+          209
+        ],
+        "present": [
+          23
+        ],
+        "discuss": [
+          25
+        ],
+        "the": [
+          26,
+          32,
+          38,
+          73,
+          83,
+          87,
+          99,
+          102,
+          127,
+          145,
+          166,
+          181,
+          189,
+          199,
+          206
+        ],
+        "core": [
+          27,
+          104
+        ],
+        "algorithms": [
+          28,
+          39
+        ],
+        "required": [
+          29
+        ],
+        "implement": [
+          31
+        ],
+        "pipeline,": [
+          35
+        ],
+        "demonstrate": [
+          37
+        ],
+        "in": [
+          40,
+          129,
+          205
+        ],
+        "prototypical": [
+          42
+        ],
+        "implementation": [
+          43
+        ],
+        "called": [
+          44
+        ],
+        "ReMap.": [
+          45
+        ],
+        "The": [
+          46,
+          91,
+          141,
+          161
+        ],
+        "proposed": [
+          47
+        ],
+        "approach": [
+          50,
+          112,
+          157
+        ],
+        "enables": [
+          51
+        ],
+        "users": [
+          52
+        ],
+        "convert": [
+          54
+        ],
+        "data": [
+          56
+        ],
+        "into": [
+          57,
+          86
+        ],
+        "by": [
+          59
+        ],
+        "example.": [
+          60
+        ],
+        "Users": [
+          61
+        ],
+        "provide": [
+          62
+        ],
+        "example": [
+          64
+        ],
+        "output": [
+          66
+        ],
+        "graph": [
+          67
+        ],
+        "based": [
+          68
+        ],
+        "on": [
+          69
+        ],
+        "input,": [
+          71
+        ],
+        "automatically": [
+          75
+        ],
+        "generates": [
+          76
+        ],
+        "that": [
+          81,
+          144,
+          165
+        ],
+        "transforms": [
+          82
+        ],
+        "input": [
+          85,
+          194
+        ],
+        "desired": [
+          88
+        ],
+        "ReMap": [
+          92,
+          146,
+          167
+        ],
+        "tool": [
+          93,
+          147,
+          168
+        ],
+        "is": [
+          94
+        ],
+        "evaluated": [
+          95,
+          126
+        ],
+        "for": [
+          96,
+          119
+        ],
+        "conformance": [
+          97
+        ],
+        "specification": [
+          100
+        ],
+        "using": [
+          101,
+          113,
+          137
+        ],
+        "test": [
+          105,
+          152
+        ],
+        "cases": [
+          106
+        ],
+        "compared": [
+          108
+        ],
+        "similar": [
+          111
+        ],
+        "Large": [
+          115
+        ],
+        "Language": [
+          116
+        ],
+        "Model": [
+          117
+        ],
+        "(LLM)": [
+          118
+        ],
+        "generation.": [
+          123
+        ],
+        "Additionally": [
+          124
+        ],
+        "we": [
+          125
+        ],
+        "performance": [
+          128,
+          162
+        ],
+        "terms": [
+          130,
+          204
+        ],
+        "of": [
+          131,
+          173,
+          192,
+          202
+        ],
+        "execution": [
+          132
+        ],
+        "time": [
+          133,
+          171
+        ],
+        "memory": [
+          135
+        ],
+        "consumption": [
+          136
+        ],
+        "benchmark": [
+          139
+        ],
+        "dataset.": [
+          140
+        ],
+        "results": [
+          142,
+          163
+        ],
+        "show": [
+          143,
+          164
+        ],
+        "conforms": [
+          148
+        ],
+        "all": [
+          150
+        ],
+        "applicable": [
+          151
+        ],
+        "cases,": [
+          153
+        ],
+        "while": [
+          154
+        ],
+        "LLM-based": [
+          156
+        ],
+        "performs": [
+          158
+        ],
+        "31%": [
+          159
+        ],
+        "worse.": [
+          160
+        ],
+        "exhibits": [
+          169
+        ],
+        "complexity": [
+          172
+        ],
+        "\ud835\udcaa((\ud835\udc5b": [
+          174
+        ],
+        "\u22c5": [
+          175
+        ],
+        "\ud835\udc5e)": [
+          176
+        ],
+        "2": [
+          177
+        ],
+        ")": [
+          178
+        ],
+        "resulting": [
+          179
+        ],
+        "quadratic": [
+          182
+        ],
+        "join": [
+          183
+        ],
+        "detection": [
+          184
+        ],
+        "step,": [
+          185
+        ],
+        "where": [
+          186
+        ],
+        "\ud835\udc5b": [
+          187
+        ],
+        "represents": [
+          188
+        ],
+        "total": [
+          190,
+          200
+        ],
+        "number": [
+          191,
+          201
+        ],
+        "elements": [
+          195
+        ],
+        "\ud835\udc5e": [
+          197
+        ],
+        "denotes": [
+          198
+        ],
+        "target": [
+          207
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7239510354",
+      "counts_by_year": [],
+      "updated_date": "2026-11-30T10:53:49.223530",
+      "created_date": "2026-11-25T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W7239519521",
+      "doi": null,
+      "title": "Shifting Models Left: End-to-End Traceability as a Foundation for Knowledge Graphs as Data Products",
+      "display_name": "Shifting Models Left: End-to-End Traceability as a Foundation for Knowledge Graphs as Data Products",
+      "alternate_titles": [],
+      "relevance_score": 28.104277,
+      "publication_year": 2026,
+      "publication_date": "2026-08-24",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W7239519521"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "pmh:oai:ceur-ws.org:Vol-4245/paper1",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://ceur-ws.org/Vol-4245/paper1.pdf",
+        "pdf_url": "https://ceur-ws.org/Vol-4245/paper1.pdf",
+        "source": {
+          "id": "https://openalex.org/S4210204615",
+          "display_name": "CEUR Workshop Proceedings",
+          "issn_l": "1613-0073",
+          "issn": [
+            "1613-0073"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/I4210134436",
+          "host_organization_name": "German Informatics Society",
+          "host_organization_lineage": [
+            "https://openalex.org/I4210134436"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "CEUR Workshop Proceedings",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "parent_works": [],
+      "lineage": [
+        "https://openalex.org/W7239519521"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "conference-paper",
+      "is_traditional": true,
+      "indexed_in": [],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://ceur-ws.org/Vol-4245/paper1.pdf",
+        "any_repository_has_fulltext": false
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5088701226",
+            "display_name": "Lionel Tailhardat",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5887-899X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5887-899X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I19370010",
+              "display_name": "Orange (France)",
+              "ror": "https://ror.org/035j0tq82",
+              "country_code": "FR",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I19370010"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Lionel Tailhardat",
+          "raw_affiliation_strings": [
+            "Orange Research , France"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Orange Research , France",
+              "institution_ids": [
+                "https://openalex.org/I19370010"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5164061174",
+            "display_name": "Joanna Balcerzak",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I19370010",
+              "display_name": "Orange (France)",
+              "ror": "https://ror.org/035j0tq82",
+              "country_code": "FR",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I19370010"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Joanna Balcerzak",
+          "raw_affiliation_strings": [
+            "Orange Research , France"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Orange Research , France",
+              "institution_ids": [
+                "https://openalex.org/I19370010"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5068101885",
+            "display_name": "Arij Elmajed",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I19370010",
+              "display_name": "Orange (France)",
+              "ror": "https://ror.org/035j0tq82",
+              "country_code": "FR",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I19370010"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Arij Elmajed",
+          "raw_affiliation_strings": [
+            "Orange Research , France"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Orange Research , France",
+              "institution_ids": [
+                "https://openalex.org/I19370010"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5027281965",
+            "display_name": "Pano Maria",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Pano Maria",
+          "raw_affiliation_strings": [
+            "ModelDesk , The Netherlands"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "ModelDesk , The Netherlands",
+              "institution_ids": []
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5164095231",
+            "display_name": "Gabriel Fomi-NGameni",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I19370010",
+              "display_name": "Orange (France)",
+              "ror": "https://ror.org/035j0tq82",
+              "country_code": "FR",
+              "type": "company",
+              "lineage": [
+                "https://openalex.org/I19370010"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Gabriel Fomi-NGameni",
+          "raw_affiliation_strings": [
+            "Orange Research , France"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Orange Research , France",
+              "institution_ids": [
+                "https://openalex.org/I19370010"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 1,
+      "corresponding_author_ids": [],
+      "corresponding_institution_ids": [],
+      "apc_list": null,
+      "apc_paid": null,
+      "fwci": 0.0,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 0,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.0,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": null,
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T10215",
+        "display_name": "Semantic Web and Ontologies",
+        "score": 0.9970999956130981,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1702",
+          "display_name": "Artificial Intelligence"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/17",
+          "display_name": "Computer Science"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T10215",
+          "display_name": "Semantic Web and Ontologies",
+          "score": 0.9970999956130981,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T14222",
+          "display_name": "Knowledge Management and Technology",
+          "score": 0.0006000000284984708,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1802",
+            "display_name": "Information Systems and Management"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/18",
+            "display_name": "Decision Sciences"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/2",
+            "display_name": "Social Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11273",
+          "display_name": "Advanced Graph Neural Networks",
+          "score": 0.00019999999494757503,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/knowledge-graphs",
+          "display_name": "knowledge graphs",
+          "score": 0.7770000100135803
+        },
+        {
+          "id": "https://openalex.org/keywords/data-products",
+          "display_name": "data products",
+          "score": 0.6819999814033508
+        },
+        {
+          "id": "https://openalex.org/keywords/semantic-integration",
+          "display_name": "semantic integration",
+          "score": 0.7919999957084656
+        },
+        {
+          "id": "https://openalex.org/keywords/multi-source-data-fusion",
+          "display_name": "multi-source data fusion",
+          "score": 0.7620000243186951
+        },
+        {
+          "id": "https://openalex.org/keywords/knowledge-graph-construction",
+          "display_name": "knowledge graph construction",
+          "score": 0.7279999852180481
+        },
+        {
+          "id": "https://openalex.org/keywords/semantic-web",
+          "display_name": "semantic web",
+          "score": 0.5600000023841858
+        },
+        {
+          "id": "https://openalex.org/keywords/formal-proof",
+          "display_name": "formal proof",
+          "score": 0.7139999866485596
+        },
+        {
+          "id": "https://openalex.org/keywords/knowledge-engineering",
+          "display_name": "knowledge engineering",
+          "score": 0.621999979019165
+        },
+        {
+          "id": "https://openalex.org/keywords/decision-support-system",
+          "display_name": "decision support system",
+          "score": 0.7440000176429749
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C153876917",
+          "wikidata": "https://www.wikidata.org/wiki/Q899704",
+          "display_name": "Traceability",
+          "level": 2,
+          "score": 0.6840000152587891
+        },
+        {
+          "id": "https://openalex.org/C41008148",
+          "wikidata": "https://www.wikidata.org/wiki/Q21198",
+          "display_name": "Computer science",
+          "level": 0,
+          "score": 0.5873000025749207
+        },
+        {
+          "id": "https://openalex.org/C2780966255",
+          "wikidata": "https://www.wikidata.org/wiki/Q5474306",
+          "display_name": "Foundation (evidence)",
+          "level": 2,
+          "score": 0.5570999979972839
+        },
+        {
+          "id": "https://openalex.org/C2522767166",
+          "wikidata": "https://www.wikidata.org/wiki/Q2374463",
+          "display_name": "Data science",
+          "level": 1,
+          "score": 0.3131999969482422
+        },
+        {
+          "id": "https://openalex.org/C90673727",
+          "wikidata": "https://www.wikidata.org/wiki/Q901718",
+          "display_name": "Product (mathematics)",
+          "level": 2,
+          "score": 0.3124000132083893
+        },
+        {
+          "id": "https://openalex.org/C115925183",
+          "wikidata": "https://www.wikidata.org/wiki/Q1412694",
+          "display_name": "Knowledge-based systems",
+          "level": 2,
+          "score": 0.29120001196861267
+        },
+        {
+          "id": "https://openalex.org/C124101348",
+          "wikidata": "https://www.wikidata.org/wiki/Q172491",
+          "display_name": "Data mining",
+          "level": 1,
+          "score": 0.29019999504089355
+        },
+        {
+          "id": "https://openalex.org/C154945302",
+          "wikidata": "https://www.wikidata.org/wiki/Q11660",
+          "display_name": "Artificial intelligence",
+          "level": 1,
+          "score": 0.2870999872684479
+        },
+        {
+          "id": "https://openalex.org/C161301231",
+          "wikidata": "https://www.wikidata.org/wiki/Q3478658",
+          "display_name": "Knowledge representation and reasoning",
+          "level": 2,
+          "score": 0.28349998593330383
+        },
+        {
+          "id": "https://openalex.org/C67186912",
+          "wikidata": "https://www.wikidata.org/wiki/Q367664",
+          "display_name": "Data modeling",
+          "level": 2,
+          "score": 0.2822999954223633
+        },
+        {
+          "id": "https://openalex.org/C56739046",
+          "wikidata": "https://www.wikidata.org/wiki/Q192060",
+          "display_name": "Knowledge management",
+          "level": 1,
+          "score": 0.2759000062942505
+        },
+        {
+          "id": "https://openalex.org/C180198813",
+          "wikidata": "https://www.wikidata.org/wiki/Q121182",
+          "display_name": "Information system",
+          "level": 2,
+          "score": 0.26440000534057617
+        },
+        {
+          "id": "https://openalex.org/C120567893",
+          "wikidata": "https://www.wikidata.org/wiki/Q1582085",
+          "display_name": "Knowledge extraction",
+          "level": 2,
+          "score": 0.25699999928474426
+        }
+      ],
+      "mesh": [],
+      "locations_count": 1,
+      "locations": [
+        {
+          "id": "pmh:oai:ceur-ws.org:Vol-4245/paper1",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://ceur-ws.org/Vol-4245/paper1.pdf",
+          "pdf_url": "https://ceur-ws.org/Vol-4245/paper1.pdf",
+          "source": {
+            "id": "https://openalex.org/S4210204615",
+            "display_name": "CEUR Workshop Proceedings",
+            "issn_l": "1613-0073",
+            "issn": [
+              "1613-0073"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "jufo-1",
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/I4210134436",
+            "host_organization_name": "German Informatics Society",
+            "host_organization_lineage": [
+              "https://openalex.org/I4210134436"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "conference"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "CEUR Workshop Proceedings",
+          "raw_type": "info:eu-repo/semantics/conferenceObject"
+        }
+      ],
+      "best_oa_location": {
+        "id": "pmh:oai:ceur-ws.org:Vol-4245/paper1",
+        "doi": null,
+        "is_oa": true,
+        "landing_page_url": "https://ceur-ws.org/Vol-4245/paper1.pdf",
+        "pdf_url": "https://ceur-ws.org/Vol-4245/paper1.pdf",
+        "source": {
+          "id": "https://openalex.org/S4210204615",
+          "display_name": "CEUR Workshop Proceedings",
+          "issn_l": "1613-0073",
+          "issn": [
+            "1613-0073"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/I4210134436",
+          "host_organization_name": "German Informatics Society",
+          "host_organization_lineage": [
+            "https://openalex.org/I4210134436"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "CEUR Workshop Proceedings",
+        "raw_type": "info:eu-repo/semantics/conferenceObject"
+      },
+      "sustainable_development_goals": [],
+      "study_designs": [],
+      "awards": [],
+      "funders": [],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W7239519521.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W7239519521.grobid-xml"
+      },
+      "referenced_works_count": 31,
+      "referenced_works": [
+        "https://openalex.org/W1571801236",
+        "https://openalex.org/W1992673035",
+        "https://openalex.org/W2181586892",
+        "https://openalex.org/W2293299776",
+        "https://openalex.org/W2551682582",
+        "https://openalex.org/W2625039246",
+        "https://openalex.org/W2744040980",
+        "https://openalex.org/W2766945679",
+        "https://openalex.org/W2942676907",
+        "https://openalex.org/W2972311463",
+        "https://openalex.org/W3021881685",
+        "https://openalex.org/W3202108273",
+        "https://openalex.org/W3213005726",
+        "https://openalex.org/W4205530202",
+        "https://openalex.org/W4226139338",
+        "https://openalex.org/W4285216439",
+        "https://openalex.org/W4385713428",
+        "https://openalex.org/W4388144216",
+        "https://openalex.org/W4397048909",
+        "https://openalex.org/W4400976776",
+        "https://openalex.org/W4406870077",
+        "https://openalex.org/W4408336577",
+        "https://openalex.org/W4411811371",
+        "https://openalex.org/W7027893691",
+        "https://openalex.org/W7033706313",
+        "https://openalex.org/W7037028878",
+        "https://openalex.org/W7051988429",
+        "https://openalex.org/W7086974834",
+        "https://openalex.org/W7238558704",
+        "https://openalex.org/W7239513881",
+        "https://openalex.org/W7239640081"
+      ],
+      "related_works": [
+        "https://openalex.org/W7239630124",
+        "https://openalex.org/W7239482892",
+        "https://openalex.org/W7239654351",
+        "https://openalex.org/W7239661914",
+        "https://openalex.org/W7222060167",
+        "https://openalex.org/W7239508716",
+        "https://openalex.org/W7239699572",
+        "https://openalex.org/W7239451503",
+        "https://openalex.org/W7212181063",
+        "https://openalex.org/W4294816105"
+      ],
+      "abstract_inverted_index": {
+        "Various": [
+          0
+        ],
+        "methods": [
+          1
+        ],
+        "and": [
+          2,
+          94,
+          115
+        ],
+        "tools": [
+          3
+        ],
+        "already": [
+          4
+        ],
+        "exist": [
+          5
+        ],
+        "in": [
+          6,
+          107
+        ],
+        "the": [
+          7,
+          26,
+          44,
+          50,
+          62,
+          65,
+          69,
+          80,
+          85,
+          96,
+          108,
+          116
+        ],
+        "field": [
+          8
+        ],
+        "of": [
+          9,
+          29,
+          49,
+          68,
+          82,
+          111,
+          118,
+          121
+        ],
+        "knowledge": [
+          10,
+          20,
+          35,
+          97
+        ],
+        "graph": [
+          11,
+          36,
+          98
+        ],
+        "construction,": [
+          12
+        ],
+        "which": [
+          13
+        ],
+        "can": [
+          14
+        ],
+        "be": [
+          15
+        ],
+        "combined": [
+          16
+        ],
+        "into": [
+          17,
+          33
+        ],
+        "pipelines": [
+          18
+        ],
+        "for": [
+          19
+        ],
+        "graph-based": [
+          21
+        ],
+        "decision": [
+          22
+        ],
+        "support": [
+          23
+        ],
+        "systems.": [
+          24,
+          122
+        ],
+        "However,": [
+          25
+        ],
+        "semantic": [
+          27
+        ],
+        "integration": [
+          28,
+          74
+        ],
+        "multiple": [
+          30
+        ],
+        "data": [
+          31,
+          101
+        ],
+        "sources": [
+          32
+        ],
+        "a": [
+          34,
+          38,
+          100
+        ],
+        "is": [
+          37
+        ],
+        "craftsmanship": [
+          39
+        ],
+        "task": [
+          40
+        ],
+        "closely": [
+          41
+        ],
+        "linked": [
+          42
+        ],
+        "to": [
+          43,
+          60
+        ],
+        "knowledge/data": [
+          45
+        ],
+        "engineers'": [
+          46
+        ],
+        "deep": [
+          47
+        ],
+        "understanding": [
+          48
+        ],
+        "information": [
+          51
+        ],
+        "system": [
+          52
+        ],
+        "they": [
+          53
+        ],
+        "work": [
+          54
+        ],
+        "in.": [
+          55
+        ],
+        "This": [
+          56
+        ],
+        "vision": [
+          57
+        ],
+        "paper": [
+          58
+        ],
+        "proposes": [
+          59
+        ],
+        "approach": [
+          61
+        ],
+        "problem": [
+          63
+        ],
+        "from": [
+          64,
+          79
+        ],
+        "opposite": [
+          66
+        ],
+        "side": [
+          67
+        ],
+        "pipeline,": [
+          70
+        ],
+        "rather": [
+          71
+        ],
+        "than": [
+          72
+        ],
+        "assembling": [
+          73
+        ],
+        "logic": [
+          75
+        ],
+        "bottom-up,": [
+          76
+        ],
+        "we": [
+          77
+        ],
+        "start": [
+          78
+        ],
+        "hypothesis": [
+          81
+        ],
+        "end-to-end": [
+          83
+        ],
+        "traceability,": [
+          84
+        ],
+        "verification": [
+          86
+        ],
+        "mechanism": [
+          87
+        ],
+        "that": [
+          88
+        ],
+        "makes": [
+          89
+        ],
+        "\"shifting": [
+          90
+        ],
+        "semantics": [
+          91
+        ],
+        "left\"": [
+          92
+        ],
+        "operational,": [
+          93
+        ],
+        "views": [
+          95
+        ],
+        "as": [
+          99
+        ],
+        "product.": [
+          102
+        ],
+        "Our": [
+          103
+        ],
+        "proposals": [
+          104
+        ],
+        "are": [
+          105
+        ],
+        "grounded": [
+          106
+        ],
+        "logical": [
+          109
+        ],
+        "nature": [
+          110
+        ],
+        "Semantic": [
+          112
+        ],
+        "Web": [
+          113
+        ],
+        "technologies": [
+          114
+        ],
+        "concept": [
+          117
+        ],
+        "formal": [
+          119
+        ],
+        "proof": [
+          120
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7239519521",
+      "counts_by_year": [],
+      "updated_date": "2026-11-29T10:15:13.290424",
+      "created_date": "2026-11-25T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W7162045147",
+      "doi": "https://doi.org/10.4230/tgdk.4.2.9",
+      "title": "BLINKG: A Benchmark for LLM-Integrated Knowledge Graph Generation",
+      "display_name": "BLINKG: A Benchmark for LLM-Integrated Knowledge Graph Generation",
+      "alternate_titles": [],
+      "relevance_score": 27.897058,
+      "publication_year": 2026,
+      "publication_date": "2026-05-19",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W7162045147",
+        "doi": "https://doi.org/10.4230/tgdk.4.2.9",
+        "arxiv": "https://arxiv.org/abs/2605.19518"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.4230/tgdk.4.2.9",
+        "doi": "https://doi.org/10.4230/tgdk.4.2.9",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.4230/tgdk.4.2.9",
+        "pdf_url": "https://drops.dagstuhl.de/storage/08tgdk/tgdk-vol004/tgdk-vol004-issue002/TGDK.4.2.9/TGDK.4.2.9.pdf",
+        "source": {
+          "id": "https://openalex.org/S7407061942",
+          "display_name": "Transactions on Graph Data and Knowledge",
+          "issn_l": "2942-7517",
+          "issn": [
+            "2942-7517"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "ddh",
+            "doaj",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310313770",
+          "host_organization_name": "Schloss Dagstuhl \u2014 Leibniz-Zentrum fuer Informatik",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310313770"
+          ],
+          "host_organization_lineage_names": [
+            "Schloss Dagstuhl \u2014 Leibniz-Zentrum fuer Informatik"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": null,
+        "raw_type": "JournalArticle"
+      },
+      "parent_works": [
+        {
+          "id": "https://openalex.org/W7207600569",
+          "display_name": "TGDK, Volume 4, Issue 2, Complete Issue",
+          "relationship": "part",
+          "link_type": "part"
+        }
+      ],
+      "lineage": [
+        "https://openalex.org/W7162045147",
+        "https://openalex.org/W7207600569"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "article",
+      "is_traditional": true,
+      "indexed_in": [
+        "arxiv",
+        "datacite"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "diamond",
+        "oa_url": "https://drops.dagstuhl.de/storage/08tgdk/tgdk-vol004/tgdk-vol004-issue002/TGDK.4.2.9/TGDK.4.2.9.pdf",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5136530927",
+            "display_name": "Carla Castedo",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200284239",
+              "display_name": "Universidade de Santiago de Compostela",
+              "ror": "https://ror.org/030eybx10",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200284239"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Castedo, Carla",
+          "raw_affiliation_strings": [
+            "Centro Singular de Investigaci\u00f3n en Tecnolox\u00edas Intelixentes (CiTIUS), Universidade de Santiago de Compostela, Spain"
+          ],
+          "raw_orcid": "https://orcid.org/0009-0009-6158-1068",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Centro Singular de Investigaci\u00f3n en Tecnolox\u00edas Intelixentes (CiTIUS), Universidade de Santiago de Compostela, Spain",
+              "institution_ids": [
+                "https://openalex.org/I200284239"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5027451981",
+            "display_name": "Enrique Iglesias",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8734-3123",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8734-3123"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210136150",
+              "display_name": "L3S Research Center",
+              "ror": "https://ror.org/039t4wk02",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I114112103",
+                "https://openalex.org/I4210136150",
+                "https://openalex.org/I94509681"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Iglesias, Enrique",
+          "raw_affiliation_strings": [
+            "L3S Research Center Germany, Hannover, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-8734-3123",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "L3S Research Center Germany, Hannover, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210136150"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5035420876",
+            "display_name": "Manuel Lama",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7195-6155",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7195-6155"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200284239",
+              "display_name": "Universidade de Santiago de Compostela",
+              "ror": "https://ror.org/030eybx10",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200284239"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Lama, Manuel",
+          "raw_affiliation_strings": [
+            "Departamento de Electr\u00f3nica e Computaci\u00f3n, Universidade de Santiago de Compostela, Spain",
+            "Centro Singular de Investigaci\u00f3n en Tecnolox\u00edas Intelixentes (CiTIUS), Universidade de Santiago de Compostela, Spain"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-7195-6155",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Departamento de Electr\u00f3nica e Computaci\u00f3n, Universidade de Santiago de Compostela, Spain",
+              "institution_ids": [
+                "https://openalex.org/I200284239"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Centro Singular de Investigaci\u00f3n en Tecnolox\u00edas Intelixentes (CiTIUS), Universidade de Santiago de Compostela, Spain",
+              "institution_ids": [
+                "https://openalex.org/I200284239"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5086940709",
+            "display_name": "Alberto Bugar\u00edn",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3574-3843",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3574-3843"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200284239",
+              "display_name": "Universidade de Santiago de Compostela",
+              "ror": "https://ror.org/030eybx10",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200284239"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Bugar\u00edn-Diz, Alberto",
+          "raw_affiliation_strings": [
+            "Departamento de Electr\u00f3nica e Computaci\u00f3n, Universidade de Santiago de Compostela, Spain",
+            "Centro Singular de Investigaci\u00f3n en Tecnolox\u00edas Intelixentes (CiTIUS), Universidade de Santiago de Compostela, Spain"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-3574-3843",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Departamento de Electr\u00f3nica e Computaci\u00f3n, Universidade de Santiago de Compostela, Spain",
+              "institution_ids": [
+                "https://openalex.org/I200284239"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Centro Singular de Investigaci\u00f3n en Tecnolox\u00edas Intelixentes (CiTIUS), Universidade de Santiago de Compostela, Spain",
+              "institution_ids": [
+                "https://openalex.org/I200284239"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5055433807",
+            "display_name": "Mar\u00eda-Esther Vidal",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1160-8727",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1160-8727"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I114112103",
+              "display_name": "Leibniz University Hannover",
+              "ror": "https://ror.org/0304hq317",
+              "country_code": "DE",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I114112103"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I2802635041",
+              "display_name": "Technische Informationsbibliothek (TIB)",
+              "ror": "https://ror.org/04aj4c181",
+              "country_code": "DE",
+              "type": "archive",
+              "lineage": [
+                "https://openalex.org/I2802635041",
+                "https://openalex.org/I315704651"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210136150",
+              "display_name": "L3S Research Center",
+              "ror": "https://ror.org/039t4wk02",
+              "country_code": "DE",
+              "type": "facility",
+              "lineage": [
+                "https://openalex.org/I114112103",
+                "https://openalex.org/I4210136150",
+                "https://openalex.org/I94509681"
+              ]
+            }
+          ],
+          "countries": [
+            "DE"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Vidal, Maria-Esther",
+          "raw_affiliation_strings": [
+            "L3S Research Center Germany, Hannover, Germany",
+            "TIB Leibniz Information Centre for Science and Technology, Hannover, Germany",
+            "Leibniz University, Hannover, Germany"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-1160-8727",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "L3S Research Center Germany, Hannover, Germany",
+              "institution_ids": [
+                "https://openalex.org/I4210136150"
+              ]
+            },
+            {
+              "raw_affiliation_string": "TIB Leibniz Information Centre for Science and Technology, Hannover, Germany",
+              "institution_ids": [
+                "https://openalex.org/I2802635041"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Leibniz University, Hannover, Germany",
+              "institution_ids": [
+                "https://openalex.org/I114112103"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5013757873",
+            "display_name": "David Chaves-Fraga",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3236-2789",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3236-2789"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200284239",
+              "display_name": "Universidade de Santiago de Compostela",
+              "ror": "https://ror.org/030eybx10",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200284239"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Chaves-Fraga, David",
+          "raw_affiliation_strings": [
+            "Departamento de Electr\u00f3nica e Computaci\u00f3n, Universidade de Santiago de Compostela, Spain",
+            "Centro Singular de Investigaci\u00f3n en Tecnolox\u00edas Intelixentes (CiTIUS), Universidade de Santiago de Compostela, Spain"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-3236-2789",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Departamento de Electr\u00f3nica e Computaci\u00f3n, Universidade de Santiago de Compostela, Spain",
+              "institution_ids": [
+                "https://openalex.org/I200284239"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Centro Singular de Investigaci\u00f3n en Tecnolox\u00edas Intelixentes (CiTIUS), Universidade de Santiago de Compostela, Spain",
+              "institution_ids": [
+                "https://openalex.org/I200284239"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 2,
+      "institutions_distinct_count": 4,
+      "corresponding_author_ids": [],
+      "corresponding_institution_ids": [],
+      "apc_list": null,
+      "apc_paid": null,
+      "fwci": 1.9127,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 2,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.86737254,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 95,
+        "max": 97
+      },
+      "biblio": {
+        "volume": "4",
+        "issue": "2",
+        "first_page": null,
+        "last_page": null
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T10215",
+        "display_name": "Semantic Web and Ontologies",
+        "score": 0.9384999871253967,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1702",
+          "display_name": "Artificial Intelligence"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/17",
+          "display_name": "Computer Science"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T10215",
+          "display_name": "Semantic Web and Ontologies",
+          "score": 0.9384999871253967,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10028",
+          "display_name": "Topic Modeling",
+          "score": 0.03440000116825104,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T11273",
+          "display_name": "Advanced Graph Neural Networks",
+          "score": 0.012299999594688416,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/knowledge-graph-construction",
+          "display_name": "knowledge graph construction",
+          "score": 0.8679999709129333
+        },
+        {
+          "id": "https://openalex.org/keywords/large-language-models",
+          "display_name": "large language models",
+          "score": 0.859000027179718
+        },
+        {
+          "id": "https://openalex.org/keywords/benchmark",
+          "display_name": "benchmark",
+          "score": 0.5450000166893005
+        },
+        {
+          "id": "https://openalex.org/keywords/schema-alignment",
+          "display_name": "schema alignment",
+          "score": 0.5189999938011169
+        },
+        {
+          "id": "https://openalex.org/keywords/heterogeneous-data-sources",
+          "display_name": "heterogeneous data sources",
+          "score": 0.9160000085830688
+        },
+        {
+          "id": "https://openalex.org/keywords/eye-blinking",
+          "display_name": "blinking",
+          "score": 0.5860000252723694
+        },
+        {
+          "id": "https://openalex.org/keywords/semantic-equivalence",
+          "display_name": "semantic equivalence",
+          "score": 0.5189999938011169
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C41008148",
+          "wikidata": "https://www.wikidata.org/wiki/Q21198",
+          "display_name": "Computer science",
+          "level": 0,
+          "score": 0.7020999789237976
+        },
+        {
+          "id": "https://openalex.org/C185798385",
+          "wikidata": "https://www.wikidata.org/wiki/Q1161707",
+          "display_name": "Benchmark (surveying)",
+          "level": 2,
+          "score": 0.6837999820709229
+        },
+        {
+          "id": "https://openalex.org/C25810664",
+          "wikidata": "https://www.wikidata.org/wiki/Q44325",
+          "display_name": "Ontology",
+          "level": 2,
+          "score": 0.6589999794960022
+        },
+        {
+          "id": "https://openalex.org/C52146309",
+          "wikidata": "https://www.wikidata.org/wiki/Q7431116",
+          "display_name": "Schema (genetic algorithms)",
+          "level": 2,
+          "score": 0.588699996471405
+        },
+        {
+          "id": "https://openalex.org/C177264268",
+          "wikidata": "https://www.wikidata.org/wiki/Q1514741",
+          "display_name": "Set (abstract data type)",
+          "level": 2,
+          "score": 0.4586000144481659
+        },
+        {
+          "id": "https://openalex.org/C2522767166",
+          "wikidata": "https://www.wikidata.org/wiki/Q2374463",
+          "display_name": "Data science",
+          "level": 1,
+          "score": 0.41499999165534973
+        },
+        {
+          "id": "https://openalex.org/C132525143",
+          "wikidata": "https://www.wikidata.org/wiki/Q141488",
+          "display_name": "Graph",
+          "level": 2,
+          "score": 0.3887999951839447
+        },
+        {
+          "id": "https://openalex.org/C115903868",
+          "wikidata": "https://www.wikidata.org/wiki/Q80993",
+          "display_name": "Software engineering",
+          "level": 1,
+          "score": 0.37369999289512634
+        },
+        {
+          "id": "https://openalex.org/C2987255567",
+          "wikidata": "https://www.wikidata.org/wiki/Q33002955",
+          "display_name": "Knowledge graph",
+          "level": 2,
+          "score": 0.33379998803138733
+        },
+        {
+          "id": "https://openalex.org/C101230327",
+          "wikidata": "https://www.wikidata.org/wiki/Q826165",
+          "display_name": "Web Ontology Language",
+          "level": 3,
+          "score": 0.3172000050544739
+        },
+        {
+          "id": "https://openalex.org/C154945302",
+          "wikidata": "https://www.wikidata.org/wiki/Q11660",
+          "display_name": "Artificial intelligence",
+          "level": 1,
+          "score": 0.30799999833106995
+        },
+        {
+          "id": "https://openalex.org/C161301231",
+          "wikidata": "https://www.wikidata.org/wiki/Q3478658",
+          "display_name": "Knowledge representation and reasoning",
+          "level": 2,
+          "score": 0.3005000054836273
+        },
+        {
+          "id": "https://openalex.org/C67186912",
+          "wikidata": "https://www.wikidata.org/wiki/Q367664",
+          "display_name": "Data modeling",
+          "level": 2,
+          "score": 0.289000004529953
+        },
+        {
+          "id": "https://openalex.org/C102993220",
+          "wikidata": "https://www.wikidata.org/wiki/Q387196",
+          "display_name": "Description logic",
+          "level": 2,
+          "score": 0.2784999907016754
+        },
+        {
+          "id": "https://openalex.org/C56739046",
+          "wikidata": "https://www.wikidata.org/wiki/Q192060",
+          "display_name": "Knowledge management",
+          "level": 1,
+          "score": 0.27379998564720154
+        },
+        {
+          "id": "https://openalex.org/C124101348",
+          "wikidata": "https://www.wikidata.org/wiki/Q172491",
+          "display_name": "Data mining",
+          "level": 1,
+          "score": 0.2696000039577484
+        },
+        {
+          "id": "https://openalex.org/C119857082",
+          "wikidata": "https://www.wikidata.org/wiki/Q2539",
+          "display_name": "Machine learning",
+          "level": 1,
+          "score": 0.2671000063419342
+        },
+        {
+          "id": "https://openalex.org/C23123220",
+          "wikidata": "https://www.wikidata.org/wiki/Q816826",
+          "display_name": "Information retrieval",
+          "level": 1,
+          "score": 0.266400009393692
+        },
+        {
+          "id": "https://openalex.org/C80444323",
+          "wikidata": "https://www.wikidata.org/wiki/Q2878974",
+          "display_name": "Theoretical computer science",
+          "level": 1,
+          "score": 0.25760000944137573
+        },
+        {
+          "id": "https://openalex.org/C90312973",
+          "wikidata": "https://www.wikidata.org/wiki/Q7449052",
+          "display_name": "Semantic data model",
+          "level": 2,
+          "score": 0.2567000091075897
+        },
+        {
+          "id": "https://openalex.org/C2129575",
+          "wikidata": "https://www.wikidata.org/wiki/Q54837",
+          "display_name": "Semantic Web",
+          "level": 2,
+          "score": 0.25220000743865967
+        },
+        {
+          "id": "https://openalex.org/C4554734",
+          "wikidata": "https://www.wikidata.org/wiki/Q593744",
+          "display_name": "Knowledge base",
+          "level": 2,
+          "score": 0.25029999017715454
+        }
+      ],
+      "mesh": [],
+      "locations_count": 3,
+      "locations": [
+        {
+          "id": "doi:10.4230/tgdk.4.2.9",
+          "doi": "https://doi.org/10.4230/tgdk.4.2.9",
+          "is_oa": true,
+          "landing_page_url": "https://doi.org/10.4230/tgdk.4.2.9",
+          "pdf_url": "https://drops.dagstuhl.de/storage/08tgdk/tgdk-vol004/tgdk-vol004-issue002/TGDK.4.2.9/TGDK.4.2.9.pdf",
+          "source": {
+            "id": "https://openalex.org/S7407061942",
+            "display_name": "Transactions on Graph Data and Knowledge",
+            "issn_l": "2942-7517",
+            "issn": [
+              "2942-7517"
+            ],
+            "is_oa": true,
+            "is_in_doaj": true,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "ddh",
+              "doaj",
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/P4310313770",
+            "host_organization_name": "Schloss Dagstuhl \u2014 Leibniz-Zentrum fuer Informatik",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310313770"
+            ],
+            "host_organization_lineage_names": [
+              "Schloss Dagstuhl \u2014 Leibniz-Zentrum fuer Informatik"
+            ],
+            "type": "journal"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": null,
+          "raw_type": "JournalArticle"
+        },
+        {
+          "id": "pmh:oai:drops-oai.dagstuhl.de:27590",
+          "doi": null,
+          "is_oa": true,
+          "landing_page_url": "https://drops.dagstuhl.de/entities/document/10.4230/TGDK.4.2.9",
+          "pdf_url": "https://drops.dagstuhl.de/storage/08tgdk/tgdk-vol004/tgdk-vol004-issue002/TGDK.4.2.9/TGDK.4.2.9.pdf",
+          "source": {
+            "id": "https://openalex.org/S4377196569",
+            "display_name": "DROPS (Schloss Dagstuhl \u2013 Leibniz Center for Informatics)",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I2799853480",
+            "host_organization_name": "Schloss Dagstuhl \u2013 Leibniz Center for Informatics",
+            "host_organization_lineage": [
+              "https://openalex.org/I2799853480"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": null,
+          "raw_type": "Article"
+        },
+        {
+          "id": "pmh:oai:arXiv.org:2605.19518",
+          "doi": "https://doi.org/10.48550/arxiv.2605.19518",
+          "is_oa": true,
+          "landing_page_url": "https://arxiv.org/abs/2605.19518",
+          "pdf_url": "https://arxiv.org/pdf/2605.19518",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I4402554005",
+            "host_organization_name": "arXiv",
+            "host_organization_lineage": [
+              "https://openalex.org/I4402554005"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        }
+      ],
+      "best_oa_location": {
+        "id": "doi:10.4230/tgdk.4.2.9",
+        "doi": "https://doi.org/10.4230/tgdk.4.2.9",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.4230/tgdk.4.2.9",
+        "pdf_url": "https://drops.dagstuhl.de/storage/08tgdk/tgdk-vol004/tgdk-vol004-issue002/TGDK.4.2.9/TGDK.4.2.9.pdf",
+        "source": {
+          "id": "https://openalex.org/S7407061942",
+          "display_name": "Transactions on Graph Data and Knowledge",
+          "issn_l": "2942-7517",
+          "issn": [
+            "2942-7517"
+          ],
+          "is_oa": true,
+          "is_in_doaj": true,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "ddh",
+            "doaj",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310313770",
+          "host_organization_name": "Schloss Dagstuhl \u2014 Leibniz-Zentrum fuer Informatik",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310313770"
+          ],
+          "host_organization_lineage_names": [
+            "Schloss Dagstuhl \u2014 Leibniz-Zentrum fuer Informatik"
+          ],
+          "type": "journal"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": null,
+        "raw_type": "JournalArticle"
+      },
+      "sustainable_development_goals": [],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G1496055848",
+          "display_name": null,
+          "funder_award_id": "ED431C",
+          "funder_id": "https://openalex.org/F4320326655",
+          "funder_display_name": "Xunta de Galicia"
+        },
+        {
+          "id": "https://openalex.org/G2195862525",
+          "display_name": null,
+          "funder_award_id": "2024-2027 ED431G-2023/04",
+          "funder_id": "https://openalex.org/F4320326655",
+          "funder_display_name": "Xunta de Galicia"
+        },
+        {
+          "id": "https://openalex.org/G2588800179",
+          "display_name": null,
+          "funder_award_id": "2024-2027",
+          "funder_id": "https://openalex.org/F4320320300",
+          "funder_display_name": "European Commission"
+        },
+        {
+          "id": "https://openalex.org/G2715334925",
+          "display_name": null,
+          "funder_award_id": "ED431C 2022/19",
+          "funder_id": "https://openalex.org/F4320326655",
+          "funder_display_name": "Xunta de Galicia"
+        },
+        {
+          "id": "https://openalex.org/G2725535167",
+          "display_name": null,
+          "funder_award_id": "ED431G-2023/04",
+          "funder_id": "https://openalex.org/F4320326655",
+          "funder_display_name": "Xunta de Galicia"
+        },
+        {
+          "id": "https://openalex.org/G2856114727",
+          "display_name": null,
+          "funder_award_id": "PID2023-149549NB-I00",
+          "funder_id": "https://openalex.org/F4320335598",
+          "funder_display_name": "Agencia Estatal de Investigaci\u00f3n"
+        },
+        {
+          "id": "https://openalex.org/G3694284866",
+          "display_name": null,
+          "funder_award_id": "ED431C",
+          "funder_id": "https://openalex.org/F4320335322",
+          "funder_display_name": "European Regional Development Fund"
+        },
+        {
+          "id": "https://openalex.org/G3876637791",
+          "display_name": null,
+          "funder_award_id": "ED431G",
+          "funder_id": "https://openalex.org/F4320326655",
+          "funder_display_name": "Xunta de Galicia"
+        },
+        {
+          "id": "https://openalex.org/G5031324127",
+          "display_name": null,
+          "funder_award_id": "2024-2027 ED431G-2023/04",
+          "funder_id": "https://openalex.org/F4320335322",
+          "funder_display_name": "European Regional Development Fund"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320320300",
+          "display_name": "European Commission",
+          "ror": "https://ror.org/00k4n6c32"
+        },
+        {
+          "id": "https://openalex.org/F4320326655",
+          "display_name": "Xunta de Galicia",
+          "ror": "https://ror.org/0181xnw06"
+        },
+        {
+          "id": "https://openalex.org/F4320328802",
+          "display_name": "Universidade de Santiago de Compostela",
+          "ror": "https://ror.org/030eybx10"
+        },
+        {
+          "id": "https://openalex.org/F4320335322",
+          "display_name": "European Regional Development Fund",
+          "ror": "https://ror.org/00k4n6c32"
+        },
+        {
+          "id": "https://openalex.org/F4320335598",
+          "display_name": "Agencia Estatal de Investigaci\u00f3n",
+          "ror": "https://ror.org/003x0zc53"
+        }
+      ],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W7162045147.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W7162045147.grobid-xml"
+      },
+      "referenced_works_count": 45,
+      "referenced_works": [
+        "https://openalex.org/W573124679",
+        "https://openalex.org/W1482134990",
+        "https://openalex.org/W1483205977",
+        "https://openalex.org/W2008264177",
+        "https://openalex.org/W2140004302",
+        "https://openalex.org/W2299775049",
+        "https://openalex.org/W2547837209",
+        "https://openalex.org/W2587394095",
+        "https://openalex.org/W2838709227",
+        "https://openalex.org/W2886942038",
+        "https://openalex.org/W2946734970",
+        "https://openalex.org/W2980263955",
+        "https://openalex.org/W3013003636",
+        "https://openalex.org/W3048150231",
+        "https://openalex.org/W3114198537",
+        "https://openalex.org/W3190898519",
+        "https://openalex.org/W4293125235",
+        "https://openalex.org/W4293581410",
+        "https://openalex.org/W4310383320",
+        "https://openalex.org/W4313305035",
+        "https://openalex.org/W4385571050",
+        "https://openalex.org/W4388144216",
+        "https://openalex.org/W4390041933",
+        "https://openalex.org/W4393306545",
+        "https://openalex.org/W4399920943",
+        "https://openalex.org/W4401306886",
+        "https://openalex.org/W4401440203",
+        "https://openalex.org/W4403993293",
+        "https://openalex.org/W4404330874",
+        "https://openalex.org/W4404724728",
+        "https://openalex.org/W4405737431",
+        "https://openalex.org/W4405766390",
+        "https://openalex.org/W4406870075",
+        "https://openalex.org/W4410880099",
+        "https://openalex.org/W4411127840",
+        "https://openalex.org/W4411403241",
+        "https://openalex.org/W4414281281",
+        "https://openalex.org/W6892721054",
+        "https://openalex.org/W6950437533",
+        "https://openalex.org/W7062568010",
+        "https://openalex.org/W7070357726",
+        "https://openalex.org/W7094749013",
+        "https://openalex.org/W7119432313",
+        "https://openalex.org/W7135840467",
+        "https://openalex.org/W7135874313"
+      ],
+      "related_works": [
+        "https://openalex.org/W4386384632",
+        "https://openalex.org/W4392822529",
+        "https://openalex.org/W4416245224",
+        "https://openalex.org/W4407849581",
+        "https://openalex.org/W4405261342",
+        "https://openalex.org/W7211967200",
+        "https://openalex.org/W7090700119",
+        "https://openalex.org/W4405957503",
+        "https://openalex.org/W4391093148",
+        "https://openalex.org/W7214220271"
+      ],
+      "abstract_inverted_index": {
+        "Generating": [
+          0
+        ],
+        "Knowledge": [
+          1
+        ],
+        "Graphs": [
+          2
+        ],
+        "(KGs)": [
+          3
+        ],
+        "remains": [
+          4,
+          170
+        ],
+        "one": [
+          5
+        ],
+        "of": [
+          6,
+          61,
+          123,
+          137,
+          153,
+          186,
+          196
+        ],
+        "the": [
+          7,
+          59,
+          120,
+          183
+        ],
+        "most": [
+          8
+        ],
+        "time-consuming": [
+          9
+        ],
+        "and": [
+          10,
+          27,
+          53,
+          105,
+          159
+        ],
+        "labor-intensive": [
+          11
+        ],
+        "tasks": [
+          12
+        ],
+        "for": [
+          13,
+          95,
+          188,
+          198
+        ],
+        "knowledge": [
+          14
+        ],
+        "engineers,": [
+          15
+        ],
+        "as": [
+          16
+        ],
+        "they": [
+          17,
+          99,
+          162
+        ],
+        "need": [
+          18
+        ],
+        "to": [
+          19,
+          38,
+          74,
+          85,
+          118,
+          176
+        ],
+        "identify": [
+          20
+        ],
+        "semantic": [
+          21
+        ],
+        "equivalences": [
+          22
+        ],
+        "between": [
+          23,
+          102
+        ],
+        "input": [
+          24,
+          43
+        ],
+        "data": [
+          25,
+          103,
+          130
+        ],
+        "sources": [
+          26
+        ],
+        "ontology": [
+          28,
+          47,
+          106
+        ],
+        "terms.": [
+          29
+        ],
+        "While": [
+          30
+        ],
+        "declarative": [
+          31
+        ],
+        "solutions": [
+          32
+        ],
+        "(e.g.,": [
+          33
+        ],
+        "RML,": [
+          34
+        ],
+        "SPARQL-Anything)": [
+          35
+        ],
+        "have": [
+          36,
+          81
+        ],
+        "helped": [
+          37
+        ],
+        "generalize": [
+          39
+        ],
+        "this": [
+          40,
+          110,
+          177,
+          209
+        ],
+        "process,": [
+          41
+        ],
+        "aligning": [
+          42
+        ],
+        "schema": [
+          44
+        ],
+        "elements": [
+          45
+        ],
+        "with": [
+          46,
+          139
+        ],
+        "terms": [
+          48
+        ],
+        "still": [
+          49,
+          91
+        ],
+        "involves": [
+          50
+        ],
+        "intricate": [
+          51
+        ],
+        "transformations": [
+          52
+        ],
+        "requires": [
+          54
+        ],
+        "considerable": [
+          55
+        ],
+        "manual": [
+          56
+        ],
+        "effort.": [
+          57
+        ],
+        "With": [
+          58
+        ],
+        "advent": [
+          60
+        ],
+        "Large": [
+          62
+        ],
+        "Language": [
+          63
+        ],
+        "Models": [
+          64
+        ],
+        "(LLMs),": [
+          65
+        ],
+        "there": [
+          66,
+          89
+        ],
+        "is": [
+          67,
+          90
+        ],
+        "growing": [
+          68
+        ],
+        "interest": [
+          69
+        ],
+        "in": [
+          70,
+          109,
+          125,
+          172,
+          208
+        ],
+        "leveraging": [
+          71
+        ],
+        "their": [
+          72,
+          168
+        ],
+        "capabilities": [
+          73,
+          122,
+          185
+        ],
+        "assist": [
+          75
+        ],
+        "KG": [
+          76,
+          87,
+          189,
+          202
+        ],
+        "engineers.": [
+          77
+        ],
+        "Although": [
+          78
+        ],
+        "some": [
+          79
+        ],
+        "studies": [
+          80
+        ],
+        "explored": [
+          82
+        ],
+        "using": [
+          83,
+          157
+        ],
+        "LLMs": [
+          84,
+          124,
+          156,
+          187
+        ],
+        "automate": [
+          86
+        ],
+        "construction,": [
+          88,
+          203
+        ],
+        "no": [
+          92
+        ],
+        "standardized": [
+          93
+        ],
+        "framework": [
+          94
+        ],
+        "assessing": [
+          96
+        ],
+        "how": [
+          97
+        ],
+        "effectively": [
+          98
+        ],
+        "establish": [
+          100
+        ],
+        "correspondences": [
+          101
+        ],
+        "schemes": [
+          104
+        ],
+        "concepts.": [
+          107
+        ],
+        "Therefore,": [
+          108
+        ],
+        "paper,": [
+          111
+        ],
+        "we": [
+          112,
+          179,
+          192
+        ],
+        "propose": [
+          113
+        ],
+        "BLINKG,": [
+          114
+        ],
+        "a": [
+          115,
+          135,
+          194
+        ],
+        "benchmark": [
+          116,
+          133,
+          178
+        ],
+        "designed": [
+          117
+        ],
+        "evaluate": [
+          119
+        ],
+        "mapping": [
+          121
+        ],
+        "constructing": [
+          126
+        ],
+        "KGs": [
+          127
+        ],
+        "from": [
+          128
+        ],
+        "heterogeneous": [
+          129
+        ],
+        "sources.": [
+          131
+        ],
+        "The": [
+          132
+        ],
+        "includes": [
+          134
+        ],
+        "set": [
+          136,
+          195
+        ],
+        "scenarios": [
+          138
+        ],
+        "increasing": [
+          140
+        ],
+        "complexity,": [
+          141
+        ],
+        "based": [
+          142
+        ],
+        "on": [
+          143
+        ],
+        "real-world": [
+          144
+        ],
+        "use": [
+          145
+        ],
+        "cases.": [
+          146
+        ],
+        "We": [
+          147
+        ],
+        "conduct": [
+          148
+        ],
+        "an": [
+          149
+        ],
+        "extensive": [
+          150
+        ],
+        "experimental": [
+          151
+        ],
+        "evaluation": [
+          152
+        ],
+        "several": [
+          154
+        ],
+        "state-of-the-art": [
+          155
+        ],
+        "BLINK": [
+          158
+        ],
+        "observe": [
+          160
+        ],
+        "that": [
+          161
+        ],
+        "already": [
+          163,
+          181
+        ],
+        "offer": [
+          164
+        ],
+        "promising": [
+          165
+        ],
+        "solutions.": [
+          166
+        ],
+        "However,": [
+          167
+        ],
+        "performance": [
+          169
+        ],
+        "limited": [
+          171
+        ],
+        "complex": [
+          173
+        ],
+        "scenarios.": [
+          174
+        ],
+        "Thanks": [
+          175
+        ],
+        "can": [
+          180
+        ],
+        "asses": [
+          182
+        ],
+        "current": [
+          184
+        ],
+        "construction.": [
+          190
+        ],
+        "Additionally,": [
+          191
+        ],
+        "define": [
+          193
+        ],
+        "requirements": [
+          197
+        ],
+        "achieving": [
+          199
+        ],
+        "(semi)automated": [
+          200
+        ],
+        "(LLM-driven)": [
+          201
+        ],
+        "opening": [
+          204
+        ],
+        "new": [
+          205
+        ],
+        "research": [
+          206
+        ],
+        "lines": [
+          207
+        ],
+        "area.": [
+          210
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W7162045147",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 2
+        }
+      ],
+      "updated_date": "2026-11-25T09:40:18.809321",
+      "created_date": "2026-05-22T00:00:00"
+    },
+    {
+      "id": "https://openalex.org/W4408632707",
+      "doi": "https://doi.org/10.3233/faia250241",
+      "title": "Mutual Understanding Between People and Systems via Neurosymbolic AI and Knowledge Graphs",
+      "display_name": "Mutual Understanding Between People and Systems via Neurosymbolic AI and Knowledge Graphs",
+      "alternate_titles": [],
+      "relevance_score": 27.064764,
+      "publication_year": 2025,
+      "publication_date": "2025-03-17",
+      "publication_date_precision": "day",
+      "ids": {
+        "openalex": "https://openalex.org/W4408632707",
+        "doi": "https://doi.org/10.3233/faia250241",
+        "arxiv": "https://arxiv.org/abs/2504.11200"
+      },
+      "language": "en",
+      "primary_location": {
+        "id": "doi:10.3233/faia250241",
+        "doi": "https://doi.org/10.3233/faia250241",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.3233/faia250241",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210201731",
+          "display_name": "Frontiers in artificial intelligence and applications",
+          "issn_l": "0922-6389",
+          "issn": [
+            "0922-6389",
+            "1879-8314"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310318577",
+          "host_organization_name": "IOS Press",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310318577",
+            "https://openalex.org/P4310320017"
+          ],
+          "host_organization_lineage_names": [
+            "IOS Press",
+            "SAGE Publishing"
+          ],
+          "type": "book series"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Frontiers in Artificial Intelligence and Applications",
+        "raw_type": "book-chapter"
+      },
+      "parent_works": [
+        {
+          "id": "https://openalex.org/W4408633523",
+          "display_name": "Handbook on Neurosymbolic AI and Knowledge Graphs",
+          "relationship": "volume",
+          "link_type": "volume"
+        }
+      ],
+      "lineage": [
+        "https://openalex.org/W4408632707",
+        "https://openalex.org/W4408633523"
+      ],
+      "child_works_count": 0,
+      "pull_notice_works": [],
+      "type": "book-chapter",
+      "is_traditional": true,
+      "indexed_in": [
+        "arxiv",
+        "crossref",
+        "datacite"
+      ],
+      "open_access": {
+        "is_oa": true,
+        "oa_status": "green",
+        "oa_url": "https://arxiv.org/pdf/2504.11200",
+        "any_repository_has_fulltext": true
+      },
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5054444380",
+            "display_name": "Irene Celino",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-9962-7193",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-9962-7193"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210140880",
+              "display_name": "Cefriel",
+              "ror": "https://ror.org/046bfkz44",
+              "country_code": "IT",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210140880"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Irene Celino",
+          "raw_affiliation_strings": [
+            "Cefriel, viale Sarca 226, 20126 Milano, Italy"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-9962-7193",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Cefriel, viale Sarca 226, 20126 Milano, Italy",
+              "institution_ids": [
+                "https://openalex.org/I4210140880"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5076226851",
+            "display_name": "Mario Scrocca",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8235-7331",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8235-7331"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I4210140880",
+              "display_name": "Cefriel",
+              "ror": "https://ror.org/046bfkz44",
+              "country_code": "IT",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210140880"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mario Scrocca",
+          "raw_affiliation_strings": [
+            "Cefriel, viale Sarca 226, 20126 Milano, Italy"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-8235-7331",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Cefriel, viale Sarca 226, 20126 Milano, Italy",
+              "institution_ids": [
+                "https://openalex.org/I4210140880"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5088106911",
+            "display_name": "Agnese Chiatti",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3594-731X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3594-731X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I93860229",
+              "display_name": "Politecnico di Milano",
+              "ror": "https://ror.org/01nffqt88",
+              "country_code": "IT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I93860229"
+              ]
+            }
+          ],
+          "countries": [
+            "IT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Agnese Chiatti",
+          "raw_affiliation_strings": [
+            "Politecnico di Milano, Piazza Leonardo da Vinci 32, 20133, Milano, Italy"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-3594-731X",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Politecnico di Milano, Piazza Leonardo da Vinci 32, 20133, Milano, Italy",
+              "institution_ids": [
+                "https://openalex.org/I93860229"
+              ]
+            }
+          ]
+        }
+      ],
+      "institutions": [],
+      "countries_distinct_count": 1,
+      "institutions_distinct_count": 2,
+      "corresponding_author_ids": [],
+      "corresponding_institution_ids": [],
+      "apc_list": null,
+      "apc_paid": null,
+      "fwci": 0.931,
+      "is_authors_truncated": false,
+      "has_fulltext": true,
+      "cited_by_count": 1,
+      "reviewed_by_count": 0,
+      "citation_normalized_percentile": {
+        "value": 0.7024563,
+        "is_in_top_1_percent": false,
+        "is_in_top_10_percent": false
+      },
+      "cited_by_percentile_year": {
+        "min": 69,
+        "max": 79
+      },
+      "biblio": {
+        "volume": null,
+        "issue": null,
+        "first_page": null,
+        "last_page": null
+      },
+      "is_retracted": false,
+      "is_pulled": false,
+      "is_paratext": false,
+      "is_xpac": false,
+      "primary_topic": {
+        "id": "https://openalex.org/T11010",
+        "display_name": "Logic, Reasoning, and Knowledge",
+        "score": 0.43309998512268066,
+        "subfield": {
+          "id": "https://openalex.org/subfields/1702",
+          "display_name": "Artificial Intelligence"
+        },
+        "field": {
+          "id": "https://openalex.org/fields/17",
+          "display_name": "Computer Science"
+        },
+        "domain": {
+          "id": "https://openalex.org/domains/3",
+          "display_name": "Physical Sciences"
+        }
+      },
+      "topics": [
+        {
+          "id": "https://openalex.org/T11010",
+          "display_name": "Logic, Reasoning, and Knowledge",
+          "score": 0.43309998512268066,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T13062",
+          "display_name": "Cognitive Computing and Networks",
+          "score": 0.16580000519752502,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        },
+        {
+          "id": "https://openalex.org/T10906",
+          "display_name": "AI-based Problem Solving and Planning",
+          "score": 0.09799999743700027,
+          "subfield": {
+            "id": "https://openalex.org/subfields/1702",
+            "display_name": "Artificial Intelligence"
+          },
+          "field": {
+            "id": "https://openalex.org/fields/17",
+            "display_name": "Computer Science"
+          },
+          "domain": {
+            "id": "https://openalex.org/domains/3",
+            "display_name": "Physical Sciences"
+          }
+        }
+      ],
+      "keywords": [
+        {
+          "id": "https://openalex.org/keywords/shared-understanding",
+          "display_name": "mutual understanding",
+          "score": 0.6389999985694885
+        },
+        {
+          "id": "https://openalex.org/keywords/human-system-interaction",
+          "display_name": "human-system interaction",
+          "score": 0.5889999866485596
+        },
+        {
+          "id": "https://openalex.org/keywords/neuro-symbolic-ai",
+          "display_name": "neuro-symbolic AI",
+          "score": 0.9359999895095825
+        },
+        {
+          "id": "https://openalex.org/keywords/knowledge-graphs",
+          "display_name": "knowledge graphs",
+          "score": 0.9940000176429749
+        },
+        {
+          "id": "https://openalex.org/keywords/knowledge-sharing",
+          "display_name": "knowledge sharing",
+          "score": 0.9869999885559082
+        },
+        {
+          "id": "https://openalex.org/keywords/knowledge-governance",
+          "display_name": "knowledge governance",
+          "score": 0.9869999885559082
+        },
+        {
+          "id": "https://openalex.org/keywords/symbolic-reasoning",
+          "display_name": "symbolic reasoning",
+          "score": 0.7110000252723694
+        },
+        {
+          "id": "https://openalex.org/keywords/neural-learning",
+          "display_name": "neural learning",
+          "score": 0.718999981880188
+        },
+        {
+          "id": "https://openalex.org/keywords/human-robot-interaction",
+          "display_name": "human-robot interaction",
+          "score": 0.8690000176429749
+        }
+      ],
+      "concepts": [
+        {
+          "id": "https://openalex.org/C41008148",
+          "wikidata": "https://www.wikidata.org/wiki/Q21198",
+          "display_name": "Computer science",
+          "level": 0,
+          "score": 0.45015400648117065
+        }
+      ],
+      "mesh": [],
+      "locations_count": 3,
+      "locations": [
+        {
+          "id": "doi:10.3233/faia250241",
+          "doi": "https://doi.org/10.3233/faia250241",
+          "is_oa": false,
+          "landing_page_url": "https://doi.org/10.3233/faia250241",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4210201731",
+            "display_name": "Frontiers in artificial intelligence and applications",
+            "issn_l": "0922-6389",
+            "issn": [
+              "0922-6389",
+              "1879-8314"
+            ],
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": true,
+            "is_suspected_hijacked": false,
+            "listed_in": [
+              "cwts-core",
+              "jufo-1",
+              "norway-1"
+            ],
+            "host_organization": "https://openalex.org/P4310318577",
+            "host_organization_name": "IOS Press",
+            "host_organization_lineage": [
+              "https://openalex.org/P4310318577",
+              "https://openalex.org/P4310320017"
+            ],
+            "host_organization_lineage_names": [
+              "IOS Press",
+              "SAGE Publishing"
+            ],
+            "type": "book series"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "publishedVersion",
+          "is_accepted": true,
+          "is_published": true,
+          "raw_source_name": "Frontiers in Artificial Intelligence and Applications",
+          "raw_type": "book-chapter"
+        },
+        {
+          "id": "pmh:oai:arXiv.org:2504.11200",
+          "doi": "https://doi.org/10.48550/arxiv.2504.11200",
+          "is_oa": true,
+          "landing_page_url": "http://arxiv.org/abs/2504.11200",
+          "pdf_url": "https://arxiv.org/pdf/2504.11200",
+          "source": {
+            "id": "https://openalex.org/S4306400194",
+            "display_name": "arXiv",
+            "issn_l": "2331-8422",
+            "issn": [
+              "2331-8422"
+            ],
+            "is_oa": true,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I4402554005",
+            "host_organization_name": "arXiv",
+            "host_organization_lineage": [
+              "https://openalex.org/I4402554005"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": "cc-by",
+          "license_id": "https://openalex.org/licenses/cc-by",
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "text"
+        },
+        {
+          "id": "pmh:oai:re.public.polimi.it:11311/1287447",
+          "doi": null,
+          "is_oa": false,
+          "landing_page_url": "https://hdl.handle.net/11311/1287447",
+          "pdf_url": null,
+          "source": {
+            "id": "https://openalex.org/S4306400312",
+            "display_name": "IRIS Politecnico di Milano",
+            "issn_l": null,
+            "issn": null,
+            "is_oa": false,
+            "is_in_doaj": false,
+            "is_core": false,
+            "is_suspected_hijacked": false,
+            "listed_in": [],
+            "host_organization": "https://openalex.org/I93860229",
+            "host_organization_name": "Politecnico di Milano",
+            "host_organization_lineage": [
+              "https://openalex.org/I93860229"
+            ],
+            "host_organization_lineage_names": [],
+            "type": "repository"
+          },
+          "license": null,
+          "license_id": null,
+          "version": "submittedVersion",
+          "is_accepted": false,
+          "is_published": false,
+          "raw_source_name": null,
+          "raw_type": "info:eu-repo/semantics/bookPart"
+        }
+      ],
+      "best_oa_location": {
+        "id": "pmh:oai:arXiv.org:2504.11200",
+        "doi": "https://doi.org/10.48550/arxiv.2504.11200",
+        "is_oa": true,
+        "landing_page_url": "http://arxiv.org/abs/2504.11200",
+        "pdf_url": "https://arxiv.org/pdf/2504.11200",
+        "source": {
+          "id": "https://openalex.org/S4306400194",
+          "display_name": "arXiv",
+          "issn_l": "2331-8422",
+          "issn": [
+            "2331-8422"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I4402554005",
+          "host_organization_name": "arXiv",
+          "host_organization_lineage": [
+            "https://openalex.org/I4402554005"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": "submittedVersion",
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "text"
+      },
+      "sustainable_development_goals": [],
+      "study_designs": [],
+      "awards": [
+        {
+          "id": "https://openalex.org/G5070650207",
+          "display_name": "Eliciting and Exploiting Procedural Knowledge in Industry 5.0",
+          "funder_award_id": "101120323",
+          "funder_id": "https://openalex.org/F4320320300",
+          "funder_display_name": "European Commission"
+        }
+      ],
+      "funders": [
+        {
+          "id": "https://openalex.org/F4320320300",
+          "display_name": "European Commission",
+          "ror": "https://ror.org/00k4n6c32"
+        },
+        {
+          "id": "https://openalex.org/F4320334322",
+          "display_name": "HORIZON EUROPE Framework Programme",
+          "ror": null
+        }
+      ],
+      "has_content": {
+        "grobid_xml": true,
+        "pdf": true
+      },
+      "content_urls": {
+        "pdf": "https://content.openalex.org/works/W4408632707.pdf",
+        "grobid_xml": "https://content.openalex.org/works/W4408632707.grobid-xml"
+      },
+      "referenced_works_count": 73,
+      "referenced_works": [
+        "https://openalex.org/W140112331",
+        "https://openalex.org/W1932888261",
+        "https://openalex.org/W1964502729",
+        "https://openalex.org/W2005056267",
+        "https://openalex.org/W2064084932",
+        "https://openalex.org/W2073302931",
+        "https://openalex.org/W2080593974",
+        "https://openalex.org/W2090666233",
+        "https://openalex.org/W2091035294",
+        "https://openalex.org/W2107756083",
+        "https://openalex.org/W2111481694",
+        "https://openalex.org/W2164516301",
+        "https://openalex.org/W2239726320",
+        "https://openalex.org/W2277195237",
+        "https://openalex.org/W2328078142",
+        "https://openalex.org/W2341733640",
+        "https://openalex.org/W2792272922",
+        "https://openalex.org/W2891126844",
+        "https://openalex.org/W2899448473",
+        "https://openalex.org/W2909200230",
+        "https://openalex.org/W2924196385",
+        "https://openalex.org/W2947723635",
+        "https://openalex.org/W2977485757",
+        "https://openalex.org/W3005176269",
+        "https://openalex.org/W3011324456",
+        "https://openalex.org/W3012855156",
+        "https://openalex.org/W3014077729",
+        "https://openalex.org/W3018814902",
+        "https://openalex.org/W3092731680",
+        "https://openalex.org/W3093609484",
+        "https://openalex.org/W3095839900",
+        "https://openalex.org/W3096163455",
+        "https://openalex.org/W3098425262",
+        "https://openalex.org/W3110402475",
+        "https://openalex.org/W3165581183",
+        "https://openalex.org/W3174142355",
+        "https://openalex.org/W3177312484",
+        "https://openalex.org/W3195541584",
+        "https://openalex.org/W3200351420",
+        "https://openalex.org/W3205461369",
+        "https://openalex.org/W3217071389",
+        "https://openalex.org/W4200497417",
+        "https://openalex.org/W4205738517",
+        "https://openalex.org/W4294941781",
+        "https://openalex.org/W4312911974",
+        "https://openalex.org/W4323662799",
+        "https://openalex.org/W4362564480",
+        "https://openalex.org/W4379280531",
+        "https://openalex.org/W4379280915",
+        "https://openalex.org/W4379961827",
+        "https://openalex.org/W4387398457",
+        "https://openalex.org/W4389109050",
+        "https://openalex.org/W4389109065",
+        "https://openalex.org/W4389109142",
+        "https://openalex.org/W4389273192",
+        "https://openalex.org/W4392517661",
+        "https://openalex.org/W4393336166",
+        "https://openalex.org/W4393970614",
+        "https://openalex.org/W4394616140",
+        "https://openalex.org/W4400715085",
+        "https://openalex.org/W4402716288",
+        "https://openalex.org/W4402727624",
+        "https://openalex.org/W4404640643",
+        "https://openalex.org/W4415012869",
+        "https://openalex.org/W4415012951",
+        "https://openalex.org/W4415012980",
+        "https://openalex.org/W4415795395",
+        "https://openalex.org/W6910261267",
+        "https://openalex.org/W6930369005",
+        "https://openalex.org/W6988007826",
+        "https://openalex.org/W6996346571",
+        "https://openalex.org/W7071512626",
+        "https://openalex.org/W7131792124"
+      ],
+      "related_works": [
+        "https://openalex.org/W4393324788",
+        "https://openalex.org/W7213142599",
+        "https://openalex.org/W7077517811",
+        "https://openalex.org/W7108333691",
+        "https://openalex.org/W4403511268",
+        "https://openalex.org/W7167871723",
+        "https://openalex.org/W4405677912",
+        "https://openalex.org/W4405677959",
+        "https://openalex.org/W4417399911"
+      ],
+      "abstract_inverted_index": {
+        "This": [
+          0
+        ],
+        "chapter": [
+          1
+        ],
+        "investigates": [
+          2
+        ],
+        "the": [
+          3,
+          58,
+          70,
+          79,
+          95,
+          109,
+          131,
+          134,
+          146,
+          149,
+          156,
+          168
+        ],
+        "concept": [
+          4
+        ],
+        "of": [
+          5,
+          61,
+          69,
+          72,
+          111,
+          136,
+          148,
+          158,
+          170
+        ],
+        "mutual": [
+          6,
+          24,
+          45,
+          177
+        ],
+        "understanding": [
+          7,
+          25,
+          68,
+          178
+        ],
+        "between": [
+          8,
+          84,
+          97,
+          121
+        ],
+        "humans": [
+          9
+        ],
+        "and": [
+          10,
+          51,
+          81,
+          91,
+          114,
+          124,
+          133,
+          161,
+          172
+        ],
+        "systems,": [
+          11
+        ],
+        "positing": [
+          12
+        ],
+        "that": [
+          13,
+          107
+        ],
+        "Neuro-symbolic": [
+          14
+        ],
+        "Artificial": [
+          15
+        ],
+        "Intelligence": [
+          16
+        ],
+        "(NeSy": [
+          17
+        ],
+        "AI)": [
+          18
+        ],
+        "methods": [
+          19
+        ],
+        "can": [
+          20
+        ],
+        "significantly": [
+          21
+        ],
+        "enhance": [
+          22
+        ],
+        "this": [
+          23,
+          165
+        ],
+        "by": [
+          26,
+          38,
+          152
+        ],
+        "leveraging": [
+          27
+        ],
+        "explicit": [
+          28
+        ],
+        "symbolic": [
+          29,
+          139
+        ],
+        "knowledge": [
+          30,
+          55,
+          75,
+          87
+        ],
+        "representations": [
+          31
+        ],
+        "with": [
+          32,
+          141
+        ],
+        "data-driven": [
+          33
+        ],
+        "learning": [
+          34
+        ],
+        "models.": [
+          35
+        ],
+        "We": [
+          36
+        ],
+        "start": [
+          37
+        ],
+        "introducing": [
+          39
+        ],
+        "three": [
+          40
+        ],
+        "critical": [
+          41
+        ],
+        "dimensions": [
+          42,
+          157
+        ],
+        "to": [
+          43,
+          64,
+          77,
+          93,
+          117,
+          179
+        ],
+        "characterize": [
+          44
+        ],
+        "understanding:": [
+          46
+        ],
+        "sharing": [
+          47
+        ],
+        "knowledge,": [
+          48,
+          50
+        ],
+        "exchanging": [
+          49
+        ],
+        "governing": [
+          52,
+          162
+        ],
+        "knowledge.": [
+          53,
+          163
+        ],
+        "Sharing": [
+          54
+        ],
+        "involves": [
+          56
+        ],
+        "aligning": [
+          57
+        ],
+        "conceptual": [
+          59
+        ],
+        "models": [
+          60
+        ],
+        "different": [
+          62,
+          103
+        ],
+        "agents": [
+          63
+        ],
+        "enable": [
+          65
+        ],
+        "a": [
+          66
+        ],
+        "shared": [
+          67
+        ],
+        "domain": [
+          71
+        ],
+        "interest.": [
+          73
+        ],
+        "Exchanging": [
+          74
+        ],
+        "relates": [
+          76
+        ],
+        "ensuring": [
+          78
+        ],
+        "effective": [
+          80
+        ],
+        "accurate": [
+          82
+        ],
+        "communication": [
+          83
+        ],
+        "agents.": [
+          85,
+          98,
+          126
+        ],
+        "Governing": [
+          86
+        ],
+        "concerns": [
+          88
+        ],
+        "establishing": [
+          89
+        ],
+        "rules": [
+          90
+        ],
+        "processes": [
+          92
+        ],
+        "regulate": [
+          94
+        ],
+        "interaction": [
+          96
+        ],
+        "Then,": [
+          99
+        ],
+        "we": [
+          100
+        ],
+        "present": [
+          101
+        ],
+        "several": [
+          102
+        ],
+        "use": [
+          104
+        ],
+        "case": [
+          105
+        ],
+        "scenarios": [
+          106,
+          128
+        ],
+        "demonstrate": [
+          108
+        ],
+        "application": [
+          110
+        ],
+        "NeSy": [
+          112
+        ],
+        "AI": [
+          113
+        ],
+        "Knowledge": [
+          115
+        ],
+        "Graphs": [
+          116
+        ],
+        "aid": [
+          118
+        ],
+        "meaningful": [
+          119
+        ],
+        "exchanges": [
+          120
+        ],
+        "human,": [
+          122
+        ],
+        "artificial,": [
+          123
+        ],
+        "robotic": [
+          125
+        ],
+        "These": [
+          127
+        ],
+        "highlight": [
+          129
+        ],
+        "both": [
+          130
+        ],
+        "potential": [
+          132
+        ],
+        "challenges": [
+          135
+        ],
+        "combining": [
+          137
+        ],
+        "top-down": [
+          138
+        ],
+        "reasoning": [
+          140
+        ],
+        "bottom-up": [
+          142
+        ],
+        "neural": [
+          143
+        ],
+        "learning,": [
+          144
+        ],
+        "guiding": [
+          145
+        ],
+        "discussion": [
+          147
+        ],
+        "coverage": [
+          150
+        ],
+        "provided": [
+          151
+        ],
+        "current": [
+          153
+        ],
+        "solutions": [
+          154
+        ],
+        "along": [
+          155
+        ],
+        "sharing,": [
+          159
+        ],
+        "exchanging,": [
+          160
+        ],
+        "Concurrently,": [
+          164
+        ],
+        "analysis": [
+          166
+        ],
+        "facilitates": [
+          167
+        ],
+        "identification": [
+          169
+        ],
+        "gaps": [
+          171
+        ],
+        "less": [
+          173
+        ],
+        "developed": [
+          174
+        ],
+        "aspects": [
+          175
+        ],
+        "in": [
+          176,
+          181
+        ],
+        "address": [
+          180
+        ],
+        "future": [
+          182
+        ],
+        "research.": [
+          183
+        ]
+      },
+      "cited_by_api_url": "https://api.openalex.org/works?filter=cites:W4408632707",
+      "counts_by_year": [
+        {
+          "year": 2026,
+          "cited_by_count": 1
+        }
+      ],
+      "updated_date": "2026-11-26T09:34:50.682384",
+      "created_date": "2025-03-20T00:00:00"
+    }
+  ],
+  "group_by": []
+}

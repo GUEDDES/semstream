@@ -1,0 +1,1294 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 411,
+    "db_response_time_ms": 79,
+    "page": 1,
+    "per_page": 5,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (A Survey on Metamorphic Testing Segura Fraser Sanchez Ruiz-Cortes) in the title, abstract, or full text",
+      "x_new_oql": "get works with (A Survey on Metamorphic Testing Segura Fraser Sanchez Ruiz-Cortes) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "A Survey on Metamorphic Testing Segura Fraser Sanchez Ruiz-Cortes",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:A Survey on Metamorphic Testing Segura Fraser Sanchez Ruiz-Cortes&per_page=5&page=1",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W7108319437",
+      "doi": "https://doi.org/10.5281/zenodo.14754581",
+      "display_name": "Metamorphic testing: A literature review",
+      "publication_year": 2025,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5057070358",
+            "display_name": "Sergio Segura",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8816-6213",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8816-6213"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I79238269",
+              "display_name": "Universidad de Sevilla",
+              "ror": "https://ror.org/03yxnpp24",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I79238269"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Segura, Sergio",
+          "raw_affiliation_strings": [
+            "Universidad de Sevilla"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-8816-6213",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universidad de Sevilla",
+              "institution_ids": [
+                "https://openalex.org/I79238269"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "Fraser, Gordon",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-8310-913X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-8310-913X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [],
+          "countries": [],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Fraser, Gordon",
+          "raw_affiliation_strings": [],
+          "raw_orcid": "https://orcid.org/0000-0001-8310-913X",
+          "affiliations": []
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": null,
+            "display_name": "S\u00e1nchez Jerez, Ana Bel\u00e9n",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1473-0955",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1473-0955"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I79238269",
+              "display_name": "Universidad de Sevilla",
+              "ror": "https://ror.org/03yxnpp24",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I79238269"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "S\u00e1nchez Jerez, Ana Bel\u00e9n",
+          "raw_affiliation_strings": [
+            "Universidad de Sevilla"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-1473-0955",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universidad de Sevilla",
+              "institution_ids": [
+                "https://openalex.org/I79238269"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5072611940",
+            "display_name": "Antonio Ruiz\u2013Cort\u00e9s",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-9827-1834",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-9827-1834"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I79238269",
+              "display_name": "Universidad de Sevilla",
+              "ror": "https://ror.org/03yxnpp24",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I79238269"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Ruiz-Cort\u00e9s, Antonio",
+          "raw_affiliation_strings": [
+            "Universidad de Sevilla"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universidad de Sevilla",
+              "institution_ids": [
+                "https://openalex.org/I79238269"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.5281/zenodo.14754581",
+        "doi": "https://doi.org/10.5281/zenodo.14754581",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.5281/zenodo.14754581",
+        "pdf_url": "https://zenodo.org/records/14754582/files/isa-16-tr-02.pdf",
+        "source": {
+          "id": "https://openalex.org/S4306400562",
+          "display_name": "Zenodo (CERN European Organization for Nuclear Research)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": "https://openalex.org/I67311998",
+          "host_organization_name": "European Organization for Nuclear Research",
+          "host_organization_lineage": [
+            "https://openalex.org/I67311998"
+          ],
+          "host_organization_lineage_names": [],
+          "type": "repository"
+        },
+        "license": "cc-by",
+        "license_id": "https://openalex.org/licenses/cc-by",
+        "version": null,
+        "is_accepted": false,
+        "is_published": false,
+        "raw_source_name": null,
+        "raw_type": "Report"
+      },
+      "cited_by_count": 0
+    },
+    {
+      "id": "https://openalex.org/W2782311202",
+      "doi": "https://doi.org/10.1145/3143561",
+      "display_name": "Metamorphic Testing: A Review of Challenges and Opportunities",
+      "publication_year": 2018,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5035107113",
+            "display_name": "Tsong Yueh Chen",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3578-0994",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3578-0994"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I57093077",
+              "display_name": "Swinburne University of Technology",
+              "ror": "https://ror.org/031rekg67",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I57093077"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Tsong Yueh Chen",
+          "raw_affiliation_strings": [
+            "Swinburne University of Technology, Hawthorn, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Swinburne University of Technology, Hawthorn, Australia",
+              "institution_ids": [
+                "https://openalex.org/I57093077"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5026939136",
+            "display_name": "Fei\u2010Ching Kuo",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3830-5446",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3830-5446"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I57093077",
+              "display_name": "Swinburne University of Technology",
+              "ror": "https://ror.org/031rekg67",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I57093077"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Fei-Ching Kuo",
+          "raw_affiliation_strings": [
+            "Swinburne University of Technology, Hawthorn, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Swinburne University of Technology, Hawthorn, Australia",
+              "institution_ids": [
+                "https://openalex.org/I57093077"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5033550181",
+            "display_name": "Huai Liu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3125-4399",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3125-4399"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I71270174",
+              "display_name": "Victoria University",
+              "ror": "https://ror.org/04j757h98",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I71270174"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Huai Liu",
+          "raw_affiliation_strings": [
+            "Victoria University, Melbourne, Australia"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-3125-4399",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Victoria University, Melbourne, Australia",
+              "institution_ids": [
+                "https://openalex.org/I71270174"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5051828363",
+            "display_name": "Pak\u2010Lok Poon",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-2840-2418",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-2840-2418"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I82951845",
+              "display_name": "RMIT University",
+              "ror": "https://ror.org/04ttjf776",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I82951845"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Pak-Lok Poon",
+          "raw_affiliation_strings": [
+            "RMIT University, Melbourne, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "RMIT University, Melbourne, Australia",
+              "institution_ids": [
+                "https://openalex.org/I82951845"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5049154334",
+            "display_name": "Dave Towey",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-0877-4353",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-0877-4353"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I13591777",
+              "display_name": "University of Nottingham Ningbo China",
+              "ror": "https://ror.org/03y4dt428",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I13591777",
+                "https://openalex.org/I142263535"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Dave Towey",
+          "raw_affiliation_strings": [
+            "University of Nottingham Ningbo China, Ningbo, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Nottingham Ningbo China, Ningbo, China",
+              "institution_ids": [
+                "https://openalex.org/I13591777"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5049494347",
+            "display_name": "T.H. Tse",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0460-8377",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0460-8377"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I889458895",
+              "display_name": "University of Hong Kong",
+              "ror": "https://ror.org/02zhqgq86",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I889458895"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "T. H. Tse",
+          "raw_affiliation_strings": [
+            "The University of Hong Kong, Pokfulam, Hong Kong"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The University of Hong Kong, Pokfulam, Hong Kong",
+              "institution_ids": [
+                "https://openalex.org/I889458895"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5069910503",
+            "display_name": "Zhi Quan Zhou",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1769-9367",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1769-9367"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I204824540",
+              "display_name": "University of Wollongong",
+              "ror": "https://ror.org/00jtmb277",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I204824540"
+              ]
+            }
+          ],
+          "countries": [
+            "AU"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhi Quan Zhou",
+          "raw_affiliation_strings": [
+            "University of Wollongong, Wollongong, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Wollongong, Wollongong, Australia",
+              "institution_ids": [
+                "https://openalex.org/I204824540"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1145/3143561",
+        "doi": "https://doi.org/10.1145/3143561",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1145/3143561",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S157921468",
+          "display_name": "ACM Computing Surveys",
+          "issn_l": "0360-0300",
+          "issn": [
+            "0360-0300",
+            "1557-7341"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-a",
+            "jufo-3",
+            "ki-jl-2",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "ACM Computing Surveys",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 850
+    },
+    {
+      "id": "https://openalex.org/W4318830406",
+      "doi": "https://doi.org/10.1145/3528230.3529189",
+      "display_name": "Metamorphic testing of oracle quantum programs",
+      "publication_year": 2022,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": null,
+            "display_name": "Rui Abreu",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I182534213",
+              "display_name": "Universidade do Porto",
+              "ror": "https://ror.org/043pwc612",
+              "country_code": "PT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I182534213"
+              ]
+            }
+          ],
+          "countries": [
+            "PT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Rui Abreu",
+          "raw_affiliation_strings": [
+            "University of Porto, Porto, Portugal"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Porto, Porto, Portugal",
+              "institution_ids": [
+                "https://openalex.org/I182534213"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5037619063",
+            "display_name": "Jo\u00e3o Paulo Fernandes",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1952-9460",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1952-9460"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I182534213",
+              "display_name": "Universidade do Porto",
+              "ror": "https://ror.org/043pwc612",
+              "country_code": "PT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I182534213"
+              ]
+            }
+          ],
+          "countries": [
+            "PT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jo\u00e3o Paulo Fernandes",
+          "raw_affiliation_strings": [
+            "University of Porto, Porto, Portugal"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Porto, Porto, Portugal",
+              "institution_ids": [
+                "https://openalex.org/I182534213"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5069033340",
+            "display_name": "Luis Llana",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-1962-1504",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-1962-1504"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I121748325",
+              "display_name": "Universidad Complutense de Madrid",
+              "ror": "https://ror.org/02p0gd045",
+              "country_code": "ES",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I121748325"
+              ]
+            }
+          ],
+          "countries": [
+            "ES"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Luis Llana",
+          "raw_affiliation_strings": [
+            "Universidad Complutense de Madrid, Madrid, Spain"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universidad Complutense de Madrid, Madrid, Spain",
+              "institution_ids": [
+                "https://openalex.org/I121748325"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5102503146",
+            "display_name": "Guilherme Tavares",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I76903346",
+              "display_name": "University of Coimbra",
+              "ror": "https://ror.org/04z8k9a98",
+              "country_code": "PT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I76903346"
+              ]
+            }
+          ],
+          "countries": [
+            "PT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Guilherme Tavares",
+          "raw_affiliation_strings": [
+            "University of Coimbra, Coimbra, Portugal"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Coimbra, Coimbra, Portugal",
+              "institution_ids": [
+                "https://openalex.org/I76903346"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1145/3528230.3529189",
+        "doi": "https://doi.org/10.1145/3528230.3529189",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3528230.3529189",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3528230.3529189",
+        "source": null,
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 3rd International Workshop on Quantum Software Engineering",
+        "raw_type": "proceedings-article"
+      },
+      "cited_by_count": 75
+    },
+    {
+      "id": "https://openalex.org/W4214589259",
+      "doi": "https://doi.org/10.1145/3508035",
+      "display_name": "Metamorphic Testing of Deep Learning Compilers",
+      "publication_year": 2022,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5070622803",
+            "display_name": "Dongwei Xiao",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-4680-5715",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-4680-5715"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200769079",
+              "display_name": "Hong Kong University of Science and Technology",
+              "ror": "https://ror.org/00q4vv597",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Dongwei Xiao",
+          "raw_affiliation_strings": [
+            "The Hong Kong University of Science and Technology, Hong Kong, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The Hong Kong University of Science and Technology, Hong Kong, China",
+              "institution_ids": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5068911323",
+            "display_name": "Zhibo Liu",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-7872-1129",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-7872-1129"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200769079",
+              "display_name": "Hong Kong University of Science and Technology",
+              "ror": "https://ror.org/00q4vv597",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Zhibo LIU",
+          "raw_affiliation_strings": [
+            "The Hong Kong University of Science and Technology, Hong Kong, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The Hong Kong University of Science and Technology, Hong Kong, China",
+              "institution_ids": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5024293177",
+            "display_name": "Yuanyuan Yuan",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-3053-8923",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-3053-8923"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200769079",
+              "display_name": "Hong Kong University of Science and Technology",
+              "ror": "https://ror.org/00q4vv597",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yuanyuan Yuan",
+          "raw_affiliation_strings": [
+            "The Hong Kong University of Science and Technology, Hong Kong, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The Hong Kong University of Science and Technology, Hong Kong, China",
+              "institution_ids": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5019211490",
+            "display_name": "Qi Pang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7747-0332",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7747-0332"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200769079",
+              "display_name": "Hong Kong University of Science and Technology",
+              "ror": "https://ror.org/00q4vv597",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Qi Pang",
+          "raw_affiliation_strings": [
+            "The Hong Kong University of Science and Technology, Hong Kong, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The Hong Kong University of Science and Technology, Hong Kong, China",
+              "institution_ids": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5100328264",
+            "display_name": "Shuai Wang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0866-0308",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0866-0308",
+              "https://orcid.org/0009-0001-4808-8553",
+              "https://orcid.org/0009-0002-0246-1217"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I200769079",
+              "display_name": "Hong Kong University of Science and Technology",
+              "ror": "https://ror.org/00q4vv597",
+              "country_code": "HK",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ],
+          "countries": [
+            "HK"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Shuai Wang",
+          "raw_affiliation_strings": [
+            "The Hong Kong University of Science and Technology, Hong Kong, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "The Hong Kong University of Science and Technology, Hong Kong, China",
+              "institution_ids": [
+                "https://openalex.org/I200769079"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1145/3508035",
+        "doi": "https://doi.org/10.1145/3508035",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1145/3508035",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210193547",
+          "display_name": "Proceedings of the ACM on Measurement and Analysis of Computing Systems",
+          "issn_l": "2476-1249",
+          "issn": [
+            "2476-1249"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "cwts-core",
+            "dongbi-b",
+            "norway-1",
+            "poland-20",
+            "russia-white-list-4"
+          ],
+          "host_organization": "https://openalex.org/P4310319798",
+          "host_organization_name": "Association for Computing Machinery",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319798"
+          ],
+          "host_organization_lineage_names": [
+            "Association for Computing Machinery"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the ACM on Measurement and Analysis of Computing Systems",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 97
+    },
+    {
+      "id": "https://openalex.org/W2888307014",
+      "doi": "https://doi.org/10.1145/3238147.3238187",
+      "display_name": "DeepRoad: GAN-based metamorphic testing and input validation framework for autonomous driving systems",
+      "publication_year": 2018,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5101487082",
+            "display_name": "Mengshi Zhang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-0025-6837",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-0025-6837"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I86519309",
+              "display_name": "The University of Texas at Austin",
+              "ror": "https://ror.org/00hj54h04",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I86519309"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Mengshi Zhang",
+          "raw_affiliation_strings": [
+            "University of Texas at Austin, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Texas at Austin, USA",
+              "institution_ids": [
+                "https://openalex.org/I86519309"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5030322956",
+            "display_name": "Yuqun Zhang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1499-5729",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1499-5729"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I3045169105",
+              "display_name": "Southern University of Science and Technology",
+              "ror": "https://ror.org/049tv2d57",
+              "country_code": "CN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I3045169105"
+              ]
+            }
+          ],
+          "countries": [
+            "CN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Yuqun Zhang",
+          "raw_affiliation_strings": [
+            "Southern University of Science and Technology, China"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Southern University of Science and Technology, China",
+              "institution_ids": [
+                "https://openalex.org/I3045169105"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5043546718",
+            "display_name": "Lingming Zhang",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5175-2702",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5175-2702"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I162577319",
+              "display_name": "The University of Texas at Dallas",
+              "ror": "https://ror.org/049emcs32",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I162577319"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Lingming Zhang",
+          "raw_affiliation_strings": [
+            "University of Texas at Dallas, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Texas at Dallas, USA",
+              "institution_ids": [
+                "https://openalex.org/I162577319"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5100331555",
+            "display_name": "Cong Liu",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0004-7645-0291",
+            "observed_orcids": [
+              "https://orcid.org/0009-0004-7645-0291",
+              "https://orcid.org/0000-0001-8624-4126"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I162577319",
+              "display_name": "The University of Texas at Dallas",
+              "ror": "https://ror.org/049emcs32",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I162577319"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Cong Liu",
+          "raw_affiliation_strings": [
+            "University of Texas at Dallas, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Texas at Dallas, USA",
+              "institution_ids": [
+                "https://openalex.org/I162577319"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5102146282",
+            "display_name": "Sarfraz Khurshid",
+            "type": null,
+            "orcid": "https://orcid.org/0009-0009-7424-7819",
+            "observed_orcids": [
+              "https://orcid.org/0009-0009-7424-7819"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I86519309",
+              "display_name": "The University of Texas at Austin",
+              "ror": "https://ror.org/00hj54h04",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I86519309"
+              ]
+            }
+          ],
+          "countries": [
+            "US"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Sarfraz Khurshid",
+          "raw_affiliation_strings": [
+            "University of Texas at Austin, USA"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "University of Texas at Austin, USA",
+              "institution_ids": [
+                "https://openalex.org/I86519309"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1145/3238147.3238187",
+        "doi": "https://doi.org/10.1145/3238147.3238187",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1145/3238147.3238187",
+        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3238147.3238187",
+        "source": {
+          "id": "https://openalex.org/S4363608212",
+          "display_name": "IEEE/ACM International Conference on Automated Software Engineering (ASE)",
+          "issn_l": null,
+          "issn": null,
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": false,
+          "is_suspected_hijacked": false,
+          "listed_in": [],
+          "host_organization": null,
+          "host_organization_name": null,
+          "host_organization_lineage": [],
+          "host_organization_lineage_names": [],
+          "type": "conference"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Proceedings of the 33rd ACM/IEEE International Conference on Automated Software Engineering",
+        "raw_type": "proceedings-article"
+      },
+      "cited_by_count": 823
+    }
+  ],
+  "group_by": []
+}

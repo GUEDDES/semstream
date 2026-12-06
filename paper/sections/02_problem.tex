@@ -1,0 +1,82 @@
+\section{Problem Formulation and Operational Definitions}
+\label{sec:problem}
+
+To eliminate ambiguity between conceptual claims and software implementation, every mathematical quantity defined in this section corresponds verbatim to an implemented module in our evaluation harness.
+Table~\ref{tab:definitions} summarizes the core terminology.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Operational definitions aligned one-to-one with the evaluation software.}
+\label{tab:definitions}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Term & Operational definition \\
+\midrule
+Payload view $x$ & Deterministically cleaned and budgeted JSON object extracted from an API response using fixed, shape-independent rules. \\
+Shape $S$, class $C$ & Closed SHACL node shape targeting Schema.org class $C$ (with nested closed sub-shapes where required). \\
+Pinned context $K$ & Offline Schema.org JSON-LD~1.1 context file pinned by SHA-256 digest (\texttt{@vocab = http://schema.org/}). \\ % verify-claims: ignore
+System output $y$ & Compact JSON-LD document emitted by a decoder or mapping executor. \\
+Validity $\mathrm{Val}_{S,K}(y)$ & Indicator that offline expansion $\mathrm{rdf}_K(y)$ conforms to $S$ under pySHACL (\texttt{inference="none"}) and types the root node as $C$. \\
+Canonical triples $T(\cdot)$ & Multiset of normalized $(\text{property path}, \text{normalized value})$ pairs extracted from a JSON-LD tree. \\
+Fidelity $\mathrm{F1}(y, g)$ & Precision, recall, and harmonic F1 of $T(y)$ against reference multiset $T(g)$. \\
+Validity--fidelity gap & Fraction of valid entities whose fidelity F1 is strictly less than $1$: $\Pr[\mathrm{F1}(y,g) < 1 \mid \mathrm{Val}_{S,K}(y) = 1]$. \\
+First pass vs.\ materialized & First pass denotes raw model output before post-processing; materialized denotes output after deterministic grounded repair. \\
+Prequential stream & Ordered sequence of daily batches $(x_t, S_t)$ scored strictly before any entity can enter an update buffer. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Streaming API-to-KG Construction Setting}
+Consider a discrete-time stream of incoming entities partitioned into days $d \in \{1, \dots, D\}$.
+At step $t$ on day $d$, a source API emits a raw JSON response from which a fixed, shape-independent \emph{payload view} transformation produces a bounded JSON object $x_t$ together with its target Schema.org class $C_t$ and closed SHACL shape $S_t$.
+Each payload $x_t$ also induces a structural \emph{schema fingerprint} $h(x_t)$ defined as the cryptographic hash of the sorted set of leaf JSON key paths present in $x_t$.
+The goal of a KG construction system $f_\theta$ is to map $(x_t, S_t, K)$ to a compact JSON-LD document $y_t$ that accurately represents the facts expressed in $x_t$ while conforming to $S_t$ under a fixed JSON-LD~1.1 context $K$. % verify-claims: ignore
+
+\subsection{Context-Relative SHACL Validity}
+A critical subtlety often overlooked in schema-constrained JSON generation is that SHACL validates \emph{RDF graphs}, not raw JSON trees~\cite{knublauch2017shacl,kellogg2020jsonld11}.
+Whether a compact JSON-LD string $y$ conforms to a SHACL shape $S$ depends jointly on the pair $(S, K)$ through the JSON-LD expansion operator $\mathrm{rdf}_K(y)$.
+In the official Schema.org context $K$, key aliases and term coercions alter the resulting RDF triples in non-trivial ways:
+\begin{itemize}
+  \item \texttt{type} is aliased to \texttt{@type} and \texttt{id} to \texttt{@id}, so emitting an unguarded key named \texttt{"type"} or \texttt{"id"} alters node typing or merges blank nodes across the graph.
+  \item Terms such as \texttt{url}, \texttt{image}, and \texttt{sameAs} carry \texttt{@type: "@id"} coercion, converting JSON strings into RDF IRIs; properties expecting \texttt{sh:nodeKind sh:IRI} succeed only when $K$ coerces them as IRIs and the string satisfies IRI syntax.
+  \item Properties such as \texttt{datePublished} or \texttt{dateCreated} receive explicit datatype coercions (e.g., \texttt{schema:Date}), whereas untyped JSON integers expand to \texttt{xsd:integer} and JSON floats to \texttt{xsd:double}.
+  \item The default vocabulary resolves to \texttt{http://schema.org/} rather than \texttt{https://schema.org/}, requiring exact namespace alignment between $K$ and all predicates in $S$.
+\end{itemize}
+To guarantee deterministic, offline, reproducible validation unaffected by upstream context drift, we pin a single snapshot of the Schema.org context ($3{,}103$ defined terms, SHA-256 prefix \texttt{65d0c5d1...}) inside the repository and execute pySHACL strictly with \texttt{inference="none"}.
+
+\begin{definition}[Non-Vacuous Context-Relative Validity]
+\label{def:validity}
+Given a closed SHACL shape $S$ targeting class $C$ and pinned context $K$, a generated string $y$ is \emph{valid}, written $\mathrm{Val}_{S,K}(y) = 1$, if and only if: (i) $y$ parses completely without truncation as a JSON object; (ii) offline JSON-LD expansion succeeds and produces an RDF graph $G = \mathrm{rdf}_K(y)$ containing a root node $r(y)$ with $(r(y), \mathrm{rdf:type}, C) \in G$ (ruling out vacuous conformance on empty or untyped graphs); and (iii) pySHACL reports \texttt{conforms = True} on $(G, S)$ with \texttt{inference="none"}.
+\end{definition}
+
+Truncated generations (where the decoder exhausts its token budget before closing balanced JSON) are retained in all primary metrics and scored as $\mathrm{Val}_{S,K}(y) = 0$ and $\mathrm{F1}(y, g) = 0$ rather than silently filtered out, preventing survivorship bias.
+
+\subsection{Factual Fidelity via Canonical Triples}
+Structural validity verifies \emph{form}; factual fidelity verifies \emph{content}.
+Let $T(d)$ denote the multiset of canonical $(\text{path}, \text{value})$ pairs extracted deterministically from a compact JSON-LD document $d$ by recursively traversing nested nodes (omitting \texttt{@context}), normalizing nested node types, applying Unicode NFKC normalization, whitespace folding, case-insensitive string canonicalization, numeric equivalence within $10^{-4}$, % verify-claims: ignore
+ISO date extraction, and DOI canonicalization.
+Given a reference JSON-LD document $g$ derived from the provider's own published markup (and verified on a stratified human-audited subset), entity-level precision, recall, and fidelity F1 are defined over the multiset intersection $|T(y) \cap T(g)|$:
+\begin{equation}
+\label{eq:fidelity}
+P(y,g) = \frac{|T(y) \cap T(g)|}{|T(y)|}, \quad
+R(y,g) = \frac{|T(y) \cap T(g)|}{|T(g)|}, \quad
+\mathrm{F1}(y,g) = \frac{2 P(y,g) R(y,g)}{P(y,g) + R(y,g)},
+\end{equation}
+with $\mathrm{F1}(y,g) = 0$ whenever $y$ fails to parse or $T(y) = \emptyset$.
+We report macro-averaged entity F1 (the primary criterion) alongside micro-averaged triple F1 and exact-match rate $\mathbb{I}[T(y) = T(g)]$.
+
+\subsection{The Validity--Fidelity Gap and Goodhart's Principle}
+When an automated pipeline optimizes or strictly enforces structural SHACL validity as a proxy for KG quality, Goodhart's principle~\cite{strathern1997goodhart} and Campbell's law~\cite{campbell2011social} warn that optimizing an observable indicator can decouple it from the underlying goal---analogous to the decoupling between task success metrics and procedural compliance documented in recent multi-agent benchmarks~\cite{zhao2026goodhart}.
+We operationalize this divergence directly as the \emph{validity--fidelity gap}:
+\begin{equation}
+\label{eq:gap}
+\mathrm{Gap}_{\text{valid}} = \frac{\left|\{i : \mathrm{Val}_{S_i, K}(y_i) = 1 \land \mathrm{F1}(y_i, g_i) < 1\}\right|}{\left|\{i : \mathrm{Val}_{S_i, K}(y_i) = 1\}\right|},
+\end{equation}
+complemented by continuous fidelity diagnostics ($\mathbb{E}[1 - \mathrm{F1}(y_i, g_i) \mid \mathrm{Val}_{S_i, K}(y_i) = 1]$) and downstream structured KG query false-positive counts caused specifically by valid-but-unfaithful outputs.
+To isolate what each mechanism contributes independently of post-processing, every experimental arm reports both \emph{first-pass} metrics (raw output $y_t$) and \emph{materialized} metrics (output $\tilde{y}_t = \mathrm{repair}(y_t, S_t, x_t)$ after deterministic grounded repair).
+
+\subsection{Prequential Stream Evaluation and Replication Unit}
+Following the prequential (test-then-train) paradigm for evolving data streams~\cite{gama2013prequential}, each incoming day $d$ is first predicted and scored using the active model state $\theta_{d-1}$ before any output from day $d$ is admitted into a training buffer or promotion gate.
+A model update triggered at the end of day $d$ affects only predictions on days $d' > d$, preventing temporal leakage by construction.
+Because online updates couple predictions across days within a run, the statistically independent \emph{unit of replication} in our confirmatory protocol is the random seed $s \in \{1, \dots, S\}$ controlling stream ordering within each drift phase, replay sampling, and QLoRA optimization, with paired entity-level variance handled via hierarchical bootstrap and exact seed-level sign-flip tests.

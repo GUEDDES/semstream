@@ -1,0 +1,3953 @@
+[
+  {
+    "ref_id": "ref-1",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Knowledge graphs",
+        "found": "Knowledge Graphs"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "A.",
+            "Hogan",
+            "person"
+          ],
+          [
+            "E.",
+            "Blomqvist",
+            "person"
+          ],
+          [
+            "M.",
+            "Cochez",
+            "person"
+          ],
+          [
+            "C.",
+            "d'Amato",
+            "person"
+          ],
+          [
+            "G.",
+            "de Melo",
+            "person"
+          ],
+          [
+            "C.",
+            "Gutiérrez",
+            "person"
+          ],
+          [
+            "S.",
+            "Kirrane",
+            "person"
+          ],
+          [
+            "J. E. L.",
+            "Gayo",
+            "person"
+          ],
+          [
+            "R.",
+            "Navigli",
+            "person"
+          ],
+          [
+            "S.",
+            "Neumaier",
+            "person"
+          ],
+          [
+            "A.-C. N.",
+            "Ngomo",
+            "person"
+          ],
+          [
+            "A.",
+            "Polleres",
+            "person"
+          ],
+          [
+            "S. M.",
+            "Rashid",
+            "person"
+          ],
+          [
+            "A.",
+            "Rula",
+            "person"
+          ],
+          [
+            "L.",
+            "Schmelzeisen",
+            "person"
+          ],
+          [
+            "J.",
+            "Sequeda",
+            "person"
+          ],
+          [
+            "S.",
+            "Staab",
+            "person"
+          ],
+          [
+            "A.",
+            "Zimmermann",
+            "person"
+          ]
+        ],
+        "found": [
+          "Aidan Hogan",
+          "Eva Blomqvist",
+          "Michael Cochez",
+          "Claudia d’Amato",
+          "Gerard de Melo",
+          "Claudio Gutiérrez",
+          "Sabrina Kirrane",
+          "José Emilio Labra Gayo",
+          "Roberto Navigli",
+          "Sebastian Neumaier",
+          "Axel-Cyrille Ngonga Ngomo",
+          "Axel Polleres",
+          "Sabbir M. Rashid",
+          "Anisa Rula",
+          "Lukas Schmelzeisen",
+          "Juan Sequeda",
+          "Steffen Staab",
+          "Antoine Zimmermann"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2021",
+        "found": "2021"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "ACM Computing Surveys",
+        "found": "ACM Computing Surveys"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "1-37",
+        "found": "1-37"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1145/3447772",
+        "found": "10.1145/3447772"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W3010336026",
+    "crossref_doi": "10.1145/3447772",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W3010336026"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2003.02320.pdf"
+  },
+  {
+    "ref_id": "ref-2",
+    "status": "MINOR_INCONSISTENCY",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "JSON-LD 1.1: A JSON-based Serialization for Linked Data",
+        "found": "JSON-LD 1.0 : a JSON-based serialization for linked data"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "G.",
+            "Kellogg",
+            "person"
+          ],
+          [
+            "P.-A.",
+            "Champin",
+            "person"
+          ],
+          [
+            "D.",
+            "Longley",
+            "person"
+          ]
+        ],
+        "found": [
+          "Gregg Kellogg",
+          "Pierre-Antoine Champin",
+          "Dave Longley"
+        ]
+      },
+      "year": {
+        "match": "no",
+        "extracted": "2020",
+        "found": "2014"
+      },
+      "journal": {
+        "match": "no",
+        "extracted": "W3C Recommendation",
+        "found": "HAL"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [
+      "Year differs: cited '2020', found '2014' (There is a 6-year discrepancy between 2020 and 2014; the extracted reference cites the 2020 JSON-LD 1.1 specification, whereas the retrieved record corresponds to the earlier 2014 JSON-LD 1.0 specification.)",
+      "Journal differs: cited 'W3C Recommendation', found 'HAL' (The extracted venue 'W3C Recommendation' is the official standards publication venue for JSON-LD 1.1, whereas 'HAL' is an open-access repository hosting the earlier JSON-LD 1.0 document, so the venues do not match and do not represent the same published work.)"
+    ],
+    "openalex_id": "W2970173331",
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2970173331"
+    ],
+    "fulltext_source": null,
+    "fulltext_url": null
+  },
+  {
+    "ref_id": "ref-3",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "QLoRA: Efficient finetuning of quantized LLMs",
+        "found": "QLoRA: Efficient Finetuning of Quantized LLMs"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "T.",
+            "Dettmers",
+            "person"
+          ],
+          [
+            "A.",
+            "Pagnoni",
+            "person"
+          ],
+          [
+            "A.",
+            "Holtzman",
+            "person"
+          ],
+          [
+            "L.",
+            "Zettlemoyer",
+            "person"
+          ]
+        ],
+        "found": [
+          "Tim Dettmers",
+          "Artidoro Pagnoni",
+          "Ari Holtzman",
+          "Luke Zettlemoyer"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2023",
+        "found": "2023"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "neural information processing systems"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10088-10115"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.52202/075280-0441"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7133233472",
+    "crossref_doi": "10.52202/075280-0441",
+    "arxiv_id": "2305.14314",
+    "source_urls": [
+      "https://openalex.org/W7133233472"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2305.14314.pdf"
+  },
+  {
+    "ref_id": "ref-4",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Kastor: Fine-tuned small language models for shape-based active relation extraction",
+        "found": "Kastor: Fine-Tuned Small Language Models for Shape-Based Active Relation Extraction"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "C.",
+            "Ringwald",
+            "person"
+          ],
+          [
+            "F.",
+            "Gandon",
+            "person"
+          ],
+          [
+            "C.",
+            "Faron",
+            "person"
+          ],
+          [
+            "F.",
+            "Michel",
+            "person"
+          ],
+          [
+            "H. A.",
+            "Akl",
+            "person"
+          ]
+        ],
+        "found": [
+          "Célian Ringwald",
+          "Fabien L. Gandon",
+          "Catherine Faron Zucker",
+          "Franck Michel",
+          "Hanna Abi Akl"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "The Semantic Web (ESWC 2025)",
+        "found": "Lecture notes in computer science"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "94-115"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1007/978-3-031-94575-5_6",
+        "found": "10.1007/978-3-031-94575-5_6"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4410877225",
+    "crossref_doi": "10.1007/978-3-031-94575-5_6",
+    "arxiv_id": "2511.03466",
+    "source_urls": [
+      "https://openalex.org/W4410877225"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2511.03466.pdf"
+  },
+  {
+    "ref_id": "ref-5",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Different teachers, different capabilities: Sub-1b on-device distillation for structured text enrichment",
+        "found": "Different Teachers, Different Capabilities: Sub-1B On-Device Distillation for Structured Text Enrichment"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "V. K.",
+            "Chaganti",
+            "person"
+          ]
+        ],
+        "found": [
+          "Vinay Kumar Chaganti"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2607.08268"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7167921739",
+    "crossref_doi": "10.48550/arxiv.2607.08268",
+    "arxiv_id": "2607.08268",
+    "source_urls": [
+      "https://openalex.org/W7167921739"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2607.08268.pdf"
+  },
+  {
+    "ref_id": "ref-6",
+    "status": "CORRECT",
+    "matched_source": "web_search",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Shapes Constraint Language (SHACL)",
+        "found": "Shapes Constraint Language (SHACL)"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "H.",
+            "Knublauch",
+            "person"
+          ],
+          [
+            "D.",
+            "Kontokostas",
+            "person"
+          ]
+        ],
+        "found": [
+          "Holger Knublauch",
+          "Dimitris Kontokostas"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2017",
+        "found": "2017"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "W3C Recommendation",
+        "found": "W3C Recommendation"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": null,
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://www.w3.org/TR/shacl/"
+    ],
+    "fulltext_source": null,
+    "fulltext_url": null
+  },
+  {
+    "ref_id": "ref-7",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Grammar-constrained decoding for structured NLP tasks without finetuning",
+        "found": "Grammar-Constrained Decoding for Structured NLP Tasks without Finetuning"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "S.",
+            "Geng",
+            "person"
+          ],
+          [
+            "M.",
+            "Josifoski",
+            "person"
+          ],
+          [
+            "M.",
+            "Peyrard",
+            "person"
+          ],
+          [
+            "R.",
+            "West",
+            "person"
+          ]
+        ],
+        "found": [
+          "Saibo Geng",
+          "Martin Josifoski",
+          "Maxime Peyrard",
+          "Robert West"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2023",
+        "found": "2023"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP 2023)",
+        "found": "Conference on Empirical Methods in Natural Language Processing (EMNLP)"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10932-10952"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.18653/v1/2023.emnlp-main.674"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4389520385",
+    "crossref_doi": "10.18653/v1/2023.emnlp-main.674",
+    "arxiv_id": "2305.13971",
+    "source_urls": [
+      "https://openalex.org/W4389520385"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2305.13971.pdf"
+  },
+  {
+    "ref_id": "ref-8",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "JSONSchemaBench: A rigorous benchmark of structured outputs for language models",
+        "found": "JSONSchemaBench: A Rigorous Benchmark of Structured Outputs for Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "S.",
+            "Geng",
+            "person"
+          ],
+          [
+            "H.",
+            "Cooper",
+            "person"
+          ],
+          [
+            "M.",
+            "Moskal",
+            "person"
+          ],
+          [
+            "S.",
+            "Jenkins",
+            "person"
+          ],
+          [
+            "J.",
+            "Berman",
+            "person"
+          ],
+          [
+            "N.",
+            "Ranchin",
+            "person"
+          ],
+          [
+            "R.",
+            "West",
+            "person"
+          ],
+          [
+            "E.",
+            "Horvitz",
+            "person"
+          ],
+          [
+            "H.",
+            "Nori",
+            "person"
+          ]
+        ],
+        "found": [
+          "Saibo Geng",
+          "Hudson Cooper",
+          "Michał Moskal",
+          "Samuel Jenkins",
+          "Julian Berman",
+          "Nathan Ranchin",
+          "Robert West",
+          "Eric Horvitz",
+          "Harsha Nori"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2501.10868"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4406733450",
+    "crossref_doi": "10.48550/arxiv.2501.10868",
+    "arxiv_id": "2501.10868",
+    "source_urls": [
+      "https://openalex.org/W4406733450"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2501.10868.pdf"
+  },
+  {
+    "ref_id": "ref-9",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "LoRA: Low-rank adaptation of large language models",
+        "found": "LoRA: Low-Rank Adaptation of Large Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "E. J.",
+            "Hu",
+            "person"
+          ],
+          [
+            "Y.",
+            "Shen",
+            "person"
+          ],
+          [
+            "P.",
+            "Wallis",
+            "person"
+          ],
+          [
+            "Z.",
+            "Allen-Zhu",
+            "person"
+          ],
+          [
+            "Y.",
+            "Li",
+            "person"
+          ],
+          [
+            "S.",
+            "Wang",
+            "person"
+          ],
+          [
+            "L.",
+            "Wang",
+            "person"
+          ],
+          [
+            "W.",
+            "Chen",
+            "person"
+          ]
+        ],
+        "found": [
+          "J. Edward Hu",
+          "Yelong Shen",
+          "Phillip Wallis",
+          "Zeyuan Allen-Zhu",
+          "Yuanzhi Li",
+          "Shean Wang",
+          "Lu Wang",
+          "Weizhu Chen"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2022",
+        "found": "2022"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "International Conference on Learning Representations (ICLR 2022)",
+        "found": "International Conference on Learning Representations"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.48550/arxiv.2106.09685",
+        "found": "10.48550/arxiv.2106.09685"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W3168867926",
+    "crossref_doi": "10.48550/arxiv.2106.09685",
+    "arxiv_id": "2106.09685",
+    "source_urls": [
+      "https://openalex.org/W3168867926"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2106.09685.pdf"
+  },
+  {
+    "ref_id": "ref-10",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Towards self-configuring knowledge graph construction pipelines using LLMs - a case study with RML",
+        "found": "Towards self-configuring Knowledge Graph Construction Pipelines using LLMs - A Case Study with RML"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "M.",
+            "Hofer",
+            "person"
+          ],
+          [
+            "J.",
+            "Frey",
+            "person"
+          ],
+          [
+            "E.",
+            "Rahm",
+            "person"
+          ]
+        ],
+        "found": [
+          "Marvin Hofer",
+          "Johannes Frey",
+          "Erhard Rahm"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2024",
+        "found": "2024"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "CEUR Workshop Proceedings (KGCW 2024)",
+        "found": "CEUR Workshop Proceedings"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7239640081",
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W7239640081"
+    ],
+    "fulltext_source": "publisher",
+    "fulltext_url": "https://ceur-ws.org/Vol-3718/paper6.pdf"
+  },
+  {
+    "ref_id": "ref-11",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Mapping by example: Towards an RML mapping reverse engineering pipeline",
+        "found": "Mapping by Example: Towards an RML Mapping Reverse Engineering Pipeline"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "M.",
+            "Freund",
+            "person"
+          ],
+          [
+            "R.",
+            "Dorsch",
+            "person"
+          ],
+          [
+            "S.",
+            "Schmid",
+            "person"
+          ],
+          [
+            "A.",
+            "Hart",
+            "person"
+          ]
+        ],
+        "found": [
+          "Michael Freund",
+          "Rene Dorsch",
+          "Sebastian Schmid",
+          "Andreas Hart"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "CEUR Workshop Proceedings",
+        "found": "CEUR Workshop Proceedings"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7239510354",
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W7239510354"
+    ],
+    "fulltext_source": "publisher",
+    "fulltext_url": "https://ceur-ws.org/Vol-3999/paper5.pdf"
+  },
+  {
+    "ref_id": "ref-12",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Grammar-aligned decoding",
+        "found": "Grammar-Aligned Decoding"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "K.",
+            "Park",
+            "person"
+          ],
+          [
+            "J.",
+            "Wang",
+            "person"
+          ],
+          [
+            "T.",
+            "Berg-Kirkpatrick",
+            "person"
+          ],
+          [
+            "N.",
+            "Polikarpova",
+            "person"
+          ],
+          [
+            "L.",
+            "D'Antoni",
+            "person"
+          ]
+        ],
+        "found": [
+          "Kanghee Park",
+          "Jiayu Wang",
+          "Taylor Berg-Kirkpatrick",
+          "Nadia Polikarpova",
+          "Loris D’Antoni"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2024",
+        "found": "2024"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Advances in Neural Information Processing Systems (NeurIPS 2024)",
+        "found": "neural information processing systems"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "24547-24568"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.52202/079017-0774"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4415798509",
+    "crossref_doi": "10.52202/079017-0774",
+    "arxiv_id": "2405.21047",
+    "source_urls": [
+      "https://openalex.org/W4415798509"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2405.21047.pdf"
+  },
+  {
+    "ref_id": "ref-13",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Let me speak freely? a study on the impact of format restrictions on performance of large language models",
+        "found": "Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Z. R.",
+            "Tam",
+            "person"
+          ],
+          [
+            "C.-K.",
+            "Wu",
+            "person"
+          ],
+          [
+            "Y.-L.",
+            "Tsai",
+            "person"
+          ],
+          [
+            "C.-Y.",
+            "Lin",
+            "person"
+          ],
+          [
+            "H. yi",
+            "Lee",
+            "person"
+          ],
+          [
+            "Y.-N.",
+            "Chen",
+            "person"
+          ]
+        ],
+        "found": [
+          "Zhi Rui Tam",
+          "Cheng-Kuang Wu",
+          "Yi-Lin Tsai",
+          "Chieh-Yen Lin",
+          "Hung-yi Lee",
+          "Yun-Nung Chen"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2024",
+        "found": "2024"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2408.02442"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4406302175",
+    "crossref_doi": "10.48550/arxiv.2408.02442",
+    "arxiv_id": "2408.02442",
+    "source_urls": [
+      "https://openalex.org/W4406302175"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2408.02442.pdf"
+  },
+  {
+    "ref_id": "ref-14",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "`improving ratings': audit in the british university system",
+        "found": "‘Improving ratings’: audit in the British University system"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "M.",
+            "Strathern",
+            "person"
+          ]
+        ],
+        "found": [
+          "Marilyn Strathern"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "1997",
+        "found": "1997"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "European Review",
+        "found": "European Review"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "305-321",
+        "found": "305-321"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1017/s1062798700002660",
+        "found": "10.1017/s1062798700002660"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2129286663",
+    "crossref_doi": "10.1017/s1062798700002660",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2129286663"
+    ],
+    "fulltext_source": null,
+    "fulltext_url": null
+  },
+  {
+    "ref_id": "ref-15",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Metamorphic testing: A review of challenges and opportunities",
+        "found": "Metamorphic Testing: A Review of Challenges and Opportunities"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "T. Y.",
+            "Chen",
+            "person"
+          ],
+          [
+            "F.-C.",
+            "Kuo",
+            "person"
+          ],
+          [
+            "H.",
+            "Liu",
+            "person"
+          ],
+          [
+            "P.-L.",
+            "Poon",
+            "person"
+          ],
+          [
+            "D.",
+            "Towey",
+            "person"
+          ],
+          [
+            "T.",
+            "Tse",
+            "person"
+          ],
+          [
+            "Z. Q.",
+            "Zhou",
+            "person"
+          ]
+        ],
+        "found": [
+          "Tsong Yueh Chen",
+          "Fei‐Ching Kuo",
+          "Huai Liu",
+          "Pak‐Lok Poon",
+          "Dave Towey",
+          "T.H. Tse",
+          "Zhi Quan Zhou"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2018",
+        "found": "2018"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "ACM Computing Surveys",
+        "found": "ACM Computing Surveys"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "1-27",
+        "found": "1-27"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1145/3143561",
+        "found": "10.1145/3143561"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2782311202",
+    "crossref_doi": "10.1145/3143561",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2782311202"
+    ],
+    "fulltext_source": "publisher",
+    "fulltext_url": "https://ro.uow.edu.au/eispapers1/975"
+  },
+  {
+    "ref_id": "ref-16",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "LGMT: Logic-grounded metamorphic testing for evaluating the reasoning reliability of LLMs",
+        "found": "LGMT: Logic-Grounded Metamorphic Testing for evaluating the reasoning reliability of LLMs"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Z.",
+            "Zhou",
+            "person"
+          ],
+          [
+            "M.",
+            "Li",
+            "person"
+          ],
+          [
+            "X.",
+            "Fang",
+            "person"
+          ],
+          [
+            "X.",
+            "Zhou",
+            "person"
+          ],
+          [
+            "W.",
+            "Lin",
+            "person"
+          ],
+          [
+            "Z.",
+            "Zheng",
+            "person"
+          ]
+        ],
+        "found": [
+          "Zenghui Zhou",
+          "Man Li",
+          "Xiaoke Fang",
+          "Xinyi Zhou",
+          "Weibin Lin",
+          "Zheng Zheng"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Knowledge-Based Systems",
+        "found": "Knowledge-Based Systems"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "116324"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1016/j.knosys.2026.116324",
+        "found": "10.1016/j.knosys.2026.116324"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7163897922",
+    "crossref_doi": "10.1016/j.knosys.2026.116324",
+    "arxiv_id": "2605.23965",
+    "source_urls": [
+      "https://openalex.org/W7163897922"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2605.23965.pdf"
+  },
+  {
+    "ref_id": "ref-17",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Assessing the impact of planned social change*",
+        "found": "Assessing the Impact of Planned Social Change*"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "D. T.",
+            "Campbell",
+            "person"
+          ]
+        ],
+        "found": [
+          "Donald T. Campbell"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2011",
+        "found": "2011"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Journal of MultiDisciplinary Evaluation",
+        "found": "Journal of MultiDisciplinary Evaluation"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "3-43",
+        "found": "3-43"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.56645/jmde.v7i15.297",
+        "found": "10.56645/jmde.v7i15.297"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2174688571",
+    "crossref_doi": "10.56645/jmde.v7i15.297",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2174688571"
+    ],
+    "fulltext_source": "publisher",
+    "fulltext_url": "https://journals.sfu.ca/jmde/index.php/jmde_1/article/download/297/292"
+  },
+  {
+    "ref_id": "ref-18",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Beyond goodhart's law: A dynamic benchmark for evaluating compliance in multi-agent systems",
+        "found": "Beyond Goodhart's Law: A Dynamic Benchmark for Evaluating Compliance in Multi-Agent Systems"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Y.",
+            "Zhao",
+            "person"
+          ],
+          [
+            "Z.",
+            "Zhang",
+            "person"
+          ],
+          [
+            "Q.",
+            "Le",
+            "person"
+          ],
+          [
+            "L.",
+            "Qu",
+            "person"
+          ],
+          [
+            "Z.",
+            "Xu",
+            "person"
+          ]
+        ],
+        "found": [
+          "Yiyang Zhao",
+          "Zhuo Zhang",
+          "Qingxuan Le",
+          "Lizhen Qu",
+          "Zenglin Xu"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10338-10347"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1145/3770855.3817590",
+        "found": "10.1145/3770855.3817590"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7196926221",
+    "crossref_doi": "10.1145/3770855.3817590",
+    "arxiv_id": "2606.07805",
+    "source_urls": [
+      "https://openalex.org/W7196926221"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2606.07805.pdf"
+  },
+  {
+    "ref_id": "ref-19",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "On evaluating stream learning algorithms",
+        "found": "On evaluating stream learning algorithms"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "J. M. P.",
+            "da Gama",
+            "person"
+          ],
+          [
+            "R.",
+            "Sebastião",
+            "person"
+          ],
+          [
+            "P. P.",
+            "Rodrigues",
+            "person"
+          ]
+        ],
+        "found": [
+          "João Manuel Portela da Gama",
+          "Raquel Sebastião",
+          "Pedro Pereira Rodrigues"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2013",
+        "found": "2012"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Machine Learning",
+        "found": "Machine Learning"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "317-346",
+        "found": "317-346"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1007/s10994-012-5320-9",
+        "found": "10.1007/s10994-012-5320-9"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2073256825",
+    "crossref_doi": "10.1007/s10994-012-5320-9",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2073256825"
+    ],
+    "fulltext_source": "publisher",
+    "fulltext_url": "https://link.springer.com/content/pdf/10.1007/s10994-012-5320-9.pdf"
+  },
+  {
+    "ref_id": "ref-20",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "LLM4Schema.org: Generating Schema.org markups with large language models",
+        "found": "LLM4Schema.org: Generating Schema.org Markups With Large Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "M.-H.",
+            "Dang",
+            "person"
+          ],
+          [
+            "T. H. T.",
+            "Pham",
+            "person"
+          ],
+          [
+            "P.",
+            "Molli",
+            "person"
+          ],
+          [
+            "H.",
+            "Skaf-Molli",
+            "person"
+          ],
+          [
+            "A.",
+            "Gaignard",
+            "person"
+          ]
+        ],
+        "found": [
+          "Minh-Hoang Dang",
+          "Thi Hoang Thi Pham",
+          "Pascal Molli",
+          "Hala Skaf‐Molli",
+          "Alban Gaignard"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Semantic Web",
+        "found": "Semantic Web"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1177/22104968251382172",
+        "found": "10.1177/22104968251382172"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4415970444",
+    "crossref_doi": "10.1177/22104968251382172",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W4415970444"
+    ],
+    "fulltext_source": "publisher",
+    "fulltext_url": "https://hal.science/hal-05138664/document"
+  },
+  {
+    "ref_id": "ref-21",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Text2KGBench: A benchmark for ontology-driven knowledge graph generation from text",
+        "found": "Text2KGBench: A Benchmark for Ontology-Driven Knowledge Graph Generation from Text"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "N.",
+            "Mihindukulasooriya",
+            "person"
+          ],
+          [
+            "S.",
+            "Tiwari",
+            "person"
+          ],
+          [
+            "C. F.",
+            "Enguix",
+            "person"
+          ],
+          [
+            "K.",
+            "Lata",
+            "person"
+          ]
+        ],
+        "found": [
+          "Nandana Mihindukulasooriya",
+          "Sanju Mishra Tiwari",
+          "Carlos F. Enguix",
+          "Kusum Lata"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2023",
+        "found": "2023"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Proceedings of the 22nd International Semantic Web Conference (ISWC 2023)",
+        "found": "Lecture notes in computer science"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "247-265"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.1007/978-3-031-47243-5_14"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4388144143",
+    "crossref_doi": "10.1007/978-3-031-47243-5_14",
+    "arxiv_id": "2308.02357",
+    "source_urls": [
+      "https://openalex.org/W4388144143"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2308.02357.pdf"
+  },
+  {
+    "ref_id": "ref-22",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Structured prompt interrogation and recursive extraction of semantics (SPIRES): A method for populating knowledge bases using zero-shot learning",
+        "found": "Structured Prompt Interrogation and Recursive Extraction of Semantics (SPIRES): a method for populating knowledge bases using zero-shot learning"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "J. H.",
+            "Caufield",
+            "person"
+          ],
+          [
+            "H.",
+            "Hegde",
+            "person"
+          ],
+          [
+            "V.",
+            "Emonet",
+            "person"
+          ],
+          [
+            "N. L.",
+            "Harris",
+            "person"
+          ],
+          [
+            "M. P.",
+            "Joachimiak",
+            "person"
+          ],
+          [
+            "N.",
+            "Matentzoglu",
+            "person"
+          ],
+          [
+            "H.",
+            "Kim",
+            "person"
+          ],
+          [
+            "S. A. T.",
+            "Moxon",
+            "person"
+          ],
+          [
+            "J. T.",
+            "Reese",
+            "person"
+          ],
+          [
+            "M. A.",
+            "Haendel",
+            "person"
+          ],
+          [
+            "P. N.",
+            "Robinson",
+            "person"
+          ],
+          [
+            "C. J.",
+            "Mungall",
+            "person"
+          ]
+        ],
+        "found": [
+          "John Harry Caufield",
+          "Harshad Hegde",
+          "Vincent Emonet",
+          "Nomi L. Harris",
+          "Marcin P. Joachimiak",
+          "Nicolas Matentzoglu",
+          "HyeongSik Kim",
+          "Sierra A. Taylor Moxon",
+          "Justin Reese",
+          "Melissa Anne Haendel",
+          "Peter N. Robinson",
+          "Chris Mungall"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2024",
+        "found": "2024"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Bioinformatics",
+        "found": "Bioinformatics"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "btae104"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1093/bioinformatics/btae104",
+        "found": "10.1093/bioinformatics/btae104"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4392619039",
+    "crossref_doi": "10.1093/bioinformatics/btae104",
+    "arxiv_id": "2304.02711",
+    "source_urls": [
+      "https://openalex.org/W4392619039"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2304.02711.pdf"
+  },
+  {
+    "ref_id": "ref-23",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Ontology-grounded automatic knowledge graph construction by LLM under wikidata schema",
+        "found": "Ontology-grounded Automatic Knowledge Graph Construction by LLM under Wikidata schema"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "X.",
+            "Feng",
+            "person"
+          ],
+          [
+            "X.",
+            "Wu",
+            "person"
+          ],
+          [
+            "H.",
+            "Meng",
+            "person"
+          ]
+        ],
+        "found": [
+          "Xiaohan Feng",
+          "Xixin Wu",
+          "Helen M. L. Meng"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2024",
+        "found": "2024"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "HI-AI@KDD Workshop",
+        "found": "CEUR Workshop Proceedings"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2412.20942"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4405957503",
+    "crossref_doi": "10.48550/arxiv.2412.20942",
+    "arxiv_id": "2412.20942",
+    "source_urls": [
+      "https://openalex.org/W4405957503"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2412.20942.pdf"
+  },
+  {
+    "ref_id": "ref-24",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "A neuro-symbolic framework for knowledge graph construction from text",
+        "found": "A Neuro-Symbolic Framework for Knowledge Graph Construction from Text"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "G.",
+            "Naveen",
+            "person"
+          ],
+          [
+            "A.",
+            "Oyewale",
+            "person"
+          ],
+          [
+            "R.",
+            "Banerjee",
+            "person"
+          ],
+          [
+            "A.",
+            "Thatte",
+            "person"
+          ],
+          [
+            "A.",
+            "Ananya",
+            "person"
+          ],
+          [
+            "Z.",
+            "Xu",
+            "person"
+          ],
+          [
+            "D.",
+            "Moussallem",
+            "person"
+          ],
+          [
+            "Y.",
+            "Kulkarni",
+            "person"
+          ],
+          [
+            "T.",
+            "Soru",
+            "person"
+          ]
+        ],
+        "found": [
+          "Gandharva Naveen",
+          "Abdulsobur Oyewale",
+          "Ronit Banerjee",
+          "Aakash Thatte",
+          "Ananya Ananya",
+          "Ziwei Xu",
+          "Diego Moussallem",
+          "Yogesh Kulkarni",
+          "Tommaso Soru"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2612.04731"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7242542591",
+    "crossref_doi": "10.48550/arxiv.2612.04731",
+    "arxiv_id": "2612.04731",
+    "source_urls": [
+      "https://openalex.org/W7242542591"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2612.04731.pdf"
+  },
+  {
+    "ref_id": "ref-25",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "SciSchema.org: A multidisciplinary collection of schemas for structured scientific process descriptions",
+        "found": "SciSchema.org: A Multidisciplinary Collection of Schemas for Structured Scientific Process Descriptions"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "J.",
+            "D'Souza",
+            "person"
+          ],
+          [
+            "S.",
+            "Sadruddin",
+            "person"
+          ],
+          [
+            "A.",
+            "Rula",
+            "person"
+          ],
+          [
+            "A.",
+            "Bossler",
+            "person"
+          ],
+          [
+            "A.",
+            "Fullana",
+            "person"
+          ],
+          [
+            "E.",
+            "Bas",
+            "person"
+          ],
+          [
+            "S.",
+            "Ather",
+            "person"
+          ],
+          [
+            "D.",
+            "Circi",
+            "person"
+          ],
+          [
+            "A.",
+            "Chen",
+            "person"
+          ],
+          [
+            "L. C.",
+            "Brinson",
+            "person"
+          ],
+          [
+            "A.",
+            "Columbus",
+            "person"
+          ],
+          [
+            "G.",
+            "Demetriou",
+            "person"
+          ],
+          [
+            "D.",
+            "Jeong",
+            "person"
+          ],
+          [
+            "T.",
+            "Kumar",
+            "person"
+          ],
+          [
+            "F.",
+            "Krüger",
+            "person"
+          ],
+          [
+            "S.",
+            "Genehr",
+            "person"
+          ],
+          [
+            "K.",
+            "Budde-Sagert",
+            "person"
+          ],
+          [
+            "A.",
+            "Leonescu",
+            "person"
+          ],
+          [
+            "F.",
+            "Lodola",
+            "person"
+          ],
+          [
+            "C.",
+            "Florindi",
+            "person"
+          ],
+          [
+            "G. B.",
+            "Murthy",
+            "person"
+          ],
+          [
+            "S. O.",
+            "Olagbile",
+            "person"
+          ],
+          [
+            "N.",
+            "Riasat",
+            "person"
+          ],
+          [
+            "Y.",
+            "Sha",
+            "person"
+          ],
+          [
+            "K.",
+            "Shen",
+            "person"
+          ],
+          [
+            "S.",
+            "Yang",
+            "person"
+          ]
+        ],
+        "found": [
+          "Jennifer D’Souza",
+          "Sameer Sadruddin",
+          "Anisa Rula",
+          "Ana Bossler",
+          "Andrés Fullana",
+          "Enric Bas",
+          "Syed Hussain Ather",
+          "Defne Çırcı",
+          "Anlan Chen",
+          "L. Catherine Brinson",
+          "Alyssa Columbus",
+          "George C. Demetriou",
+          "Dongjun Jeong",
+          "Tarun Kumar",
+          "Frank Krüger",
+          "Sascha Genehr",
+          "Kai Budde",
+          "Anamaria Leonescu",
+          "Francesco Lodola",
+          "Chiara Florindi",
+          "Gagana Balasubramanya Murthy",
+          "Samson Oluwapelumi Olagbile",
+          "Nazia Riasat",
+          "Yan Sha",
+          "Kevin Shen",
+          "Shaokai Yang"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "Research Square"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.21203/rs.3.rs-10535364/v1"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7172002041",
+    "crossref_doi": "10.21203/rs.3.rs-10535364/v1",
+    "arxiv_id": "2607.27955",
+    "source_urls": [
+      "https://openalex.org/W7172002041"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2607.27955.pdf"
+  },
+  {
+    "ref_id": "ref-26",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Overcoming the generalization limits of SLM finetuning for shape-based extraction of datatype and object properties",
+        "found": "Overcoming the Generalization Limits of SLM Finetuning for Shape-Based Extraction of Datatype and Object Properties"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "C.",
+            "Ringwald",
+            "person"
+          ],
+          [
+            "F.",
+            "Gandon",
+            "person"
+          ],
+          [
+            "C.",
+            "Faron",
+            "person"
+          ],
+          [
+            "F.",
+            "Michel",
+            "person"
+          ],
+          [
+            "H. A.",
+            "Akl",
+            "person"
+          ]
+        ],
+        "found": [
+          "Célian Ringwald",
+          "Fabien L. Gandon",
+          "Catherine Faron Zucker",
+          "Franck Michel",
+          "Hanna Abi Akl"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Proceedings of the 13th Knowledge Capture Conference (K-CAP 2025)",
+        "found": "International Conference on Knowledge Capture"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "9-17"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1145/3731443.3771342",
+        "found": "10.1145/3731443.3771342"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4415958573",
+    "crossref_doi": "10.1145/3731443.3771342",
+    "arxiv_id": "2511.03407",
+    "source_urls": [
+      "https://openalex.org/W4415958573"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2511.03407.pdf"
+  },
+  {
+    "ref_id": "ref-27",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "LLM-KG-bench 3.0: A compass for semantictechnology capabilities in the ocean of LLMs",
+        "found": "LLM-KG-Bench 3.0: A Compass for Semantic Technology Capabilities in the Ocean of LLMs"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "L.-P.",
+            "Meyer",
+            "person"
+          ],
+          [
+            "J.",
+            "Frey",
+            "person"
+          ],
+          [
+            "D.",
+            "Heim",
+            "person"
+          ],
+          [
+            "F.",
+            "Brei",
+            "person"
+          ],
+          [
+            "C.",
+            "Stadler",
+            "person"
+          ],
+          [
+            "K.",
+            "Junghanns",
+            "person"
+          ],
+          [
+            "M.",
+            "Martin",
+            "person"
+          ]
+        ],
+        "found": [
+          "Lars‐Peter Meyer",
+          "Johannes Frey",
+          "Desiree Heim",
+          "Felix Brei",
+          "Claus Stadler",
+          "Kurt Junghanns",
+          "Michael Martin"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "The Semantic Web (ESWC 2025)",
+        "found": "Lecture notes in computer science"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "280-296"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1007/978-3-031-94578-6_16",
+        "found": "10.1007/978-3-031-94578-6_16"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4410880030",
+    "crossref_doi": "10.1007/978-3-031-94578-6_16",
+    "arxiv_id": "2505.13098",
+    "source_urls": [
+      "https://openalex.org/W4410880030"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2505.13098.pdf"
+  },
+  {
+    "ref_id": "ref-28",
+    "status": "MINOR_INCONSISTENCY",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Schema generation for large knowledge graphs using large language models",
+        "found": "Schema Generation for Large Knowledge Graphs Using Large Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "B.",
+            "Zhang",
+            "person"
+          ],
+          [
+            "Y.",
+            "He",
+            "person"
+          ],
+          [
+            "L.",
+            "Pintscher",
+            "person"
+          ],
+          [
+            "A. M.",
+            "Peñuela",
+            "person"
+          ],
+          [
+            "E.",
+            "Simperl",
+            "person"
+          ]
+        ],
+        "found": [
+          "Bohui Zhang",
+          "Yuan He",
+          "Lydia Pintscher",
+          "Albert Meroño-Peñuela",
+          "Elena Paslaru Bontas Simperl"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "partial",
+        "extracted": "Findings of the Association for Computational Linguistics: EMNLP 2025",
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2506.04512"
+      }
+    },
+    "discrepancies": [
+      "Journal differs: cited 'Findings of the Association for Computational Linguistics: EMNLP 2025', found 'arXiv' (The extracted reference cites the peer-reviewed conference venue ('Findings of the Association for Computational Linguistics: EMNLP 2025'), whereas the retrieved OpenAlex record is the corresponding 'arXiv' preprint version of the same paper.)"
+    ],
+    "openalex_id": "W4416075906",
+    "crossref_doi": "10.48550/arxiv.2506.04512",
+    "arxiv_id": "2506.04512",
+    "source_urls": [
+      "https://openalex.org/W4416075906"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2506.04512.pdf"
+  },
+  {
+    "ref_id": "ref-29",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "NL2SHACL-Bench: A benchmark suite for natural language to SHACL translation",
+        "found": "NL2SHACL-Bench: A Benchmark Suite for Natural Language to SHACL Translation"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Y.",
+            "Zhou",
+            "person"
+          ],
+          [
+            "N.",
+            "Bobet",
+            "person"
+          ],
+          [
+            "M.",
+            "Acosta",
+            "person"
+          ]
+        ],
+        "found": [
+          "Yuchen Zhou",
+          "Niels Bobet",
+          "Maribel Acosta"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "Lecture notes in computer science"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "492-510"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.1007/978-3-032-42026-8_23"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7202214101",
+    "crossref_doi": "10.1007/978-3-032-42026-8_23",
+    "arxiv_id": "2608.07530",
+    "source_urls": [
+      "https://openalex.org/W7202214101"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2608.07530.pdf"
+  },
+  {
+    "ref_id": "ref-30",
+    "status": "CORRECT",
+    "matched_source": "arxiv",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "xpSHACL: Explainable SHACL validation using retrieval-augmented generation and large language models",
+        "found": "xpSHACL: Explainable SHACL Validation using Retrieval-Augmented Generation and Large Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "G. C.",
+            "Publio",
+            "person"
+          ],
+          [
+            "J. E. L.",
+            "Gayo",
+            "person"
+          ]
+        ],
+        "found": [
+          "Gustavo Correa Publio",
+          "José Emilio Labra Gayo"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "2nd LLM+Graph Workshop at VLDB 2025",
+        "found": "2nd LLM+Graph Workshop, colocated at VLDB 2025"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W6910485111",
+    "crossref_doi": null,
+    "arxiv_id": "2507.08432",
+    "source_urls": [
+      "https://arxiv.org/abs/2507.08432"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2507.08432.pdf"
+  },
+  {
+    "ref_id": "ref-31",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "A formal diagnostic framework for graph repair systems",
+        "found": "A Formal Diagnostic Framework for Graph Repair Systems"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "T.-W.",
+            "Lin",
+            "person"
+          ],
+          [
+            "G.",
+            "Fierro",
+            "person"
+          ],
+          [
+            "H.",
+            "Li",
+            "person"
+          ],
+          [
+            "T.",
+            "Hong",
+            "person"
+          ],
+          [
+            "P.",
+            "Nuzzo",
+            "person"
+          ],
+          [
+            "A.",
+            "Sangiovanni-Vincentelli",
+            "person"
+          ]
+        ],
+        "found": [
+          "Tung-Wei Lin",
+          "Fierro Gabe",
+          "Han Li",
+          "Tianzhen Hong",
+          "Pierluigi Nuzzo",
+          "Alberto Luigi Sangiovanni-Vincentelli"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2507.22419"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W6910640662",
+    "crossref_doi": "10.48550/arxiv.2507.22419",
+    "arxiv_id": "2507.22419",
+    "source_urls": [
+      "https://openalex.org/W6910640662"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2507.22419.pdf"
+  },
+  {
+    "ref_id": "ref-32",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "E cient guided generation for large language models",
+        "found": "Efficient Guided Generation for Large Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "B. T.",
+            "Willard",
+            "person"
+          ],
+          [
+            "R.",
+            "Louf",
+            "person"
+          ]
+        ],
+        "found": [
+          "Brandon T. Willard",
+          "Rémi Louf"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2023",
+        "found": "2023"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2307.09702"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4385014449",
+    "crossref_doi": "10.48550/arxiv.2307.09702",
+    "arxiv_id": "2307.09702",
+    "source_urls": [
+      "https://openalex.org/W4385014449"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2307.09702.pdf"
+  },
+  {
+    "ref_id": "ref-33",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "XGrammar: Flexible and e cient structured generation engine for large language models",
+        "found": "XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "Y.",
+            "Dong",
+            "person"
+          ],
+          [
+            "C. F.",
+            "Ruan",
+            "person"
+          ],
+          [
+            "Y.",
+            "Cai",
+            "person"
+          ],
+          [
+            "R.",
+            "Lai",
+            "person"
+          ],
+          [
+            "Z.",
+            "Xu",
+            "person"
+          ],
+          [
+            "Y.",
+            "Zhao",
+            "person"
+          ],
+          [
+            "T.",
+            "Chen",
+            "person"
+          ]
+        ],
+        "found": [
+          "Yixin Dong",
+          "Charlie F. Ruan",
+          "Yaxing Cai",
+          "Ruihang Lai",
+          "Ziyi Xu",
+          "Yilong Zhao",
+          "Tianqi Chen"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2024",
+        "found": "2024"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2411.15100"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4405023514",
+    "crossref_doi": "10.48550/arxiv.2411.15100",
+    "arxiv_id": "2411.15100",
+    "source_urls": [
+      "https://openalex.org/W4405023514"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2411.15100.pdf"
+  },
+  {
+    "ref_id": "ref-34",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "When correct isn't usable: Improving structured output reliability in small language models",
+        "found": "When Correct Isn't Usable: Improving Structured Output Reliability in Small Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "C.",
+            "Galeone",
+            "person"
+          ],
+          [
+            "M.",
+            "Park",
+            "person"
+          ],
+          [
+            "G.",
+            "Ettorre",
+            "person"
+          ],
+          [
+            "D.",
+            "Ligorio",
+            "person"
+          ]
+        ],
+        "found": [
+          "Cosimo Galeone",
+          "Minsu Park",
+          "Giuseppe Ettorre",
+          "Daniele Ligorio"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2605.02363"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7160286712",
+    "crossref_doi": "10.48550/arxiv.2605.02363",
+    "arxiv_id": "2605.02363",
+    "source_urls": [
+      "https://openalex.org/W7160286712"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2605.02363.pdf"
+  },
+  {
+    "ref_id": "ref-35",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Orchestrating black-box schema converters: An empirical study of automated, quality-ranked conversion across heterogeneous schema languages",
+        "found": "Orchestrating Black-Box Schema Converters: An Empirical Study of Automated, Quality-Ranked Conversion Across Heterogeneous Schema Languages"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "F.",
+            "Neubauer",
+            "person"
+          ],
+          [
+            "G. C.",
+            "Govindan",
+            "person"
+          ],
+          [
+            "J.",
+            "Pleiss",
+            "person"
+          ],
+          [
+            "B.",
+            "Uekermann",
+            "person"
+          ]
+        ],
+        "found": [
+          "Felix Neubauer",
+          "Giridhar Chinnikkaramadom Govindan",
+          "Jürgen Pleiss",
+          "Benjamin Uekérmann"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "IEEE Transactions on Software Engineering"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "1-12"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.1109/tse.2026.3750568"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7166059959",
+    "crossref_doi": "10.1109/tse.2026.3750568",
+    "arxiv_id": "2606.26180",
+    "source_urls": [
+      "https://openalex.org/W7166059959"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2606.26180.pdf"
+  },
+  {
+    "ref_id": "ref-36",
+    "status": "MINOR_INCONSISTENCY",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Re exion: Language agents with verbal reinforcement learning",
+        "found": "Reflexion: language agents with verbal reinforcement learning"
+      },
+      "authors": {
+        "match": "partial",
+        "extracted": [
+          [
+            "N.",
+            "Shinn",
+            "person"
+          ],
+          [
+            "F.",
+            "Cassano",
+            "person"
+          ],
+          [
+            "E.",
+            "Berman",
+            "person"
+          ],
+          [
+            "A.",
+            "Gopinath",
+            "person"
+          ],
+          [
+            "K.",
+            "Narasimhan",
+            "person"
+          ],
+          [
+            "S.",
+            "Yao",
+            "person"
+          ]
+        ],
+        "found": [
+          "Noah Shinn",
+          "Federico Cassano",
+          "Ashwin Gopinath",
+          "Karthik Narasimhan",
+          "Shunyu Yao"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2023",
+        "found": "2023"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "neural information processing systems"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "8634-8652"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.52202/075280-0377"
+      }
+    },
+    "discrepancies": [
+      "Authors differs: cited 'N. Shinn; F. Cassano; E. Berman; A. Gopinath; K. Narasimhan; S. Yao', found 'Noah Shinn; Federico Cassano; Ashwin Gopinath; Karthik Narasimhan; Shunyu Yao' (Five of the six authors match (with initials vs. full first names), while one co-author (E. Berman) in the extracted reference is missing from the retrieved catalog record.)"
+    ],
+    "openalex_id": "W7133222210",
+    "crossref_doi": "10.52202/075280-0377",
+    "arxiv_id": "2303.11366",
+    "source_urls": [
+      "https://openalex.org/W7133222210"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2303.11366.pdf"
+  },
+  {
+    "ref_id": "ref-37",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Self-re ne: Iterative re nement with self-feedback",
+        "found": "Self-Refine: Iterative Refinement with Self-Feedback"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "A.",
+            "Madaan",
+            "person"
+          ],
+          [
+            "N.",
+            "Tandon",
+            "person"
+          ],
+          [
+            "P.",
+            "Gupta",
+            "person"
+          ],
+          [
+            "S.",
+            "Hallinan",
+            "person"
+          ],
+          [
+            "L.",
+            "Gao",
+            "person"
+          ],
+          [
+            "S.",
+            "Wiegre e",
+            "person"
+          ],
+          [
+            "U.",
+            "Alon",
+            "person"
+          ],
+          [
+            "N.",
+            "Dziri",
+            "person"
+          ],
+          [
+            "S.",
+            "Prabhumoye",
+            "person"
+          ],
+          [
+            "Y.",
+            "Yang",
+            "person"
+          ],
+          [
+            "S.",
+            "Gupta",
+            "person"
+          ],
+          [
+            "B. P.",
+            "Majumder",
+            "person"
+          ],
+          [
+            "K.",
+            "Hermann",
+            "person"
+          ],
+          [
+            "S.",
+            "Welleck",
+            "person"
+          ],
+          [
+            "A.",
+            "Yazdanbakhsh",
+            "person"
+          ],
+          [
+            "P.",
+            "Clark",
+            "person"
+          ]
+        ],
+        "found": [
+          "Aman Madaan",
+          "Niket Tandon",
+          "Prakhar Gupta",
+          "Skyler Hallinan",
+          "Luyu Gao",
+          "Sarah Wiegreffe",
+          "Uri Alon",
+          "Nouha Dziri",
+          "Shrimai Prabhumoye",
+          "Yiming Yang",
+          "Shashank Gupta",
+          "Bodhisattwa Prasad Majumder",
+          "Katherine L. Hermann",
+          "Sean Welleck",
+          "Amir Yazdanbakhsh",
+          "Peter Clark"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2023",
+        "found": "2023"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "neural information processing systems"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "46534-46594"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.52202/075280-2019"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7133236450",
+    "crossref_doi": "10.52202/075280-2019",
+    "arxiv_id": "2303.17651",
+    "source_urls": [
+      "https://openalex.org/W7133236450"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2303.17651.pdf"
+  },
+  {
+    "ref_id": "ref-38",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Online-LoRA: Task-free online continual learning via low rank adaptation",
+        "found": "Online-LoRA: Task-Free Online Continual Learning via Low Rank Adaptation"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "X.",
+            "Wei",
+            "person"
+          ],
+          [
+            "G.",
+            "Li",
+            "person"
+          ],
+          [
+            "R.",
+            "Marculescu",
+            "person"
+          ]
+        ],
+        "found": [
+          "Xiwen Wei",
+          "Guihong Li",
+          "Radu Mărculescu"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2025)",
+        "found": "IEEE Winter Conference on Applications of Computer Vision"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "6634-6645"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.1109/wacv61041.2025.00646"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4409263168",
+    "crossref_doi": "10.1109/wacv61041.2025.00646",
+    "arxiv_id": "2411.05663",
+    "source_urls": [
+      "https://openalex.org/W4409263168"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2411.05663.pdf"
+  },
+  {
+    "ref_id": "ref-39",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Stemming hallucination in language models using a licensing oracle",
+        "found": "Stemming Hallucination in Language Models Using a Licensing Oracle"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "S.",
+            "Emanuilov",
+            "person"
+          ],
+          [
+            "R.",
+            "Ackermann",
+            "person"
+          ]
+        ],
+        "found": [
+          "Simeon Emanuilov",
+          "Richard Ackermann"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2511.06073"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4416157139",
+    "crossref_doi": "10.48550/arxiv.2511.06073",
+    "arxiv_id": "2511.06073",
+    "source_urls": [
+      "https://openalex.org/W4416157139"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2511.06073.pdf"
+  },
+  {
+    "ref_id": "ref-40",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Teacher-free self-training ampli es but does not compound: A pass@k crossover on a free-veri er domain",
+        "found": "Teacher-Free Self-Training Amplifies but Does Not Compound: A Pass@$K$ Crossover on a Free-Verifier Domain"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "I. L.",
+            "Strozzi",
+            "person"
+          ]
+        ],
+        "found": [
+          "Igor Strozzi"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2606.07856"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7164044219",
+    "crossref_doi": "10.48550/arxiv.2606.07856",
+    "arxiv_id": "2606.07856",
+    "source_urls": [
+      "https://openalex.org/W7164044219"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2606.07856.pdf"
+  },
+  {
+    "ref_id": "ref-41",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Governance records as supervision: Veri er-selected self-training for structured work- ow repair",
+        "found": "Governance Records as Supervision: Verifier-Selected Self-Training for Structured Workflow Repair"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "J.",
+            "Salas",
+            "person"
+          ]
+        ],
+        "found": [
+          "Jesus Salas"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2608.18324"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7203915222",
+    "crossref_doi": "10.48550/arxiv.2608.18324",
+    "arxiv_id": "2608.18324",
+    "source_urls": [
+      "https://openalex.org/W7203915222"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2608.18324.pdf"
+  },
+  {
+    "ref_id": "ref-42",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "A survey on metamorphic testing",
+        "found": "A Survey on Metamorphic Testing"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "S.",
+            "Segura",
+            "person"
+          ],
+          [
+            "G.",
+            "Fraser",
+            "person"
+          ],
+          [
+            "A. B.",
+            "Sánchez",
+            "person"
+          ],
+          [
+            "A.",
+            "Ruiz-Cortés",
+            "person"
+          ]
+        ],
+        "found": [
+          "Sergio Segura",
+          "Gordon Fraser",
+          "Ana B. Sánchez",
+          "Antonio Ruiz–Cortés"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2016",
+        "found": "2016"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "IEEE Transactions on Software Engineering",
+        "found": "IEEE Transactions on Software Engineering"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "805-824",
+        "found": "805-824"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1109/tse.2016.2532875",
+        "found": "10.1109/tse.2016.2532875"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2324595780",
+    "crossref_doi": "10.1109/tse.2016.2532875",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2324595780"
+    ],
+    "fulltext_source": "publisher",
+    "fulltext_url": "https://eprints.whiterose.ac.uk/110335/1/segura16-tse.pdf"
+  },
+  {
+    "ref_id": "ref-43",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Drowzee: Metamorphic testing for factcon icting hallucination detection in large language models",
+        "found": "Drowzee: Metamorphic Testing for Fact-Conflicting Hallucination Detection in Large Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "N.",
+            "Li",
+            "person"
+          ],
+          [
+            "Y.",
+            "Li",
+            "person"
+          ],
+          [
+            "Y.",
+            "Liu",
+            "person"
+          ],
+          [
+            "L.",
+            "Shi",
+            "person"
+          ],
+          [
+            "K.",
+            "Wang",
+            "person"
+          ],
+          [
+            "H.",
+            "Wang",
+            "person"
+          ]
+        ],
+        "found": [
+          "Ningke Li",
+          "Yuekang Li",
+          "Yi Liu",
+          "Ling Shi",
+          "Kailong Wang",
+          "Haoyu Wang"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2024",
+        "found": "2024"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Proceedings of the ACM on Programming Languages (OOPSLA)",
+        "found": "Proceedings of the ACM on Programming Languages"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "1843-1872"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.1145/3689776"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4403223051",
+    "crossref_doi": "10.1145/3689776",
+    "arxiv_id": "2405.00648",
+    "source_urls": [
+      "https://openalex.org/W4403223051"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2405.00648.pdf"
+  },
+  {
+    "ref_id": "ref-44",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Metamorphic testing of large language models for natural language processing",
+        "found": "Metamorphic Testing of Large Language Models for Natural Language Processing"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "S.",
+            "Cho",
+            "person"
+          ],
+          [
+            "S.",
+            "Ruberto",
+            "person"
+          ],
+          [
+            "V.",
+            "Terragni",
+            "person"
+          ]
+        ],
+        "found": [
+          "S. B. Cho",
+          "Stefano Ruberto",
+          "Valerio Terragni"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "IEEE International Conference on Software Maintenance and Evolution (ICSME 2025)",
+        "found": "IEEE International Conference on Software Maintenance (ICSM)"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "174-186"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1109/icsme64153.2025.00025",
+        "found": "10.1109/icsme64153.2025.00025"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W4415746319",
+    "crossref_doi": "10.1109/icsme64153.2025.00025",
+    "arxiv_id": "2511.02108",
+    "source_urls": [
+      "https://openalex.org/W4415746319"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2511.02108.pdf"
+  },
+  {
+    "ref_id": "ref-45",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "LLMORPH: Automated metamorphic testing of large language models",
+        "found": "LLMorph: Automated Metamorphic Testing of Large Language Models"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "S.",
+            "Cho",
+            "person"
+          ],
+          [
+            "S.",
+            "Ruberto",
+            "person"
+          ],
+          [
+            "V.",
+            "Terragni",
+            "person"
+          ]
+        ],
+        "found": [
+          "Steven Cho",
+          "Stefano Ruberto",
+          "Valerio Terragni"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2025",
+        "found": "2025"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "40th IEEE/ACM International Conference on Automated Software Engineering (ASE 2025)",
+        "found": "IEEE/ACM International Conference on Automated Software Engineering (ASE)"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "4102-4105"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1109/ase63991.2025.00385",
+        "found": "10.1109/ase63991.2025.00385"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7125899555",
+    "crossref_doi": "10.1109/ase63991.2025.00385",
+    "arxiv_id": "2603.23611",
+    "source_urls": [
+      "https://openalex.org/W7125899555"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2603.23611.pdf"
+  },
+  {
+    "ref_id": "ref-46",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "BLINKG: A benchmark for LLM-integrated knowledge graph generation",
+        "found": "BLINKG: A Benchmark for LLM-Integrated Knowledge Graph Generation"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "C.",
+            "Castedo",
+            "person"
+          ],
+          [
+            "E.",
+            "Iglesias",
+            "person"
+          ],
+          [
+            "M.",
+            "Lama",
+            "person"
+          ],
+          [
+            "A.",
+            "Bugarin-Diz",
+            "person"
+          ],
+          [
+            "M.-E.",
+            "Vidal",
+            "person"
+          ],
+          [
+            "D.",
+            "Chaves-Fraga",
+            "person"
+          ]
+        ],
+        "found": [
+          "Carla Castedo",
+          "Enrique Iglesias",
+          "Manuel Lama",
+          "Alberto Bugarín",
+          "María-Esther Vidal",
+          "David Chaves-Fraga"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Transactions on Graph Data and Knowledge",
+        "found": "Transactions on Graph Data and Knowledge"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.4230/tgdk.4.2.9",
+        "found": "10.4230/tgdk.4.2.9"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7162045147",
+    "crossref_doi": "10.4230/tgdk.4.2.9",
+    "arxiv_id": "2605.19518",
+    "source_urls": [
+      "https://openalex.org/W7162045147"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2605.19518.pdf"
+  },
+  {
+    "ref_id": "ref-47",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "Heuristics for xing common errors in deployed schema.org microdata",
+        "found": "Heuristics for Fixing Common Errors in Deployed schema.org Microdata"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "R.",
+            "Meusel",
+            "person"
+          ],
+          [
+            "H.",
+            "Paulheim",
+            "person"
+          ]
+        ],
+        "found": [
+          "Robert Meusel",
+          "Heiko Paulheim"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2015",
+        "found": "2015"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "The Semantic Web: Latest Advances and New Domains (ESWC 2015)",
+        "found": "Lecture notes in computer science"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "152-168",
+        "found": "152-168"
+      },
+      "doi": {
+        "match": "yes",
+        "extracted": "10.1007/978-3-319-18818-8_10",
+        "found": "10.1007/978-3-319-18818-8_10"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2160024037",
+    "crossref_doi": "10.1007/978-3-319-18818-8_10",
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2160024037"
+    ],
+    "fulltext_source": "publisher",
+    "fulltext_url": "https://link.springer.com/content/pdf/10.1007/978-3-319-18818-8_10.pdf"
+  },
+  {
+    "ref_id": "ref-48",
+    "status": "MINOR_INCONSISTENCY",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "WDC products: A multi-dimensional entity matching benchmark",
+        "found": "WDC Products: A Multi-Dimensional Entity Matching Benchmark"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "R.",
+            "Peeters",
+            "person"
+          ],
+          [
+            "R. C.",
+            "Der",
+            "person"
+          ],
+          [
+            "C.",
+            "Bizer",
+            "person"
+          ]
+        ],
+        "found": [
+          "Ralph Peeters",
+          "Reng Chiz Der",
+          "Christian Bizer"
+        ]
+      },
+      "year": {
+        "match": "partial",
+        "extracted": "2024",
+        "found": "2023"
+      },
+      "journal": {
+        "match": "partial",
+        "extracted": "Proceedings of the 27th International Conference on Extending Database Technology (EDBT 2024)",
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2301.09521"
+      }
+    },
+    "discrepancies": [
+      "Year differs: cited '2024', found '2023' (The extracted year (2024) corresponds to the EDBT 2024 conference publication, whereas the retrieved year (2023) corresponds to the arXiv preprint version of the same paper, which is an off-by-one year difference due to preprint vs. conference publication.)",
+      "Journal differs: cited 'Proceedings of the 27th International Conference on Extending Database Technology (EDBT 2024)', found 'arXiv' (The extracted venue is the EDBT 2024 conference proceedings while the retrieved venue is the arXiv preprint server, reflecting a legitimate version difference between the preprint and the published conference version of the same paper.)"
+    ],
+    "openalex_id": "W4317951181",
+    "crossref_doi": "10.48550/arxiv.2301.09521",
+    "arxiv_id": "2301.09521",
+    "source_urls": [
+      "https://openalex.org/W4317951181"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2301.09521.pdf"
+  },
+  {
+    "ref_id": "ref-49",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "A simple sequentially rejective multiple test procedure",
+        "found": "A Simple Sequentially Rejective Multiple Test Procedure"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "S.",
+            "Holm",
+            "person"
+          ]
+        ],
+        "found": [
+          "Sture Holm"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "1979",
+        "found": "1979"
+      },
+      "journal": {
+        "match": "yes",
+        "extracted": "Scandinavian Journal of Statistics",
+        "found": "Scandinavian Journal of Statistics"
+      },
+      "pages": {
+        "match": "yes",
+        "extracted": "65-70",
+        "found": "65-70"
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W2121044470",
+    "crossref_doi": null,
+    "arxiv_id": null,
+    "source_urls": [
+      "https://openalex.org/W2121044470"
+    ],
+    "fulltext_source": null,
+    "fulltext_url": null
+  },
+  {
+    "ref_id": "ref-50",
+    "status": "CORRECT",
+    "matched_source": "openalex",
+    "matched_fields": {
+      "title": {
+        "match": "yes",
+        "extracted": "When can conformal risk control certify LLM outputs? bounds, impossibility, and adaptation for structured generation",
+        "found": "When Can Conformal Risk Control Certify LLM Outputs? Bounds, Impossibility, and Adaptation for Structured Generation"
+      },
+      "authors": {
+        "match": "yes",
+        "extracted": [
+          [
+            "V.",
+            "Kotte",
+            "person"
+          ]
+        ],
+        "found": [
+          "Varun Kotte"
+        ]
+      },
+      "year": {
+        "match": "yes",
+        "extracted": "2026",
+        "found": "2026"
+      },
+      "journal": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "arXiv"
+      },
+      "pages": {
+        "match": "n/a",
+        "extracted": null,
+        "found": null
+      },
+      "doi": {
+        "match": "n/a",
+        "extracted": null,
+        "found": "10.48550/arxiv.2606.29054"
+      }
+    },
+    "discrepancies": [],
+    "openalex_id": "W7166682058",
+    "crossref_doi": "10.48550/arxiv.2606.29054",
+    "arxiv_id": "2606.29054",
+    "source_urls": [
+      "https://openalex.org/W7166682058"
+    ],
+    "fulltext_source": "arxiv",
+    "fulltext_url": "https://arxiv.org/pdf/2606.29054.pdf"
+  }
+]

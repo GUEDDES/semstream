@@ -1,0 +1,1060 @@
+{
+  "meta": {
+    "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+    "count": 8225,
+    "db_response_time_ms": 94,
+    "page": 1,
+    "per_page": 5,
+    "groups_count": null,
+    "x_query": {
+      "oql": "get works with (Issues in Evaluation of Stream Learning Algorithms Gama) in the title, abstract, or full text",
+      "x_new_oql": "get works with (Issues in Evaluation of Stream Learning Algorithms Gama) in the title, abstract, or full text",
+      "oqo": {
+        "get_rows": "works",
+        "filter_rows": [
+          {
+            "column_id": "fulltext.search",
+            "value": "Issues in Evaluation of Stream Learning Algorithms Gama",
+            "operator": "has"
+          }
+        ]
+      },
+      "url": "/works?filter=fulltext.search:Issues in Evaluation of Stream Learning Algorithms Gama&per_page=5&page=1",
+      "order": "best matches first",
+      "order_default": true
+    },
+    "cost_usd": 0.001
+  },
+  "results": [
+    {
+      "id": "https://openalex.org/W2073256825",
+      "doi": "https://doi.org/10.1007/s10994-012-5320-9",
+      "display_name": "On evaluating stream learning algorithms",
+      "publication_year": 2012,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5114376321",
+            "display_name": "Jo\u00e3o Manuel Portela da Gama",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3357-1195",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3357-1195"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I182534213",
+              "display_name": "Universidade do Porto",
+              "ror": "https://ror.org/043pwc612",
+              "country_code": "PT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I182534213"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210166615",
+              "display_name": "INESC TEC",
+              "ror": "https://ror.org/05fa8ka61",
+              "country_code": "PT",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210125590",
+                "https://openalex.org/I4210166615"
+              ]
+            }
+          ],
+          "countries": [
+            "PT"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Jo\u00e3o Gama",
+          "raw_affiliation_strings": [
+            "LIAAD \u2013 INESC TEC and Faculty of Economics, University of Porto, Rua de Ceuta, 118-6, 4050-190, Porto, Portugal",
+            "LIAAD --- INESC TEC and Faculty of Economics, University of Porto, Porto, Portugal 4050-190"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "LIAAD \u2013 INESC TEC and Faculty of Economics, University of Porto, Rua de Ceuta, 118-6, 4050-190, Porto, Portugal",
+              "institution_ids": [
+                "https://openalex.org/I182534213",
+                "https://openalex.org/I4210166615"
+              ]
+            },
+            {
+              "raw_affiliation_string": "LIAAD --- INESC TEC and Faculty of Economics, University of Porto, Porto, Portugal 4050-190",
+              "institution_ids": [
+                "https://openalex.org/I182534213",
+                "https://openalex.org/I4210166615"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5066843589",
+            "display_name": "Raquel Sebasti\u00e3o",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5717-1415",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5717-1415"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I182534213",
+              "display_name": "Universidade do Porto",
+              "ror": "https://ror.org/043pwc612",
+              "country_code": "PT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I182534213"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210166615",
+              "display_name": "INESC TEC",
+              "ror": "https://ror.org/05fa8ka61",
+              "country_code": "PT",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210125590",
+                "https://openalex.org/I4210166615"
+              ]
+            }
+          ],
+          "countries": [
+            "PT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Raquel Sebasti\u00e3o",
+          "raw_affiliation_strings": [
+            "LIAAD \u2013 INESC TEC and Faculty of Science, University of Porto, Rua de Ceuta, 118-6, 4050-190, Porto, Portugal",
+            "LIAAD --- INESC TEC and Faculty of Science, University of Porto, Porto, Portugal 4050-190#TAB#"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "LIAAD \u2013 INESC TEC and Faculty of Science, University of Porto, Rua de Ceuta, 118-6, 4050-190, Porto, Portugal",
+              "institution_ids": [
+                "https://openalex.org/I182534213",
+                "https://openalex.org/I4210166615"
+              ]
+            },
+            {
+              "raw_affiliation_string": "LIAAD --- INESC TEC and Faculty of Science, University of Porto, Porto, Portugal 4050-190#TAB#",
+              "institution_ids": [
+                "https://openalex.org/I182534213",
+                "https://openalex.org/I4210166615"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5045522817",
+            "display_name": "Pedro Pereira Rodrigues",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-7867-6682",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-7867-6682"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I182534213",
+              "display_name": "Universidade do Porto",
+              "ror": "https://ror.org/043pwc612",
+              "country_code": "PT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I182534213"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I4210166615",
+              "display_name": "INESC TEC",
+              "ror": "https://ror.org/05fa8ka61",
+              "country_code": "PT",
+              "type": "nonprofit",
+              "lineage": [
+                "https://openalex.org/I4210125590",
+                "https://openalex.org/I4210166615"
+              ]
+            }
+          ],
+          "countries": [
+            "PT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Pedro Pereira Rodrigues",
+          "raw_affiliation_strings": [
+            "LIAAD \u2013 INESC TEC and Faculty of Medicine, University of Porto, Rua de Ceuta, 118-6, 4050-190, Porto, Portugal",
+            "LIAAD --- INESC TEC and Faculty of Medicine, University of Porto, Porto, Portugal 4050-190"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "LIAAD \u2013 INESC TEC and Faculty of Medicine, University of Porto, Rua de Ceuta, 118-6, 4050-190, Porto, Portugal",
+              "institution_ids": [
+                "https://openalex.org/I182534213",
+                "https://openalex.org/I4210166615"
+              ]
+            },
+            {
+              "raw_affiliation_string": "LIAAD --- INESC TEC and Faculty of Medicine, University of Porto, Porto, Portugal 4050-190",
+              "institution_ids": [
+                "https://openalex.org/I182534213",
+                "https://openalex.org/I4210166615"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1007/s10994-012-5320-9",
+        "doi": "https://doi.org/10.1007/s10994-012-5320-9",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1007/s10994-012-5320-9",
+        "pdf_url": "https://link.springer.com/content/pdf/10.1007/s10994-012-5320-9.pdf",
+        "source": {
+          "id": "https://openalex.org/S62148650",
+          "display_name": "Machine Learning",
+          "issn_l": "0885-6125",
+          "issn": [
+            "0885-6125",
+            "1573-0565"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "ccf-b",
+            "cwts-core",
+            "dongbi-b",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319900",
+          "host_organization_name": "Springer Science+Business Media",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319900",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Springer Science+Business Media",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Machine Learning",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 714
+    },
+    {
+      "id": "https://openalex.org/W3021596612",
+      "doi": "https://doi.org/10.1007/s10618-020-00698-5",
+      "display_name": "Challenges in benchmarking stream learning algorithms with real-world data",
+      "publication_year": 2020,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5005147996",
+            "display_name": "Vin\u00edcius M. A. Souza",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3175-7922",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3175-7922"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I169521973",
+              "display_name": "University of New Mexico",
+              "ror": "https://ror.org/05fs6jp91",
+              "country_code": "US",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I169521973"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I17974374",
+              "display_name": "Universidade de S\u00e3o Paulo",
+              "ror": "https://ror.org/036rp1748",
+              "country_code": "BR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I17974374"
+              ]
+            }
+          ],
+          "countries": [
+            "BR",
+            "US"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Vinicius M. A. Souza",
+          "raw_affiliation_strings": [
+            "Universidade de S\u00e3o Paulo, S\u00e3o Carlos, SP, Brazil",
+            "University of New Mexico, Albuquerque, NM, USA"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0003-3175-7922",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universidade de S\u00e3o Paulo, S\u00e3o Carlos, SP, Brazil",
+              "institution_ids": [
+                "https://openalex.org/I17974374"
+              ]
+            },
+            {
+              "raw_affiliation_string": "University of New Mexico, Albuquerque, NM, USA",
+              "institution_ids": [
+                "https://openalex.org/I169521973"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5081482836",
+            "display_name": "Denis Moreira dos Reis",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I17974374",
+              "display_name": "Universidade de S\u00e3o Paulo",
+              "ror": "https://ror.org/036rp1748",
+              "country_code": "BR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I17974374"
+              ]
+            }
+          ],
+          "countries": [
+            "BR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Denis M. dos Reis",
+          "raw_affiliation_strings": [
+            "Universidade de S\u00e3o Paulo, S\u00e3o Carlos, SP, Brazil"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universidade de S\u00e3o Paulo, S\u00e3o Carlos, SP, Brazil",
+              "institution_ids": [
+                "https://openalex.org/I17974374"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5040105615",
+            "display_name": "Andr\u00e9 Gustavo Maletzke",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3598-0670",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3598-0670"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I17974374",
+              "display_name": "Universidade de S\u00e3o Paulo",
+              "ror": "https://ror.org/036rp1748",
+              "country_code": "BR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I17974374"
+              ]
+            }
+          ],
+          "countries": [
+            "BR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Andr\u00e9 G. Maletzke",
+          "raw_affiliation_strings": [
+            "Universidade de S\u00e3o Paulo, S\u00e3o Carlos, SP, Brazil"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universidade de S\u00e3o Paulo, S\u00e3o Carlos, SP, Brazil",
+              "institution_ids": [
+                "https://openalex.org/I17974374"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": null,
+            "display_name": "Gustavo E. A. P. A. Batista",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I17974374",
+              "display_name": "Universidade de S\u00e3o Paulo",
+              "ror": "https://ror.org/036rp1748",
+              "country_code": "BR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I17974374"
+              ]
+            },
+            {
+              "id": "https://openalex.org/I31746571",
+              "display_name": "UNSW Sydney",
+              "ror": "https://ror.org/03r8z3t63",
+              "country_code": "AU",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I31746571"
+              ]
+            }
+          ],
+          "countries": [
+            "AU",
+            "BR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Gustavo E. A. P. A. Batista",
+          "raw_affiliation_strings": [
+            "Universidade de S\u00e3o Paulo, S\u00e3o Carlos, SP, Brazil",
+            "University of New South Wales, Sydney, Australia"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Universidade de S\u00e3o Paulo, S\u00e3o Carlos, SP, Brazil",
+              "institution_ids": [
+                "https://openalex.org/I17974374"
+              ]
+            },
+            {
+              "raw_affiliation_string": "University of New South Wales, Sydney, Australia",
+              "institution_ids": [
+                "https://openalex.org/I31746571"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1007/s10618-020-00698-5",
+        "doi": "https://doi.org/10.1007/s10618-020-00698-5",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1007/s10618-020-00698-5",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S121920818",
+          "display_name": "Data Mining and Knowledge Discovery",
+          "issn_l": "1384-5810",
+          "issn": [
+            "1384-5810",
+            "1573-756X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "ccf-b",
+            "cwts-core",
+            "dongbi-b",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319900",
+          "host_organization_name": "Springer Science+Business Media",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319900",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Springer Science+Business Media",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Data Mining and Knowledge Discovery",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 298
+    },
+    {
+      "id": "https://openalex.org/W1617839798",
+      "doi": "https://doi.org/10.1007/s10618-015-0433-y",
+      "display_name": "MINAS: multiclass learning algorithm for novelty detection in data streams",
+      "publication_year": 2015,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5042178956",
+            "display_name": "Elaine R. Faria",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0001-5242-9026",
+            "observed_orcids": [
+              "https://orcid.org/0000-0001-5242-9026"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I80850581",
+              "display_name": "Universidade Federal de Uberl\u00e2ndia",
+              "ror": "https://ror.org/04x3wvr31",
+              "country_code": "BR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I80850581"
+              ]
+            }
+          ],
+          "countries": [
+            "BR"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Elaine Ribeiro de Faria",
+          "raw_affiliation_strings": [
+            "Faculty of Computer Science, Federal University of Uberl\u00e2ndia, Uberl\u00e2ndia, Brazil",
+            "Faculty of Computer Science, Federal University of Uberl\u00e2ndia, Uberl\u00e2ndia, Brazil#TAB#"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0001-5242-9026",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Faculty of Computer Science, Federal University of Uberl\u00e2ndia, Uberl\u00e2ndia, Brazil",
+              "institution_ids": [
+                "https://openalex.org/I80850581"
+              ]
+            },
+            {
+              "raw_affiliation_string": "Faculty of Computer Science, Federal University of Uberl\u00e2ndia, Uberl\u00e2ndia, Brazil#TAB#",
+              "institution_ids": [
+                "https://openalex.org/I80850581"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5079499583",
+            "display_name": "Andr\u00e9 C. P. L. F. de Carvalho",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-4765-6459",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-4765-6459"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I17974374",
+              "display_name": "Universidade de S\u00e3o Paulo",
+              "ror": "https://ror.org/036rp1748",
+              "country_code": "BR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I17974374"
+              ]
+            }
+          ],
+          "countries": [
+            "BR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Andr\u00e9 Carlos Ponce de Leon Ferreira Carvalho",
+          "raw_affiliation_strings": [
+            "Institute of Mathematics and Computer Science, University of S\u00e3o Paulo, S\u00e3o Carlos, Brazil"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Institute of Mathematics and Computer Science, University of S\u00e3o Paulo, S\u00e3o Carlos, Brazil",
+              "institution_ids": [
+                "https://openalex.org/I17974374"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5114376321",
+            "display_name": "Jo\u00e3o Manuel Portela da Gama",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0003-3357-1195",
+            "observed_orcids": [
+              "https://orcid.org/0000-0003-3357-1195"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I182534213",
+              "display_name": "Universidade do Porto",
+              "ror": "https://ror.org/043pwc612",
+              "country_code": "PT",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I182534213"
+              ]
+            }
+          ],
+          "countries": [
+            "PT"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Jo\u00e3o Gama",
+          "raw_affiliation_strings": [
+            "Laboratory of Artificial Intelligence and Decision Support (LIAAD), University of Porto, Porto, Portugal"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Laboratory of Artificial Intelligence and Decision Support (LIAAD), University of Porto, Porto, Portugal",
+              "institution_ids": [
+                "https://openalex.org/I182534213"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1007/s10618-015-0433-y",
+        "doi": "https://doi.org/10.1007/s10618-015-0433-y",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1007/s10618-015-0433-y",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S121920818",
+          "display_name": "Data Mining and Knowledge Discovery",
+          "issn_l": "1384-5810",
+          "issn": [
+            "1384-5810",
+            "1573-756X"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "ccf-b",
+            "cwts-core",
+            "dongbi-b",
+            "jufo-3",
+            "norway-2",
+            "poland-140",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319900",
+          "host_organization_name": "Springer Science+Business Media",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319900",
+            "https://openalex.org/P4310319965"
+          ],
+          "host_organization_lineage_names": [
+            "Springer Science+Business Media",
+            "Springer Nature"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Data Mining and Knowledge Discovery",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 101
+    },
+    {
+      "id": "https://openalex.org/W2773951400",
+      "doi": "https://doi.org/10.1016/j.procs.2017.11.440",
+      "display_name": "Concept drift in Streaming Data Classification: Algorithms, Platforms and Issues",
+      "publication_year": 2017,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5098562616",
+            "display_name": "Janardan",
+            "type": null,
+            "orcid": null,
+            "observed_orcids": []
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I154970844",
+              "display_name": "Jaypee Institute of Information Technology",
+              "ror": "https://ror.org/05sttyy11",
+              "country_code": "IN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I154970844"
+              ]
+            }
+          ],
+          "countries": [
+            "IN"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Janardan",
+          "raw_affiliation_strings": [
+            "Jaypee Institute of Information Technology, Noida Sector-62, India"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Jaypee Institute of Information Technology, Noida Sector-62, India",
+              "institution_ids": [
+                "https://openalex.org/I154970844"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5078384737",
+            "display_name": "Shikha Mehta",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-2601-6284",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-2601-6284"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I154970844",
+              "display_name": "Jaypee Institute of Information Technology",
+              "ror": "https://ror.org/05sttyy11",
+              "country_code": "IN",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I154970844"
+              ]
+            }
+          ],
+          "countries": [
+            "IN"
+          ],
+          "is_corresponding": true,
+          "contributor_roles": [],
+          "raw_author_name": "Shikha Mehta",
+          "raw_affiliation_strings": [
+            "Jaypee Institute of Information Technology, Noida Sector-62, India"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Jaypee Institute of Information Technology, Noida Sector-62, India",
+              "institution_ids": [
+                "https://openalex.org/I154970844"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1016/j.procs.2017.11.440",
+        "doi": "https://doi.org/10.1016/j.procs.2017.11.440",
+        "is_oa": true,
+        "landing_page_url": "https://doi.org/10.1016/j.procs.2017.11.440",
+        "pdf_url": "https://www.sciencedirect.com/science/article/pii/S1877050917326881/pdf",
+        "source": {
+          "id": "https://openalex.org/S120348307",
+          "display_name": "Procedia Computer Science",
+          "issn_l": "1877-0509",
+          "issn": [
+            "1877-0509"
+          ],
+          "is_oa": true,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-scientific",
+            "cwts-core",
+            "jufo-1",
+            "norway-1"
+          ],
+          "host_organization": "https://openalex.org/P4310320990",
+          "host_organization_name": "Elsevier BV",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310320990"
+          ],
+          "host_organization_lineage_names": [
+            "Elsevier BV"
+          ],
+          "type": "conference"
+        },
+        "license": "cc-by-nc-nd",
+        "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "Procedia Computer Science",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 106
+    },
+    {
+      "id": "https://openalex.org/W2533488116",
+      "doi": "https://doi.org/10.1109/tnnls.2016.2614393",
+      "display_name": "A Bi-Criteria Active Learning Algorithm for Dynamic Data Streams",
+      "publication_year": 2016,
+      "authorships": [
+        {
+          "author_position": "first",
+          "author": {
+            "id": "https://openalex.org/A5103229131",
+            "display_name": "Saad Mohamad",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-8971-7619",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-8971-7619"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I9300472",
+              "display_name": "Bournemouth University",
+              "ror": "https://ror.org/05wwcw481",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I9300472"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Saad Mohamad",
+          "raw_affiliation_strings": [
+            "Department of Computing, Bournemouth University, Poole, U.K"
+          ],
+          "raw_orcid": null,
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computing, Bournemouth University, Poole, U.K",
+              "institution_ids": [
+                "https://openalex.org/I9300472"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "middle",
+          "author": {
+            "id": "https://openalex.org/A5063662012",
+            "display_name": "Abdelhamid Bouchachia",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-1980-5517",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-1980-5517"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I9300472",
+              "display_name": "Bournemouth University",
+              "ror": "https://ror.org/05wwcw481",
+              "country_code": "GB",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I9300472"
+              ]
+            }
+          ],
+          "countries": [
+            "GB"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Abdelhamid Bouchachia",
+          "raw_affiliation_strings": [
+            "Department of Computing, Bournemouth University, Poole, U.K"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-1980-5517",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "Department of Computing, Bournemouth University, Poole, U.K",
+              "institution_ids": [
+                "https://openalex.org/I9300472"
+              ]
+            }
+          ]
+        },
+        {
+          "author_position": "last",
+          "author": {
+            "id": "https://openalex.org/A5050627433",
+            "display_name": "Moamar Sayed\u2010Mouchaweh",
+            "type": null,
+            "orcid": "https://orcid.org/0000-0002-6929-986X",
+            "observed_orcids": [
+              "https://orcid.org/0000-0002-6929-986X"
+            ]
+          },
+          "acted_on_behalf_of": [],
+          "institutions": [
+            {
+              "id": "https://openalex.org/I160727737",
+              "display_name": "\u00c9cole des Mines de Douai",
+              "ror": "https://ror.org/05ate2e14",
+              "country_code": "FR",
+              "type": "education",
+              "lineage": [
+                "https://openalex.org/I160727737",
+                "https://openalex.org/I205703379",
+                "https://openalex.org/I4210133642"
+              ]
+            }
+          ],
+          "countries": [
+            "FR"
+          ],
+          "is_corresponding": false,
+          "contributor_roles": [],
+          "raw_author_name": "Moamar Sayed-Mouchaweh",
+          "raw_affiliation_strings": [
+            "\u00c9cole des Mines de Douai, Douai, France"
+          ],
+          "raw_orcid": "https://orcid.org/0000-0002-6929-986X",
+          "affiliations": [
+            {
+              "raw_affiliation_string": "\u00c9cole des Mines de Douai, Douai, France",
+              "institution_ids": [
+                "https://openalex.org/I160727737"
+              ]
+            }
+          ]
+        }
+      ],
+      "primary_location": {
+        "id": "doi:10.1109/tnnls.2016.2614393",
+        "doi": "https://doi.org/10.1109/tnnls.2016.2614393",
+        "is_oa": false,
+        "landing_page_url": "https://doi.org/10.1109/tnnls.2016.2614393",
+        "pdf_url": null,
+        "source": {
+          "id": "https://openalex.org/S4210175523",
+          "display_name": "IEEE Transactions on Neural Networks and Learning Systems",
+          "issn_l": "2162-237X",
+          "issn": [
+            "2162-237X",
+            "2162-2388"
+          ],
+          "is_oa": false,
+          "is_in_doaj": false,
+          "is_core": true,
+          "is_suspected_hijacked": false,
+          "listed_in": [
+            "anvur-class-a",
+            "anvur-scientific",
+            "ccf-b",
+            "cwts-core",
+            "dongbi-a",
+            "doyens",
+            "jufo-3",
+            "medline",
+            "norway-2",
+            "poland-200",
+            "russia-white-list-1",
+            "vabb-shw"
+          ],
+          "host_organization": "https://openalex.org/P4310319808",
+          "host_organization_name": "Institute of Electrical and Electronics Engineers",
+          "host_organization_lineage": [
+            "https://openalex.org/P4310319808"
+          ],
+          "host_organization_lineage_names": [
+            "Institute of Electrical and Electronics Engineers"
+          ],
+          "type": "journal"
+        },
+        "license": null,
+        "license_id": null,
+        "version": "publishedVersion",
+        "is_accepted": true,
+        "is_published": true,
+        "raw_source_name": "IEEE Transactions on Neural Networks and Learning Systems",
+        "raw_type": "journal-article"
+      },
+      "cited_by_count": 51
+    }
+  ],
+  "group_by": []
+}
