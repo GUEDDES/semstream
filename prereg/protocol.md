@@ -48,7 +48,7 @@ Public archival (e.g. OSF) and git release tagging are performed by the study au
 | `configs/models/smollm2-1.7b.yaml` | `42491de998292498aad0eec9dfb673157a0ea7e3dce39ed11b4f05f6969afaac` |
 | `configs/prereg/hypotheses.yaml` | `4fb57e7fc14fda217ac4cdfa78d8672ca27fd4e88384ffe0d3f6a3699b411212` |
 | `configs/study/confirmatory.yaml` | `cba3346a82b05f0965bb756b2ceafd0ae75c25861e713fb16c9094004cabe094` |
-| `shapes/context/schemaorg.sha256` | `7aa860c32bc86fedf6d5ee9c31cd0d1e0e28feda79f2ddf1b5c634a86898d51d` |
+| `shapes/context/schemaorg.sha256` | `c27887675af091a6816c02dee9ddf759b4560da1e7ae66cb5454872e48aedb51` |
 | `shapes/dataset.ttl` | `865a2f20e6c0b4e5e4658c80e31840b2eff0bd62f7932792ef70daabf85198b7` |
 | `shapes/job_posting.ttl` | `ea45b3f5bca8465dc8dac9fee7cccbb88bc61db0f3321d1a921821130f72d568` |
 | `shapes/product.ttl` | `f86a540433a40b92c250765af939557db80c0d98fc61f95710a17fbd7d9c9d3f` |
