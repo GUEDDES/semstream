@@ -24,7 +24,7 @@
     "shapes/registry.yaml": "f3faaea52db818037b89512fd80bfa0a87cf89f323bc628afcd2571051a3b727",
     "shapes/scholarly_article.ttl": "1e6ff95261ff1b4a0ade96e37e83cffef17653fc20da175869eb7adf85f146a5"
   },
-  "git_commit_at_build": "0c448a2d1d0795961d0f7d7e9526b3a66f5a49f2",
+  "git_commit_at_build": "3a58ad59bd5a06f648cf01c9d140f2ab2e6c0c69",
   "primary_metric": "first_pass_fidelity_f1_human_gold",
   "protocol_version": "semstream_protocol_v1",
   "seeds": [
