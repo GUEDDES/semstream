@@ -34,9 +34,10 @@ All four core closed SHACL shapes (\texttt{shapes/product.ttl}, \texttt{shapes/d
 \label{app:prompts}
 All neural arms share \texttt{ShapePromptBuilder} (\texttt{src/semstream/generate/prompts.py}), which formats a fixed system instruction listing the target class, required properties (\texttt{sh:minCount} $\ge 1$) first, optional properties sorted alphabetically, nested shape requirements, and exactly one canonical valid JSON-LD example (\texttt{shapes/examples/<shape>/valid\_01.json}), followed by the serialized payload view $x_t$ and a prompt instructing the model to emit only valid compact JSON-LD grounded strictly in $x_t$.
 
-\section{Dual-Annotator Human Verification Protocol}
+\section{Dual-Annotator Human Construct-Validity Audit Protocol}
 \label{app:annotation}
-The frozen annotation guideline (\texttt{annotation/guide.md}) specifies four mutually exclusive pair-level labels (\texttt{correct\_derivable}, \texttt{incorrect\_value}, \texttt{underivable}, \texttt{missing\_from\_gold}) over the \ssDatasetHumanSample{}-entity stratified sample (4,928 pairs) plus a 20-entity pilot calibration round. Independent spreadsheets for Annotator~1 and Annotator~2 are generated deterministically by \texttt{semstream annotate export}, agreement is audited by \texttt{semstream annotate agreement} (Cohen's $\kappa$ and Krippendorff's $\alpha$), and disagreements are resolved into \texttt{gold\_human.jsonl} via \texttt{semstream annotate adjudicate}.
+The frozen annotation guideline (\texttt{annotation/guide.md}) specifies three mutually exclusive pair-level labels (\texttt{correct}, \texttt{incorrect}, \texttt{not\_derivable}) plus optional \texttt{missing\_pairs} over the \ssDatasetHumanSample{}-entity stratified audit sample (823 candidate pairs; 719 verbatim payload matches and 104 non-verbatim transformations) following a 20-entity pilot calibration round. % verify-claims: ignore
+Independent offline HTML triage workbenches and JSONL/CSV sheets for Annotator~1 and Annotator~2 are generated deterministically by \texttt{scripts/build\_annotation\_workbench.py}, agreement is audited by \texttt{semstream annotate agreement} (Cohen's $\kappa$ and nominal Krippendorff's $\alpha$), and disagreements are resolved explicitly into \texttt{gold\_human.jsonl} via \texttt{semstream annotate adjudicate}.
 
 \section{Cryptographic Pre-Registration Lock Summary}
 \label{app:lock}

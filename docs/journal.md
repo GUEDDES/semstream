@@ -305,3 +305,13 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
 - **Livrables de soumission et cloud GPU :**
   - Rédaction de `paper/cover_letter.md` (lettre d'accompagnement *Knowledge-Based Systems* signée par Abdelweheb Gueddes au nom des co-auteurs).
   - Création de `scripts/setup_cloud_gpu.sh` pour l'amorçage et le lancement reprenable de la file confirmatoire P5 (128 runs) sur GPU cloud Linux 24 Go.
+
+---
+
+## Révision pré-OSF du protocole d'audit humain — Méthode 1 (7 décembre 2026)
+
+- **Décision validée avant dépôt OSF :** passage au critère confirmatoire principal sur la piste complète à référence fournisseur externe (`first_pass_fidelity_f1_provider_gold`, $n = 2\,282$ entités `DataCite`/`Zenodo`/`Hugging Face`/`Lever` dans `stream`, piste héritée WDC $n = 1\,078$ rapportée séparément) accompagné d'un **audit de validité de construit en double annotation humaine stratifiée de $n = 100$ entités** (`20` par source, `823` paires dont `719` verbatim et seulement `104` non littérales).
+- **Puissance recalculée (1 000 essais Monte Carlo, $\sigma_{\text{ent}} = 0{,}272253$, marge 2 pts F1) :** pour $S = 8$ graines sur $n = 2\,282$, puissance de supériorité (`+2 pts`) = **`99,8 %`**, non-infériorité (`2 pts`) = **`99,6 %`** (contre `88,7 %` / `96,9 %` à $S = 6$).
+- **Intégrité bit-à-bit des partitions :** `semstream data build` conserve des empreintes SHA-256 **strictement identiques** pour `pilot`, `holdout`, `val` et `stream` ; seuls `human_sample_ids.jsonl` (`31249102...`, `n = 100`) et `stats.json` (`de078e22...`) sont mis à jour.
+- **Atelier HTML en mode Triage rapide (`scripts/build_annotation_workbench.py`) :** export de `data/annotation_sheets/audit_100/sheet_annotator_{1,2}.html` (`254 KiB` chacun, paires non littérales `⚠ à vérifier` affichées en tête, filtre « Priorité : paires non littérales », raccourcis `1/2/3/A/←/→`).
+- **Protocole & manuscrit synchronisés :** `semstream prereg build` (22 fichiers verrouillés), `semstream report` (`225` macros), `semstream verify-claims paper`, recompilation `paper/main.pdf`.

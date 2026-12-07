@@ -4,9 +4,9 @@
 
 ## 1. Objectif
 
-Vérifier indépendamment, par **deux annotateurs**, la fidélité factuelle de la référence JSON-LD normalisée issue des fournisseurs sur un échantillon stratifié de **600 entités** tirées de la partition de validation et du flux confirmatoire (sans aucune sortie de modèle). Cet audit permet :
-1. de mesurer le **taux d'erreur intrinsèque** de la référence publiée par les fournisseurs ;
-2. de constituer la référence vérifiée `gold_human.jsonl` (`provenance = "human"`, `audited = true`) qui porte le **critère principal unique** de l'étude (F1 de fidélité au premier passage).
+Vérifier indépendamment, par **deux annotateurs**, la fidélité factuelle de la référence JSON-LD normalisée issue des fournisseurs sur un échantillon stratifié de **100 entités** (`20` par source) tirées de la partition de validation et du flux confirmatoire (sans aucune sortie de modèle). Cet audit de validité de construit permet :
+1. de mesurer le **taux d'erreur intrinsèque** de la référence publiée par les fournisseurs (avec intervalle de confiance Wilson 95 %) et l'accord inter-annotateurs ($\kappa$ de Cohen, $\alpha$ de Krippendorff) ;
+2. de constituer la référence vérifiée `gold_human.jsonl` (`provenance = "human"`, `audited = true`) servant d'**analyse de sensibilité humaine** confirmant le classement et les écarts entre bras observés sur le critère confirmatoire principal (`provider_gold`, $n = 2\,282$ entités externes).
 
 ## 2. Format d'une feuille d'annotation
 
@@ -40,6 +40,6 @@ Si `payload` contient clairement une information qui correspond à une propriét
 ## 5. Règles d'indépendance et d'arbitrage
 
 1. Les deux annotateurs travaillent **indépendamment**, sans consulter les étiquettes de l'autre ni aucune sortie de modèle.
-2. Une phase de calibrage sur **20 entités pilotes** (hors des 600 entités finales) permet d'aligner l'interprétation du guide avant de démarrer les 600 entités.
+2. Une phase de calibrage sur **20 entités pilotes** (hors des 100 entités finales) permet d'aligner l'interprétation du guide avant de démarrer les 100 entités.
 3. L'accord inter-annotateurs est calculé automatiquement sur l'ensemble des couples étiquetés par `semstream.annotate.agreement` (**$\alpha$ de Krippendorff nominal** et **$\kappa$ de Cohen**).
 4. Tout désaccord est arbitré explicitement dans un fichier de résolutions daté (`semstream.annotate.adjudicate`) pour produire `annotation/adjudicated/gold_human.jsonl`. Aucun désaccord ne peut être ignoré silencieusement.

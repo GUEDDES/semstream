@@ -3,7 +3,7 @@
 **Identifiant :** `semstream_pairs_v1`  
 **Graine de construction :** `20261205`  
 **Date de collecte brute :** 5 décembre 2026  
-**Empreinte configuration (`configs/datasets/semstream_pairs_v1.yaml`) :** `060903e3098636b73d4f6fc3d5d268df5f617b3d260e343ae980b4a34c65a615`  
+**Empreinte configuration (`configs/datasets/semstream_pairs_v1.yaml`) :** `27645fee2a77fde1c6d5492eb0b24ac05c7281f44273d6b40750ab24548b208f`  
 **Statut de validation licences (décision B10) :** **VALIDÉ par Abdelweheb Gueddes le 6 décembre 2026** (politique conservatrice confirmée : aucune redistribution en masse des charges utiles brutes Hugging Face, Lever ou WDC ; seuls les identifiants canoniques, empreintes SHA-256 et scripts de collecte reproductibles sont publiés).
 
 ---
@@ -93,7 +93,7 @@ Toutes les partitions sont dédupliquées par clé canonique propre à chaque so
 | `val` | **200** | 40 | 40 | 40 | 40 | 40 | Validation / mesure de l'oubli catastrophique |
 | `stream` | **3 360** | 1 078 | 1 078 | 658 | 378 | 168 | Flux confirmatoire (28 jours × 120 entités/jour) |
 | **Total** | **3 960** | **1 198** | **1 198** | **778** | **498** | **288** | — |
-| `human_sample_ids` | **600** | 120 | 120 | 120 | 120 | 120 | Double annotation humaine indépendante (E16 ; tiré dans `stream ∪ val`, 0 dans `pilot ∪ holdout`) |
+| `human_sample_ids` | **100** | 20 | 20 | 20 | 20 | 20 | Audit de validité de construit en double annotation humaine (E16 ; tiré dans `stream ∪ val`, 0 dans `pilot ∪ holdout`) |
 
 ### Calendrier de dérive figé (`stream`, 28 jours × 120 entités/jour = 3 360)
 
@@ -105,7 +105,7 @@ Toutes les partitions sont dédupliquées par clé canonique propre à chaque so
 | **Phase 4** | J22 – J28 | 840 | `wdc`: 24, `datacite`: 24, `zenodo`: 24, `huggingface`: 24, `lever`: 24 | Nouvelle source + nouvelle classe (`JobPosting`) |
 
 ### Avertissement sur la piste héritée WDC (`Product`)
-Contrairement aux quatre sources externes (`datacite`, `zenodo`, `huggingface`, `lever`) dont la référence JSON-LD est publiée directement par le fournisseur (`provenance = "provider"`), la piste WDC Product conserve une référence dérivée par programme (`provenance = "programmatic"`) pour assurer la continuité méthodologique avec le manuscrit précédent. Tous les résultats doivent distinguer la piste principale à référence fournisseur (4 sources externes) de la piste héritée WDC, et l'évaluation confirmatoire principale repose sur `gold_human.jsonl` (E16).
+Contrairement aux quatre sources externes (`datacite`, `zenodo`, `huggingface`, `lever`) dont la référence JSON-LD est publiée directement par le fournisseur (`provenance = "provider"`), la piste WDC Product conserve une référence dérivée par programme (`provenance = "programmatic"`) pour assurer la continuité méthodologique avec le manuscrit précédent. Tous les résultats distinguent la piste confirmatoire principale à référence fournisseur (4 sources externes, `n = 2 282` dans `stream`) de la piste héritée WDC (`n = 1 078`), complétée par un audit humain double stratifié (`gold_human.jsonl`, `n = 100`, 20/source) mesurant le taux d'erreur fournisseur et la robustesse du classement des bras (E16).
 
 ---
 
@@ -120,8 +120,8 @@ Contrairement aux quatre sources externes (`datacite`, `zenodo`, `huggingface`, 
 | `val_gold.jsonl` | `34ee3ef73d6492479f947958c386517a3d86ee593d1b0f69fbfd2e4cad81a927` |
 | `stream_records.jsonl` | `57fedaddd41539e6eb3f8e8dcba2aae19d8320667ee1f0f9ba0717bf430c7a81` |
 | `stream_gold.jsonl` | `6904e5a010cd20e0ca7094a00583019791583fcf4a5f3aa5eb9ca6e9cb1fb2bc` |
-| `human_sample_ids.jsonl` | `fb76ce41b983295caf10cfec7fa11533ca343482795d180fa054c42e48a0ae44` |
-| `stats.json` | `960400c7eaf22112ecd10b465a550b9a52e465d2be74cb3dba47186d87ac0f72` |
+| `human_sample_ids.jsonl` | `3124910235e64c832ea690423400294fa53feed87b9d3d76547dae0bb00f565d` |
+| `stats.json` | `de078e221ee2c6a3453ee2cb6370190b679103c678c564227edbf5b642f30162` |
 
 Empreintes des caches bruts locaux (`data/raw/semstream_pairs_v1/*.jsonl`) :
 - `wdc.jsonl` : `c49f32a1fd18df6226600655dd715a01fef72a23b39f2cabc8828655716cd182`

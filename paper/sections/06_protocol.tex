@@ -33,7 +33,7 @@ fixed batch size $B=8$ to prevent floating-point batch-size variance documented 
 Within each seed, all arms process the exact same entity order verified by an identical \texttt{stream\_order\_sha256} digest.
 
 \paragraph{Primary and secondary criteria}
-The unique pre-registered \textbf{primary confirmatory criterion} is first-pass canonical-triple fidelity Macro-F1 on the dual-human-adjudicated subset (\texttt{gold\_human.jsonl}, $n = \ssDatasetHumanSample{}$), averaged over the confirmatory stream.
+The unique pre-registered \textbf{primary confirmatory criterion} is first-pass canonical-triple fidelity Macro-F1 on the four external provider-published JSON-LD sources in the confirmatory stream ($n = 2{,}282$: DataCite, Zenodo, Hugging Face, Lever), with the legacy programmatic WDC Product track ($n = 1{,}078$) reported strictly separately and a \ssDatasetHumanSample{}-entity dual-human-adjudicated audit (\texttt{gold\_human.jsonl}) serving as the pre-specified construct-validity sensitivity check. % verify-claims: ignore
 Secondary criteria reported alongside every arm include: (i) first-pass and materialized SHACL validity and truncation rate, (ii) validity--fidelity gap $\mathrm{Gap}_{\text{valid}}$, (iii) drift recovery time (days to return within 2 F1 points of pre-drift level) and forgetting on \texttt{val}, (iv) compute/energy cost (wall-clock seconds, peak NVML VRAM, GPU energy in Wh), and (v) \textbf{downstream structured KG query F1 and valid-unfaithful false-positive count}---a deterministic, GPU-free evaluation executing class-specific structured filter queries (e.g., price-band product search, publication-year/publisher dataset filtering, and author/date article retrieval) over the materialized RDF graphs to quantify real application impact for knowledge-based systems.
 
 \subsection{Pre-Registered Hypotheses and Statistical Analysis Plan}
@@ -46,7 +46,7 @@ Table~\ref{tab:hypotheses} summarizes the eight pre-registered hypotheses spanni
 \end{itemize}
 A linear mixed-effects model (random intercepts for seed and entity) serves as a pre-specified sensitivity analysis.
 Using the observed exploratory pilot entity standard deviation ($\sigma_{\text{ent}} = \ssEOneFivePilotEntitySd{}$) and conservative between-seed SD ($0.008$), % verify-claims: ignore
-a 1,000-trial Monte Carlo power simulation confirms that $S = \ssProtocolPrimarySeeds{}$ seeds on $n = \ssDatasetHumanSample{}$ human-audited entities achieves \ssEOneFivePowerSEightSupTwoPtPct{}\% superiority power for a 2-point F1 effect and \ssEOneFivePowerSEightNiPct{}\% non-inferiority power at a 2-point margin (versus \ssEOneFivePowerSSixSupTwoPtPct{}\% and \ssEOneFivePowerSSixNiPct{}\% at $S = 6$, justifying our choice of $S = \ssProtocolPrimarySeeds{}$).
+a 1,000-trial Monte Carlo power simulation confirms that $S = \ssProtocolPrimarySeeds{}$ seeds on the $n = 2{,}282$ external provider-gold stream achieves \ssEOneFivePowerSEightSupTwoPtPct{}\% superiority power for a 2-point F1 effect and \ssEOneFivePowerSEightNiPct{}\% non-inferiority power at a 2-point margin (versus \ssEOneFivePowerSSixSupTwoPtPct{}\% and \ssEOneFivePowerSSixNiPct{}\% at $S = 6$, justifying our choice of $S = \ssProtocolPrimarySeeds{}$). % verify-claims: ignore
 
 \input{generated/tables/tab05_hypotheses.tex}
 

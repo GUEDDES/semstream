@@ -47,7 +47,7 @@ split_sizes:
   val: 200          # 40 per source (labeled, used by GoldGate / forgetting)
   stream: 3360      # 120/day x 28 days
 
-human_sample_size: 600  # stratified across sources/classes, drawn from stream + val
+human_sample_size: 100  # stratified dual-human construct-validity audit (20/source), drawn from stream + val
 
 # Fixed 28-day drift schedule (120 entities/day = 840 per 7-day phase = 3,360 total)
 drift_schedule:

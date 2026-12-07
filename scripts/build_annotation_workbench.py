@@ -71,6 +71,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <select id="filterSelect" title="Filtrer les entités">
     <option value="all">Toutes les entités</option>
     <option value="todo">Non terminées seulement</option>
+    <option value="tricky">Priorité : paires non littérales</option>
     <option value="wdc">Source : wdc</option>
     <option value="datacite">Source : datacite</option>
     <option value="zenodo">Source : zenodo</option>
@@ -162,12 +163,17 @@ function isEntityDone(row) {
   return (row.pairs || []).every(p => p.label && p.label.length > 0);
 }
 
+function hasNonLiteral(row) {
+  return (row.pairs || []).some(p => !hasTextMatch(row.payload, p.value));
+}
+
 function rebuildFilter() {
   const mode = document.getElementById("filterSelect").value;
   filteredIdx = [];
   data.forEach((r, i) => {
     if (mode === "all") filteredIdx.push(i);
     else if (mode === "todo") { if (!isEntityDone(r)) filteredIdx.push(i); }
+    else if (mode === "tricky") { if (hasNonLiteral(r)) filteredIdx.push(i); }
     else if (r.source === mode) filteredIdx.push(i);
   });
   if (curPos >= filteredIdx.length) curPos = Math.max(0, filteredIdx.length - 1);
@@ -224,16 +230,18 @@ function render() {
 
   const list = document.getElementById("pairsList");
   list.innerHTML = "";
-  row.pairs.forEach((p, idx) => {
+  // Triage display: list non-verbatim pairs first so annotators spot tricky items immediately
+  const ordered = row.pairs.map((p, idx) => ({ p, idx, matched: hasTextMatch(row.payload, p.value) }));
+  ordered.sort((a, b) => Number(a.matched) - Number(b.matched) || a.idx - b.idx);
+  ordered.forEach(({ p, idx, matched }) => {
     const div = document.createElement("div");
     div.className = "pair" + (idx === curPair ? " active" : "");
     div.onclick = () => { curPair = idx; render(); };
-    const matched = hasTextMatch(row.payload, p.value);
     div.innerHTML = `
       <div class="pair-top">
         <span class="pair-path">${escapeHtml(p.path)}</span>
         <span class="pair-val">${escapeHtml(p.value)}</span>
-        <span class="match-tag ${matched ? "match-yes" : "match-no"}">${matched ? "trouvé dans payload" : "à vérifier"}</span>
+        <span class="match-tag ${matched ? "match-yes" : "match-no"}">${matched ? "✓ verbatim payload" : "⚠ à vérifier"}</span>
       </div>
       <div class="pair-btns">
         <button class="lbl-btn ${p.label === "correct" ? "selected" : ""}" data-lbl="correct">[1] correct</button>
@@ -384,15 +392,49 @@ def build_workbench(jsonl_path: Path, out_html: Path | None = None) -> Path:
     return out
 
 
+def export_audit_sheets(
+    dataset_dir: Path,
+    sheets_root: Path,
+) -> Path:
+    """Export fresh annotator_1 & annotator_2 sheets for `human_sample_ids.jsonl`."""
+    from semstream.annotate.export import export_annotation_sheet
+
+    sample_ids = [r["entity_id"] for r in read_jsonl(dataset_dir / "human_sample_ids.jsonl")]
+    sample_set = set(sample_ids)
+    recs_by_id: dict[str, dict] = {}
+    gold_by_id: dict[str, dict] = {}
+    for split in ("stream", "val"):
+        for r in read_jsonl(dataset_dir / f"{split}_records.jsonl"):
+            if r["entity_id"] in sample_set:
+                recs_by_id[r["entity_id"]] = r
+        for g in read_jsonl(dataset_dir / f"{split}_gold.jsonl"):
+            if g["entity_id"] in sample_set:
+                gold_by_id[g["entity_id"]] = g["jsonld"]
+    ordered_recs = [recs_by_id[eid] for eid in sample_ids if eid in recs_by_id]
+    out_dir = sheets_root / f"audit_{len(ordered_recs)}"
+    for aid in ("annotator_1", "annotator_2"):
+        export_annotation_sheet(ordered_recs, gold_by_id, annotator_id=aid, out_dir=out_dir)
+    return out_dir
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build offline HTML annotation workbenches.")
     parser.add_argument(
         "--sheets-root",
         type=Path,
         default=Path("data/annotation_sheets"),
-        help="Root directory containing calibration_20/ and main_600/ JSONL sheets.",
+        help="Root directory containing calibration_20/ and audit_100/ JSONL sheets.",
+    )
+    parser.add_argument(
+        "--export-from-dataset",
+        type=Path,
+        default=None,
+        help="Optional built dataset dir to export fresh audit_<N> sheets before building HTML.",
     )
     args = parser.parse_args()
+    if args.export_from_dataset is not None:
+        exported_dir = export_audit_sheets(args.export_from_dataset, args.sheets_root)
+        print(f"Exported fresh sheets -> {exported_dir}")
     sheets = sorted(args.sheets_root.rglob("sheet_annotator_*.jsonl"))
     if not sheets:
         raise SystemExit(f"No sheet_annotator_*.jsonl files found under {args.sheets_root}")

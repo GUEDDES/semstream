@@ -547,8 +547,8 @@ def build_full_report(
     power_p = pilot_root / "power_analysis.json"
     if power_p.exists():
         pw = json.loads(power_p.read_text(encoding="utf-8"))
-        s8 = pw["n_seeds_8_human600_margin2pt"]
-        s6 = pw["n_seeds_6_human600_margin2pt"]
+        s8 = pw.get("n_seeds_8_provider2282_margin2pt") or pw["n_seeds_8_human600_margin2pt"]
+        s6 = pw.get("n_seeds_6_provider2282_margin2pt") or pw["n_seeds_6_human600_margin2pt"]
         macros["e15_pilot_entity_sd"] = f"{s8['pilot_entity_sd']:.4f}"
         macros["e15_power_s8_sup_two_pt_pct"] = (
             f"{s8['superiority_power_two_sided_signflip']['0.020'] * 100:.1f}"

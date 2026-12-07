@@ -4,7 +4,7 @@ Generated strictly from `configs/prereg/hypotheses.yaml` by `semstream prereg bu
 Public archival (e.g. OSF) and git release tagging are performed by the study author before any confirmatory run is launched.
 
 ## 1. Primary Criterion and Replication
-- **Primary metric:** `first_pass_fidelity_f1_human_gold`
+- **Primary metric:** `first_pass_fidelity_f1_provider_gold`
 - **Significance level:** `alpha = 0.05` (Holm-Bonferroni corrected)
 - **Primary seeds (`S = 8`):** `[11, 23, 37, 41, 53, 67, 79, 97]`
 
@@ -14,18 +14,18 @@ Public archival (e.g. OSF) and git release tagging are performed by the study au
 |---|---|---|---|---|---|---|
 | `H1a` | RQ1 | Under constrained decoding (A1), zero complete outputs violate SHACL on the compilable fragment. | `first_pass_shacl_validity_among_complete` | `exact_count_and_wilson_ci` | `greater` | — |
 | `H1b` | RQ1 | Median per-token decoding latency overhead of constrained decoding (A1) vs free (A0) remains at or below 2.0x. | `decoding_latency_ratio_ms_per_token` | `paired_entity_bootstrap` | `less` | 2.0000 |
-| `H2a` | RQ2 | First-pass fidelity F1 differs between constrained decoding (A1) and free decoding (A0) on identical entities (two-sided). | `first_pass_fidelity_f1_human_gold` | `paired_entity_bootstrap_two_sided` | `two_sided` | — |
+| `H2a` | RQ2 | First-pass fidelity F1 differs between constrained decoding (A1) and free decoding (A0) on identical entities (two-sided). | `first_pass_fidelity_f1_provider_gold` | `paired_entity_bootstrap_two_sided` | `two_sided` | — |
 | `H2b` | RQ2 | Even under full SHACL conformance in A1, the validity-fidelity gap among valid outputs remains strictly above 10 percentage points. | `validity_fidelity_gap_among_valid` | `wilson_ci_one_sided` | `greater` | 0.1000 |
-| `H3a` | RQ3 | Validator-supervised learning (A2) achieves higher first-pass fidelity F1 than frozen free decoding (A0). | `first_pass_fidelity_f1_human_gold` | `exact_signflip_and_hierarchical_bootstrap_holm` | `greater` | — |
-| `H3b` | RQ3 | Validator-supervised learning (A2) achieves higher first-pass fidelity F1 than the valid-only placebo arm (A5). | `first_pass_fidelity_f1_human_gold` | `exact_signflip_and_hierarchical_bootstrap_holm` | `greater` | — |
-| `H3c` | RQ3 | Validator-supervised learning (A2) is non-inferior in first-pass fidelity F1 to teacher-supervised learning (A3) within a 2.0 F1-point margin (power 94.4% at S=8 calibrated on pilot). | `first_pass_fidelity_f1_human_gold` | `hierarchical_bootstrap_noninferiority_holm` | `non_inferior` | 0.0200 |
-| `H4` | RQ4 | Label-free promotion gating (A2) is non-inferior in first-pass fidelity F1 to gold-supervised promotion gating (A2G) within a 2.0 F1-point margin. | `first_pass_fidelity_f1_human_gold` | `hierarchical_bootstrap_noninferiority_holm` | `non_inferior` | 0.0200 |
+| `H3a` | RQ3 | Validator-supervised learning (A2) achieves higher first-pass fidelity F1 than frozen free decoding (A0). | `first_pass_fidelity_f1_provider_gold` | `exact_signflip_and_hierarchical_bootstrap_holm` | `greater` | — |
+| `H3b` | RQ3 | Validator-supervised learning (A2) achieves higher first-pass fidelity F1 than the valid-only placebo arm (A5). | `first_pass_fidelity_f1_provider_gold` | `exact_signflip_and_hierarchical_bootstrap_holm` | `greater` | — |
+| `H3c` | RQ3 | Validator-supervised learning (A2) is non-inferior in first-pass fidelity F1 to teacher-supervised learning (A3) within a 2.0 F1-point margin (power 99.6% on n=2,282 external provider-gold stream at S=8). | `first_pass_fidelity_f1_provider_gold` | `hierarchical_bootstrap_noninferiority_holm` | `non_inferior` | 0.0200 |
+| `H4` | RQ4 | Label-free promotion gating (A2) is non-inferior in first-pass fidelity F1 to gold-supervised promotion gating (A2G) within a 2.0 F1-point margin. | `first_pass_fidelity_f1_provider_gold` | `hierarchical_bootstrap_noninferiority_holm` | `non_inferior` | 0.0200 |
 
 ## 3. Exclusion and Deviation Rules
 
 - Entities from the pilot (n=300) and unlabeled holdout (n=100) partitions never enter confirmatory statistical tests.
 - Truncated generations (max_new_tokens reached before balanced JSON closure) are retained and scored as invalid (conforms=False, F1=0.0) rather than dropped.
-- WDC legacy programmatic Product track is reported separately from the four external provider-gold sources; the primary confirmatory endpoint uses human-adjudicated gold_human.jsonl (n=600).
+- The primary confirmatory endpoint is first-pass canonical-triple fidelity Macro-F1 on the four external provider-published JSON-LD sources in stream (n=2,282; DataCite, Zenodo, Hugging Face, Lever); the legacy programmatic WDC Product track (n=1,078) is reported strictly separately, and a stratified dual-human audit (gold_human.jsonl, n=100, 20/source) quantifies the empirical provider error rate, inter-annotator agreement (Cohen's kappa, Krippendorff's alpha), and rank-order sensitivity.
 - Any hardware incident, retry, or protocol deviation during confirmatory execution is appended with UTC timestamp to prereg/deviations.md.
 
 ## 4. Frozen Configuration Fingerprints (SHA-256)
@@ -42,11 +42,11 @@ Public archival (e.g. OSF) and git release tagging are performed by the study au
 | `configs/arms/a6.yaml` | `f4e5c53cb894cb1a71fa6badef735585fa8a7086c5900bc7bc34b8af083d51a7` |
 | `configs/arms/bmap.yaml` | `bfa39d9065ebff9f7215159c0bff246aefaf6300ca57b7cfa9f6bc56dee0d4f0` |
 | `configs/arms/brules.yaml` | `1735b25cf5529c3a460a6e9867622e7ea26754256bcded04e5d911eaf0a536a2` |
-| `configs/datasets/semstream_pairs_v1.yaml` | `060903e3098636b73d4f6fc3d5d268df5f617b3d260e343ae980b4a34c65a615` |
+| `configs/datasets/semstream_pairs_v1.yaml` | `27645fee2a77fde1c6d5492eb0b24ac05c7281f44273d6b40750ab24548b208f` |
 | `configs/models/phi4-mini.yaml` | `15a3b97ee99bccb146aff395e991081701f80772f21ff02dfaf3057b4de0e979` |
 | `configs/models/qwen25-3b.yaml` | `80c119d2a75041fde4c2d54d433178cc06760dbb08382875822484cefd0d783f` |
 | `configs/models/smollm2-1.7b.yaml` | `42491de998292498aad0eec9dfb673157a0ea7e3dce39ed11b4f05f6969afaac` |
-| `configs/prereg/hypotheses.yaml` | `4fb57e7fc14fda217ac4cdfa78d8672ca27fd4e88384ffe0d3f6a3699b411212` |
+| `configs/prereg/hypotheses.yaml` | `041932eda597ca1e3ba336bab32c31ec1c557f80026d8cd6c5ed447196d09892` |
 | `configs/study/confirmatory.yaml` | `cba3346a82b05f0965bb756b2ceafd0ae75c25861e713fb16c9094004cabe094` |
 | `shapes/context/schemaorg.sha256` | `c27887675af091a6816c02dee9ddf759b4560da1e7ae66cb5454872e48aedb51` |
 | `shapes/dataset.ttl` | `865a2f20e6c0b4e5e4658c80e31840b2eff0bd62f7932792ef70daabf85198b7` |

@@ -3,7 +3,7 @@
 
 \paragraph{Exploratory versus confirmatory demarcation}
 In accordance with our pre-registered protocol (Section~\ref{sec:protocol}), \textbf{all quantitative results reported in Sections~\ref{sec:res_rq1}--\ref{sec:res_bmap} are exploratory}: they were collected on the locked \texttt{pilot} partition ($n = \ssDatasetPilotEntities{}$ entities across 7 simulated days, single seed~11, primary model \texttt{Phi-4-mini-instruct} 4-bit) plus diagnostic engineering benchmarks (\texttt{E04}, \texttt{E05}, \texttt{E08}, \texttt{E09}, \texttt{E10}, \texttt{E13}, \texttt{E15}).
-Confirmatory hypothesis verdicts over the 28-day stream ($n = \ssDatasetStreamEntities{}$, $S = \ssProtocolPrimarySeeds{}$ seeds, dual-human-adjudicated \texttt{gold\_human.jsonl}, and cross-model replication) are strictly deferred to Section~\ref{sec:res_confirmatory} until public OSF registration and Phase~P5 execution.
+Confirmatory hypothesis verdicts over the 28-day stream ($n = \ssDatasetStreamEntities{}$, primary external provider-gold track $n = 2{,}282$, $S = \ssProtocolPrimarySeeds{}$ seeds, \ssDatasetHumanSample{}-entity dual-human audit \texttt{gold\_human.jsonl}, and cross-model replication) are strictly deferred to Section~\ref{sec:res_confirmatory} until public OSF registration and Phase~P5 execution. % verify-claims: ignore
 Every subsection below opens with its direct exploratory answer, cites the generated table or figure, and states its scope limit.
 
 \subsection{RQ1 (Exploratory): SHACL Validity and Decoding Cost}
@@ -94,7 +94,7 @@ Because these signals are moderately correlated indicators rather than exact ora
 
 Prior to locking the confirmatory queue, we verified hardware compatibility (4-bit NF4 load under 6~GB VRAM plus non-vacuous E02 SHACL conformance across all four shapes under \texttt{llguidance} with a short 220-token smoke budget) for both secondary Apache-2.0 model families. % verify-claims: ignore
 \texttt{SmolLM2-1.7B-Instruct} loaded at \ssBSevenSmollmTwoVramGb{}~GB peak VRAM with \ssBSevenSmollmTwoValid{}/\ssBSevenSmollmTwoTested{} shapes conforming (\ssBSevenSmollmTwoCompleteValid{}/\ssBSevenSmollmTwoComplete{} on complete outputs), and \texttt{Qwen2.5-3B-Instruct} loaded at \ssBSevenQwenTwoFiveVramGb{}~GB peak VRAM with \ssBSevenQwenTwoFiveValid{}/\ssBSevenQwenTwoFiveTested{} overall and \ssBSevenQwenTwoFiveCompleteValid{}/\ssBSevenQwenTwoFiveComplete{} on complete outputs (one smoke-test truncation at 220 tokens, zero soundness failures; full runs use 320 tokens). % verify-claims: ignore
-Full four-seed confirmatory cross-model replication results (Table~8 in our confirmatory layout) are scheduled for Phase~P5.
+Full six-seed confirmatory cross-model replication results (Table~8 in our confirmatory layout) are scheduled for Phase~P5.
 
 \subsection{Compute, Memory, and Energy Costs (Exploratory)}
 \label{sec:res_cost}
@@ -131,5 +131,5 @@ In short, declarative mapping excels on homogeneous, high-volume API schemas wit
 \label{sec:res_confirmatory}
 
 \noindent\textbf{[Pending OSF Pre-Registration, Dual-Human Adjudication, and Phase~P5 Execution.]}
-In strict compliance with our pre-registration discipline, confirmatory runs over \texttt{stream} ($n = \ssDatasetStreamEntities{}$, $S = \ssProtocolPrimarySeeds{}$ seeds, including teacher arm \texttt{A3} and full cross-model replication) have \emph{not} been launched prior to public protocol archival and dual-human completion of \texttt{gold\_human.jsonl} ($n = \ssDatasetHumanSample{}$).
+In strict compliance with our pre-registration discipline, confirmatory runs over \texttt{stream} ($n = \ssDatasetStreamEntities{}$, primary external provider-gold track $n = 2{,}282$, $S = \ssProtocolPrimarySeeds{}$ seeds, including teacher arm \texttt{A3} and full cross-model replication) have \emph{not} been launched prior to public protocol archival and dual-human construct-validity audit completion (\texttt{gold\_human.jsonl}, $n = \ssDatasetHumanSample{}$). % verify-claims: ignore
 Once Phase~P5 completes, re-running a single command (\texttt{semstream report --study configs/study/confirmatory.yaml}) will populate all confirmatory verdicts in Table~\ref{tab:hypotheses}, Table~6, Table~7 (paired supervision contrasts), Table~8 (cross-model replication), and Figure~8 (drift recovery and gate agreement) automatically from raw logs with zero manual edits.
