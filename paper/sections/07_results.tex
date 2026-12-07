@@ -130,6 +130,7 @@ In short, declarative mapping excels on homogeneous, high-volume API schemas wit
 \subsection{Confirmatory Results Status}
 \label{sec:res_confirmatory}
 
-\noindent\textbf{[Pending OSF Pre-Registration, Dual-Human Adjudication, and Phase~P5 Execution.]}
-In strict compliance with our pre-registration discipline, confirmatory runs over \texttt{stream} ($n = \ssDatasetStreamEntities{}$, primary external provider-gold track $n = 2{,}282$, $S = \ssProtocolPrimarySeeds{}$ seeds, including teacher arm \texttt{A3} and full cross-model replication) have \emph{not} been launched prior to public protocol archival and dual-human construct-validity audit completion (\texttt{gold\_human.jsonl}, $n = \ssDatasetHumanSample{}$). % verify-claims: ignore
+\noindent\textbf{[Pending OSF Pre-Registration and Phase~P5 GPU Execution.]}
+The \ssAuditEntities{}-entity dual-human construct-validity audit (\texttt{gold\_human.jsonl}) is complete ($\kappa = \ssAuditKappa{}$, empirical provider error rate \ssAuditErrPct{}\%).
+In strict compliance with our pre-registration discipline, confirmatory runs over \texttt{stream} ($n = \ssDatasetStreamEntities{}$, primary external provider-gold track $n = 2{,}282$, $S = \ssProtocolPrimarySeeds{}$ seeds, including teacher arm \texttt{A3} and full cross-model replication) have \emph{not} been launched prior to public OSF protocol archival and git release tagging. % verify-claims: ignore
 Once Phase~P5 completes, re-running a single command (\texttt{semstream report --study configs/study/confirmatory.yaml}) will populate all confirmatory verdicts in Table~\ref{tab:hypotheses}, Table~6, Table~7 (paired supervision contrasts), Table~8 (cross-model replication), and Figure~8 (drift recovery and gate agreement) automatically from raw logs with zero manual edits.

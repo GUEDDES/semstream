@@ -315,3 +315,14 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
 - **Intégrité bit-à-bit des partitions :** `semstream data build` conserve des empreintes SHA-256 **strictement identiques** pour `pilot`, `holdout`, `val` et `stream` ; seuls `human_sample_ids.jsonl` (`31249102...`, `n = 100`) et `stats.json` (`de078e22...`) sont mis à jour.
 - **Atelier HTML en mode Triage rapide (`scripts/build_annotation_workbench.py`) :** export de `data/annotation_sheets/audit_100/sheet_annotator_{1,2}.html` (`254 KiB` chacun, paires non littérales `⚠ à vérifier` affichées en tête, filtre « Priorité : paires non littérales », raccourcis `1/2/3/A/←/→`).
 - **Protocole & manuscrit synchronisés :** `semstream prereg build` (22 fichiers verrouillés), `semstream report` (`225` macros), `semstream verify-claims paper`, recompilation `paper/main.pdf`.
+
+---
+
+## E16 — Double annotation humaine réelle et adjudication terminées (`gold_human.jsonl`, 7 décembre 2026)
+
+- **Feuilles complétées et arbitrées :** `100/100` entités (`20` par source), `822` paires uniques comparées, `0` paire manquante, `0` étiquette invalide.
+- **Accord inter-annotateurs (`build/agreement_audit100.json`) :** accord exact = **`97,45 %`** (`801/822`), **$\kappa$ de Cohen = `0,7434`**, **$\alpha$ nominal de Krippendorff = `0,7431`**, `21` désaccords arbitrés explicitement (`9` `correct`, `5` `incorrect`, `7` `not_derivable`).
+- **Taux d'erreur empirique du `provider_gold` (`results/pilot/human_audit_summary.json`, `gold_human.jsonl` SHA-256 `67d9e7b4...`) :**
+  - Global 5 sources : **`5,35 %`** (`44/822`, IC Wilson 95 % `[4,01 %, 7,11 %]`, `25` `incorrect` + `19` `not_derivable`, `26/100` entités).
+  - 4 sources externes (piste principale) : **`5,85 %`** (`41/701`, IC Wilson 95 % `[4,34 %, 7,84 %]` — DataCite `6,04 %`, Zenodo `6,84 %`, Hugging Face `4,41 %`, Lever `5,00 %`), contre `2,48 %` sur WDC.
+- **Intégration automatique dans le manuscrit :** ajout des macros `\ssAudit*` dans `src/semstream/report/tables.py`, régénération `semstream report`, mise à jour des sections `main.tex`, `05`, `07`, `08`, `09`, `10`, `11`, vérification `semstream verify-claims paper`, recompilation `paper/main.pdf`.

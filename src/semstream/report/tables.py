@@ -633,6 +633,35 @@ def build_full_report(
                 macros[f"b7_{mid}_complete"] = n_comp
                 macros[f"b7_{mid}_complete_valid"] = n_comp_ok
 
+    audit_p = pilot_root / "human_audit_summary.json"
+    if audit_p.exists():
+        au = json.loads(audit_p.read_text(encoding="utf-8"))
+        macros["audit_entities"] = int(au["entities_audited"])
+        macros["audit_pairs"] = int(au["pairs_audited"])
+        macros["audit_exact_pct"] = f"{float(au['exact_agreement']) * 100:.2f}"
+        macros["audit_kappa"] = f"{float(au['cohens_kappa']):.4f}"
+        macros["audit_alpha"] = f"{float(au['krippendorff_alpha']):.4f}"
+        macros["audit_disagreements"] = int(au["disagreements_adjudicated"])
+        macros["audit_correct_pairs"] = int(au["correct_pairs"])
+        macros["audit_incorrect_pairs"] = int(au["incorrect_pairs"])
+        macros["audit_not_derivable_pairs"] = int(au["not_derivable_pairs"])
+        macros["audit_err_pairs"] = int(au["error_pairs_total"])
+        macros["audit_correct_pct"] = f"{(1.0 - float(au['provider_error_rate'])) * 100:.2f}"
+        macros["audit_err_pct"] = f"{float(au['provider_error_rate']) * 100:.2f}"
+        ci_all = au.get("provider_error_rate_wilson95", [0.0, 0.0])
+        macros["audit_err_ci_lo_pct"] = f"{float(ci_all[0]) * 100:.2f}"
+        macros["audit_err_ci_hi_pct"] = f"{float(ci_all[1]) * 100:.2f}"
+        macros["audit_ext_pairs"] = int(au["external_4src_pairs"])
+        macros["audit_ext_err_pairs"] = int(au["external_4src_error_pairs"])
+        macros["audit_ext_err_pct"] = f"{float(au['external_4src_error_rate']) * 100:.2f}"
+        ci_ext = au.get("external_4src_error_rate_wilson95", [0.0, 0.0])
+        macros["audit_ext_ci_lo_pct"] = f"{float(ci_ext[0]) * 100:.2f}"
+        macros["audit_ext_ci_hi_pct"] = f"{float(ci_ext[1]) * 100:.2f}"
+        macros["audit_wdc_err_pct"] = f"{float(au['wdc_error_rate']) * 100:.2f}"
+        macros["audit_ent_with_err"] = int(au["entities_with_any_error"])
+        for src_name, srow in au.get("per_source", {}).items():
+            macros[f"audit_{src_name}_err_pct"] = f"{float(srow['error_rate']) * 100:.2f}"
+
     tax_p = study_dir / "pilot_error_taxonomy.json"
     tax_data: dict[str, Any] | None = None
     if tax_p.exists():

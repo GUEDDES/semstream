@@ -121,6 +121,7 @@ Contrairement aux quatre sources externes (`datacite`, `zenodo`, `huggingface`, 
 | `stream_records.jsonl` | `57fedaddd41539e6eb3f8e8dcba2aae19d8320667ee1f0f9ba0717bf430c7a81` |
 | `stream_gold.jsonl` | `6904e5a010cd20e0ca7094a00583019791583fcf4a5f3aa5eb9ca6e9cb1fb2bc` |
 | `human_sample_ids.jsonl` | `3124910235e64c832ea690423400294fa53feed87b9d3d76547dae0bb00f565d` |
+| `gold_human.jsonl` *(adjudication E16 terminée)* | `67d9e7b431c33bec0672cd5fdb1fe44b9501c50c86c7d534aa5013a8cecabf67` |
 | `stats.json` | `de078e221ee2c6a3453ee2cb6370190b679103c678c564227edbf5b642f30162` |
 
 Empreintes des caches bruts locaux (`data/raw/semstream_pairs_v1/*.jsonl`) :

@@ -2,7 +2,7 @@
 \label{sec:conclusion}
 
 We investigated whether enforcing SHACL conformance on compact language models yields factually reliable knowledge graphs from heterogeneous JSON API streams, introducing a verified context-relative SHACL compiler, grounded shape-derived repair, label-free continual QLoRA adaptation, the \textsc{SemStream-Pairs~v1} benchmark, and a cryptographically locked ten-arm experimental protocol.
-Summarizing our four research questions strictly within our current exploratory pilot scope (with confirmatory multi-seed verdicts awaiting OSF archival, dual-human adjudication, and Phase~P5 execution):
+Summarizing our four research questions strictly within our current exploratory pilot scope (with the \ssAuditEntities{}-entity dual-human construct audit completed at $\kappa = \ssAuditKappa{}$ and \ssAuditErrPct{}\% provider error rate, and confirmatory multi-seed verdicts awaiting OSF archival and Phase~P5 execution):
 \begin{itemize}
   \item \textbf{RQ1 (Exploratory):} Context-relative constrained decoding (\texttt{A1}) reaches \ssPilotLlgValidCompletePct{}\% SHACL validity on complete outputs (\ssArmAOneValidityPct{}\% overall) while cutting wall-clock time by \ssArmAOneVsAZeroWallRedPct{}\% and GPU energy relative to unconstrained decoding (\texttt{A0}).
   \item \textbf{RQ2 (Exploratory):} Structural validity is demonstrably not factual fidelity: even under \texttt{A1}, \ssArmAOneGapValidPct{}\% of SHACL-valid pilot outputs contain factual discrepancies (omissions, grounded role misassignments, or ungrounded fabrications) that propagate into \ssArmAOneKgUnfaithfulFp{} downstream KG query false positives.
