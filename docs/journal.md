@@ -326,3 +326,14 @@ Chaque étape consigne : ce qui a été fait, les commandes lancées, leurs sort
   - Global 5 sources : **`5,35 %`** (`44/822`, IC Wilson 95 % `[4,01 %, 7,11 %]`, `25` `incorrect` + `19` `not_derivable`, `26/100` entités).
   - 4 sources externes (piste principale) : **`5,85 %`** (`41/701`, IC Wilson 95 % `[4,34 %, 7,84 %]` — DataCite `6,04 %`, Zenodo `6,84 %`, Hugging Face `4,41 %`, Lever `5,00 %`), contre `2,48 %` sur WDC.
 - **Intégration automatique dans le manuscrit :** ajout des macros `\ssAudit*` dans `src/semstream/report/tables.py`, régénération `semstream report`, mise à jour des sections `main.tex`, `05`, `07`, `08`, `09`, `10`, `11`, vérification `semstream verify-claims paper`, recompilation `paper/main.pdf`.
+
+---
+
+## Gel final `prereg-v1.0` & lancement local Phase P5 sur RTX 4050 (7 décembre 2026)
+
+- **Calibration finale pré-tag (avant toute exécution confirmatoire) :**
+  - `configs/study/confirmatory.yaml` & `configs/prereg/hypotheses.yaml` : `S = 6` graines principales (`[11, 23, 37, 41, 53, 67]`, puissance `88,7 %` supériorité `+2 pts` / `99,4 %` à `+3 pts` / `96,9 %` non-infériorité sur $n = 2\,282$) + `3` graines de réplication (`[11, 23, 37]`) sur `[A0, A1, A2, A5]` × `2` modèles (`Qwen2.5-3B`, `SmolLM2-1.7B`) = **`84` runs** (`60 + 24`).
+  - Plafond QLoRA `max_length = min(928, ...)` dans `src/semstream/runner/stream_runner.py` pour éviter la pagination WDDM sur 6 Go VRAM.
+  - Ajout de `--exclude-arm` / `--only-arm` et logs de progression en temps réel dans `src/semstream/runner/queue.py` et `src/semstream/cli.py`.
+- **Verrouillage et tag :** régénération `semstream prereg build`, `semstream report`, vérifications (`ruff`, `pytest`, `verify-claims`, `prereg check`), pose et poussée du tag git **`prereg-v1.0`**.
+- **Lancement local RTX 4050 :** exécution reprenable de la file confirmatoire locale (`78` runs sans `A3`, `--exclude-arm A3`), le bras `A3` (6 runs) étant prévu ensuite via LM Studio depuis PowerShell Windows.

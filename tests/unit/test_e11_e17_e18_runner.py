@@ -362,14 +362,18 @@ def test_e17_prereg_lock_fails_on_single_char_edit_and_blocks_confirmatory(tmp_p
 def test_e18_confirmatory_queue_dry_run_exact_plan() -> None:
     study = load_yaml_config(Path("configs/study/confirmatory.yaml"), StudyConfig)
     plan = build_run_plan(study)
-    # 8*10 (primary phi4-mini) + 2 replication models * 6 seeds * 4 arms = 80 + 48 = 128
-    assert len(plan) == 128
+    # 6*10 (primary phi4-mini) + 2 replication models * 3 seeds * 4 arms = 60 + 24 = 84
+    assert len(plan) == 84
     # Primary model runs strictly first
-    assert all(j.model_id == "phi4-mini" for j in plan[:80])
+    assert all(j.model_id == "phi4-mini" for j in plan[:60])
     # For every seed of primary model, A2 precedes A6
     for s in study.seeds:
-        seed_arms = [j.arm_id for j in plan[:80] if j.seed == s]
+        seed_arms = [j.arm_id for j in plan[:60] if j.seed == s]
         assert seed_arms.index("A2") < seed_arms.index("A6")
 
     dry = execute_queue(Path("configs/study/confirmatory.yaml"), dry_run=True)
-    assert len(dry) == 128
+    assert len(dry) == 84
+    dry_no_a3 = execute_queue(
+        Path("configs/study/confirmatory.yaml"), dry_run=True, exclude_arms=["A3"]
+    )
+    assert len(dry_no_a3) == 78

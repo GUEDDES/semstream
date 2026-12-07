@@ -23,9 +23,9 @@ Post-generation \textbf{Repair} is evaluated identically across every arm via it
 \input{generated/tables/tab04_arms.tex}
 
 The primary confirmatory model is \texttt{unsloth/Phi-4-mini-instruct-bnb-4bit} (3.8B parameters, 4-bit NF4, MIT license), % verify-claims: ignore
-evaluated across $S = \ssProtocolPrimarySeeds{}$ independent seeds (\texttt{[11, 23, 37, 41, 53, 67, 79, 97]}).
+evaluated across $S = \ssProtocolPrimarySeeds{}$ independent seeds (\texttt{[11, 23, 37, 41, 53, 67]}).
 To establish cross-architecture generality, the protocol specifies two additional ungated Apache-2.0 small language models from distinct families: \texttt{Qwen/Qwen2.5-3B-Instruct} (3.0B) and \texttt{HuggingFaceTB/SmolLM2-1.7B-Instruct} (1.7B), % verify-claims: ignore
-replicated on four core arms (\texttt{A0}, \texttt{A1}, \texttt{A2}, \texttt{A5}) across six seeds each (80 primary + 48 replication = 128 sequential GPU runs total in the full confirmatory queue). % verify-claims: ignore
+replicated on four core arms (\texttt{A0}, \texttt{A1}, \texttt{A2}, \texttt{A5}) across three seeds each (60 primary + 24 replication = 84 sequential GPU runs total in the full confirmatory queue; QLoRA training capped at \texttt{max\_length=928} to avoid WDDM paging on 6~GB GPUs). % verify-claims: ignore
 
 \subsection{Controlled Inference, Prompts, and Evaluation Criteria}
 All neural arms share identical greedy decoding (\texttt{do\_sample=False}, \texttt{temperature=0.0}, \texttt{repetition\_penalty=1.0}, \texttt{max\_new\_tokens=320}, % verify-claims: ignore
@@ -41,12 +41,12 @@ Table~\ref{tab:hypotheses} summarizes the eight pre-registered hypotheses spanni
 \begin{itemize}
   \item \textbf{RQ1 (Validity \& Cost):} \texttt{H1a} tests zero SHACL violations among complete \texttt{A1} outputs via exact count and Wilson confidence interval; \texttt{H1b} tests whether median per-token latency overhead of \texttt{A1} over \texttt{A0} stays at or below $2.0\times$ via paired entity bootstrap. % verify-claims: ignore
   \item \textbf{RQ2 (Fidelity Under Forced Validity):} \texttt{H2a} tests a two-sided paired difference in first-pass fidelity F1 between \texttt{A1} and \texttt{A0}; \texttt{H2b} tests whether $\mathrm{Gap}_{\text{valid}}$ in \texttt{A1} remains strictly above a 10\% threshold via one-sided Wilson interval. % verify-claims: ignore
-  \item \textbf{RQ3 (Continual Learning \& Supervision Source):} \texttt{H3a} (\texttt{A2} $>$ \texttt{A0}) and \texttt{H3b} (\texttt{A2} $>$ \texttt{A5} placebo) are tested by exact seed-level sign-flip tests ($2^8 = 256$ permutations) paired with hierarchical seed--entity bootstrap and difference-in-differences (DiD) over drift phases; \texttt{H3c} tests non-inferiority of \texttt{A2} relative to teacher arm \texttt{A3} within a 2.0-F1-point margin. % verify-claims: ignore
+  \item \textbf{RQ3 (Continual Learning \& Supervision Source):} \texttt{H3a} (\texttt{A2} $>$ \texttt{A0}) and \texttt{H3b} (\texttt{A2} $>$ \texttt{A5} placebo) are tested by exact seed-level sign-flip tests ($2^6 = 64$ permutations, $p_{\min} = 0.03125 < 0.05$) paired with hierarchical seed--entity bootstrap and difference-in-differences (DiD) over drift phases; \texttt{H3c} tests non-inferiority of \texttt{A2} relative to teacher arm \texttt{A3} within a 2.0-F1-point margin. % verify-claims: ignore
   \item \textbf{RQ4 (Label-Free Gating):} \texttt{H4} tests non-inferiority of \texttt{A2} (\texttt{LabelFreeGate}) relative to \texttt{A2G} (\texttt{GoldGate}) within a 2.0-F1-point margin, supplemented by gate decision agreement and confusion matrix (TP/FP/TN/FN). % verify-claims: ignore
 \end{itemize}
 A linear mixed-effects model (random intercepts for seed and entity) serves as a pre-specified sensitivity analysis.
 Using the observed exploratory pilot entity standard deviation ($\sigma_{\text{ent}} = \ssEOneFivePilotEntitySd{}$) and conservative between-seed SD ($0.008$), % verify-claims: ignore
-a 1,000-trial Monte Carlo power simulation confirms that $S = \ssProtocolPrimarySeeds{}$ seeds on the $n = 2{,}282$ external provider-gold stream achieves \ssEOneFivePowerSEightSupTwoPtPct{}\% superiority power for a 2-point F1 effect and \ssEOneFivePowerSEightNiPct{}\% non-inferiority power at a 2-point margin (versus \ssEOneFivePowerSSixSupTwoPtPct{}\% and \ssEOneFivePowerSSixNiPct{}\% at $S = 6$, justifying our choice of $S = \ssProtocolPrimarySeeds{}$). % verify-claims: ignore
+a 1,000-trial Monte Carlo power simulation confirms that $S = \ssProtocolPrimarySeeds{}$ seeds on the $n = 2{,}282$ external provider-gold stream achieves \ssEOneFivePowerSSixSupTwoPtPct{}\% superiority power for a 2-point F1 effect (99.4\% at 3 points) and \ssEOneFivePowerSSixNiPct{}\% non-inferiority power at a 2-point margin (exceeding the standard 80\% threshold while remaining tractable on a single consumer 6~GB GPU). % verify-claims: ignore
 
 \input{generated/tables/tab05_hypotheses.tex}
 

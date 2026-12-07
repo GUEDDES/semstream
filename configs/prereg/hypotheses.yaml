@@ -7,8 +7,6 @@ seeds:
   - 41
   - 53
   - 67
-  - 79
-  - 97
 alpha: 0.05
 hypotheses:
   - id: H1a
@@ -55,7 +53,7 @@ hypotheses:
     direction: greater
   - id: H3c
     rq: RQ3
-    statement: Validator-supervised learning (A2) is non-inferior in first-pass fidelity F1 to teacher-supervised learning (A3) within a 2.0 F1-point margin (power 99.6% on n=2,282 external provider-gold stream at S=8).
+    statement: Validator-supervised learning (A2) is non-inferior in first-pass fidelity F1 to teacher-supervised learning (A3) within a 2.0 F1-point margin (power 96.9% NI and 88.7% superiority at +2pt on n=2,282 external provider-gold stream at S=6).
     metric: first_pass_fidelity_f1_provider_gold
     test: hierarchical_bootstrap_noninferiority_holm
     margin: 0.02

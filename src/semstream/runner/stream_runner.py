@@ -222,7 +222,7 @@ def run_stream(
             isolated=isolated_qlora,
             device=getattr(slm, "device", None),
             load_in_4bit=model.load_in_4bit,
-            max_length=model.max_input_tokens + study.decoding.max_new_tokens,
+            max_length=min(928, model.max_input_tokens + study.decoding.max_new_tokens),
             fixed_example_count=(
                 arm.learning.trigger.threshold if arm.learning.trigger is not None else None
             ),

@@ -27,15 +27,10 @@ seeds:
   - 41
   - 53
   - 67
-  - 79
-  - 97
 replication_seeds:
   - 11
   - 23
   - 37
-  - 41
-  - 53
-  - 67
 decoding:
   strategy: greedy
   max_new_tokens: 320

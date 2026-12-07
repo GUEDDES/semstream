@@ -6,7 +6,7 @@ Public archival (e.g. OSF) and git release tagging are performed by the study au
 ## 1. Primary Criterion and Replication
 - **Primary metric:** `first_pass_fidelity_f1_provider_gold`
 - **Significance level:** `alpha = 0.05` (Holm-Bonferroni corrected)
-- **Primary seeds (`S = 8`):** `[11, 23, 37, 41, 53, 67, 79, 97]`
+- **Primary seeds (`S = 6`):** `[11, 23, 37, 41, 53, 67]`
 
 ## 2. Pre-Registered Hypotheses
 
@@ -18,7 +18,7 @@ Public archival (e.g. OSF) and git release tagging are performed by the study au
 | `H2b` | RQ2 | Even under full SHACL conformance in A1, the validity-fidelity gap among valid outputs remains strictly above 10 percentage points. | `validity_fidelity_gap_among_valid` | `wilson_ci_one_sided` | `greater` | 0.1000 |
 | `H3a` | RQ3 | Validator-supervised learning (A2) achieves higher first-pass fidelity F1 than frozen free decoding (A0). | `first_pass_fidelity_f1_provider_gold` | `exact_signflip_and_hierarchical_bootstrap_holm` | `greater` | — |
 | `H3b` | RQ3 | Validator-supervised learning (A2) achieves higher first-pass fidelity F1 than the valid-only placebo arm (A5). | `first_pass_fidelity_f1_provider_gold` | `exact_signflip_and_hierarchical_bootstrap_holm` | `greater` | — |
-| `H3c` | RQ3 | Validator-supervised learning (A2) is non-inferior in first-pass fidelity F1 to teacher-supervised learning (A3) within a 2.0 F1-point margin (power 99.6% on n=2,282 external provider-gold stream at S=8). | `first_pass_fidelity_f1_provider_gold` | `hierarchical_bootstrap_noninferiority_holm` | `non_inferior` | 0.0200 |
+| `H3c` | RQ3 | Validator-supervised learning (A2) is non-inferior in first-pass fidelity F1 to teacher-supervised learning (A3) within a 2.0 F1-point margin (power 96.9% NI and 88.7% superiority at +2pt on n=2,282 external provider-gold stream at S=6). | `first_pass_fidelity_f1_provider_gold` | `hierarchical_bootstrap_noninferiority_holm` | `non_inferior` | 0.0200 |
 | `H4` | RQ4 | Label-free promotion gating (A2) is non-inferior in first-pass fidelity F1 to gold-supervised promotion gating (A2G) within a 2.0 F1-point margin. | `first_pass_fidelity_f1_provider_gold` | `hierarchical_bootstrap_noninferiority_holm` | `non_inferior` | 0.0200 |
 
 ## 3. Exclusion and Deviation Rules
@@ -46,8 +46,8 @@ Public archival (e.g. OSF) and git release tagging are performed by the study au
 | `configs/models/phi4-mini.yaml` | `15a3b97ee99bccb146aff395e991081701f80772f21ff02dfaf3057b4de0e979` |
 | `configs/models/qwen25-3b.yaml` | `80c119d2a75041fde4c2d54d433178cc06760dbb08382875822484cefd0d783f` |
 | `configs/models/smollm2-1.7b.yaml` | `42491de998292498aad0eec9dfb673157a0ea7e3dce39ed11b4f05f6969afaac` |
-| `configs/prereg/hypotheses.yaml` | `041932eda597ca1e3ba336bab32c31ec1c557f80026d8cd6c5ed447196d09892` |
-| `configs/study/confirmatory.yaml` | `cba3346a82b05f0965bb756b2ceafd0ae75c25861e713fb16c9094004cabe094` |
+| `configs/prereg/hypotheses.yaml` | `154ffebb1a80af78da40debe76f212f7a8f5a5252f315667575b3d9d37cd8b63` |
+| `configs/study/confirmatory.yaml` | `fb03beed817c068234f766420bea1fb44aceadedf766eb13bebe3e5100609448` |
 | `shapes/context/schemaorg.sha256` | `c27887675af091a6816c02dee9ddf759b4560da1e7ae66cb5454872e48aedb51` |
 | `shapes/dataset.ttl` | `865a2f20e6c0b4e5e4658c80e31840b2eff0bd62f7932792ef70daabf85198b7` |
 | `shapes/job_posting.ttl` | `ea45b3f5bca8465dc8dac9fee7cccbb88bc61db0f3321d1a921821130f72d568` |

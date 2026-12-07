@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 from semstream.config import ArmConfig, ModelConfig, StudyConfig, load_yaml_config
 from semstream.runner.stream_runner import run_stream
@@ -87,10 +87,18 @@ def execute_queue(
     split: str = "stream",
     dry_run: bool = False,
     deviations_path: Path = Path("prereg/deviations.md"),
+    only_arms: Sequence[str] | None = None,
+    exclude_arms: Sequence[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Execute or dry-run every planned run sequentially on one GPU with auto-resume."""
     study = load_yaml_config(study_config_path, StudyConfig)
     jobs = build_run_plan(study, results_root=results_root)
+    if only_arms:
+        allow = {a.upper() for a in only_arms}
+        jobs = [j for j in jobs if j.arm_id.upper() in allow]
+    if exclude_arms:
+        deny = {a.upper() for a in exclude_arms}
+        jobs = [j for j in jobs if j.arm_id.upper() not in deny]
     summaries: list[dict[str, Any]] = []
 
     if dry_run:
@@ -107,11 +115,20 @@ def execute_queue(
             )
         return summaries
 
+    total = len(jobs)
     for idx, job in enumerate(jobs, 1):
         if (job.out_dir / "DONE").exists():
+            print(
+                f"[{idx}/{total}] SKIP (DONE) {job.model_id}/{job.arm_id}/seed_{job.seed}",
+                flush=True,
+            )
             summaries.append({"index": idx, "job": str(job.out_dir), "status": "already_done"})
             continue
 
+        print(
+            f"[{idx}/{total}] START {job.model_id}/{job.arm_id}/seed_{job.seed} -> {job.out_dir}",
+            flush=True,
+        )
         arm_cfg = load_yaml_config(configs_dir / "arms" / f"{job.arm_id.lower()}.yaml", ArmConfig)
         model_cfg = load_yaml_config(configs_dir / "models" / f"{job.model_id}.yaml", ModelConfig)
         try:
@@ -124,6 +141,11 @@ def execute_queue(
                 dataset_dir=dataset_dir,
                 shapes_dir=shapes_dir,
                 split=split,
+            )
+            print(
+                f"[{idx}/{total}] DONE {job.model_id}/{job.arm_id}/seed_{job.seed} "
+                f"status={res.get('status')}",
+                flush=True,
             )
             summaries.append({"index": idx, "job": str(job.out_dir), **res})
         except Exception as exc:

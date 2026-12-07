@@ -232,6 +232,12 @@ def queue_cmd(
     ),
     split: str = typer.Option("stream", "--split", help="Partition (stream ou pilot)."),
     dry_run: bool = typer.Option(False, "--dry-run", help="Afficher la file sans exécuter."),
+    only_arm: list[str] = typer.Option(
+        [], "--only-arm", help="Exécuter uniquement ces bras (répétable, ex. --only-arm A3)."
+    ),
+    exclude_arm: list[str] = typer.Option(
+        [], "--exclude-arm", help="Exclure temporairement certains bras (ex. --exclude-arm A3)."
+    ),
 ) -> None:
     """Orchestrer la file séquentielle de runs sur un seul GPU."""
     from semstream.runner.queue import execute_queue
@@ -243,6 +249,8 @@ def queue_cmd(
         dataset_dir=dataset_dir,
         split=split,
         dry_run=dry_run,
+        only_arms=only_arm or None,
+        exclude_arms=exclude_arm or None,
     )
     if dry_run:
         typer.echo(f"Planned {len(rows)} sequential GPU runs for {study}:")

@@ -15,8 +15,8 @@
     "configs/models/phi4-mini.yaml": "15a3b97ee99bccb146aff395e991081701f80772f21ff02dfaf3057b4de0e979",
     "configs/models/qwen25-3b.yaml": "80c119d2a75041fde4c2d54d433178cc06760dbb08382875822484cefd0d783f",
     "configs/models/smollm2-1.7b.yaml": "42491de998292498aad0eec9dfb673157a0ea7e3dce39ed11b4f05f6969afaac",
-    "configs/prereg/hypotheses.yaml": "041932eda597ca1e3ba336bab32c31ec1c557f80026d8cd6c5ed447196d09892",
-    "configs/study/confirmatory.yaml": "cba3346a82b05f0965bb756b2ceafd0ae75c25861e713fb16c9094004cabe094",
+    "configs/prereg/hypotheses.yaml": "154ffebb1a80af78da40debe76f212f7a8f5a5252f315667575b3d9d37cd8b63",
+    "configs/study/confirmatory.yaml": "fb03beed817c068234f766420bea1fb44aceadedf766eb13bebe3e5100609448",
     "shapes/context/schemaorg.sha256": "c27887675af091a6816c02dee9ddf759b4560da1e7ae66cb5454872e48aedb51",
     "shapes/dataset.ttl": "865a2f20e6c0b4e5e4658c80e31840b2eff0bd62f7932792ef70daabf85198b7",
     "shapes/job_posting.ttl": "ea45b3f5bca8465dc8dac9fee7cccbb88bc61db0f3321d1a921821130f72d568",
@@ -24,7 +24,7 @@
     "shapes/registry.yaml": "f3faaea52db818037b89512fd80bfa0a87cf89f323bc628afcd2571051a3b727",
     "shapes/scholarly_article.ttl": "1e6ff95261ff1b4a0ade96e37e83cffef17653fc20da175869eb7adf85f146a5"
   },
-  "git_commit_at_build": "e688899999e5e0ceb288d142dded91a238848f8f",
+  "git_commit_at_build": "ca7f269e7823408591e29c0b032ddb8e76cf4378",
   "primary_metric": "first_pass_fidelity_f1_provider_gold",
   "protocol_version": "semstream_protocol_v1",
   "seeds": [
@@ -33,8 +33,6 @@
     37,
     41,
     53,
-    67,
-    79,
-    97
+    67
   ]
 }

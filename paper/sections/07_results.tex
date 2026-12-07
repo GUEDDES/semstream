@@ -94,7 +94,7 @@ Because these signals are moderately correlated indicators rather than exact ora
 
 Prior to locking the confirmatory queue, we verified hardware compatibility (4-bit NF4 load under 6~GB VRAM plus non-vacuous E02 SHACL conformance across all four shapes under \texttt{llguidance} with a short 220-token smoke budget) for both secondary Apache-2.0 model families. % verify-claims: ignore
 \texttt{SmolLM2-1.7B-Instruct} loaded at \ssBSevenSmollmTwoVramGb{}~GB peak VRAM with \ssBSevenSmollmTwoValid{}/\ssBSevenSmollmTwoTested{} shapes conforming (\ssBSevenSmollmTwoCompleteValid{}/\ssBSevenSmollmTwoComplete{} on complete outputs), and \texttt{Qwen2.5-3B-Instruct} loaded at \ssBSevenQwenTwoFiveVramGb{}~GB peak VRAM with \ssBSevenQwenTwoFiveValid{}/\ssBSevenQwenTwoFiveTested{} overall and \ssBSevenQwenTwoFiveCompleteValid{}/\ssBSevenQwenTwoFiveComplete{} on complete outputs (one smoke-test truncation at 220 tokens, zero soundness failures; full runs use 320 tokens). % verify-claims: ignore
-Full six-seed confirmatory cross-model replication results (Table~8 in our confirmatory layout) are scheduled for Phase~P5.
+Full three-seed confirmatory cross-model replication results (Table~8 in our confirmatory layout) are scheduled for Phase~P5.
 
 \subsection{Compute, Memory, and Energy Costs (Exploratory)}
 \label{sec:res_cost}
