@@ -171,6 +171,45 @@ def test_e12_teacher_from_env_lmstudio_and_response_format_fallback(
     parsed, err = extract_json_object(gemma_out)
     assert err is None and parsed == {"@type": "Product", "name": "Anker"}
 
+    # Verify Anthropic Messages API auto-detection & response normalization
+    anth_env = tmp_path / ".env_anth"
+    anth_env.write_text(
+        'ANTHROPIC_BASE_URL="https://api.example-relay.invalid"\n'
+        'ANTHROPIC_AUTH_TOKEN="tok-fake-test"\n'
+        'TEACHER_MODEL="claude-sonnet-4-5"\n',
+        encoding="utf-8",
+    )
+    anth_client = TeacherClient.from_env(
+        cache_dir=tmp_path / "anth_cache",
+        shapes_dir=SHAPES_DIR,
+        dotenv_path=anth_env,
+    )
+    assert anth_client.api_format == "anthropic"
+    assert anth_client.base_url == "https://api.example-relay.invalid"
+    assert anth_client.api_key_env == "ANTHROPIC_AUTH_TOKEN"
+
+    seen_anth: list[tuple[str, dict[str, Any], dict[str, str]]] = []
+
+    def fake_anth_post(
+        url: str, payload: dict[str, Any], headers: dict[str, str]
+    ) -> dict[str, Any]:
+        seen_anth.append((url, dict(payload), dict(headers)))
+        return {
+            "content": [{"type": "text", "text": '{"@type":"Product","name":"Anker"}'}],
+            "stop_reason": "end_turn",
+            "usage": {"input_tokens": 80, "output_tokens": 25},
+        }
+
+    monkeypatch.setattr(anth_client, "_post_chat", fake_anth_post)
+    aresp = anth_client._call_api(
+        [{"role": "system", "content": "sys"}, {"role": "user", "content": "usr"}]
+    )
+    assert seen_anth[0][0] == "https://api.example-relay.invalid/v1/messages"
+    assert seen_anth[0][2]["Authorization"] == "Bearer tok-fake-test"
+    assert seen_anth[0][1]["system"] == "sys"
+    assert aresp["choices"][0]["message"]["content"] == '{"@type":"Product","name":"Anker"}'
+    assert aresp["usage"] == {"prompt_tokens": 80, "completion_tokens": 25}
+
     # Verify HTTP 400 response_format fallback when use_json_object_format starts True
     seen_payloads: list[dict[str, Any]] = []
 

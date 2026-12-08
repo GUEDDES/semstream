@@ -20,8 +20,9 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as td:
         client = TeacherClient.from_env(cache_dir=Path(td), shapes_dir=Path("shapes"))
         print(
-            f"Testing TeacherClient: base_url={client.base_url} model={client.model_id} "
-            f"max_tokens={client.max_tokens} json_object_format={client._use_json_object_format}"
+            f"Testing TeacherClient: api_format={client.api_format} base_url={client.base_url} "
+            f"model={client.model_id} max_tokens={client.max_tokens} "
+            f"json_object_format={client._use_json_object_format}"
         )
         rec = Record(
             entity_id="smoke:1",

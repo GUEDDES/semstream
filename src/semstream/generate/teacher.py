@@ -70,6 +70,7 @@ class TeacherClient:
         timeout_s: float = 60.0,
         max_tokens: int = 1024,
         reasoning_effort: Optional[str] = None,
+        api_format: str = "openai",
         offline_only: bool = False,
         use_json_object_format: Optional[bool] = None,
         dotenv_path: Optional[Path] = None,
@@ -81,6 +82,7 @@ class TeacherClient:
         self.prompt_builder = ShapePromptBuilder(shapes_dir=shapes_dir)
         self.base_url = base_url.rstrip("/")
         self.api_key_env = api_key_env
+        self.api_format = api_format.strip().lower()
         self.max_cost_usd = float(max_cost_usd)
         self.price_per_1k_prompt_usd = float(price_per_1k_prompt_usd)
         self.price_per_1k_completion_usd = float(price_per_1k_completion_usd)
@@ -108,24 +110,49 @@ class TeacherClient:
         dotenv_path: Optional[Path] = Path(".env"),
     ) -> TeacherClient:
         """Construct a TeacherClient from environment variables (or optional local `.env`)."""
-        dotenv_vals = _read_dotenv(dotenv_path)
+        home_env = _read_dotenv(Path.home() / ".env")
+        proj_env = _read_dotenv(dotenv_path)
+        dotenv_vals = {**home_env, **proj_env}
 
         def _get(name: str, default: str) -> str:
             return os.environ.get(name) or dotenv_vals.get(name) or default
 
-        base_url = _get("TEACHER_BASE_URL", "http://localhost:1234/v1")
+        def _has(name: str) -> bool:
+            return bool(os.environ.get(name) or dotenv_vals.get(name))
+
+        anth_base = _get("ANTHROPIC_BASE_URL", "")
+        base_url = _get("TEACHER_BASE_URL", anth_base or "http://localhost:1234/v1")
         is_local = _is_local_base_url(base_url)
-        model_id = _get("TEACHER_MODEL", "google/gemma-4-12b" if is_local else "gpt-4o-mini")
-        default_key_env = (
-            "TEACHER_API_KEY"
-            if ("TEACHER_API_KEY" in os.environ or "TEACHER_API_KEY" in dotenv_vals)
-            else "OPENAI_API_KEY"
-        )
+
+        fmt_raw = _get("TEACHER_API_FORMAT", "").strip().lower()
+        default_model = "google/gemma-4-12b" if is_local else "gpt-4o-mini"
+        if fmt_raw == "anthropic" or (
+            not fmt_raw and (anth_base or "anthropic" in base_url.lower())
+        ):
+            api_format = "anthropic"
+            default_model = "claude-sonnet-4-5"
+        else:
+            api_format = fmt_raw or "openai"
+
+        model_id = _get("TEACHER_MODEL", _get("ANTHROPIC_MODEL", default_model))
+        if not fmt_raw and model_id.lower().startswith("claude"):
+            api_format = "anthropic"
+
+        default_key_env = "OPENAI_API_KEY"
+        for candidate in (
+            "TEACHER_API_KEY",
+            "ANTHROPIC_API_KEY",
+            "ANTHROPIC_AUTH_TOKEN",
+            "OPENAI_API_KEY",
+        ):
+            if _has(candidate):
+                default_key_env = candidate
+                break
         api_key_env = _get("TEACHER_API_KEY_ENV", default_key_env)
         max_cost = float(_get("TEACHER_MAX_COST_USD", "25.0"))
-        price_p = float(_get("TEACHER_PRICE_PROMPT", "0.0" if is_local else "0.0025"))
-        price_c = float(_get("TEACHER_PRICE_COMPLETION", "0.0" if is_local else "0.010"))
-        timeout_s = float(_get("TEACHER_TIMEOUT_S", "180.0" if is_local else "60.0"))
+        price_p = float(_get("TEACHER_PRICE_PROMPT", "0.0" if is_local else "0.003"))
+        price_c = float(_get("TEACHER_PRICE_COMPLETION", "0.0" if is_local else "0.015"))
+        timeout_s = float(_get("TEACHER_TIMEOUT_S", "180.0" if is_local else "90.0"))
         max_tokens = int(_get("TEACHER_MAX_TOKENS", "2048" if is_local else "1024"))
         reasoning_effort = _get("TEACHER_REASONING_EFFORT", "").strip() or None
         offline_raw = _get("TEACHER_OFFLINE_ONLY", "0").strip().lower()
@@ -149,6 +176,7 @@ class TeacherClient:
             timeout_s=timeout_s,
             max_tokens=max_tokens,
             reasoning_effort=reasoning_effort,
+            api_format=api_format,
             offline_only=offline_only,
             use_json_object_format=use_json_fmt,
             dotenv_path=dotenv_path,
@@ -215,7 +243,81 @@ class TeacherClient:
         key = os.environ.get(self.api_key_env, "")
         if not key and self._dotenv_path is not None:
             key = _read_dotenv(self._dotenv_path).get(self.api_key_env, "")
+        if not key:
+            key = _read_dotenv(Path.home() / ".env").get(self.api_key_env, "")
         return key
+
+    def _call_anthropic_api(self, messages: list[dict[str, str]], api_key: str) -> dict[str, Any]:
+        """Call Anthropic Messages API (`/v1/messages`) and normalize to OpenAI-shaped dict."""
+        url = (
+            f"{self.base_url}/messages"
+            if self.base_url.endswith("/v1")
+            else f"{self.base_url}/v1/messages"
+        )
+        system_parts = [m["content"] for m in messages if m.get("role") == "system"]
+        chat_msgs = [
+            {"role": m["role"], "content": m["content"]}
+            for m in messages
+            if m.get("role") != "system"
+        ]
+        payload: dict[str, Any] = {
+            "model": self.model_id,
+            "max_tokens": self.max_tokens,
+            "temperature": 0.0,
+            "messages": chat_msgs,
+        }
+        if system_parts:
+            payload["system"] = "\n\n".join(system_parts)
+
+        base_headers = {
+            "Content-Type": "application/json",
+            "anthropic-version": "2023-06-01",
+        }
+        headers = dict(base_headers)
+        if self.api_key_env == "ANTHROPIC_AUTH_TOKEN":
+            headers["Authorization"] = f"Bearer {api_key}"
+        elif api_key:
+            headers["x-api-key"] = api_key
+
+        try:
+            raw = self._post_chat(url, payload, headers)
+        except urllib.error.HTTPError as exc:
+            # Some Anthropic-compatible relays require Bearer auth instead of x-api-key
+            if exc.code == 401 and api_key and "x-api-key" in headers:
+                retry_headers = dict(base_headers)
+                retry_headers["Authorization"] = f"Bearer {api_key}"
+                raw = self._post_chat(url, payload, retry_headers)
+            else:
+                raise
+
+        text_chunks: list[str] = []
+        think_chunks: list[str] = []
+        for blk in raw.get("content") or []:
+            if not isinstance(blk, dict):
+                continue
+            btype = blk.get("type")
+            if btype == "text":
+                text_chunks.append(str(blk.get("text") or ""))
+            elif btype == "thinking":
+                think_chunks.append(str(blk.get("thinking") or ""))
+        stop_reason = str(raw.get("stop_reason") or "")
+        finish_reason = "length" if stop_reason == "max_tokens" else stop_reason
+        usage = raw.get("usage") or {}
+        return {
+            "choices": [
+                {
+                    "finish_reason": finish_reason,
+                    "message": {
+                        "content": "\n".join(text_chunks).strip(),
+                        "reasoning_content": "\n".join(think_chunks).strip(),
+                    },
+                }
+            ],
+            "usage": {
+                "prompt_tokens": int(usage.get("input_tokens", 0)),
+                "completion_tokens": int(usage.get("output_tokens", 0)),
+            },
+        }
 
     def _post_chat(
         self,
@@ -239,6 +341,9 @@ class TeacherClient:
         api_key = self._resolve_api_key()
         if not api_key and not _is_local_base_url(self.base_url):
             raise RuntimeError(f"Missing API key environment variable: {self.api_key_env}")
+
+        if self.api_format == "anthropic":
+            return self._call_anthropic_api(messages, api_key)
 
         url = f"{self.base_url}/chat/completions"
         payload: dict[str, Any] = {
