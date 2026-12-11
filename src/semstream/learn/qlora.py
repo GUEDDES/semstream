@@ -235,7 +235,79 @@ def train_qlora_candidate(
     )
 
     t0 = time.perf_counter()
-    trainer = Trainer(model=model, args=train_args, train_dataset=dataset)
+
+    class _MaskedLogitsTrainer(Trainer):
+        """Compute exact causal-LM cross-entropy only on non-ignored (`labels != -100`) positions.
+
+        Mathematically identical to full-sequence `CrossEntropyLoss(ignore_index=-100)` while
+        avoiding materializing `(B, T, V)` float32 logits/gradients for masked prompt tokens
+        (saves >1 GB peak VRAM on large-vocabulary models such as Phi-4-mini on 6 GB GPUs).
+        """
+
+        def compute_loss(
+            self,
+            model: Any,
+            inputs: dict[str, Any],
+            return_outputs: bool = False,
+            num_items_in_batch: Any = None,
+        ) -> Any:
+            import torch.nn.functional as F
+
+            labels = inputs.get("labels")
+            if return_outputs or labels is None:
+                return super().compute_loss(
+                    model,
+                    inputs,
+                    return_outputs=return_outputs,
+                    num_items_in_batch=num_items_in_batch,
+                )
+
+            base_lm = model.get_base_model() if hasattr(model, "get_base_model") else model
+            backbone = getattr(base_lm, "model", None) or getattr(base_lm, "transformer", None)
+            lm_head = (
+                model.get_output_embeddings()
+                if hasattr(model, "get_output_embeddings")
+                else None
+            )
+            if backbone is None or lm_head is None:
+                return super().compute_loss(
+                    model,
+                    inputs,
+                    return_outputs=return_outputs,
+                    num_items_in_batch=num_items_in_batch,
+                )
+
+            out = backbone(
+                input_ids=inputs["input_ids"],
+                attention_mask=inputs.get("attention_mask"),
+                use_cache=False,
+            )
+            hidden = out[0] if isinstance(out, tuple) else out.last_hidden_state
+            shift_hidden = hidden[:, :-1, :]
+            shift_labels = labels[:, 1:]
+            valid = shift_labels.ne(-100)
+            if not bool(valid.any()):
+                return super().compute_loss(
+                    model,
+                    inputs,
+                    return_outputs=return_outputs,
+                    num_items_in_batch=num_items_in_batch,
+                )
+
+            active_logits = lm_head(shift_hidden[valid]).float()
+            active_labels = shift_labels[valid].to(active_logits.device)
+            if num_items_in_batch is not None:
+                denom = (
+                    num_items_in_batch.to(active_logits.device, dtype=active_logits.dtype)
+                    if hasattr(num_items_in_batch, "to")
+                    else float(num_items_in_batch)
+                )
+                loss = F.cross_entropy(active_logits, active_labels, reduction="sum") / denom
+            else:
+                loss = F.cross_entropy(active_logits, active_labels, reduction="mean")
+            return loss
+
+    trainer = _MaskedLogitsTrainer(model=model, args=train_args, train_dataset=dataset)
     train_out = trainer.train()
     if use_cuda:
         torch.cuda.synchronize()
