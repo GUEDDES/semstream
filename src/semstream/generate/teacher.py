@@ -324,15 +324,33 @@ class TeacherClient:
         url: str,
         payload: dict[str, Any],
         headers: dict[str, str],
+        max_retries: int = 6,
     ) -> dict[str, Any]:
-        req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers=headers,
-            method="POST",
-        )
-        with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
-            return dict(json.loads(resp.read().decode("utf-8")))
+        import time
+
+        body = json.dumps(payload).encode("utf-8")
+        transient_codes = {408, 429, 500, 502, 503, 504}
+        for attempt in range(max_retries):
+            req = urllib.request.Request(
+                url,
+                data=body,
+                headers=headers,
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout_s) as resp:
+                    return dict(json.loads(resp.read().decode("utf-8")))
+            except urllib.error.HTTPError as exc:
+                if exc.code in transient_codes and attempt + 1 < max_retries:
+                    time.sleep(min(2.0 * (2**attempt), 60.0))
+                    continue
+                raise
+            except (urllib.error.URLError, TimeoutError, ConnectionResetError):
+                if attempt + 1 < max_retries:
+                    time.sleep(min(2.0 * (2**attempt), 60.0))
+                    continue
+                raise
+        raise RuntimeError(f"Unreachable retry loop for {url}")
 
     def _call_api(self, messages: list[dict[str, str]]) -> dict[str, Any]:
         if self._http_caller is not None:
