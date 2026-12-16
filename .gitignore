@@ -12,6 +12,13 @@ __pycache__/
 .licenses/
 *.egg-info/
 dist/
+# Unpublished manuscript, LaTeX sources, generated paper artifacts, and PDFs
+# (Keep paper/literature/ search logs & notes tracked, excluding downloaded PDFs.)
+/paper/*
+!/paper/literature/
+/paper/literature/pdf/
+*.pdf
+*.tex
 paper/*.aux
 paper/*.bbl
 paper/*.blg
@@ -21,4 +28,3 @@ paper/*.log
 paper/*.out
 paper/*.spl
 paper/*.synctex.gz
-paper/literature/pdf/
