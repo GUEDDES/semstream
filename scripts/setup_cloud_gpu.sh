@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cloud GPU bootstrap and Phase P5 confirmatory queue launcher for semstream-study.
+# Cloud GPU bootstrap and confirmatory queue launcher for semstream-study.
 # Recommended hardware: 1x 24 GB Linux GPU (RTX 4090 / L4 / A10G / A100) + 50 GB disk.
 # Usage:
 #   1. Create git tag (e.g. prereg-v1.0) after OSF pre-registration deposit.
@@ -41,12 +41,12 @@ fi
 echo "=== [5/6] Verifying cryptographic pre-registration lock ==="
 uv run semstream prereg check
 
-echo "=== [6/6] Dry-run queue check (128 confirmatory GPU runs) ==="
+echo "=== [6/6] Dry-run queue check (84 confirmatory GPU runs) ==="
 uv run semstream queue --study configs/study/confirmatory.yaml --dry-run
 
 cat <<'EOF'
 
-Ready to launch confirmatory Phase P5!
+Ready to launch the confirmatory queue!
 Before running:
   1. Ensure `data/built/semstream_pairs_v1/gold_human.jsonl` is copied to this machine
      (or run `semstream eval` offline after the GPU queue finishes).

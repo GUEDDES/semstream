@@ -59,11 +59,11 @@ def write_json_atomic(path: Path, data: Any) -> None:
     os.replace(tmp, path)
 
 
-DEFAULT_ARCHIVE_QUEUE = Path(
-    "C:/Users/youss/OneDrive - Ministere de l'Enseignement Superieur et de la Recherche"
-    " Scientifique/Article 2627/article web semantique/nano-sem-impl/experiments/"
-    "results_v3_scale_1008/tier3_human_queue.jsonl"
-)
+def _default_archive_queue() -> Optional[Path]:
+    env_dir = os.environ.get("NANOSEM_IMPL_DIR")
+    if not env_dir:
+        return None
+    return Path(env_dir) / "experiments" / "results_v3_scale_1008" / "tier3_human_queue.jsonl"
 
 
 def _roc_auc(y_true: Sequence[int], scores: Sequence[float]) -> Optional[float]:
@@ -155,11 +155,11 @@ def _count_added_ungrounded(
 
 
 def _evaluate_archived_tier3(
-    archive_path: Path,
+    archive_path: Optional[Path],
     validator: ShaclValidator,
 ) -> dict[str, Any]:
-    if not archive_path.exists():
-        return {"available": False, "path": str(archive_path)}
+    if archive_path is None or not archive_path.exists():
+        return {"available": False, "path": str(archive_path) if archive_path else None}
     rows = read_jsonl(archive_path)
     items: list[dict[str, Any]] = []
     generic_ok = 0
@@ -315,7 +315,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=0, help="If >0, take first N pilot records")
     parser.add_argument("--resume", action="store_true", help="Reuse cached GPU stage outputs")
     parser.add_argument("--seed", type=int, default=20261205)
-    parser.add_argument("--archive-queue", type=Path, default=DEFAULT_ARCHIVE_QUEUE)
+    parser.add_argument("--archive-queue", type=Path, default=_default_archive_queue())
     args = parser.parse_args()
 
     set_global_seed(args.seed)

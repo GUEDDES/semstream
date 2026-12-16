@@ -1,4 +1,4 @@
-"""Unit tests for all 8 E04 compiler soundness pitfalls (04_plan_implementation_agent.md, E04.4)."""
+"""Unit tests for all 8 SHACL-to-JSON-Schema compiler soundness pitfalls."""
 
 from __future__ import annotations
 

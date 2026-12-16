@@ -17,15 +17,12 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SHAPES_DIR = REPO_ROOT / "shapes"
 CONTEXT_PATH = SHAPES_DIR / "context" / "schemaorg.jsonld"
 
-DEFAULT_LEGACY_IMPL = Path(
-    "C:/Users/youss/OneDrive - Ministere de l'Enseignement Superieur et de la Recherche "
-    "Scientifique/Article 2627/article web semantique/nano-sem-impl"
-)
-
 
 def _legacy_impl_dir() -> Path | None:
     env_dir = os.environ.get("NANOSEM_IMPL_DIR")
-    candidate = Path(env_dir) if env_dir else DEFAULT_LEGACY_IMPL
+    if not env_dir:
+        return None
+    candidate = Path(env_dir)
     return candidate if candidate.exists() else None
 
 

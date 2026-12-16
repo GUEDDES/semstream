@@ -39,10 +39,7 @@ from semstream.generate.model import LoadedSLM
 from semstream.rdf.validate import ShaclValidator
 from semstream.types import Record
 
-DEFAULT_IMPL = Path(
-    "C:/Users/youss/OneDrive - Ministere de l'Enseignement Superieur et de la Recherche "
-    "Scientifique/Article 2627/article web semantique/nano-sem-impl"
-)
+DEFAULT_IMPL: Path | None = None
 SHAPES_DIR = Path("shapes")
 CONTEXT_PATH = SHAPES_DIR / "context" / "schemaorg.jsonld"
 MODEL_NAME = "unsloth/Phi-4-mini-instruct-bnb-4bit"
@@ -122,7 +119,12 @@ def _reset_vram() -> None:
 
 
 def main() -> None:
-    impl = Path(os.environ.get("NANOSEM_IMPL_DIR", str(DEFAULT_IMPL)))
+    env_impl = os.environ.get("NANOSEM_IMPL_DIR")
+    impl = Path(env_impl) if env_impl else DEFAULT_IMPL
+    if impl is None or not impl.exists():
+        raise FileNotFoundError(
+            "Set NANOSEM_IMPL_DIR to the optional legacy WDC prototype directory."
+        )
     pre_gpu = _query_gpu()
     print("PRE-LOAD GPU:", json.dumps(pre_gpu), flush=True)
 
@@ -248,9 +250,7 @@ def main() -> None:
                 "total_output_tokens": st["total_output_tokens"],
                 "wall_s": round(st["wall_s"], 3),
                 "ms_per_step": round(1000.0 * st["wall_s"] / max(1, st["decode_steps"]), 2),
-                "ms_per_token": round(
-                    1000.0 * st["wall_s"] / max(1, st["total_output_tokens"]), 2
-                ),
+                "ms_per_token": round(1000.0 * st["wall_s"] / max(1, st["total_output_tokens"]), 2),
                 "amortized_ms": round(1000.0 * st["wall_s"] / st["batch_size"], 1),
                 "parse_ok": parse_ok,
                 "truncated": truncated,

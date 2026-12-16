@@ -1,48 +1,46 @@
-# Énoncé de solidité du compilateur SHACL vers JSON Schema (`docs/soundness.md`)
+# Context-Relative Soundness of SHACL-to-JSON-Schema Compilation (`docs/soundness.md`)
 
-Établi le 5 décembre 2026 (étape E04).
+## 1. Setup and Notation
 
-## 1. Cadre et notations
+Let:
+- $K$ be the pinned offline JSON-LD 1.1 context (`shapes/context/schemaorg.jsonld`, SHA-256 `65d0c5d17def9b171b7697bb0929eed17aa32f19af539e15302b6c20479b8930`, `@vocab = http://schema.org/`).
+- $S$ be a SHACL shapes graph in the compilable fragment $\mathcal{F}$ (defined in `src/semstream/compile/fragment.py`), containing a root shape $S_0$ targeting class $C_0$ and a finite set of closed node shapes $\{S_0, S_1, \dots, S_m\}$ targeting distinct classes $\{C_0, C_1, \dots, C_m\}$.
+- $\mathrm{rdf}_K(y)$ be the RDF graph produced by offline JSON-LD expansion of JSON document $y$ under the pinned context $K$ (`src/semstream/rdf/jsonld.py`), and $r(y)$ its root node.
+- $\mathrm{compile}_{\text{check}}(S, K, C_0)$ and $\mathrm{compile}_{\text{decode}}(S, K, C_0)$ be the Draft 2020-12 JSON Schemas emitted by `src/semstream/compile/shacl2schema.py`.
 
-Soient :
-- $K$ un contexte JSON-LD épinglé (`shapes/context/schemaorg.jsonld`, SHA-256 `65d0c5d17def9b171b7697bb0929eed17aa32f19af539e15302b6c20479b8930`, `@vocab = http://schema.org/`).
-- $S$ un graphe SHACL appartenant au fragment compilable $\mathcal{F}$ (défini dans `src/semstream/compile/fragment.py`), contenant une forme racine $S_0$ ciblant la classe $C_0$ et un ensemble fini de formes de nœuds fermées $\{S_0, S_1, \dots, S_m\}$ ciblant les classes $\{C_0, C_1, \dots, C_m\}$.
-- $\mathrm{rdf}_K(y)$ le graphe RDF obtenu par expansion hors ligne du document JSON $y$ sous le contexte épinglé $K$ (`src/semstream/rdf/jsonld.py`), et $r(y)$ son nœud racine.
-- $\mathrm{compile}_{\text{check}}(S, K, C_0)$ et $\mathrm{compile}_{\text{decode}}(S, K, C_0)$ les schémas JSON Draft 2020-12 produits par `src/semstream/compile/shacl2schema.py`.
+## 2. Explicit Hypotheses
 
-## 2. Hypothèses explicites
+1. **Compilable fragment $\mathcal{F}$:** Each shape $S_i$ is closed (`sh:closed true`), ignores at most `rdf:type`, uses only single-predicate IRI paths inside $K$'s namespace, and uses only constraints in `{sh:targetClass, sh:closed, sh:ignoredProperties, sh:property, sh:datatype, sh:minCount, sh:maxCount, sh:minLength, sh:maxLength, sh:pattern, sh:in, sh:hasValue, sh:minInclusive, sh:maxInclusive, sh:node, sh:or (bare datatypes), sh:nodeKind (sh:IRI on @id-coerced terms)}`. Any construct outside $\mathcal{F}$ raises `UnsupportedConstraint`.
+2. **Zero inference:** `pySHACL` executes with `inference="none"`.
+3. **Canonical JSON-LD form:** No `null`, no `@id` or alias `id`, no nested `@context`, no framing keywords (`@reverse`, `@graph`, `@set`, `@list`, `@value`), no nested arrays, and root `@context = "https://schema.org"`.
+4. **JSON numeric alignment:** Under `rdflib` JSON-LD 1.1 expansion, JSON integers map to `xsd:integer` and JSON floats map to `xsd:double`. JSON Schema `integer` is emitted for `{xsd:integer}`; `number` is emitted only when `sh:or` permits both `xsd:integer` and `xsd:double`.
+5. **Regex compatibility:** Every `sh:pattern` expression lies in the common regular-expression subset of Python `re` (used by `pySHACL` and `jsonschema`) and constrained-decoding engines (no backreferences or lookarounds).
 
-1. **Fragment compilable $\mathcal{F}$ :** chaque forme $S_i$ est fermée (`sh:closed true`), ignore au plus `rdf:type`, ne porte que des chemins réduits à un prédicat (`sh:path` IRI dans l'espace de noms de $K$) et des contraintes dans `{sh:targetClass, sh:closed, sh:ignoredProperties, sh:property, sh:datatype, sh:minCount, sh:maxCount, sh:minLength, sh:maxLength, sh:pattern, sh:in, sh:hasValue, sh:minInclusive, sh:maxInclusive, sh:node, sh:or (types de données nus), sh:nodeKind (sh:IRI sur terme coercé @id)}`. Toute construction hors $\mathcal{F}$ lève `UnsupportedConstraint`.
-2. **Absence d'inférence :** pySHACL est exécuté avec `inference="none"`.
-3. **Forme canonique JSON-LD :** aucun `null`, aucun `@id` ni alias `id`, aucun `@context` imbriqué, aucun mot-clé de cadrage (`@reverse`, `@graph`, `@set`, `@list`, `@value`), aucun tableau imbriqué, et `@context = "https://schema.org"` à la racine.
-4. **Compatibilité des nombres JSON :** en expansion JSON-LD 1.1 (rdflib), un entier JSON s'expanse en `xsd:integer` et un flottant en `xsd:double`. Le type JSON Schema `integer` est émis pour `{xsd:integer}` ; le type `number` n'est émis que si `sh:or` admet à la fois `xsd:integer` et `xsd:double`.
-5. **Compatibilité regex :** les expressions régulières de `sh:pattern` appartiennent au sous-ensemble commun à Python `re` (utilisé par pySHACL et `jsonschema`) et aux moteurs de décodage contraint (sans rétro-références ni lookarounds).
+## 3. Soundness Statement
 
-## 3. Énoncé de solidité
+> **Theorem (Context-Relative Soundness).** For every pair $(S, K)$ satisfying the hypotheses above, every profile $p \in \{\text{check}, \text{decode}\}$, and every JSON document $y$:
+> $$\text{if } y \models \mathrm{compile}_p(S, K, C_0), \text{ then } (r(y), \mathrm{rdf:type}, C_0) \in \mathrm{rdf}_K(y) \text{ and } \mathrm{rdf}_K(y) \models_{\text{pySHACL}} S.$$
 
-> **Théorème (Solidité).** Pour tout couple $(S, K)$ vérifiant les hypothèses ci-dessus, tout profil $p \in \{\text{check}, \text{decode}\}$, et tout document JSON $y$ :
-> $$\text{si } y \models \mathrm{compile}_p(S, K, C_0), \text{ alors } (r(y), \mathrm{rdf:type}, C_0) \in \mathrm{rdf}_K(y) \text{ et } \mathrm{rdf}_K(y) \models_{\text{pySHACL}} S.$$
+Completeness (the converse) is explicitly **not** claimed: the schema conservatively rejects non-canonical valid JSON-LD serializations (e.g., `null` keys, explicit `@id`, multi-type arrays, or untyped nested nodes colliding with target classes).
 
-La complétude (réciproque) n'est **pas** revendiquée : le schéma rejette volontairement des sérialisations JSON-LD valides mais non canoniques (clés `null`, `@id`, tableaux de `@type`, nœuds imbriqués non typés, etc.).
+## 4. Structural-Induction Proof Sketch
 
-## 4. Esquisse de preuve par récurrence structurelle
+1. **Profile inclusion:** By construction, every document accepted by $\mathrm{compile}_{\text{decode}}(S, K, C_0)$ is accepted by $\mathrm{compile}_{\text{check}}(S, K, C_0)$ (every `decode` rule is either identical to `check` or a strict restriction: narrowing multi-valued fields with `minCount <= 1` to scalars, and untyped properties without `sh:node` to `string`). It therefore suffices to establish soundness for `check`.
+2. **No node merging and non-vacuous root typing:** Forbidding `@id` and all aliases of `@id` (in $S_i$ via `additionalProperties: false`, and in `_any_node` via `"id": false` plus `propertyNames`) guarantees that every JSON object expands to a distinct blank node (an acyclic RDF tree with no cross-node merging). The required root field `"@type": {"const": C_0}` guarantees $(r(y), \mathrm{rdf:type}, C_0) \in \mathrm{rdf}_K(y)$.
+3. **Target-class disjointness in `_any_node`:** For properties lacking `sh:node`, `_any_node` rejects keys outside `^[A-Za-z][A-Za-z0-9_]*$` (except `@type`), forbids `@id`/aliases, and constrains `@type` and all context aliases (including `type`) via `_safe_type`, which rejects every target class in $\{C_0, \dots, C_m\}$ as well as full IRIs and CURIEs. No unconstrained sub-node can inadvertently trigger any shape $S_i$ via `sh:targetClass`.
+4. **Base cases (literals and IRIs):**
+   - `sh:datatype`: checked against $K$'s `@type` coercions. For `xsd:string`, `xsd:boolean`, `xsd:integer`, and `{xsd:integer, xsd:double}`, JSON-LD expansion yields a literal of the exact expected datatype; JSON Schema facets (`minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, `enum`, `const`) directly entail the corresponding SHACL constraints.
+   - `sh:nodeKind sh:IRI`: compiled only when $K$ coerces the key to `@id`, paired with `SAFE_IRI_PATTERN`.
+5. **Inductive step (node shape $S_i$):**
+   - `sh:closed true`: `additionalProperties: false` permits only keys matching declared `sh:path` predicates and `@type` (plus `@context` at root); no off-shape predicate appears in $\mathrm{rdf}_K(y)$.
+   - `sh:minCount` / `sh:maxCount`: without `null`, empty objects, or nested arrays, a scalar yields 1 triple and an array with `uniqueItems: true` of length $k$ yields $k$ distinct RDF objects (for both distinct literals and distinct blank nodes), so `minItems >= minCount` and `maxItems <= maxCount`.
+   - `sh:node S_j`: by the induction hypothesis, every sub-object validated by `$defs[C_j]` satisfies $S_j$ with `@type = C_j`.
 
-1. **Inclusion de profils :** par construction, tout document accepté par $\mathrm{compile}_{\text{decode}}(S, K, C_0)$ est accepté par $\mathrm{compile}_{\text{check}}(S, K, C_0)$ (chaque règle `decode` est soit identique à `check`, soit une restriction stricte : cardinalité réduite à 1 lorsque `minCount <= 1`, propriétés non typées restreintes à `string`). Il suffit donc d'établir la solidité pour `check`.
-2. **Absence de fusion de nœuds et garde de conformité vide :** l'interdiction d'`@id` et de tout alias d'`@id` (dans $S_i$ par `additionalProperties: false` et dans `_any_node` par `"id": false` + `propertyNames`) garantit que chaque objet JSON de l'arbre s'expanse en un nœud anonyme distinct (arbre RDF sans cycles ni fusions). Le champ racine requis `"@type": {"const": C_0}` garantit $(r(y), \mathrm{rdf:type}, C_0) \in \mathrm{rdf}_K(y)$.
-3. **Disjonction des cibles dans `_any_node` :** pour toute propriété non contrainte par `sh:node`, `_any_node` interdit toute clé hors `^[A-Za-z][A-Za-z0-9_]*$` (sauf `@type`), interdit `@id`/alias, et applique `_safe_type` à `@type` et à tous ses alias de $K$ (dont `type`). `_safe_type` rejette tout nom de classe ciblée $\{C_0, \dots, C_m\}$ ainsi que toute IRI complète ou CURIE. Aucun nœud non contraint ne peut donc déclencher par inadvertance une forme $S_i$ via `sh:targetClass`.
-4. **Cas de base (feuilles littérales et IRI) :**
-   - `sh:datatype` : vérifié contre les coercitions `@type` de $K$. Pour `xsd:string`/`xsd:boolean`/`xsd:integer` et l'union `{xsd:integer, xsd:double}`, l'expansion JSON-LD produit exactement un littéral du type requis ; les facettes `minLength`, `maxLength`, `pattern`, `minimum`, `maximum`, `enum` et `const` impliquent les contraintes SHACL homologues.
-   - `sh:nodeKind sh:IRI` : n'est compilé que lorsque $K$ coerce la clé en `@id`, avec `pattern` d'IRI valide (`SAFE_IRI_PATTERN`).
-5. **Pas d'induction (forme de nœud $S_i$) :**
-   - `sh:closed true` : `additionalProperties: false` n'autorise que les clés correspondant aux `sh:path` déclarés et `@type` (plus `@context` à la racine) ; aucun prédicat hors forme n'apparaît sur le nœud dans $\mathrm{rdf}_K(y)$.
-   - `sh:minCount` / `sh:maxCount` : en l'absence de `null`, d'objets vides et de tableaux imbriqués, un scalaire produit 1 triplet et un tableau à `uniqueItems: true` de longueur $k$ produit $k$ valeurs RDF distinctes (pour des littéraux distincts comme pour des nœuds anonymes distincts), d'où $\text{minItems} \ge \text{minCount}$ et $\text{maxItems} \le \text{maxCount}$.
-   - `sh:node S_j` : par hypothèse de récurrence, chaque sous-objet validé par `$defs[C_j]` satisfait $S_j$ (et porte `@type = C_j`).
+## 5. Conservative Approximations
 
-## 5. Liste des approximations conservatrices
-
-1. Interdiction de toutes les valeurs `null`.
-2. Interdiction d'`@id`, `id`, `@context` imbriqué, `@reverse`, `@graph`, `@set`, `@list`, `@value`.
-3. `@type` exigé comme chaîne unique sur la racine et sur chaque nœud imbriqué contraint par `sh:node`.
-4. En profil `decode`, toute propriété multi-valuée avec `minCount <= 1` est restreinte à une valeur unique (car les moteurs de décodage contraint ne peuvent imposer `uniqueItems` sur un tableau).
-5. En profil `decode`, toute propriété sans `sh:datatype` ni `sh:node` est restreinte à `{"type": "string"}`.
-6. Les formes étendues (`shapes/extended/*.ttl`) contenant `sh:disjoint` ou `sh:lessThanOrEquals` sont explicitement exclues de la compilation et rapportées dans `build/fragment_report.json`.
+1. Disallows all `null` values.
+2. Disallows `@id`, `id`, nested `@context`, `@reverse`, `@graph`, `@set`, `@list`, and `@value`.
+3. Requires `@type` to be a single string at the root and on every nested node constrained by `sh:node`.
+4. Under `decode`, narrows multi-valued properties with `minCount <= 1` to single values (since finite-state/pushdown token-masking engines cannot enforce `uniqueItems` dynamically).
+5. Under `decode`, restricts properties lacking both `sh:datatype` and `sh:node` to `{"type": "string"}`.
+6. Extended shapes (`shapes/extended/*.ttl`) containing `sh:disjoint` or `sh:lessThanOrEquals` are explicitly excluded from compilation and reported in `build/fragment_report.json`.

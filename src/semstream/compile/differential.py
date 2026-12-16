@@ -125,10 +125,7 @@ def unroll_for_hypothesis(schema: dict[str, Any], max_depth: int = 1) -> dict[st
     return out
 
 
-DEFAULT_LEGACY_IMPL = Path(
-    "C:/Users/youss/OneDrive - Ministere de l'Enseignement Superieur et de la Recherche "
-    "Scientifique/Article 2627/article web semantique/nano-sem-impl"
-)
+DEFAULT_LEGACY_IMPL: Path | None = None
 
 # Worker-local state for ProcessPoolExecutor
 _WORKER_VALIDATOR: ShaclValidator | None = None
@@ -487,17 +484,20 @@ def verify_shape(
 
     # 2. Archived corpus for product if available locally
     if shape_id == "product":
-        impl_dir = Path(os.environ.get("NANOSEM_IMPL_DIR", str(DEFAULT_LEGACY_IMPL)))
-        res_dir = impl_dir / "experiments" / "results_v3_scale_1008"
-        db_path = res_dir / "benchmark_shadow_store.db"
-        if db_path.exists():
+        env_impl = os.environ.get("NANOSEM_IMPL_DIR")
+        impl_dir = Path(env_impl) if env_impl else DEFAULT_LEGACY_IMPL
+        res_dir = (
+            impl_dir / "experiments" / "results_v3_scale_1008" if impl_dir is not None else None
+        )
+        db_path = res_dir / "benchmark_shadow_store.db" if res_dir is not None else None
+        if db_path is not None and db_path.exists():
             con = sqlite3.connect(str(db_path))
             for (j,) in con.execute("SELECT json_ld FROM semantic_metadata"):
                 if j:
                     corpus.append(("archived_valid", json.loads(j)))
             con.close()
-        t3_path = res_dir / "tier3_human_queue.jsonl"
-        if t3_path.exists():
+        t3_path = res_dir / "tier3_human_queue.jsonl" if res_dir is not None else None
+        if t3_path is not None and t3_path.exists():
             for line in t3_path.read_text(encoding="utf-8").splitlines():
                 d = json.loads(line).get("failed_jsonld")
                 if isinstance(d, dict):

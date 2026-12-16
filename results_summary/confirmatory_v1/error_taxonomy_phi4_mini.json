@@ -1,0 +1,154 @@
+{
+  "arms": {
+    "A0": {
+      "n_valid": 21,
+      "n_valid_unfaithful": 21,
+      "entity_counts": {
+        "omission_entities": 21,
+        "value_or_format_mismatch_entities": 21,
+        "grounded_role_misassignment_entities": 21,
+        "ungrounded_fabrication_entities": 8
+      },
+      "triple_counts": {
+        "omitted_property": 109,
+        "same_path_value_mismatch": 48,
+        "grounded_role_misassignment": 63,
+        "ungrounded_fabrication": 22
+      }
+    },
+    "A1": {
+      "n_valid": 13034,
+      "n_valid_unfaithful": 13034,
+      "entity_counts": {
+        "omission_entities": 13034,
+        "grounded_role_misassignment_entities": 10312,
+        "ungrounded_fabrication_entities": 6989,
+        "value_or_format_mismatch_entities": 6202
+      },
+      "triple_counts": {
+        "omitted_property": 82248,
+        "grounded_role_misassignment": 18107,
+        "ungrounded_fabrication": 10075,
+        "same_path_value_mismatch": 9111
+      }
+    },
+    "A2": {
+      "n_valid": 10264,
+      "n_valid_unfaithful": 10262,
+      "entity_counts": {
+        "omission_entities": 10262,
+        "grounded_role_misassignment_entities": 3338,
+        "value_or_format_mismatch_entities": 3624,
+        "ungrounded_fabrication_entities": 2243
+      },
+      "triple_counts": {
+        "omitted_property": 61195,
+        "grounded_role_misassignment": 6269,
+        "same_path_value_mismatch": 5357,
+        "ungrounded_fabrication": 3170
+      }
+    },
+    "A2G": {
+      "n_valid": 11343,
+      "n_valid_unfaithful": 11342,
+      "entity_counts": {
+        "omission_entities": 11342,
+        "ungrounded_fabrication_entities": 2405,
+        "grounded_role_misassignment_entities": 3486,
+        "value_or_format_mismatch_entities": 4053
+      },
+      "triple_counts": {
+        "omitted_property": 69458,
+        "ungrounded_fabrication": 3759,
+        "grounded_role_misassignment": 5619,
+        "same_path_value_mismatch": 5070
+      }
+    },
+    "A3": {
+      "n_valid": 10195,
+      "n_valid_unfaithful": 10195,
+      "entity_counts": {
+        "omission_entities": 9624,
+        "value_or_format_mismatch_entities": 8609,
+        "grounded_role_misassignment_entities": 10025,
+        "ungrounded_fabrication_entities": 3395
+      },
+      "triple_counts": {
+        "omitted_property": 47149,
+        "same_path_value_mismatch": 15591,
+        "grounded_role_misassignment": 35366,
+        "ungrounded_fabrication": 4855
+      }
+    },
+    "A4": {
+      "n_valid": 7942,
+      "n_valid_unfaithful": 7665,
+      "entity_counts": {
+        "omission_entities": 7251,
+        "grounded_role_misassignment_entities": 4565,
+        "ungrounded_fabrication_entities": 3555,
+        "value_or_format_mismatch_entities": 5156
+      },
+      "triple_counts": {
+        "omitted_property": 29329,
+        "grounded_role_misassignment": 9676,
+        "ungrounded_fabrication": 4952,
+        "same_path_value_mismatch": 11895
+      }
+    },
+    "A5": {
+      "n_valid": 3433,
+      "n_valid_unfaithful": 3433,
+      "entity_counts": {
+        "omission_entities": 3433,
+        "value_or_format_mismatch_entities": 1893,
+        "grounded_role_misassignment_entities": 2008,
+        "ungrounded_fabrication_entities": 1016
+      },
+      "triple_counts": {
+        "omitted_property": 20956,
+        "same_path_value_mismatch": 3178,
+        "grounded_role_misassignment": 2466,
+        "ungrounded_fabrication": 1666
+      }
+    },
+    "A6": {
+      "n_valid": 13514,
+      "n_valid_unfaithful": 13514,
+      "entity_counts": {
+        "omission_entities": 13514,
+        "grounded_role_misassignment_entities": 5816,
+        "ungrounded_fabrication_entities": 3833,
+        "value_or_format_mismatch_entities": 5835
+      },
+      "triple_counts": {
+        "omitted_property": 87459,
+        "grounded_role_misassignment": 8713,
+        "ungrounded_fabrication": 5237,
+        "same_path_value_mismatch": 7456
+      }
+    },
+    "BMAP": {
+      "n_valid": 10687,
+      "n_valid_unfaithful": 10687,
+      "entity_counts": {
+        "omission_entities": 10685,
+        "value_or_format_mismatch_entities": 9401,
+        "grounded_role_misassignment_entities": 7603,
+        "ungrounded_fabrication_entities": 232
+      },
+      "triple_counts": {
+        "omitted_property": 73361,
+        "same_path_value_mismatch": 24462,
+        "grounded_role_misassignment": 17726,
+        "ungrounded_fabrication": 236
+      }
+    },
+    "BRULES": {
+      "n_valid": 0,
+      "n_valid_unfaithful": 0,
+      "entity_counts": {},
+      "triple_counts": {}
+    }
+  }
+}

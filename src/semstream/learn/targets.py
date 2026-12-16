@@ -1,6 +1,6 @@
 """Supervised target builders for all continual-learning arms (E10).
 
-Five target sources matching `03_architecture_solution.md`, section 6:
+Five target sources:
   - `shape_repair` (A2, A2G) : failed first-pass repaired into a conforming target
   - `teacher`      (A3)      : failed first-pass corrected by cached Teacher LLM & validated
   - `gold`         (A4)      : reference gold target on failures (ceiling; ONLY A4 reads gold)

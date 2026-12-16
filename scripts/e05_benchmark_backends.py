@@ -9,9 +9,8 @@ Executes on Phi-4-mini 4-bit (single GPU job under 6 GB VRAM):
   3. Determinism check: two identical runs of free and constrained produce identical SHA-256 hashes.
   4. Batch-size invariance check: batch_size=1 vs batch_size=16 on all 50 entities for both
      FreeDecoder and winning ConstrainedDecoder.
-  5. Prototype pilot replay: replay pilot_batched.py (n=32, max_new_tokens=320, batch_size=16,
-     repetition_penalty=1.05, legacy lov_rag prompt) and compare against
-     suite_nanosem/prototypes/out/pilot_batched_n32_t320_b16.json.
+  5. Prototype pilot replay: replay legacy batched pilot (n=32, max_new_tokens=320, batch_size=16,
+     repetition_penalty=1.05, legacy lov_rag prompt) against an optional archived reference.
 
 Outputs JSON report to `build/e05_benchmark.json`.
 """
@@ -43,10 +42,7 @@ from semstream.io.hashing import sha256_json
 from semstream.rdf.validate import ShaclValidator
 from semstream.types import Generation, Record
 
-DEFAULT_IMPL = Path(
-    "C:/Users/youss/OneDrive - Ministere de l'Enseignement Superieur et de la Recherche "
-    "Scientifique/Article 2627/article web semantique/nano-sem-impl"
-)
+DEFAULT_IMPL: Path | None = None
 SHAPES_DIR = Path("shapes")
 CONTEXT_PATH = SHAPES_DIR / "context" / "schemaorg.jsonld"
 MODEL_NAME = "unsloth/Phi-4-mini-instruct-bnb-4bit"
@@ -189,10 +185,7 @@ def _summarize_gens(
             round(1000.0 * full_wall / max(1, full_ent), 1) if full_bs else None
         ),
         "outputs_sha256": sha256_json(
-            [
-                {"raw_text": g.raw_text, "jsonld": g.jsonld, "tokens": g.output_tokens}
-                for g in gens
-            ]
+            [{"raw_text": g.raw_text, "jsonld": g.jsonld, "tokens": g.output_tokens} for g in gens]
         ),
     }
 
@@ -212,7 +205,12 @@ def _trim_payload(obj: Any, max_str: int = 240, max_list: int = 4) -> Any:
 
 
 def main() -> None:
-    impl = Path(os.environ.get("NANOSEM_IMPL_DIR", str(DEFAULT_IMPL)))
+    env_impl = os.environ.get("NANOSEM_IMPL_DIR")
+    impl = Path(env_impl) if env_impl else DEFAULT_IMPL
+    if impl is None or not impl.exists():
+        raise FileNotFoundError(
+            "Set NANOSEM_IMPL_DIR to the optional legacy WDC prototype directory."
+        )
     pre_gpu = _query_gpu()
     print("PRE-LOAD GPU:", json.dumps(pre_gpu), flush=True)
 

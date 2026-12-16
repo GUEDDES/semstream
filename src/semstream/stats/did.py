@@ -52,7 +52,7 @@ def difference_in_differences(
 def archived_v3_regression_check(per_entity_scores_path: Path) -> dict[str, Any]:
     """Reproduce E15 regression benchmarks from archived `per_entity_scores.jsonl`.
 
-    Expected reference points (`04_plan_implementation_agent.md`, E15):
+    Expected reference points from the legacy v3 archive:
       - Composite (points): Days 1-4 = -0.27, Days 5-28 = +5.53, DiD = +5.80
       - SHACL validity (points): Days 1-4 = -1.39, Days 5-28 = +22.92, DiD = +24.31
       - Valid outputs with PMR<1 or VC<1:

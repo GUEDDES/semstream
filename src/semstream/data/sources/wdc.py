@@ -17,10 +17,7 @@ WDC_URL = (
     "https://data.dws.informatik.uni-mannheim.de/"
     "largescaleproductcorpus/data/v2/offers_corpus_english_v2.json.gz"
 )
-DEFAULT_LEGACY_WDC_DIR = Path(
-    "C:/Users/youss/OneDrive - Ministere de l'Enseignement Superieur et de la Recherche "
-    "Scientifique/Article 2627/article web semantique/nano-sem-impl/data/wdc"
-)
+DEFAULT_LEGACY_WDC_DIR: Optional[Path] = None
 
 
 def fetch_wdc(
@@ -40,11 +37,17 @@ def fetch_wdc(
         print(f"  [wdc] cache already has {len(existing)}/{n} records -> {cache_path}", flush=True)
         return cache_path
 
+    env_wdc = os.environ.get("SEMSTREAM_LEGACY_WDC_DIR")
     wdc_dir = (
         Path(legacy_wdc_dir)
         if legacy_wdc_dir is not None
-        else Path(os.environ.get("SEMSTREAM_LEGACY_WDC_DIR", str(DEFAULT_LEGACY_WDC_DIR)))
+        else (Path(env_wdc) if env_wdc else DEFAULT_LEGACY_WDC_DIR)
     )
+    if wdc_dir is None:
+        raise FileNotFoundError(
+            "SEMSTREAM_LEGACY_WDC_DIR is not set. Point it to a local directory containing "
+            f"wdc_stream_1400.jsonl / wdc_val_150.jsonl or obtain records from {WDC_URL}."
+        )
     candidate_files = [
         wdc_dir / "wdc_stream_1400.jsonl",
         wdc_dir / "wdc_val_150.jsonl",

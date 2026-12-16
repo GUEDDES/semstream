@@ -1,6 +1,6 @@
 """Generic shape-derived SHACL repair operators for any class (E09).
 
-Principles (04_plan_implementation_agent.md, E09):
+Principles:
   1. One operator per SHACL constraint component:
      - ClosedConstraintComponent   -> drop disallowed property
      - DatatypeConstraintComponent / OrConstraintComponent -> coerce datatype (or drop if optional)

@@ -1,0 +1,6 @@
+arm_id,gate_type,triggered_6seeds,triggered_per_seed,promoted,rejected,promotion_rate_pct
+A2,label_free,79,13.17,27,52,34.18
+A2G,gold,55,9.17,25,30,45.45
+A3,label_free,90,15.0,29,61,32.22
+A4,label_free,143,23.83,11,132,7.69
+A5,label_free,168,28.0,52,116,30.95

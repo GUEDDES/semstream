@@ -1,6 +1,5 @@
 """Core immutable data types for semstream-study.
 
-Matches `suite_nanosem/03_architecture_solution.md`, section 4.
 `Record` intentionally has no gold/reference field so generation code cannot leak references.
 """
 

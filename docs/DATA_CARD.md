@@ -8,7 +8,7 @@
 
 ---
 
-## 1. Tableau des licences et politique de redistribution (à valider — décision B10)
+## 1. Tableau des licences et politique de redistribution
 
 > **Règle B10 :** Si la redistribution des charges utiles ou métadonnées brutes est interdite ou incertaine, seuls les identifiants (DOI, IDs, URLs) et le script de récupération (`semstream data fetch`) sont publiés. Ce tableau doit être validé explicitement par l'utilisateur avant toute publication du dépôt ou d'un jeu de données dérivé.
 

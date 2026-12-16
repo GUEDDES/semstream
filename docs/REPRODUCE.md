@@ -58,23 +58,19 @@ uv run semstream queue --study configs/study/confirmatory.yaml --dry-run
 > `results/confirmatory/` unless `semstream prereg check` passes on a clean git tree and
 > the protocol has been archived by the authors (e.g. OSF + git release tag).
 
-## 6. Single-Command Offline Table, Figure, and Claim Reproduction (No GPU)
+## 6. Offline Table, Figure, and Claim Reproduction (No GPU)
 
-Once raw result directories (`results/<study>/<model>/<arm>/seed_<seed>/`) are present
-(either executed locally or downloaded from the archived results DOI):
+Once raw result directories (`results/confirmatory_v1/<model>/<arm>/seed_<seed>/`) are present
+(either executed locally or downloaded from the archival results bundle), rebuild all statistical
+summaries, tables, and figures via:
 
 ```bash
+uv run python scripts/build_confirmatory_suite.py
 uv run semstream report --study configs/study/confirmatory.yaml --out paper/generated
-uv run semstream verify-claims paper
 ```
 
-For exploratory pilot results:
-
-```bash
-uv run semstream report --study configs/study/pilot.yaml --out paper/generated
-uv run semstream verify-claims paper
-```
-
-Re-running `semstream report` produces bit-for-bit identical `numbers.tex`, LaTeX tables, and CSV
-aggregates without requiring a GPU. Any missing result file causes an immediate `FileNotFoundError`
-instead of silently emitting partial tables.
+Pre-computed, license-safe aggregated CSV/JSON outputs for all 84 confirmatory runs are already
+included in `results_summary/confirmatory_v1/`. Note that unpublished manuscript files under
+`paper/` are excluded from Git (`.gitignore`) until publication; when compiling a local copy of
+the manuscript, run `uv run semstream verify-claims paper` to verify zero hardcoded empirical
+numbers or undefined macros.
