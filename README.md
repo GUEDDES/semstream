@@ -3,6 +3,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB.svg)](pyproject.toml)
 [![Protocol Lock](https://img.shields.io/badge/Protocol-prereg--v1.0-009E73.svg)](prereg/protocol.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25384380.svg)](https://doi.org/10.5281/zenodo.25384380)
 
 Official source code, SHACL shapes, pinned JSON-LD 1.1 context, benchmark tooling, cryptographically locked pre-registration protocol, and aggregated confirmatory results for:
 
@@ -155,7 +156,7 @@ uv run semstream report --study configs/study/confirmatory.yaml --out paper/gene
 
 ## Pre-Registration & Reproducibility
 
-All 22 configuration and SHACL shape files are cryptographically locked in [`prereg/lock.json`](prereg/lock.json) and tagged at **`prereg-v1.0`** (commit `a75825b`) prior to launching confirmatory execution. `semstream run` automatically aborts if any locked SHA-256 hash differs. Every operational incident or adjustment encountered during the 84 runs (including masked target-only QLoRA loss, transient HTTP 502 retry, multi-GPU dispatch with RTX 4090 `A2`/`A6` pairing, integrity-gate re-run of `qwen25-3b/A2/seed_11`, and the `A3` internal budget cap increase) is logged with UTC timestamps in [`prereg/deviations.md`](prereg/deviations.md).
+All 22 configuration and SHACL shape files are cryptographically locked in [`prereg/lock.json`](prereg/lock.json) and tagged at **`prereg-v1.0`** (commit `a75825b`) prior to launching confirmatory execution. `semstream run` automatically aborts if any locked SHA-256 hash differs. Every operational incident or adjustment encountered during the 84 runs (including masked target-only QLoRA loss, transient HTTP 502 retry, multi-GPU dispatch with RTX 4090 `A2`/`A6` pairing, integrity-gate re-run of `qwen25-3b/A2/seed_11`, and the `A3` internal budget cap increase) is logged with UTC timestamps in [`prereg/deviations.md`](prereg/deviations.md). A persistent Zenodo archive containing the code snapshot, the locked `prereg-v1.0` configuration bundle, all 84 confirmatory run summaries (`eval_summary*.json`, `cost.json`, `manifest.json`), and the dual-human-adjudicated subset (`gold_human.jsonl`) is deposited at [doi:10.5281/zenodo.25384380](https://doi.org/10.5281/zenodo.25384380).
 
 ## Data Licensing & Ethics
 
@@ -167,11 +168,13 @@ Code, shapes, and documentation are released under the **Apache-2.0** license ([
 
 ```bibtex
 @software{gueddes2026semstream,
-  author  = {Gueddes, Abdelweheb and Louhichi, Borhen and Mahjoub, Mohamed Ali},
-  title   = {{semstream-study}: Valid Is Not Faithful --- Constraining, Repairing, or Learning {SHACL} Conformance for Reliable Knowledge Graph Construction from {API} Streams},
-  year    = {2026},
-  version = {0.1.0},
-  url     = {https://github.com/GUEDDES/semstream},
-  license = {Apache-2.0}
+  author    = {Gueddes, Abdelweheb and Louhichi, Borhen and Mahjoub, Mohamed Ali},
+  title     = {{semstream-study}: Valid Is Not Faithful --- Constraining, Repairing, or Learning {SHACL} Conformance for Reliable Knowledge Graph Construction from {API} Streams},
+  year      = {2026},
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25384380},
+  url       = {https://github.com/GUEDDES/semstream},
+  license   = {Apache-2.0}
 }
 ```

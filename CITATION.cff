@@ -16,9 +16,10 @@ authors:
     email: mohamedali.mahjoub@eniso.rnu.tn
     affiliation: "LATIS Laboratory, National School of Engineers of Sousse, Sousse University, Tunisia"
 repository-code: "https://github.com/GUEDDES/semstream"
+doi: "10.5281/zenodo.25384380"
 license: Apache-2.0
-version: "0.1.0"
-date-released: "2026-12-16"
+version: "1.0.0"
+date-released: "2026-12-18"
 keywords:
   - knowledge graph construction
   - SHACL
