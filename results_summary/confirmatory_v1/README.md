@@ -6,7 +6,8 @@ This directory contains strictly aggregated, license-safe quantitative summaries
 
 | File | Scope | Description |
 | :--- | :--- | :--- |
-| `hypotheses_verdicts.json` | `Phi-4-mini` (`S = 6`) | Official verdicts for all eight pre-registered hypotheses (`H1a`–`H4`) on the primary external provider-gold track (`n = 2,282`/seed). |
+| `hypotheses_verdicts.json` | `Phi-4-mini` (`S = 6`) | Official pre-specified hypothesis summaries (`H1a`–`H4`): 4 supported (`H1a`, `H1b`, `H2a`, `H2b`), 2 supported by hierarchical bootstrap and 6/6 seeds only (`H3a`, `H3b`, `p_Holm,sf = 0.0625`), and 2 inconclusive (`H3c`, `H4`). |
+| `decode_profile_ceiling.json` | Stream references only | Post-hoc reference-only analysis (`scripts/decode_profile_ceiling.py`) measuring triples unreachable under the single-value `decode` profile: `1,484 / 2,282` (`65.03%`) external entities affected, `6,110 / 28,878` (`21.16%`) triples unreachable, `89.42%` Macro-F1 ceiling (`100.0%` on single-valued WDC). |
 | `main_results_phi4_mini.csv` | `Phi-4-mini` (`S = 6`, 10 arms) | Mean ± SD for first-pass and materialized SHACL validity, truncation rate, canonical-triple Macro-F1, `Gap\|Valid`, downstream KG query F1, and valid-unfaithful false positives per seed. |
 | `cross_model_replication.csv` | 3 SLM families (4 core arms) | Replication across `Phi-4-mini` (`S = 6`), `Qwen2.5-3B` (`S = 3`), and `SmolLM2-1.7B` (`S = 3`) on `A0`, `A1`, `A2`, and `A5`. |
 | `secondary_tracks_phi4_mini.csv` | `Phi-4-mini` (`S = 6`, 10 arms) | Strictly segregated secondary tracks: legacy programmatic WDC `Product` (`n = 1,078`) and dual-human-adjudicated stream overlap (`n = 88`, Spearman `rho = 0.9394` vs. external provider gold). |
@@ -21,5 +22,6 @@ Given the raw per-run logs under `results/confirmatory_v1/<model>/<arm>/seed_<se
 
 ```bash
 uv run python scripts/build_confirmatory_suite.py
+uv run python scripts/decode_profile_ceiling.py --out results_summary/confirmatory_v1/decode_profile_ceiling.json
 uv run semstream report --study configs/study/confirmatory.yaml --out paper/generated
 ```

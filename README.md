@@ -35,7 +35,9 @@ The repository implements and compares **three SHACL enforcement loci** plus two
 
 All 84 confirmatory runs (`Phi-4-mini`: 10 arms × `S = 6` seeds; `Qwen2.5-3B` and `SmolLM2-1.7B`: 4 core arms × `S = 3` seeds) completed with `3,360/3,360` unique entities per run and verified `stream_order_sha256` digests. Full aggregated CSV/JSON tables live in [`results_summary/confirmatory_v1/`](results_summary/confirmatory_v1/).
 
-### Pre-Registered Hypotheses (`Phi-4-mini`, `S = 6`, `n = 2,282`/seed)
+### Pre-Specified Hypotheses (`Phi-4-mini`, `S = 6`, `n = 2,282`/seed)
+
+Of eight pre-specified hypotheses, **four are supported** (`H1a`, `H1b`, `H2a`, `H2b`), **two pass the hierarchical bootstrap and all six seeds but not the Holm-corrected exact sign-flip test** (`H3a`, `H3b`), and **two strict 2.0-point non-inferiority tests are inconclusive** (`H3c`, `H4`):
 
 | ID | RQ | Contrast / Criterion | Estimate [95% CI] | Margin | Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -43,12 +45,12 @@ All 84 confirmatory runs (`Phi-4-mini`: 10 arms × `S = 6` seeds; `Qwen2.5-3B` a
 | `H1b` | RQ1 | `A1 / A0` median ms/token ratio | `1.364×` `[1.354, 1.375]` (RTX 4090: `1.549×`) | `≤ 2.0×` | **Supported** |
 | `H2a` | RQ2 | `A1` vs. `A0` Macro-F1 (two-sided) | `+33.12 pts` `[+32.72, +33.55]` (`p = 0.0003`) | — | **Supported** |
 | `H2b` | RQ2 | `A1` `Gap\|Valid > 10%` | `100.00%` (1-sided Wilson LB `99.98%`) | `> 10%` | **Supported** |
-| `H3a` | RQ3 | `A2 > A0` Macro-F1 | `+35.99 pts` `[+34.52, +37.10]` (`6/6` seeds) | `> 0` | **Supported**† |
-| `H3b` | RQ3 | `A2 > A5` placebo Macro-F1 | `+19.26 pts` `[+15.42, +23.37]` (`6/6` seeds) | `> 0` | **Supported**† |
+| `H3a` | RQ3 | `A2 > A0` Macro-F1 | `+35.99 pts` `[+34.52, +37.10]` (`6/6` seeds) | `> 0` | **Bootstrap only**† |
+| `H3b` | RQ3 | `A2 > A5` placebo Macro-F1 | `+19.26 pts` `[+15.42, +23.37]` (`6/6` seeds) | `> 0` | **Bootstrap only**† |
 | `H3c` | RQ3 | `A2` non-inferior to `A3` (teacher) | `-0.65 pts` `[-3.21, +1.90]` | `-2.0 pts` | **Inconclusive** |
 | `H4` | RQ4 | `A2` non-inferior to `A2G` (gold gate) | `-0.94 pts` `[-3.12, +0.94]` | `-2.0 pts` | **Inconclusive** |
 
-<sub>† With `S = 6` seeds, the exact one-sided sign-flip floor is `1/2^6 = 0.0156` (`p_Holm,sf = 0.0625` under worst-case rank factor 4), while paired two-stage hierarchical bootstrap yields `p_hb = 0.0002` (`p_Holm < 0.001`) for both `H3a` and `H3b`. `H3c` and `H4` sit within 1 point of parity, but wider inter-seed SD leaves strict 2.0-point non-inferiority formally inconclusive.</sub>
+<sub>† Built-in protocol limitation: with `S = 6` seeds, the minimum one-sided exact sign-flip `p`-value is `1/2^6 = 0.0156`, which multiplied by the worst-case Holm rank factor of 4 gives `p_Holm,sf = 0.0625 > 0.05` regardless of effect size. Paired two-stage hierarchical bootstrap yields `p_hb = 0.0002` (`p_Holm < 0.001`) with 6/6 seeds positive for both `H3a` and `H3b`. Readers requiring both procedures to clear `α = 0.05` should treat `H3a`/`H3b` as not formally confirmed.</sub>
 
 ### Primary Model Summary (`Phi-4-mini-instruct`, `S = 6`, External `n = 2,282`/seed)
 
@@ -72,6 +74,12 @@ All 84 confirmatory runs (`Phi-4-mini`: 10 arms × `S = 6` seeds; `Qwen2.5-3B` a
 - **`Qwen2.5-3B` (`S = 3`):** `A1` `97.91%` valid / `46.80%` F1 (`+51.11 pt` gap); `A2` `91.16%` valid / `49.70%` F1 (`50.13%` mat.), beating `A1` (`+2.90 pts`) and placebo `A5` (`47.71%`, `+1.99 pts`).
 - **`SmolLM2-1.7B` (`S = 3`):** `A1` `87.72%` valid / `36.34%` F1 (`+51.38 pt` gap); `A2` `65.88%` valid / `34.39%` F1 (`36.22%` mat.), beating placebo `A5` (`25.26%`, `+9.13 pts`) and overtaking `A1` on **Day 6** after cold start.
 
+### Key Caveats & Post-Hoc Decode-Profile Ceiling
+
+- **Binary gap saturation & omissions:** `Gap|Valid` is saturated (`96.49%`–`100%` across neural arms) and dominated by omitted triples (`82,248` for `A1` vs. `37,293` across format, role, and fabrication combined); Macro-F1 and triple error counts are the informative metrics.
+- **Decode-profile ceiling (`scripts/decode_profile_ceiling.py`, [`decode_profile_ceiling.json`](results_summary/confirmatory_v1/decode_profile_ceiling.json)):** Because `compile_decode` narrows multi-valued properties (`sh:minCount <= 1`) to a single value, `1,484 / 2,282` (`65.03%`) external entities contain unreachable reference triples (`6,110 / 28,878 = 21.16%`), capping `A1`/`A6` Macro-F1 at `89.42%` (at most `44.6%` of `A1` omissions; `100.0%` ceiling on single-valued WDC). This confounds `A2 vs. A1` on the external track (whereas `A6 vs. A1`, `+3.92 pts`, shares the same `decode` profile and is unconfounded). `A1` leads `A2` on single-valued WDC (`71.51%` vs. `68.05%`), on the 88-entity human-audited subset (`51.85%` vs. `50.73%`), and in downstream KG query F1 (`58.99%` vs. `40.31%`).
+- **Model dependence & ceiling caveats:** `A0` truncates `50.17%` of outputs on `Phi-4-mini`, inflating gains over `A0`; on `Qwen2.5-3B` (stronger free baseline), `A2` exceeds placebo `A5` by `+1.99 pts` across 3 descriptive seeds. `A4` had `92.3%` (`132/143`) of its updates rejected by `LabelFreeGate` and is therefore not an unconstrained upper bound. The dual-human audit measures reference *precision*, not completeness, and the protocol freeze is a self-administered public git tag (`prereg-v1.0`, commit `a75825b`). Absolute fidelity remains moderate (~50% Macro-F1 for the best non-oracle arms).
+
 ---
 
 ## Repository Structure
@@ -86,7 +94,7 @@ semstream/
 ├── tests/                   # CPU unit, regression, and optional GPU integration tests
 ├── results_summary/         # Aggregated, license-safe confirmatory CSV/JSON outputs (84 runs)
 ├── annotation/              # Dual-human construct-validity annotation guideline
-├── docs/                    # Reproduction guide, data card, soundness sketch, validation profile
+├── docs/                    # Reproduction guide, data card, soundness proof, validation profile, literature search log
 ├── .env.example             # Generic configuration template for optional Arm A3 teacher endpoint
 ├── pyproject.toml           # Dependencies, ruff & pytest configuration (managed via uv)
 └── CITATION.cff             # Software citation metadata
@@ -137,8 +145,9 @@ cp .env.example .env
 # 4. Run a single stream or the resumable queue (6 GB+ CUDA GPU; 16–24 GB recommended)
 uv run semstream run --study configs/study/confirmatory.yaml --model phi4-mini --arm A2 --seed 11
 
-# 5. Recompute confirmatory statistical tables & figures from raw logs
+# 5. Recompute confirmatory statistical tables, post-hoc ceiling, & figures from raw logs
 uv run python scripts/build_confirmatory_suite.py
+uv run python scripts/decode_profile_ceiling.py --out results_summary/confirmatory_v1/decode_profile_ceiling.json
 uv run semstream report --study configs/study/confirmatory.yaml --out paper/generated
 ```
 

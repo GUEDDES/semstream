@@ -1,0 +1,75 @@
+{
+  "description": "Reference triples unreachable under the decode profile (post-hoc)",
+  "off_schema_reference_keys": {},
+  "multi_valued_root_properties_external": {
+    "dataset.keywords": 692,
+    "scholarly_article.keywords": 459,
+    "scholarly_article.author": 335,
+    "dataset.author": 329,
+    "dataset.alternateName": 116,
+    "job_posting.jobLocation": 18,
+    "dataset.license": 14
+  },
+  "tracks": {
+    "datacite": {
+      "n_entities": 1078,
+      "n_entities_with_unreachable_triples": 601,
+      "pct_entities_with_unreachable_triples": 55.75,
+      "n_reference_triples": 13166,
+      "n_unreachable_triples": 2057,
+      "pct_unreachable_triples": 15.62,
+      "macro_recall_ceiling_pct": 87.01,
+      "macro_f1_ceiling_pct": 92.31
+    },
+    "external": {
+      "n_entities": 2282,
+      "n_entities_with_unreachable_triples": 1484,
+      "pct_entities_with_unreachable_triples": 65.03,
+      "n_reference_triples": 28878,
+      "n_unreachable_triples": 6110,
+      "pct_unreachable_triples": 21.16,
+      "macro_recall_ceiling_pct": 82.42,
+      "macro_f1_ceiling_pct": 89.42
+    },
+    "huggingface": {
+      "n_entities": 378,
+      "n_entities_with_unreachable_triples": 303,
+      "pct_entities_with_unreachable_triples": 80.16,
+      "n_reference_triples": 2944,
+      "n_unreachable_triples": 815,
+      "pct_unreachable_triples": 27.68,
+      "macro_recall_ceiling_pct": 75.53,
+      "macro_f1_ceiling_pct": 85.36
+    },
+    "lever": {
+      "n_entities": 168,
+      "n_entities_with_unreachable_triples": 18,
+      "pct_entities_with_unreachable_triples": 10.71,
+      "n_reference_triples": 1729,
+      "n_unreachable_triples": 54,
+      "pct_unreachable_triples": 3.12,
+      "macro_recall_ceiling_pct": 97.52,
+      "macro_f1_ceiling_pct": 98.6
+    },
+    "wdc": {
+      "n_entities": 1078,
+      "n_entities_with_unreachable_triples": 0,
+      "pct_entities_with_unreachable_triples": 0.0,
+      "n_reference_triples": 8798,
+      "n_unreachable_triples": 0,
+      "pct_unreachable_triples": 0.0,
+      "macro_recall_ceiling_pct": 100.0,
+      "macro_f1_ceiling_pct": 100.0
+    },
+    "zenodo": {
+      "n_entities": 658,
+      "n_entities_with_unreachable_triples": 562,
+      "pct_entities_with_unreachable_triples": 85.41,
+      "n_reference_triples": 11039,
+      "n_unreachable_triples": 3184,
+      "pct_unreachable_triples": 28.84,
+      "macro_recall_ceiling_pct": 75.01,
+      "macro_f1_ceiling_pct": 84.68
+    }
+  }
+}
