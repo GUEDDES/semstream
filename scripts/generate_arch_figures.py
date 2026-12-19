@@ -493,7 +493,7 @@ def build_fig01_architecture(out_dir: Path) -> None:
     ax.text(
         0.390,
         0.182,
-        r"$\mathcal{G}(\theta', \theta_{d-1})$",
+        r"$\mathcal{G}(\theta_{\mathrm{cand}}, \theta_{d-1})$",
         ha="center",
         va="center",
         fontsize=7.0,
@@ -502,7 +502,7 @@ def build_fig01_architecture(out_dir: Path) -> None:
     ax.text(
         0.390,
         0.116,
-        "LabelFreeGate (A2–A5):\n  holdout ($n$=100, 0 labels)\n  valid + gnd + cov + meta\nGoldGate (A2G): val ($n$=200)",
+        "LabelFreeGate (A2–A5):\n  holdout ($n$=100, 0 labels)\n  valid + gnd + meta (3 sigs)\nGoldGate (A2G): val ($n$=200)",
         ha="center",
         va="center",
         fontsize=6.1,
@@ -665,7 +665,7 @@ def build_fig01_architecture(out_dir: Path) -> None:
     # Target Builder -> QLoRA -> Gate -> SLM
     _arrow(ax, 0.765, 0.152, 0.723, 0.152, color="#C2410C", lw=1.6)
     _arrow(ax, 0.528, 0.152, 0.486, 0.152, color="#B45309", lw=1.6)
-    _pill(ax, 0.507, 0.180, r"$\theta'$", color="#7C2D12", fc="#FFF7ED", fs=7.0, bold=True)
+    _pill(ax, 0.507, 0.180, r"$\theta_{\mathrm{cand}}$", color="#7C2D12", fc="#FFF7ED", fs=6.2, bold=True)
 
     _arrow(ax, 0.415, 0.253, 0.415, 0.400, color="#B45309", lw=1.7)
     _pill(ax, 0.415, 0.352, r"promote $\theta_d$ (A6 replays)", color="#92400E", fs=5.9, bold=True)
@@ -781,10 +781,10 @@ def build_fig02_arms_gate(out_dir: Path) -> None:
         (
             "A3",
             "Free (greedy)",
-            "Teacher (Opus 5.5)",
+            "Teacher relay (Opus 5.5)",
             "Label-free",
             "Paid",
-            "Frontier distillation",
+            "Teacher distillation",
             "#FEE2E2",
             "#991B1B",
         ),
@@ -794,7 +794,7 @@ def build_fig02_arms_gate(out_dir: Path) -> None:
             "Provider gold",
             "Label-free",
             r"\$0†",
-            "Oracle ceiling",
+            "Gold targets (gated)",
             "#FEF3C7",
             "#92400E",
         ),
@@ -904,7 +904,7 @@ def build_fig02_arms_gate(out_dir: Path) -> None:
     ax2.text(
         0.50,
         0.850,
-        r"Candidate $\theta'$ vs. Incumbent $\theta_{d-1}$",
+        r"Candidate $\theta_{\mathrm{cand}}$ vs. Incumbent $\theta_{d-1}$",
         ha="center",
         va="center",
         fontsize=7.8,
@@ -926,72 +926,71 @@ def build_fig02_arms_gate(out_dir: Path) -> None:
         (
             "SHACL Valid.",
             r"$\mathrm{Val}_{S,K}(y)=1$" + "\n" + r"$\mathrm{tol}=0.00$",
-            0.03,
+            0.04,
             "#CCFBF1",
             "#0F766E",
         ),
         (
             "Grounding",
             r"$s_{\mathrm{gnd}}(x, y)$" + "\n" + r"$\mathrm{tol}=0.02$",
-            0.275,
+            0.355,
             "#DBEAFE",
             "#1D4ED8",
         ),
-        ("Coverage", r"$s_{\mathrm{cov}}(x, y)$" + "\ncapped scalars", 0.52, "#E0E7FF", "#4338CA"),
         (
             "Metamorphic",
-            "perm / sub / dist\n" + r"$\mathrm{tol}=0.05$",
-            0.765,
+            "perm / sub / dist (n=20)\n" + r"$\mathrm{tol}=0.05$",
+            0.67,
             "#FEF3C7",
             "#B45309",
         ),
     ]
-    land_xs = [0.28, 0.42, 0.58, 0.72]
+    land_xs = [0.28, 0.50, 0.72]
     for (title, desc, sx, sfc, sec), lx in zip(sigs, land_xs):
-        _rbox(ax2, sx, 0.515, 0.21, 0.175, fc=sfc, ec=sec, lw=1.25, pad=0.004)
+        _rbox(ax2, sx, 0.515, 0.29, 0.175, fc=sfc, ec=sec, lw=1.25, pad=0.004)
         ax2.text(
-            sx + 0.105,
+            sx + 0.145,
             0.640,
             title,
             ha="center",
             va="center",
-            fontsize=6.25,
+            fontsize=6.5,
             fontweight="bold",
             color="#0F172A",
         )
         ax2.text(
-            sx + 0.105,
+            sx + 0.145,
             0.568,
             desc,
             ha="center",
             va="center",
-            fontsize=5.8,
+            fontsize=5.85,
             color="#334155",
             linespacing=1.35,
         )
-        _arrow(ax2, sx + 0.105, 0.763, sx + 0.105, 0.692, color=sec, lw=1.15, ms=8.5)
-        _arrow(ax2, sx + 0.105, 0.513, lx, 0.432, color=sec, lw=1.1, ms=8.5)
+        _arrow(ax2, sx + 0.145, 0.763, sx + 0.145, 0.692, color=sec, lw=1.15, ms=8.5)
+        _arrow(ax2, sx + 0.145, 0.513, lx, 0.432, color=sec, lw=1.1, ms=8.5)
 
-    _rbox(ax2, 0.10, 0.295, 0.80, 0.135, fc="#F8FAFC", ec="#334155", lw=1.4)
+    _rbox(ax2, 0.06, 0.295, 0.88, 0.135, fc="#F8FAFC", ec="#334155", lw=1.4)
     ax2.text(
         0.50,
         0.388,
-        "No-Regression + Net Gain Check",
+        "Conjunctive No-Regression Check",
         ha="center",
         va="center",
-        fontsize=7.6,
+        fontsize=7.5,
         fontweight="bold",
         color="#0F172A",
     )
     ax2.text(
         0.50,
         0.335,
-        r"$\Delta s_k \geq -\mathrm{tol}_k\;\;\forall k$"
+        r"$s_k(\theta_{\mathrm{cand}}) \geq s_k(\theta_{d-1}) - \mathrm{tol}_k$"
         + "\n"
-        + r"$\mathrm{AND}\;\;\mathrm{score}(\theta') > \mathrm{score}(\theta_{d-1})$",
+        + r"$\forall k \in \{\mathrm{val},\,\mathrm{gnd},\,\mathrm{meta}\}$",
         ha="center",
         va="center",
-        fontsize=6.4,
+        fontsize=6.25,
         color="#475569",
         linespacing=1.35,
     )
@@ -1010,7 +1009,7 @@ def build_fig02_arms_gate(out_dir: Path) -> None:
     ax2.text(
         0.255,
         0.126,
-        r"$\theta_d \leftarrow \theta'$",
+        r"$\theta_d \leftarrow \theta_{\mathrm{cand}}$",
         ha="center",
         va="center",
         fontsize=7.0,
@@ -1046,7 +1045,7 @@ def build_fig02_arms_gate(out_dir: Path) -> None:
     ax2.text(
         0.50,
         0.024,
-        "Ablation A2G replaces this block with GoldGate\n(Macro-F1 on labeled val, n=200).",
+        "Coverage (s_cov) was pilot diagnostic E08 only.\nA2G replaces this with GoldGate (val, n=200).",
         ha="center",
         va="center",
         fontsize=6.05,

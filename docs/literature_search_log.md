@@ -99,6 +99,12 @@
 | `gama2013prequential` | 2013 | 2.2, 6 | OpenAlex API | https://doi.org/10.1007/s10994-012-5320-9 |
 | `holm1979multiple` | 1979 | 6.2 | OpenAlex API | https://www.ime.usp.br/~abe/lista/pdf4R8xPVzCnX.pdf |
 | `kotte2026conformal` | 2026 | 8, 10 | arXiv API | https://arxiv.org/abs/2606.29054 |
+| `corman2018shacl` | 2018 | 2.1, 3.2 | CrossRef API | https://doi.org/10.1007/978-3-030-00671-6_19 |
+| `dimou2014rml` | 2014 | 3.5 | CEUR-WS Vol. 1184 | https://ceur-ws.org/Vol-1184/ |
+| `vanassche2023declarative` | 2023 | 3.5 | CrossRef API | https://doi.org/10.1016/j.websem.2022.100753 |
+| `labragayo2018validating` | 2018 | 2.1, 3.2 | CrossRef API | https://doi.org/10.1007/978-3-031-79478-0 |
+| `cyganiak2014rdf11` | 2014 | 2.1 | W3C Recommendation | https://www.w3.org/TR/rdf11-concepts/ |
+| `harris2013sparql11` | 2013 | 2.2 | W3C Recommendation | https://www.w3.org/TR/sparql11-query/ |
 
 ## 4. Note on Novelty Claims
 

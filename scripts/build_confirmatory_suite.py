@@ -151,12 +151,15 @@ def main() -> None:
     # ------------------------------------------------------------------
     print("Running pre-registered confirmatory tests (H1a–H4)...", flush=True)
 
-    # H1a: Zero complete outputs violate SHACL under A1 (all 6 seeds pooled + exact Wilson)
+    # H1a: Zero complete outputs violate SHACL under A1 (all 6 seeds pooled + unique-entity Wilson)
     h1a_valid_comp = 0
     h1a_tot_comp = 0
     h1a_valid_all = 0
     h1a_tot_all = 0
+    h1a_seed_comp: list[int] = []
+    h1a_seed_valid: list[int] = []
     for s in SEEDS_6:
+        sc = sv = 0
         for r in phi_scores["A1"][s].values():
             fp = r["first_pass"]
             h1a_tot_all += 1
@@ -164,21 +167,35 @@ def main() -> None:
                 h1a_valid_all += 1
             if not fp["truncated"] and fp["parse_ok"]:
                 h1a_tot_comp += 1
+                sc += 1
                 if fp["conforms"]:
                     h1a_valid_comp += 1
+                    sv += 1
+        h1a_seed_comp.append(sc)
+        h1a_seed_valid.append(sv)
     h1a_viol = h1a_tot_comp - h1a_valid_comp
     h1a_w = wilson_interval(h1a_valid_comp, h1a_tot_comp, alpha=0.05)
+    h1a_uniq_n = round(statistics.mean(h1a_seed_comp))
+    h1a_uniq_ok = round(statistics.mean(h1a_seed_valid))
+    h1a_w_uniq = wilson_interval(h1a_uniq_ok, h1a_uniq_n, alpha=0.05)
     h1a_pass = h1a_viol == 0
-    macros["conf_honea_valid_comp"] = h1a_valid_comp
-    macros["conf_honea_tot_comp"] = h1a_tot_comp
+    macros["conf_honea_valid_comp"] = f"{h1a_valid_comp:,}"
+    macros["conf_honea_tot_comp"] = f"{h1a_tot_comp:,}"
     macros["conf_honea_viol"] = h1a_viol
     macros["conf_honea_rate_pct"] = f"{h1a_w['rate'] * 100:.2f}"
     macros["conf_honea_ci_lo_pct"] = f"{h1a_w['ci_low'] * 100:.2f}"
+    macros["conf_honea_uniq_n"] = f"{h1a_uniq_n:,}"
+    macros["conf_honea_uniq_ci_lo_pct"] = f"{h1a_w_uniq['ci_low'] * 100:.2f}"
 
-    # H1b: Median per-token decoding latency ratio A1 vs A0 <= 2.0x (paired entity bootstrap)
+    # H1b: Median per-token decoding latency ratio A1 vs A0 <= 2.0x (overall + GPU-stratified)
     ratios_tok: list[float] = []
     ratios_tok_4090: list[float] = []
+    ratios_tok_4050: list[float] = []
+    ratios_tok_t4: list[float] = []
     for s in SEEDS_6:
+        gpu0 = str(phi_cost["A0"][s].get("gpu_name", ""))
+        gpu1 = str(phi_cost["A1"][s].get("gpu_name", ""))
+        assert gpu0 == gpu1, f"A0/A1 GPU mismatch on seed {s}: {gpu0} vs {gpu1}"
         e_a0 = load_entities_map(RES / "phi4-mini/A0" / f"seed_{s}")
         e_a1 = load_entities_map(RES / "phi4-mini/A1" / f"seed_{s}")
         for eid in ext_eids:
@@ -188,8 +205,12 @@ def main() -> None:
             if t0 > 0 and t1 > 0 and l0 > 0:
                 r_val = (l1 / t1) / (l0 / t0)
                 ratios_tok.append(r_val)
-                if s == 23:
+                if "4090" in gpu0:
                     ratios_tok_4090.append(r_val)
+                elif "4050" in gpu0:
+                    ratios_tok_4050.append(r_val)
+                elif "T4" in gpu0:
+                    ratios_tok_t4.append(r_val)
     arr_r = np.asarray(ratios_tok, dtype=float)
     rng = np.random.default_rng(20261205)
     boot_med = np.array(
@@ -198,11 +219,15 @@ def main() -> None:
     h1b_med = float(np.median(arr_r))
     h1b_lo, h1b_hi = float(np.quantile(boot_med, 0.025)), float(np.quantile(boot_med, 0.975))
     h1b_med_4090 = float(np.median(ratios_tok_4090))
+    h1b_med_4050 = float(np.median(ratios_tok_4050))
+    h1b_med_t4 = float(np.median(ratios_tok_t4))
     h1b_pass = h1b_hi <= 2.0
     macros["conf_honeb_med_ratio"] = f"{h1b_med:.3f}"
     macros["conf_honeb_ci_lo"] = f"{h1b_lo:.3f}"
     macros["conf_honeb_ci_hi"] = f"{h1b_hi:.3f}"
     macros["conf_honeb_rtx_med"] = f"{h1b_med_4090:.3f}"
+    macros["conf_honeb_rtxfourzero_med"] = f"{h1b_med_4050:.3f}"
+    macros["conf_honeb_tfour_med"] = f"{h1b_med_t4:.3f}"
 
     # Helper for seed-entity paired diffs (treat - ref)
     def seed_entity_diffs(
@@ -232,22 +257,34 @@ def main() -> None:
     h2a_hb = hierarchical_bootstrap(h2a_sd, n_resamples=4000)
     h2a_sf = exact_signflip_test(h2a_sm, alternative="two_sided")
 
-    # H2b: Gap|Valid in A1 strictly > 10% (one-sided Wilson CI, alpha=0.05 -> 95% lower bound = two-sided alpha=0.10)
+    # H2b: Gap|Valid in A1 strictly > 10% (one-sided Wilson CI, pooled + unique-entity)
     h2b_imperf = 0
     h2b_valid = 0
+    h2b_seed_valid: list[int] = []
+    h2b_seed_imperf: list[int] = []
     for s in SEEDS_6:
+        sv = si = 0
         for r in phi_scores["A1"][s].values():
             fp = r["first_pass"]
             if fp["conforms"]:
                 h2b_valid += 1
+                sv += 1
                 if float(fp["f1"]) < 1.0 - 1e-9:
                     h2b_imperf += 1
+                    si += 1
+        h2b_seed_valid.append(sv)
+        h2b_seed_imperf.append(si)
     h2b_w = wilson_interval(h2b_imperf, h2b_valid, alpha=0.10)  # one-sided 95% lower bound
+    h2b_uniq_n = round(statistics.mean(h2b_seed_valid))
+    h2b_uniq_imp = round(statistics.mean(h2b_seed_imperf))
+    h2b_w_uniq = wilson_interval(h2b_uniq_imp, h2b_uniq_n, alpha=0.10)
     h2b_pass = h2b_w["ci_low"] > 0.10
-    macros["conf_htwob_imperf"] = h2b_imperf
-    macros["conf_htwob_valid"] = h2b_valid
+    macros["conf_htwob_imperf"] = f"{h2b_imperf:,}"
+    macros["conf_htwob_valid"] = f"{h2b_valid:,}"
     macros["conf_htwob_rate_pct"] = f"{h2b_w['rate'] * 100:.2f}"
     macros["conf_htwob_ci_lo_pct"] = f"{h2b_w['ci_low'] * 100:.2f}"
+    macros["conf_htwob_uniq_n"] = f"{h2b_uniq_n:,}"
+    macros["conf_htwob_uniq_ci_lo_pct"] = f"{h2b_w_uniq['ci_low'] * 100:.2f}"
 
     # H3a: A2 > A0 (exact signflip one-sided + hierarchical bootstrap)
     h3a_sd, h3a_sm = seed_entity_diffs("A2", "A0")
@@ -280,7 +317,7 @@ def main() -> None:
         ("A2 vs. A1 (mat.)", "A2", "A1", "materialized", "Learn vs. constrain (final)"),
         ("A2 vs. A3", "A2", "A3", "first_pass", "Learn vs. teacher (H3c)"),
         ("A2 vs. A2G", "A2", "A2G", "first_pass", "Label-free vs. gold gate (H4)"),
-        ("A2 vs. A4", "A2", "A4", "first_pass", "Learn vs. gold ceiling"),
+        ("A2 vs. A4", "A2", "A4", "first_pass", "Learn vs. gated gold targets"),
         ("A6 vs. A1", "A6", "A1", "first_pass", "Hybrid vs. constrain"),
         ("A6 vs. A3", "A6", "A3", "first_pass", "Hybrid vs. teacher"),
         ("A2 vs. BMAP", "A2", "BMAP", "first_pass", "Learn vs. mapping DSL"),
@@ -337,18 +374,21 @@ def main() -> None:
     h3a_p_hb = hb_sup_pval(h3a_sd)
     h3b_p_hb = hb_sup_pval(h3b_sd)
 
-    # Record exact verdicts
+    # Record exact verdicts (harmonized: Bootstrap only when exact Holm sign-flip p >= 0.05 at S=6)
+    def _sup_verdict(hb_res: dict[str, Any], sf_holm_p: float) -> str:
+        if hb_res["ci_low"] > 0 and sf_holm_p < 0.05:
+            return "Supported"
+        if hb_res["ci_low"] > 0:
+            return "Bootstrap only"
+        return "Not supported"
+
     verdicts = {
         "H1a": "Supported" if h1a_pass else "Not supported",
         "H1b": "Supported" if h1b_pass else "Not supported",
         "H2a": "Supported" if h2a_pb["p_value"] < 0.05 else "Not supported",
         "H2b": "Supported" if h2b_pass else "Not supported",
-        "H3a": "Supported"
-        if (h3a_hb["ci_low"] > 0 and h3a_sf["p_value"] <= 0.05)
-        else "Not supported",
-        "H3b": "Supported"
-        if (h3b_hb["ci_low"] > 0 and h3b_sf["p_value"] <= 0.05)
-        else "Not supported",
+        "H3a": _sup_verdict(h3a_hb, float(hb_family["H3a"]["adjusted_p"])),
+        "H3b": _sup_verdict(h3b_hb, float(hb_family["H3b"]["adjusted_p"])),
         "H3c": "Supported" if h3c_ni["non_inferior"] else "Inconclusive",
         "H4": "Supported" if h4_ni["non_inferior"] else "Inconclusive",
     }
@@ -394,46 +434,52 @@ def main() -> None:
         f"  H4 : diff={h4_hb['mean_diff'] * 100:+.2f} [{h4_hb['ci_low'] * 100:+.2f}, {h4_hb['ci_high'] * 100:+.2f}], ni_p={h4_p_ni:.4f}, holm={hb_family['H4']['adjusted_p']}, NI={h4_ni['non_inferior']}"
     )
 
-    # Save tab05_hypotheses.tex (publication-grade with estimates, CIs, raw/Holm p, verdict)
+    # Save tab05_hypotheses.tex (publication-grade with harmonized verdicts + unique-entity Wilson LB)
+    def _v_cell(key: str) -> str:
+        v = verdicts[key]
+        if v == "Bootstrap only":
+            return r"\textit{Bootstrap only}$^\dagger$"
+        return f"\\textbf{{{v}}}"
+
     t5 = [
         r"\begin{table}[t]",
         r"\centering",
-        r"\caption{Pre-registered confirmatory hypotheses (\texttt{semstream\_protocol\_v1}), estimates on \texttt{Phi-4-mini} ($S=6$ seeds, $n=2{,}282$ external provider-gold/seed), 95\% confidence intervals, and verdicts at $\alpha=0.05$.}",
+        r"\caption{Locked-protocol confirmatory hypotheses (\texttt{semstream\_protocol\_v1}), estimates on \texttt{Phi-4-mini} ($S=6$ seeds, $n=2{,}282$ external provider-gold/seed), 95\% confidence intervals, and harmonized verdicts at $\alpha=0.05$.}",
         r"\label{tab:hypotheses}",
         r"\resizebox{\textwidth}{!}{%",
         r"\begin{tabular}{lllllll}",
         r"\toprule",
         r"ID & RQ & Hypothesis / Contrast & Estimate [95\% CI] & Test Statistic / $p$ & Margin & Verdict \\",
         r"\midrule",
-        f"H1a & RQ1 & \\texttt{{A1}} complete valid & {h1a_valid_comp:,}/{h1a_tot_comp:,} ({h1a_w['rate'] * 100:.2f}\\%, [{h1a_w['ci_low'] * 100:.2f}, 100.00]) & {h1a_viol} violations & 0 viol. & \\textbf{{{verdicts['H1a']}}} \\\\",
-        f"H1b & RQ1 & \\texttt{{A1/A0}} ms/tok median & {h1b_med:.3f}$\\times$ [{h1b_lo:.3f}, {h1b_hi:.3f}] & paired boot & $\\le 2.0\\times$ & \\textbf{{{verdicts['H1b']}}} \\\\",
-        f"H2a & RQ2 & \\texttt{{A1}} vs.\\ \\texttt{{A0}} F1 (2-sided) & {h2a_hb['mean_diff'] * 100:+.2f} pts [{h2a_hb['ci_low'] * 100:+.2f}, {h2a_hb['ci_high'] * 100:+.2f}] & boot $p{_fmt_p(h2a_pb['p_value']).replace('$', '')}$ & -- & \\textbf{{{verdicts['H2a']}}} \\\\",
-        f"H2b & RQ2 & \\texttt{{A1}} Gap$|$Valid $>10\\%$ & {h2b_w['rate'] * 100:.2f}\\% (1-sided LB {h2b_w['ci_low'] * 100:.2f}\\%) & Wilson 95\\% & $>10\\%$ & \\textbf{{{verdicts['H2b']}}} \\\\",
-        f"H3a & RQ3 & \\texttt{{A2}} $>$ \\texttt{{A0}} F1 & {h3a_hb['mean_diff'] * 100:+.2f} pts [{h3a_hb['ci_low'] * 100:+.2f}, {h3a_hb['ci_high'] * 100:+.2f}] & sf $p={h3a_sf['p_value']:.4f}$, $p_{{\\text{{hb}}}}{_fmt_p(h3a_p_hb).replace('$', '')}$ & $>0$ & \\textbf{{{verdicts['H3a']}}}$^\\dagger$ \\\\",
-        f"H3b & RQ3 & \\texttt{{A2}} $>$ \\texttt{{A5}} F1 (placebo) & {h3b_hb['mean_diff'] * 100:+.2f} pts [{h3b_hb['ci_low'] * 100:+.2f}, {h3b_hb['ci_high'] * 100:+.2f}] & sf $p={h3b_sf['p_value']:.4f}$, $p_{{\\text{{hb}}}}{_fmt_p(h3b_p_hb).replace('$', '')}$ & $>0$ & \\textbf{{{verdicts['H3b']}}}$^\\dagger$ \\\\",
-        f"H3c & RQ3 & \\texttt{{A2}} NI vs.\\ \\texttt{{A3}} (teacher) & {h3c_hb['mean_diff'] * 100:+.2f} pts [{h3c_hb['ci_low'] * 100:+.2f}, {h3c_hb['ci_high'] * 100:+.2f}] & $p_{{\\text{{NI}}}}={h3c_p_ni:.4f}$ ($p_{{\\text{{Holm}}}}={hb_family['H3c']['adjusted_p']:.4f}$) & $-2.0$ pts & \\textbf{{{verdicts['H3c']}}} \\\\",
-        f"H4 & RQ4 & \\texttt{{A2}} NI vs.\\ \\texttt{{A2G}} (gold gate) & {h4_hb['mean_diff'] * 100:+.2f} pts [{h4_hb['ci_low'] * 100:+.2f}, {h4_hb['ci_high'] * 100:+.2f}] & $p_{{\\text{{NI}}}}={h4_p_ni:.4f}$ ($p_{{\\text{{Holm}}}}={hb_family['H4']['adjusted_p']:.4f}$) & $-2.0$ pts & \\textbf{{{verdicts['H4']}}} \\\\",
+        f"H1a & RQ1 & \\texttt{{A1}} complete valid & {h1a_valid_comp:,}/{h1a_tot_comp:,} ({h1a_w['rate'] * 100:.2f}\\%, uniq.\\ LB {h1a_w_uniq['ci_low'] * 100:.2f}\\%) & {h1a_viol} violations & 0 viol. & {_v_cell('H1a')} \\\\",
+        f"H1b & RQ1 & \\texttt{{A1/A0}} ms/tok median & {h1b_med:.3f}$\\times$ [{h1b_lo:.3f}, {h1b_hi:.3f}] & paired boot (4090: {h1b_med_4090:.3f}$\\times$) & $\\le 2.0\\times$ & {_v_cell('H1b')} \\\\",
+        f"H2a & RQ2 & \\texttt{{A1}} vs.\\ \\texttt{{A0}} F1 (2-sided) & {h2a_hb['mean_diff'] * 100:+.2f} pts [{h2a_hb['ci_low'] * 100:+.2f}, {h2a_hb['ci_high'] * 100:+.2f}] & boot $p{_fmt_p(h2a_pb['p_value']).replace('$', '')}$ & -- & {_v_cell('H2a')} \\\\",
+        f"H2b & RQ2 & \\texttt{{A1}} Gap$|$Valid $>10\\%$ & {h2b_w['rate'] * 100:.2f}\\% (uniq.\\ LB {h2b_w_uniq['ci_low'] * 100:.2f}\\%) & Wilson 95\\% (1-sided) & $>10\\%$ & {_v_cell('H2b')} \\\\",
+        f"H3a & RQ3 & \\texttt{{A2}} $>$ \\texttt{{A0}} F1 & {h3a_hb['mean_diff'] * 100:+.2f} pts [{h3a_hb['ci_low'] * 100:+.2f}, {h3a_hb['ci_high'] * 100:+.2f}] & sf $p={h3a_sf['p_value']:.4f}$, $p_{{\\text{{hb}}}}{_fmt_p(h3a_p_hb).replace('$', '')}$ & $>0$ & {_v_cell('H3a')} \\\\",
+        f"H3b & RQ3 & \\texttt{{A2}} $>$ \\texttt{{A5}} F1 (placebo) & {h3b_hb['mean_diff'] * 100:+.2f} pts [{h3b_hb['ci_low'] * 100:+.2f}, {h3b_hb['ci_high'] * 100:+.2f}] & sf $p={h3b_sf['p_value']:.4f}$, $p_{{\\text{{hb}}}}{_fmt_p(h3b_p_hb).replace('$', '')}$ & $>0$ & {_v_cell('H3b')} \\\\",
+        f"H3c & RQ3 & \\texttt{{A2}} NI vs.\\ \\texttt{{A3}} (teacher) & {h3c_hb['mean_diff'] * 100:+.2f} pts [{h3c_hb['ci_low'] * 100:+.2f}, {h3c_hb['ci_high'] * 100:+.2f}] & $p_{{\\text{{NI}}}}={h3c_p_ni:.4f}$ ($p_{{\\text{{Holm}}}}={hb_family['H3c']['adjusted_p']:.4f}$) & $-2.0$ pts & {_v_cell('H3c')} \\\\",
+        f"H4 & RQ4 & \\texttt{{A2}} NI vs.\\ \\texttt{{A2G}} (gold gate) & {h4_hb['mean_diff'] * 100:+.2f} pts [{h4_hb['ci_low'] * 100:+.2f}, {h4_hb['ci_high'] * 100:+.2f}] & $p_{{\\text{{NI}}}}={h4_p_ni:.4f}$ ($p_{{\\text{{Holm}}}}={hb_family['H4']['adjusted_p']:.4f}$) & $-2.0$ pts & {_v_cell('H4')} \\\\",
         r"\bottomrule",
         r"\end{tabular}%",
         r"}",
-        r"\vspace{2pt}\parbox{\textwidth}{\scriptsize $^\dagger$With $S=6$ independent seeds, the minimum attainable one-sided exact sign-flip $p$-value is $1/2^6 = 0.0156$ (6/6 seeds positive for both H3a and H3b); hierarchical bootstrap yields $p_{\text{hb}} < 0.0002$ (Holm-adjusted $p_{\text{Holm}} < 0.001$), whereas exact sign-flip multiplied by the worst-case Holm rank factor yields $p_{\text{Holm,sf}} = 0.0625$ (disclosed transparently in Section~\ref{sec:res_rq3}). For H3c/H4 non-inferiority, the pre-registered criterion holds when the 95\% hierarchical-bootstrap lower bound exceeds $-2.0$ F1 points.}",
+        f"\\vspace{{2pt}}\\parbox{{\\textwidth}}{{\\scriptsize $^\\dagger$With $S=6$ independent seeds, the minimum attainable one-sided exact sign-flip $p$-value is $1/2^6 = 0.0156$ (6/6 seeds positive for both H3a and H3b), giving $p_{{\\text{{Holm,sf}}}} = 0.0625 > 0.05$; hierarchical bootstrap yields $p_{{\\text{{hb}}}} = {h3a_p_hb:.4f}$ (Monte Carlo floor $1/5001$, Holm-adjusted $<0.001$). Unique-entity Wilson LBs use mean per-seed counts ($n \\approx {h1a_uniq_n:,}$ for H1a, $n \\approx {h2b_uniq_n:,}$ for H2b) to avoid pseudoreplication. H1b pairs identical GPUs seed-for-seed (4050: {h1b_med_4050:.3f}$\\times$, T4: {h1b_med_t4:.3f}$\\times$, 4090: {h1b_med_4090:.3f}$\\times$). H2b is tautologically satisfied under the v1.0 scalar decode restriction ($\\ge 65.0\\%$ affected entities; Section~\\ref{{sec:res_rq2}}).}}",
         r"\end{table}",
         "",
     ]
     _write(GEN_TAB / "tab05_hypotheses.tex", "\n".join(t5))
 
     # ------------------------------------------------------------------
-    # 3. tab06_main_results.tex (Mean +/- SD across 6 seeds on Phi-4-mini)
+    # 3. tab06_main_results.tex (Mean +/- SD across 6 seeds on Phi-4-mini, WITH Precision & Recall!)
     # ------------------------------------------------------------------
     t6 = [
         r"\begin{table}[t]",
         r"\centering",
-        r"\caption{Confirmatory results on \texttt{Phi-4-mini-instruct} ($S=6$ seeds, external provider-gold $n=2{,}282$/seed, mean $\pm$ SD). Best non-oracle (\texttt{A0}--\texttt{A3}, \texttt{A5}, \texttt{A6}, \texttt{BMAP}, \texttt{BRULES}) value per column is \textbf{bolded}.}",
+        r"\caption{Confirmatory results on \texttt{Phi-4-mini-instruct} ($S=6$ seeds, external provider-gold $n=2{,}282$/seed, mean $\pm$ SD), including Macro-Precision and Macro-Recall. Best non-gated-gold value per column is \textbf{bolded}.}",
         r"\label{tab:main_results}",
         r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{lccccccc}",
+        r"\begin{tabular}{lccccccccc}",
         r"\toprule",
-        r"Arm & Valid (\%) & Mat.\ Valid (\%) & Trunc.\ (\%) & Macro-F1 (\%) & Mat.\ F1 (\%) & Gap$|$Valid (\%) & KG F1 (\%) \\",
+        r"Arm & Valid (\%) & Mat.\ Valid (\%) & Trunc.\ (\%) & Prec.\ (\%) & Rec.\ (\%) & Macro-F1 (\%) & Mat.\ F1 (\%) & Gap$|$Valid (\%) & KG F1 (\%) \\",
         r"\midrule",
     ]
     arm_stats = {}
@@ -441,6 +487,14 @@ def main() -> None:
         v = [phi_sum[a][s]["first_pass"]["validity"]["validity_rate"] * 100 for s in SEEDS_6]
         mv = [phi_sum[a][s]["materialized"]["validity"]["validity_rate"] * 100 for s in SEEDS_6]
         tr = [phi_sum[a][s]["first_pass"]["validity"]["truncation_rate"] * 100 for s in SEEDS_6]
+        pr = [
+            phi_sum[a][s]["first_pass"]["fidelity"]["overall"]["macro_precision"] * 100
+            for s in SEEDS_6
+        ]
+        rc = [
+            phi_sum[a][s]["first_pass"]["fidelity"]["overall"]["macro_recall"] * 100
+            for s in SEEDS_6
+        ]
         f1 = [phi_sum[a][s]["first_pass"]["fidelity"]["overall"]["macro_f1"] * 100 for s in SEEDS_6]
         mf1 = [
             phi_sum[a][s]["materialized"]["fidelity"]["overall"]["macro_f1"] * 100 for s in SEEDS_6
@@ -448,6 +502,25 @@ def main() -> None:
         gv = [phi_sum[a][s]["first_pass"]["gap"]["gap_over_valid"] * 100 for s in SEEDS_6]
         kg = [
             phi_sum[a][s]["first_pass"]["downstream_kg_queries"]["macro_f1"] * 100 for s in SEEDS_6
+        ]
+        kg_ds = [
+            phi_sum[a][s]["first_pass"]["downstream_kg_queries"]["by_class"]["Dataset"]["macro_f1"]
+            * 100
+            for s in SEEDS_6
+        ]
+        kg_sa = [
+            phi_sum[a][s]["first_pass"]["downstream_kg_queries"]["by_class"]["ScholarlyArticle"][
+                "macro_f1"
+            ]
+            * 100
+            for s in SEEDS_6
+        ]
+        kg_jp = [
+            phi_sum[a][s]["first_pass"]["downstream_kg_queries"]["by_class"]["JobPosting"][
+                "macro_f1"
+            ]
+            * 100
+            for s in SEEDS_6
         ]
         kgfp = [
             phi_sum[a][s]["first_pass"]["downstream_kg_queries"]["valid_unfaithful_fp_count"]
@@ -457,27 +530,39 @@ def main() -> None:
             "v": _mean_sd(v),
             "mv": _mean_sd(mv),
             "tr": _mean_sd(tr),
+            "pr": _mean_sd(pr),
+            "rc": _mean_sd(rc),
             "f1": _mean_sd(f1),
             "mf1": _mean_sd(mf1),
             "gv": _mean_sd(gv),
             "kg": _mean_sd(kg),
+            "kg_ds": _mean_sd(kg_ds),
+            "kg_sa": _mean_sd(kg_sa),
+            "kg_jp": _mean_sd(kg_jp),
             "kgfp": _mean_sd(kgfp),
         }
         p = f"c_{a.lower()}"
         macros[f"{p}_val_pct"] = f"{arm_stats[a]['v'][0]:.2f}"
         macros[f"{p}_val_sd"] = f"{arm_stats[a]['v'][1]:.2f}"
         macros[f"{p}_mval_pct"] = f"{arm_stats[a]['mv'][0]:.2f}"
+        macros[f"{p}_prec_pct"] = f"{arm_stats[a]['pr'][0]:.2f}"
+        macros[f"{p}_rec_pct"] = f"{arm_stats[a]['rc'][0]:.2f}"
         macros[f"{p}_fone_pct"] = f"{arm_stats[a]['f1'][0]:.2f}"
         macros[f"{p}_fone_sd"] = f"{arm_stats[a]['f1'][1]:.2f}"
         macros[f"{p}_mfone_pct"] = f"{arm_stats[a]['mf1'][0]:.2f}"
         macros[f"{p}_mfone_sd"] = f"{arm_stats[a]['mf1'][1]:.2f}"
         macros[f"{p}_vf_diff_pts"] = f"{arm_stats[a]['v'][0] - arm_stats[a]['f1'][0]:+.2f}"
         macros[f"{p}_kg_pct"] = f"{arm_stats[a]['kg'][0]:.2f}"
+        macros[f"{p}_kg_ds_pct"] = f"{arm_stats[a]['kg_ds'][0]:.2f}"
+        macros[f"{p}_kg_sa_pct"] = f"{arm_stats[a]['kg_sa'][0]:.2f}"
+        macros[f"{p}_kg_jp_pct"] = f"{arm_stats[a]['kg_jp'][0]:.2f}"
         macros[f"{p}_kgfp"] = f"{arm_stats[a]['kgfp'][0]:.1f}"
 
     non_oracle = [a for a in ARMS_10 if a != "A4"]
     best_v = max(arm_stats[a]["v"][0] for a in non_oracle)
     best_mv = max(arm_stats[a]["mv"][0] for a in non_oracle)
+    best_pr = max(arm_stats[a]["pr"][0] for a in non_oracle)
+    best_rc = max(arm_stats[a]["rc"][0] for a in non_oracle)
     best_f1 = max(arm_stats[a]["f1"][0] for a in non_oracle)
     best_mf1 = max(arm_stats[a]["mf1"][0] for a in non_oracle)
     best_kg = max(arm_stats[a]["kg"][0] for a in non_oracle)
@@ -495,6 +580,8 @@ def main() -> None:
             f"{label} & {_cell(st['v'], no and abs(st['v'][0] - best_v) < 1e-6)} "
             f"& {_cell(st['mv'], no and abs(st['mv'][0] - best_mv) < 1e-6)} "
             f"& {st['tr'][0]:.2f} $\\pm$ {st['tr'][1]:.2f} "
+            f"& {_cell(st['pr'], no and abs(st['pr'][0] - best_pr) < 1e-6)} "
+            f"& {_cell(st['rc'], no and abs(st['rc'][0] - best_rc) < 1e-6)} "
             f"& {_cell(st['f1'], no and abs(st['f1'][0] - best_f1) < 1e-6)} "
             f"& {_cell(st['mf1'], no and abs(st['mf1'][0] - best_mf1) < 1e-6)} "
             f"& {gv_txt} "
@@ -505,7 +592,7 @@ def main() -> None:
             r"\bottomrule",
             r"\end{tabular}%",
             r"}",
-            r"\vspace{2pt}\parbox{\textwidth}{\scriptsize $^\dagger$\texttt{A4} trains on provider-gold targets (upper-bound oracle ceiling; excluded from bolding). Gap$|$Valid denotes $\Pr[\mathrm{F1}<1 \mid \mathrm{Val}=1]$ (Eq.~\ref{eq:gap}). \texttt{BRULES} yields 0.00\% first-pass SHACL validity on external provider sources.}",
+            r"\vspace{2pt}\parbox{\textwidth}{\scriptsize $^\dagger$\texttt{A4} trains on provider-gold targets under \texttt{LabelFreeGate} (92.3\% of updates rejected; excluded from bolding, \emph{not} an unconstrained upper bound). Gap$|$Valid denotes $\Pr[\mathrm{F1}<1 \mid \mathrm{Val}=1]$ (Eq.~\ref{eq:gap}). \texttt{BRULES} yields 0.00\% first-pass SHACL validity on external provider sources.}",
             r"\end{table}",
             "",
         ]
@@ -545,9 +632,9 @@ def main() -> None:
         r"\caption{Cross-model replication across three distinct SLM families on the four core arms (\texttt{A0}, \texttt{A1}, \texttt{A2}, \texttt{A5}; external provider-gold $n=2{,}282$/seed, mean $\pm$ SD). \texttt{Phi-4-mini}: $S=6$; \texttt{Qwen2.5-3B} and \texttt{SmolLM2-1.7B}: $S=3$ (84 total runs).}",
         r"\label{tab:replication}",
         r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{llcccccc}",
+        r"\begin{tabular}{llcccccccc}",
         r"\toprule",
-        r"Model (Params) & Arm & Valid (\%) & Mat.\ Valid (\%) & Macro-F1 (\%) & Mat.\ F1 (\%) & Valid$-$F1 (pts) & $\Delta$ vs.\ \texttt{A5} (pts) \\",
+        r"Model (Params) & Arm & Valid (\%) & Mat.\ Valid (\%) & Prec.\ (\%) & Rec.\ (\%) & Macro-F1 (\%) & Mat.\ F1 (\%) & Valid$-$F1 (pts) & $\Delta$ vs.\ \texttt{A5} (pts) \\",
         r"\midrule",
     ]
     model_specs = [
@@ -555,6 +642,7 @@ def main() -> None:
         ("qwen25-3b", "Qwen2.5-3B (3.0B)", SEEDS_3, rep_sum["qwen25-3b"]),
         ("smollm2-1.7b", "SmolLM2-1.7B (1.7B)", SEEDS_3, rep_sum["smollm2-1.7b"]),
     ]
+    rep_csv_rows: list[dict[str, Any]] = []
     for m_idx, (mid, mlabel, seeds, sdict) in enumerate(model_specs):
         a5_m = statistics.mean(
             [sdict["A5"][s]["first_pass"]["fidelity"]["overall"]["macro_f1"] * 100 for s in seeds]
@@ -565,6 +653,18 @@ def main() -> None:
             )
             mv = _mean_sd(
                 [sdict[a][s]["materialized"]["validity"]["validity_rate"] * 100 for s in seeds]
+            )
+            pr = _mean_sd(
+                [
+                    sdict[a][s]["first_pass"]["fidelity"]["overall"]["macro_precision"] * 100
+                    for s in seeds
+                ]
+            )
+            rc = _mean_sd(
+                [
+                    sdict[a][s]["first_pass"]["fidelity"]["overall"]["macro_recall"] * 100
+                    for s in seeds
+                ]
             )
             f1 = _mean_sd(
                 [sdict[a][s]["first_pass"]["fidelity"]["overall"]["macro_f1"] * 100 for s in seeds]
@@ -579,14 +679,34 @@ def main() -> None:
             mcol = mlabel if a_idx == 0 else ""
             t8.append(
                 f"{mcol} & \\texttt{{{a}}} & {v[0]:.2f} $\\pm$ {v[1]:.2f} & {mv[0]:.2f} $\\pm$ {mv[1]:.2f} "
+                f"& {pr[0]:.2f} & {rc[0]:.2f} "
                 f"& {f1[0]:.2f} $\\pm$ {f1[1]:.2f} & {mf1[0]:.2f} $\\pm$ {mf1[1]:.2f} "
                 f"& {v[0] - f1[0]:+.2f} & {diff_a5} \\\\"
             )
             mk = mid.replace("-", "").replace(".", "")
             macros[f"rep_{mk}_{a.lower()}_val"] = f"{v[0]:.2f}"
+            macros[f"rep_{mk}_{a.lower()}_prec"] = f"{pr[0]:.2f}"
+            macros[f"rep_{mk}_{a.lower()}_rec"] = f"{rc[0]:.2f}"
             macros[f"rep_{mk}_{a.lower()}_fone"] = f"{f1[0]:.2f}"
             macros[f"rep_{mk}_{a.lower()}_mfone"] = f"{mf1[0]:.2f}"
             macros[f"rep_{mk}_{a.lower()}_vf"] = f"{v[0] - f1[0]:+.2f}"
+            rep_csv_rows.append(
+                {
+                    "model_id": mid,
+                    "arm_id": a,
+                    "n_seeds": len(seeds),
+                    "valid_pct": round(v[0], 2),
+                    "valid_sd": round(v[1], 2),
+                    "mat_valid_pct": round(mv[0], 2),
+                    "macro_precision_pct": round(pr[0], 2),
+                    "macro_recall_pct": round(rc[0], 2),
+                    "macro_f1_pct": round(f1[0], 2),
+                    "macro_f1_sd": round(f1[1], 2),
+                    "mat_f1_pct": round(mf1[0], 2),
+                    "valid_minus_f1_pts": round(v[0] - f1[0], 2),
+                    "delta_vs_a5_pts": "" if a == "A5" else round(f1[0] - a5_m, 2),
+                }
+            )
         if m_idx < 2:
             t8.append(r"\midrule")
     t8.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""])
@@ -734,18 +854,21 @@ def main() -> None:
     plt.close(fig)
 
     # ------------------------------------------------------------------
-    # 7. tab11_wdc_human.tex (WDC legacy n=1,078 + Human audited n=88 + Spearman rho)
+    # 7. tab11_wdc_human.tex (WDC n=1,078 + Ext-only Human n=69 + All Human n=88 + Spearman rho)
     # ------------------------------------------------------------------
-    ext_vec, wdc_vec, hum_vec = [], [], []
+    src_by_eid = {str(r["entity_id"]): str(r["source"]) for r in read_jsonl(DATA / "stream_records.jsonl")}
+    ext_vec, wdc_vec, hum_vec, hum_ext_vec = [], [], [], []
+    hum_ext_n = 0
+    sec_csv_rows: list[dict[str, Any]] = []
     t11 = [
         r"\begin{table}[t]",
         r"\centering",
-        r"\caption{Strictly segregated secondary evaluation tracks on \texttt{Phi-4-mini} ($S=6$ seeds, mean $\pm$ SD): legacy programmatic WDC \texttt{Product} ($n=1{,}078$) and dual-human-adjudicated stream subset (\texttt{gold\_human.jsonl}, $n=88$).}",
+        r"\caption{Strictly segregated secondary evaluation tracks on \texttt{Phi-4-mini} ($S=6$ seeds, mean $\pm$ SD): legacy programmatic WDC \texttt{Product} ($n=1{,}078$), external-only dual-human-adjudicated subset ($n=69$, excluding 19 WDC entities), and full stream-overlapping subset (\texttt{gold\_human.jsonl}, $n=88$).}",
         r"\label{tab:wdc_human}",
         r"\resizebox{\textwidth}{!}{%",
-        r"\begin{tabular}{lccccc}",
+        r"\begin{tabular}{lcccccc}",
         r"\toprule",
-        r"Arm & Ext.\ F1 (\%, $n=2{,}282$) & WDC Valid (\%) & WDC F1 (\%, $n=1{,}078$) & Human Valid (\%) & Human F1 (\%, $n=88$) \\",
+        r"Arm & Ext.\ F1 (\%, $n=2{,}282$) & WDC Valid (\%) & WDC F1 (\%, $n=1{,}078$) & Ext.\ Human F1 (\%, $n=69$) & All Human Valid (\%) & All Human F1 (\%, $n=88$) \\",
         r"\midrule",
     ]
     for a in ARMS_10:
@@ -762,26 +885,61 @@ def main() -> None:
         hf = _mean_sd(
             [phi_hum[a][s]["first_pass"]["fidelity"]["overall"]["macro_f1"] * 100 for s in SEEDS_6]
         )
+        hf_ext_seeds = []
+        for s in SEEDS_6:
+            hrows = read_jsonl(RES / f"phi4-mini/{a}/seed_{s}/scores_human.jsonl")
+            erows = [r for r in hrows if src_by_eid.get(str(r["entity_id"]), "") != "wdc"]
+            hum_ext_n = len(erows)
+            hf_ext_seeds.append(statistics.mean(float(r["first_pass"]["f1"]) * 100 for r in erows))
+        hfe = _mean_sd(hf_ext_seeds)
         ext_vec.append(ef)
         wdc_vec.append(wf[0])
         hum_vec.append(hf[0])
+        hum_ext_vec.append(hfe[0])
         t11.append(
             f"\\texttt{{{a}}} & {ef:.2f} & {wv[0]:.2f} $\\pm$ {wv[1]:.2f} & {wf[0]:.2f} $\\pm$ {wf[1]:.2f} "
+            f"& {hfe[0]:.2f} $\\pm$ {hfe[1]:.2f} "
             f"& {hv[0]:.2f} $\\pm$ {hv[1]:.2f} & {hf[0]:.2f} $\\pm$ {hf[1]:.2f} \\\\"
         )
         macros[f"wdc_{a.lower()}_fone"] = f"{wf[0]:.2f}"
         macros[f"hum_{a.lower()}_fone"] = f"{hf[0]:.2f}"
+        macros[f"humext_{a.lower()}_fone"] = f"{hfe[0]:.2f}"
+        sec_csv_rows.append(
+            {
+                "arm_id": a,
+                "ext_f1_pct": round(ef, 2),
+                "wdc_valid_pct": round(wv[0], 2),
+                "wdc_f1_pct": round(wf[0], 2),
+                "human_ext_n69_f1_pct": round(hfe[0], 2),
+                "human_ext_n69_f1_sd": round(hfe[1], 2),
+                "human_valid_pct": round(hv[0], 2),
+                "human_n88_f1_pct": round(hf[0], 2),
+            }
+        )
     rho_eh, p_eh = spearmanr(ext_vec, hum_vec)
+    rho_ehe, p_ehe = spearmanr(ext_vec, hum_ext_vec)
+    top6_idx = [ARMS_10.index(x) for x in ["A1", "A2", "A2G", "A3", "A4", "A6"]]
+    rho_top6, p_top6 = spearmanr(
+        [ext_vec[i] for i in top6_idx], [hum_ext_vec[i] for i in top6_idx]
+    )
+    rho_top6_all, p_top6_all = spearmanr(
+        [ext_vec[i] for i in top6_idx], [hum_vec[i] for i in top6_idx]
+    )
     rho_ew, p_ew = spearmanr(ext_vec, wdc_vec)
+    macros["sens_ext_hum_n"] = hum_ext_n
     macros["sens_ext_hum_rho"] = f"{float(rho_eh):.4f}"
     macros["sens_ext_hum_p"] = _fmt_p_macro(float(p_eh))
+    macros["sens_ext_hum_extonly_rho"] = f"{float(rho_ehe):.4f}"
+    macros["sens_ext_hum_extonly_p"] = _fmt_p_macro(float(p_ehe))
+    macros["sens_ext_hum_topsix_rho"] = f"{float(rho_top6):.4f}"
+    macros["sens_ext_hum_topsix_p"] = _fmt_p_macro(float(p_top6))
     macros["sens_ext_wdc_rho"] = f"{float(rho_ew):.4f}"
     t11.extend(
         [
             r"\bottomrule",
             r"\end{tabular}%",
             r"}",
-            f"\\vspace{{2pt}}\\parbox{{\\textwidth}}{{\\scriptsize Rank-order correlation across all 10 arms: External vs.\\ Human-audited Spearman $\\rho = {rho_eh:.4f}$ ($p = 5.48 \\times 10^{{-5}}$); External vs.\\ WDC legacy $\\rho = {rho_ew:.4f}$. Note: 88 of the 100 audited entities reside in \\texttt{{stream}} (the remaining 12 reside in \\texttt{{val}}).}}",
+            f"\\vspace{{2pt}}\\parbox{{\\textwidth}}{{\\scriptsize Rank-order correlation (Spearman $\\rho$): External vs.\\ Ext.\\ Human ($n={hum_ext_n}$, no WDC) all 10 arms $\\rho = {rho_ehe:.4f}$ ($p = {p_ehe:.4f}$), top-6 arms (\\texttt{{A1,A2,A2G,A3,A4,A6}}) $\\rho = {rho_top6:.4f}$ ($p = {p_top6:.4f}$). External vs.\\ All Human ($n=88$, includes 19 WDC) all 10 arms $\\rho = {rho_eh:.4f}$ ($p = {p_eh:.2e}$), top-6 $\\rho = {rho_top6_all:.4f}$ ($p = {p_top6_all:.4f}$). External vs.\\ WDC legacy $\\rho = {rho_ew:.4f}$. Note: 88 of the 100 audited entities reside in \\texttt{{stream}} (12 in \\texttt{{val}}).}}",
             r"\end{table}",
             "",
         ]
@@ -881,7 +1039,7 @@ def main() -> None:
             r"\bottomrule",
             r"\end{tabular}%",
             r"}",
-            r"\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: Remaining seeds ran on NVIDIA RTX~4050 Laptop (6~GB) or Kaggle Tesla~T4 (16~GB) with identical frozen configs and \texttt{stream\_order\_sha256} hashes (\ref{app:deviations}). $^\ddagger$For \texttt{A3}, seeds~23, 37, 41, and 53 resumed after transient HTTP~502 or internal cap pauses (so \texttt{cost.json} records only the resumed segment); we report the contiguous 28-day RTX~4090 run (\texttt{seed\_67}) to avoid understating runtime. \texttt{A6} measures replay inference only (amortized sequential cost including \texttt{A2} training is 96.3~min). \texttt{A3} API cost reflects actual cumulative relay billing ($\approx$ \$135--\$140 across 6 seeds with cross-seed caching).}",
+            r"\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: Remaining seeds ran on NVIDIA RTX~4050 Laptop (6~GB) or Kaggle Tesla~T4 (16~GB) with identical frozen configs and \texttt{stream\_order\_sha256} hashes (\ref{app:deviations}). $^\ddagger$For \texttt{A3}, seeds~23, 37, 41, and 53 resumed after transient HTTP~502 or internal cap pauses (so \texttt{cost.json} records only the resumed segment); we report the contiguous 28-day RTX~4090 run (\texttt{seed\_67}), noting it benefited from a warm cross-seed teacher cache. \texttt{A6} measures replay inference only; amortized dual-pass sequential cost including \texttt{A2} training is 96.4~min and 466.7~Wh (2.04$\times$ \texttt{A1} energy). \texttt{A3} API cost reflects actual cumulative relay billing ($\approx$ \$135--\$140 across 6 seeds with cross-seed caching).}",
             r"\end{table}",
             "",
         ]
@@ -1089,7 +1247,28 @@ def main() -> None:
             f"& {ec['grounded_role_misassignment_entities']:,} / {tc['grounded_role_misassignment']:,} "
             f"& {ec['ungrounded_fabrication_entities']:,} / {tc['ungrounded_fabrication']:,} \\\\"
         )
-    t10.extend([r"\bottomrule", r"\end{tabular}%", r"}", r"\end{table}", ""])
+    t10.extend(
+        [
+            r"\bottomrule",
+            r"\end{tabular}%",
+            r"}",
+            f"\\vspace{{2pt}}\\parbox{{\\textwidth}}{{\\scriptsize Normalized triples per valid entity-seed (Omit / Role / Fab): "
+            f"\\texttt{{A1}} {tax_arms['A1']['triple_counts']['omitted_property']/tax_arms['A1']['n_valid']:.2f} / "
+            f"{tax_arms['A1']['triple_counts']['grounded_role_misassignment']/tax_arms['A1']['n_valid']:.2f} / "
+            f"{tax_arms['A1']['triple_counts']['ungrounded_fabrication']/tax_arms['A1']['n_valid']:.2f}; "
+            f"\\texttt{{A2}} {tax_arms['A2']['triple_counts']['omitted_property']/tax_arms['A2']['n_valid']:.2f} / "
+            f"{tax_arms['A2']['triple_counts']['grounded_role_misassignment']/tax_arms['A2']['n_valid']:.2f} / "
+            f"{tax_arms['A2']['triple_counts']['ungrounded_fabrication']/tax_arms['A2']['n_valid']:.2f}; "
+            f"\\texttt{{A3}} {tax_arms['A3']['triple_counts']['omitted_property']/tax_arms['A3']['n_valid']:.2f} / "
+            f"{tax_arms['A3']['triple_counts']['grounded_role_misassignment']/tax_arms['A3']['n_valid']:.2f} / "
+            f"{tax_arms['A3']['triple_counts']['ungrounded_fabrication']/tax_arms['A3']['n_valid']:.2f}; "
+            f"\\texttt{{A6}} {tax_arms['A6']['triple_counts']['omitted_property']/tax_arms['A6']['n_valid']:.2f} / "
+            f"{tax_arms['A6']['triple_counts']['grounded_role_misassignment']/tax_arms['A6']['n_valid']:.2f} / "
+            f"{tax_arms['A6']['triple_counts']['ungrounded_fabrication']/tax_arms['A6']['n_valid']:.2f}.}}",
+            r"\end{table}",
+            "",
+        ]
+    )
     _write(GEN_TAB / "tab10_error_taxonomy.tex", "\n".join(t10))
     _write(
         RES / "confirmatory_error_taxonomy.json", json.dumps({"arms": tax_arms}, indent=2) + "\n"
@@ -1138,6 +1317,141 @@ def main() -> None:
     macros["rtx_a6_amort_wall_min"] = (
         f"{(rtx_map['A2']['wall_seconds'] + rtx_map['A6']['wall_seconds']) / 60.0:.1f}"
     )
+    macros["rtx_a6_amort_energy_wh"] = (
+        f"{rtx_map['A2']['energy_wh'] + rtx_map['A6']['energy_wh']:.1f}"
+    )
+    macros["rtx_a6_amort_energy_vs_aone_x"] = (
+        f"{(rtx_map['A2']['energy_wh'] + rtx_map['A6']['energy_wh']) / rtx_map['A1']['energy_wh']:.2f}"
+    )
+    macros["rtx_a6_amort_wall_vs_aone_x"] = (
+        f"{(rtx_map['A2']['wall_seconds'] + rtx_map['A6']['wall_seconds']) / rtx_map['A1']['wall_seconds']:.2f}"
+    )
+
+    # Load post-hoc decode-profile ceiling JSON so prose uses macros instead of hardcoded numbers
+    ceil_path = ROOT / "results_summary/confirmatory_v1/decode_profile_ceiling.json"
+    if ceil_path.exists():
+        ceil_ext = json.loads(ceil_path.read_text(encoding="utf-8"))["tracks"]["external"]
+        macros["ceil_ext_affected_ent"] = f"{ceil_ext['n_entities_with_unreachable_triples']:,}"
+        macros["ceil_ext_affected_pct"] = f"{ceil_ext['pct_entities_with_unreachable_triples']:.1f}"
+        macros["ceil_ext_unreach_triples"] = f"{ceil_ext['n_unreachable_triples']:,}"
+        macros["ceil_ext_total_triples"] = f"{ceil_ext['n_reference_triples']:,}"
+        macros["ceil_ext_unreach_pct"] = f"{ceil_ext['pct_unreachable_triples']:.1f}"
+        macros["ceil_ext_f1_pct"] = f"{ceil_ext['macro_f1_ceiling_pct']:.1f}"
+        macros["ceil_ext_rec_pct"] = f"{ceil_ext['macro_recall_ceiling_pct']:.1f}"
+
+    # ------------------------------------------------------------------
+    # 12. tab14_kg_queries.tex (27 external downstream KG queries + class-level F1)
+    # ------------------------------------------------------------------
+    from semstream.eval.downstream_query import build_query_workload
+
+    ext_gold_docs = {eid: gold_map[eid] for eid in ext_eids}
+    wl = build_query_workload(ext_gold_docs)
+    wl_by_cls: dict[str, list[Any]] = defaultdict(list)
+    for q in wl:
+        wl_by_cls[q.target_class].append(q)
+    t14 = [
+        r"\begin{table}[t]",
+        r"\centering",
+        r"\caption{Downstream structured KG retrieval workload (\texttt{downstream\_query.py}, 27 facet/range queries over external SHACL-conforming entities only, \texttt{require\_conforms=True}) and class-level mean Macro-F1 (\%) on \texttt{Phi-4-mini} ($S=6$ seeds).}",
+        r"\label{tab:kg_queries}",
+        r"\resizebox{\textwidth}{!}{%",
+        r"\begin{tabular}{lcp{6.4cm}cccccc}",
+        r"\toprule",
+        r"Class & $n_q$ & Query Templates (top facets, min support 2) & \texttt{A1} & \texttt{A2} & \texttt{A2G} & \texttt{A3} & \texttt{A4}$^\dagger$ & \texttt{A6} \\",
+        r"\midrule",
+    ]
+    cls_desc = {
+        "Dataset": r"\texttt{datePublished} $\ge$ median year (1); \texttt{publisher.name} top-4 (4); \texttt{license} top-4 (4)",
+        "ScholarlyArticle": r"\texttt{datePublished} $\ge$ median year (1); \texttt{inLanguage} top-4 (4); \texttt{publisher.name} top-1 (1)",
+        "JobPosting": r"\texttt{hiringOrganization.name} top-4 (4); \texttt{employmentType} top-4 (4); \texttt{jobLocation.address.addressLocality} top-4 (4)",
+    }
+    cls_key = {"Dataset": "kg_ds", "ScholarlyArticle": "kg_sa", "JobPosting": "kg_jp"}
+    for cls in ["Dataset", "ScholarlyArticle", "JobPosting"]:
+        nq = len(wl_by_cls[cls])
+        ck = cls_key[cls]
+        t14.append(
+            f"\\texttt{{{cls}}} & {nq} & {cls_desc[cls]} "
+            f"& {arm_stats['A1'][ck][0]:.1f} & {arm_stats['A2'][ck][0]:.1f} & {arm_stats['A2G'][ck][0]:.1f} "
+            f"& {arm_stats['A3'][ck][0]:.1f} & {arm_stats['A4'][ck][0]:.1f} & {arm_stats['A6'][ck][0]:.1f} \\\\"
+        )
+    t14.append(r"\midrule")
+    t14.append(
+        f"\\textbf{{Overall (macro)}} & {len(wl)} & All external facet/range queries "
+        f"& \\textbf{{{arm_stats['A1']['kg'][0]:.2f}}} & {arm_stats['A2']['kg'][0]:.2f} & {arm_stats['A2G']['kg'][0]:.2f} "
+        f"& {arm_stats['A3']['kg'][0]:.2f} & {arm_stats['A4']['kg'][0]:.2f} & {arm_stats['A6']['kg'][0]:.2f} \\\\"
+    )
+    t14.extend(
+        [
+            r"\bottomrule",
+            r"\end{tabular}%",
+            r"}",
+            r"\vspace{2pt}\parbox{\textwidth}{\scriptsize Note: \texttt{A2} collapses on \texttt{ScholarlyArticle} due to first-pass SHACL ingestion rejections (restored by \texttt{A6} via \texttt{llguidance}). Both \texttt{A2} and \texttt{A6} trail \texttt{A1} on \texttt{JobPosting} because minimal repaired targets omit optional query facets (\texttt{employmentType}, \texttt{addressLocality}). $^\dagger$\texttt{A4} under \texttt{LabelFreeGate} (92.3\% rejected).}",
+            r"\end{table}",
+            "",
+        ]
+    )
+    _write(GEN_TAB / "tab14_kg_queries.tex", "\n".join(t14))
+
+    # Sync updated CSV/JSON summaries into results_summary/confirmatory_v1/
+    import csv as _csv
+
+    sum_dir = ROOT / "results_summary/confirmatory_v1"
+    sum_dir.mkdir(parents=True, exist_ok=True)
+    _write(sum_dir / "hypotheses_verdicts.json", json.dumps(verdicts, indent=2) + "\n")
+
+    def _dump_csv(path: Path, rows: list[dict[str, Any]]) -> None:
+        if not rows:
+            return
+        with path.open("w", encoding="utf-8", newline="") as fh:
+            w = _csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            w.writerows(rows)
+
+    main_csv_rows = [
+        {
+            "arm_id": a,
+            "valid_pct": round(arm_stats[a]["v"][0], 2),
+            "valid_sd": round(arm_stats[a]["v"][1], 2),
+            "mat_valid_pct": round(arm_stats[a]["mv"][0], 2),
+            "trunc_pct": round(arm_stats[a]["tr"][0], 2),
+            "macro_precision_pct": round(arm_stats[a]["pr"][0], 2),
+            "macro_recall_pct": round(arm_stats[a]["rc"][0], 2),
+            "macro_f1_pct": round(arm_stats[a]["f1"][0], 2),
+            "macro_f1_sd": round(arm_stats[a]["f1"][1], 2),
+            "mat_f1_pct": round(arm_stats[a]["mf1"][0], 2),
+            "gap_valid_pct": round(arm_stats[a]["gv"][0], 2),
+            "kg_f1_pct": round(arm_stats[a]["kg"][0], 2),
+            "kg_ds_f1_pct": round(arm_stats[a]["kg_ds"][0], 2),
+            "kg_sa_f1_pct": round(arm_stats[a]["kg_sa"][0], 2),
+            "kg_jp_f1_pct": round(arm_stats[a]["kg_jp"][0], 2),
+            "kg_fp_per_seed": round(arm_stats[a]["kgfp"][0], 1),
+        }
+        for a in ARMS_10
+    ]
+    _dump_csv(sum_dir / "main_results_phi4_mini.csv", main_csv_rows)
+    _dump_csv(sum_dir / "cross_model_replication.csv", rep_csv_rows)
+    _dump_csv(sum_dir / "secondary_tracks_phi4_mini.csv", sec_csv_rows)
+    cost_csv_rows = [
+        {
+            "arm_id": r["arm_id"],
+            "wall_min": round(r["wall_seconds"] / 60.0, 1),
+            "latency_s_per_ent": round(r["latency_s_per_ent"], 2),
+            "energy_wh": round(r["energy_wh"], 1),
+            "amortized_wall_min": (
+                round((rtx_map["A2"]["wall_seconds"] + rtx_map["A6"]["wall_seconds"]) / 60.0, 1)
+                if r["arm_id"] == "A6"
+                else ""
+            ),
+            "amortized_energy_wh": (
+                round(rtx_map["A2"]["energy_wh"] + rtx_map["A6"]["energy_wh"], 1)
+                if r["arm_id"] == "A6"
+                else ""
+            ),
+            "api_cost_usd_per_seed": "22-23 (warm cache)" if r["arm_id"] == "A3" else "0.00",
+        }
+        for r in rtx_plot_rows
+    ]
+    _dump_csv(sum_dir / "cost_rtx4090_phi4_mini.csv", cost_csv_rows)
 
     def _mean_f1_pct(mid: str, arm: str, stg: str = "first_pass") -> float:
         return statistics.mean(

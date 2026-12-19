@@ -1,8 +1,19 @@
-"""Context-relative SHACL-to-JSON-Schema compiler (profiles `check` and `decode`).
+"""Context-relative SHACL-to-JSON-Schema compiler (profiles `check` and `decode`, v1.1).
 
 Soundness target: every JSON document accepted by the compiled schema (under either `check`
 or `decode`) expands via the pinned Schema.org context to an RDF graph that conforms to the
 SHACL shape under pySHACL (inference='none') and passes the root-node vacuous-conformance guard.
+
+Notes (v1.1):
+- Acyclicity of `sh:node` references is enforced explicitly prior to emission.
+- JSON Schema Draft 2020-12 `{"type": "integer"}` admits `1.0`/`1e2`, which Python decodes as
+  `float` (`xsd:double`); Theorem 1 Hypothesis 4 therefore requires canonical lexical integer
+  tokens (no decimal point or exponent) when compiling `xsd:integer`.
+- Under RDF set semantics, deduplicating a non-empty JSON array of length `k <= maxCount`
+  always yields `1 <= k' <= k <= maxCount` distinct triples (and `sh:node` creates distinct
+  blank nodes per array element). Hence `uniqueItems` is NOT required when `minCount <= 1`
+  or on `sh:node` object properties. `legacy_scalar_decode=True` reproduces the v1.0
+  over-conservative singleton behavior for reproducibility of v1.0 ceiling analyses.
 """
 
 from __future__ import annotations
@@ -95,8 +106,9 @@ def compile_shape_graph(
     root_class: str,
     profile: Literal["check", "decode"] = "check",
     namespace: str = "http://schema.org/",
+    legacy_scalar_decode: bool = False,
 ) -> dict[str, Any]:
-    """Compile a SHACL rdflib Graph into a sound Draft 2020-12 JSON Schema."""
+    """Compile an acyclic SHACL rdflib Graph into a sound Draft 2020-12 JSON Schema."""
     if profile not in ("check", "decode"):
         raise ValueError(f"Unsupported profile: {profile!r}")
 
@@ -116,6 +128,32 @@ def compile_shape_graph(
     targeted = sorted(set(shapes.values()))
     if root_class not in targeted:
         raise UnsupportedConstraint(f"No sh:NodeShape targets root class {root_class!r}")
+
+    # Enforce acyclicity of sh:node dependency graph (required for structural induction in Thm. 1)
+    adj: dict[rdflib.term.Node, list[rdflib.term.Node]] = {s: [] for s in shapes}
+    for s in shapes:
+        for ps in shacl_graph.objects(s, SH.property):
+            nr = shacl_graph.value(ps, SH.node)
+            if nr is not None and nr in shapes:
+                adj[s].append(nr)
+    visit_state: dict[rdflib.term.Node, int] = {}
+
+    def _check_acyclic(node: rdflib.term.Node, trail: list[str]) -> None:
+        st = visit_state.get(node, 0)
+        if st == 1:
+            raise UnsupportedConstraint(
+                f"Cyclic sh:node dependency detected: {' -> '.join(trail + [shapes[node]])}"
+            )
+        if st == 2:
+            return
+        visit_state[node] = 1
+        for nxt in adj[node]:
+            _check_acyclic(nxt, trail + [shapes[node]])
+        visit_state[node] = 2
+
+    for s in sorted(shapes, key=lambda n: shapes[n]):
+        if visit_state.get(s, 0) == 0:
+            _check_acyclic(s, [])
 
     defs: dict[str, Any] = {}
     if profile == "check":
@@ -331,19 +369,27 @@ def compile_shape_graph(
                 raise UnsupportedConstraint(f"Duplicate sh:property for {key!r} on {shape}")
 
             val_schema = _value_schema(ps, key)
+            is_node_ref = shacl_graph.value(ps, SH.node) is not None
             min_c = int(shacl_graph.value(ps, SH.minCount) or 0)
             max_c_node = shacl_graph.value(ps, SH.maxCount)
             max_c = int(max_c_node) if max_c_node is not None else None
 
-            if max_c == 1 or (profile == "decode" and min_c <= 1):
+            if max_c == 1 or (legacy_scalar_decode and profile == "decode" and min_c <= 1):
                 props[key] = val_schema
+            elif profile == "decode" and min_c > 1 and not is_node_ref:
+                raise UnsupportedConstraint(
+                    f"{key}: decode profile cannot enforce sh:minCount={min_c} >= 2 on "
+                    "non-object values without dynamic uniqueItems"
+                )
             else:
                 arr: dict[str, Any] = {
                     "type": "array",
                     "items": val_schema,
                     "minItems": max(1, min_c),
                 }
-                if profile == "check":
+                # RDF set semantics: uniqueItems only needed for non-object minCount >= 2;
+                # keep in `check` mode on non-object properties to reject canonical duplicates.
+                if profile == "check" and not is_node_ref:
                     arr["uniqueItems"] = True
                 if max_c is not None:
                     arr["maxItems"] = max_c
@@ -417,11 +463,17 @@ def compile_shape(
     profile: Literal["check", "decode"] = "check",
     shapes_dir: Path = Path("shapes"),
     context_path: Optional[Path] = None,
+    legacy_scalar_decode: bool = False,
 ) -> dict[str, Any]:
     """Compile a registered shape by `shape_id` for profile `check` or `decode`."""
     g, pinned_ctx, root_class, namespace, _ = _load_shape_spec(shape_id, shapes_dir, context_path)
     return compile_shape_graph(
-        g, pinned_ctx, root_class=root_class, profile=profile, namespace=namespace
+        g,
+        pinned_ctx,
+        root_class=root_class,
+        profile=profile,
+        namespace=namespace,
+        legacy_scalar_decode=legacy_scalar_decode,
     )
 
 
@@ -441,10 +493,11 @@ def fragment_report(
 
     approximations = (
         "Canonical JSON-LD subset only: no null, @id/id, @graph/@reverse/@set/@list/@value, "
-        "or nested @context.",
-        "Nested NodeShapes always emit explicit @type.",
-        "decode profile restricts optional/singleton-capable multi-valued properties "
-        "(minCount <= 1) to single values so token masks need not enforce set uniqueItems.",
+        "or nested @context; propertyNames blocks all other JSON-LD 1.1 @-keywords.",
+        "Nested NodeShapes always emit explicit @type; sh:node dependency graph must be acyclic.",
+        "v1.1 decode profile supports multi-valued arrays for all minCount <= 1 and sh:node "
+        "properties (RDF set semantics guarantees 1 <= |set| <= maxCount without uniqueItems); "
+        "legacy_scalar_decode=True reproduces the v1.0 single-value restriction.",
         "decode profile restricts untyped SHACL properties to plain strings.",
     )
     return FragmentReport(

@@ -124,9 +124,9 @@ _TRANSLATIONS: dict[str, tuple[ConstructStatus, str, str]] = {
         "uniqueItems preserves RDF set cardinality",
     ),
     "sh:maxCount": (
-        "approximated",
-        "single value (maxCount=1 or decode) / array maxItems (check)",
-        "decode profile restricts minCount<=1 multi-valued properties to singletons",
+        "compiled",
+        "single value (maxCount=1) / bounded array maxItems (check & decode v1.1)",
+        "v1.0 decode used singletons (legacy_scalar_decode=True); lifted in v1.1",
     ),
     "sh:minLength": ("compiled", "minLength", ""),
     "sh:maxLength": ("compiled", "maxLength", ""),

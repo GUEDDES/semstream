@@ -40,9 +40,8 @@ def test_all_four_shapes_compile_and_accept_valid_example(shape_id: str, profile
     valid_doc = json.loads(
         (SHAPES_DIR / "examples" / shape_id / "valid_01.json").read_text(encoding="utf-8")
     )
-    # In decode profile, multi-valued properties like keywords=["a","b"] may be approximated to 1
-    if profile == "check":
-        assert val.is_valid(valid_doc), list(val.iter_errors(valid_doc))
+    # In v1.1, both check and decode profiles accept valid multi-valued canonical documents
+    assert val.is_valid(valid_doc), list(val.iter_errors(valid_doc))
 
 
 def test_supported_extra_constructs_in_hasvalue_minmax_nodekind() -> None:
@@ -193,14 +192,14 @@ def test_decode_schema_accepted_by_lm_format_enforcer(shape_id: str) -> None:
     lmfe = pytest.importorskip("lmformatenforcer")
     schema = compile_shape(shape_id, profile="decode", shapes_dir=SHAPES_DIR)
 
-    # Check a singleton-normalized valid document is accepted character by character
+    # Check BOTH the original (possibly multi-valued) and singleton-normalized valid documents
     doc = json.loads(
         (SHAPES_DIR / "examples" / shape_id / "valid_01.json").read_text(encoding="utf-8")
     )
-    # In decode profile, list properties with minCount <= 1 are compiled to single values
-    for k, v in list(doc.items()):
+    doc_single = dict(doc)
+    for k, v in list(doc_single.items()):
         if isinstance(v, list) and v:
-            doc[k] = v[0]
+            doc_single[k] = v[0]
 
     def _accepts(text: str) -> bool:
         parser = lmfe.JsonSchemaParser(schema)
@@ -211,7 +210,8 @@ def test_decode_schema_accepted_by_lm_format_enforcer(shape_id: str) -> None:
         return parser.can_end()
 
     assert _accepts(json.dumps(doc, ensure_ascii=False))
-    bad = dict(doc)
+    assert _accepts(json.dumps(doc_single, ensure_ascii=False))
+    bad = dict(doc_single)
     bad["unknownKeyForbidden"] = "x"
     assert not _accepts(json.dumps(bad, ensure_ascii=False))
 

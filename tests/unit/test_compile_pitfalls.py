@@ -45,10 +45,19 @@ def test_pitfall_1_null_values_rejected() -> None:
 
 def test_pitfall_2_arrays_unique_items_and_no_nested_arrays() -> None:
     v = _check_validator()
-    # Duplicated array elements rejected (RDF sets collapse duplicates)
+    # Non-object literal arrays reject duplicates in check profile (uniqueItems: true)
+    dup_kw = _valid_product()
+    dup_kw["image"] = ["https://example.org/a.png", "https://example.org/a.png"]
+    assert not v.is_valid(dup_kw)
+
+    # Distinct sh:node objects create fresh blank nodes per array element, so identical
+    # sub-object JSON values still expand to distinct RDF triples under set semantics
     dup_offers = _valid_product()
     dup_offers["offers"] = [dup_offers["offers"], copy.deepcopy(dup_offers["offers"])]
-    assert not v.is_valid(dup_offers)
+    assert v.is_valid(dup_offers)
+    assert ShaclValidator(shapes_dir=SHAPES_DIR, context_path=CONTEXT_PATH).validate(
+        dup_offers, "product"
+    ).conforms is True
 
     # Nested array rejected
     nested_img = _valid_product()
@@ -218,3 +227,70 @@ def test_pitfall_8_context_coercions_respected() -> None:
             "url": "not a valid uri",
         }
     )
+
+
+def test_pitfall_9_sh_node_cycle_rejected() -> None:
+    ctx = {"@vocab": "http://schema.org/", "type": "@type", "id": "@id"}
+    ttl_cycle = """
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix schema: <http://schema.org/> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+    schema:PersonShape a sh:NodeShape ;
+        sh:targetClass schema:Person ;
+        sh:closed true ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [
+            sh:path schema:name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1
+        ] ;
+        sh:property [ sh:path schema:knows ; sh:node schema:PersonShape ; sh:maxCount 1 ] .
+    """
+    g = rdflib.Graph()
+    g.parse(data=ttl_cycle, format="turtle")
+    with pytest.raises(UnsupportedConstraint, match="Cyclic sh:node"):
+        compile_shape_graph(g, ctx, root_class="Person", profile="check")
+
+
+def test_pitfall_10_multivalued_decode_rdf_set_soundness() -> None:
+    # In v1.1 decode profile, duplicate literal entries in a minCount<=1 array stay SHACL-sound
+    # under RDF set semantics (1 <= |set| <= k <= maxCount).
+    dec = jsonschema.Draft202012Validator(
+        compile_shape("dataset", profile="decode", shapes_dir=SHAPES_DIR)
+    )
+    val = ShaclValidator(shapes_dir=SHAPES_DIR, context_path=CONTEXT_PATH)
+    doc = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "Climate observations",
+        "keywords": ["climate", "climate", "temperature"],
+    }
+    assert dec.is_valid(doc)
+    assert val.validate(doc, "dataset").conforms is True
+
+    # Legacy v1.0 scalar mode still reproduces the singleton restriction when explicitly requested
+    dec_legacy = jsonschema.Draft202012Validator(
+        compile_shape("dataset", profile="decode", shapes_dir=SHAPES_DIR, legacy_scalar_decode=True)
+    )
+    assert not dec_legacy.is_valid(doc)
+
+    # Non-object sh:minCount >= 2 in decode profile raises UnsupportedConstraint (needs uniqueItems)
+    ctx = {"@vocab": "http://schema.org/", "type": "@type", "id": "@id"}
+    ttl_min2 = """
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix schema: <http://schema.org/> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+    schema:PairShape a sh:NodeShape ;
+        sh:targetClass schema:Thing ;
+        sh:closed true ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [
+            sh:path schema:keywords ; sh:datatype xsd:string ; sh:minCount 2 ; sh:maxCount 5
+        ] .
+    """
+    g = rdflib.Graph()
+    g.parse(data=ttl_min2, format="turtle")
+    with pytest.raises(UnsupportedConstraint, match="minCount=2"):
+        compile_shape_graph(g, ctx, root_class="Thing", profile="decode")

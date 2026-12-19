@@ -22,8 +22,8 @@ The repository implements and compares **three SHACL enforcement loci** plus two
 
 1. **Constrain (decoding time) — `A1`:** A context-relative SHACL-to-JSON-Schema compiler (`compile_check` / `compile_decode`) verified with **0 soundness violations across 40,000 differential tests** against offline `pySHACL`, enforced via `llguidance` token-logit masks.
 2. **Repair (post-generation) — materialized outputs of `A0`–`A4`:** Deterministic, shape-derived repair operators guaranteeing **zero ungrounded value insertions** relative to the input payload.
-3. **Learn (training time) — `A2`, `A2G`, `A3`, `A4`, `A5`, `A6`:** Prequential, day-end isolated QLoRA (`r=8, alpha=32`, 20% source-stratified replay, masked target-only cross-entropy loss) governed by a four-signal **label-free promotion gate** (`LabelFreeGate`: SHACL validity, payload grounding, coverage, and three metamorphic relations on an unlabeled `n = 100` holdout) or `GoldGate` (`A2G`, `n = 200` labeled validation).
-4. **Baselines:** Frozen unconstrained decoding (`A0`), valid-only causal placebo (`A5`), frontier teacher distillation (`A3`, `claude-opus-5-5`), gold-supervised oracle ceiling (`A4`), learn-then-constrain replay (`A6`: `A2` LoRA adapters under `llguidance`), declarative mapping synthesis (`BMAP`), and static rules (`BRULES`).
+3. **Learn (training time) — `A2`, `A2G`, `A3`, `A4`, `A5`, `A6`:** Prequential, day-end isolated QLoRA (`r=8, alpha=32, dropout=0.1, lr=2e-4, epochs=2, M=25`, 20% source-stratified replay, masked target-only cross-entropy loss) governed by a **three-signal conjunctive label-free promotion gate** (`LabelFreeGate`: SHACL validity `tol=0.00`, payload grounding `tol=0.02`, and three metamorphic relations `tol=0.05` on `n = 20` of the unlabeled `n = 100` holdout; `coverage` was pilot diagnostic `E08` only) or `GoldGate` (`A2G`, `n = 200` labeled validation).
+4. **Baselines:** Frozen unconstrained decoding (`A0`), valid-only causal placebo (`A5`), teacher distillation via third-party relay (`A3`, `claude-opus-5-5`), gold-supervised targets under `LabelFreeGate` (`A4`, 92.3% updates rejected; not an unconstrained upper bound), learn-then-constrain replay (`A6`: `A2` LoRA adapters under `llguidance`), declarative mapping synthesis (`BMAP`), and legacy e-commerce rules (`BRULES`).
 
 ### Benchmark: `SemStream-Pairs v1`
 - **3,960 deduplicated entities** across 5 sources and 4 closed Schema.org classes (`Dataset`, `ScholarlyArticle`, `JobPosting`, `Product`), organized into disjoint splits: `pilot` (300), `holdout` (100, unlabeled), `val` (200), and `stream` (3,360 = 28 days × 120 entities/day across 4 distribution-drift phases `P1`–`P4`).
@@ -62,13 +62,13 @@ Of eight pre-specified hypotheses, **four are supported** (`H1a`, `H1b`, `H2a`, 
 | `A2` (learn, label-free) | 74.96 ± 0.82 | 93.43 | 50.52 ± 1.69 | 52.71 | 40.31 | 65.9 | 321.8 | $0 |
 | `A2G` (learn, gold gate) | 82.84 ± 5.79 | 94.60 | 51.46 ± 1.63 | **52.93** | 40.51 | 59.2 | 293.2 | $0 |
 | `A3` (teacher) | 74.46 ± 11.54 | 89.02 | 51.17 ± 2.35 | 52.88 | 48.51 | 89.2‡ | 396.4‡ | ~$22–23/seed |
-| `A4` (oracle ceiling)* | 58.00 ± 4.31 | 82.71 | 53.40 ± 2.02 | 56.13 | 44.48 | 120.3 | 586.5 | $0 |
+| `A4` (gold, gated)* | 58.00 ± 4.31 | 82.71 | 53.40 ± 2.02 | 56.13 | 44.48 | 120.3 | 586.5 | $0 |
 | `A5` (placebo) | 25.07 ± 14.07 | 76.02 | 31.26 ± 4.38 | 45.01 | 15.43 | 120.6 | 581.5 | $0 |
 | `A6` (`A2` + `A1`) | **98.70 ± 1.95** | **98.70** | **51.57 ± 1.66** | 51.57 | 52.41 | 30.4§ | 144.9§ | $0 |
 | `BMAP` (mapping DSL) | 78.05 ± 10.58 | 80.51 | 43.55 ± 8.28 | 44.29 | 9.80 | 13.3 | 19.9 | $0 |
 | `BRULES` (rules) | 0.00 ± 0.00 | 0.00 | 7.93 ± 0.00 | 7.93 | 0.00 | 0.1 | 0.0 | $0 |
 
-<sub>* `A4` trains on reference targets (upper-bound oracle, excluded from bolding). ‡ Contiguous `seed_67` on RTX 4090. § Replay inference only (amortized sequential runtime including `A2` training: 96.3 min). Cross-arm rank correlation between external provider gold and the 88 stream-overlapping dual-human-audited entities: **Spearman `ρ = 0.9394` (`p < 0.0001`)**.</sub>
+<sub>* `A4` trains on provider-gold targets under `LabelFreeGate` (`92.3%` updates rejected; excluded from bolding, not an unconstrained upper bound). ‡ Contiguous warm-cached `seed_67` on RTX 4090. § Replay inference only; online dual-pass shadow deployment including `A2` training costs **96.4 min** and **466.7 Wh** (`2.04×` `A1` energy). Strictly external human-audited subset (`n = 69`, excluding 19 WDC entities): **`A6` ranks #1 (`48.77%`)**, all-10 Spearman `ρ = 0.7697` (`p = 0.0092`), top-6 `ρ = -0.0857` (`p = 0.8717`). Full 88-entity stream overlap (incl. 19 WDC): `ρ = 0.9394`.</sub>
 
 ### Cross-Model Replication (`A0`, `A1`, `A2`, `A5`, External `n = 2,282`/seed)
 
@@ -78,8 +78,8 @@ Of eight pre-specified hypotheses, **four are supported** (`H1a`, `H1b`, `H2a`, 
 ### Key Caveats & Post-Hoc Decode-Profile Ceiling
 
 - **Binary gap saturation & omissions:** `Gap|Valid` is saturated (`96.49%`–`100%` across neural arms) and dominated by omitted triples (`82,248` for `A1` vs. `37,293` across format, role, and fabrication combined); Macro-F1 and triple error counts are the informative metrics.
-- **Decode-profile ceiling (`scripts/decode_profile_ceiling.py`, [`decode_profile_ceiling.json`](results_summary/confirmatory_v1/decode_profile_ceiling.json)):** Because `compile_decode` narrows multi-valued properties (`sh:minCount <= 1`) to a single value, `1,484 / 2,282` (`65.03%`) external entities contain unreachable reference triples (`6,110 / 28,878 = 21.16%`), capping `A1`/`A6` Macro-F1 at `89.42%` (at most `44.6%` of `A1` omissions; `100.0%` ceiling on single-valued WDC). This confounds `A2 vs. A1` on the external track (whereas `A6 vs. A1`, `+3.92 pts`, shares the same `decode` profile and is unconfounded). `A1` leads `A2` on single-valued WDC (`71.51%` vs. `68.05%`), on the 88-entity human-audited subset (`51.85%` vs. `50.73%`), and in downstream KG query F1 (`58.99%` vs. `40.31%`).
-- **Model dependence & ceiling caveats:** `A0` truncates `50.17%` of outputs on `Phi-4-mini`, inflating gains over `A0`; on `Qwen2.5-3B` (stronger free baseline), `A2` exceeds placebo `A5` by `+1.99 pts` across 3 descriptive seeds. `A4` had `92.3%` (`132/143`) of its updates rejected by `LabelFreeGate` and is therefore not an unconstrained upper bound. The dual-human audit measures reference *precision*, not completeness, and the protocol freeze is a self-administered public git tag (`prereg-v1.0`, commit `a75825b`). Absolute fidelity remains moderate (~50% Macro-F1 for the best non-oracle arms).
+- **Decode-profile ceiling & `v1.1` compiler fix (`scripts/decode_profile_ceiling.py`, [`decode_profile_ceiling.json`](results_summary/confirmatory_v1/decode_profile_ceiling.json)):** In the locked `v1.0` run, `compile_decode` narrowed multi-valued properties (`sh:minCount <= 1`) to a single value, making `6,110 / 28,878` (`21.16%`) external reference triples unreachable on `1,484 / 2,282` (`65.03%`) entities (Macro-F1 ceiling `89.42%`; `100.0%` on single-valued WDC). Under RDF set semantics, `uniqueItems` is unnecessary when `sh:minCount <= 1` or on `sh:node` properties: **compiler `v1.1` lifts this restriction (`legacy_scalar_decode=False`), adds explicit `sh:node` acyclicity checking, reaches `100.0%` reference ceiling (`--v11`), and passes `0 / 40,000` differential soundness violations against `pySHACL`.** Zero-API-cost RTX 4090 re-execution scripts (`list-enabled A1/A6`, cross-model `A6`, ungated `A4_ORACLE`, `S=8` seeds `73, 89`, `A0` `max_new_tokens=640`, and 1-turn `pySHACL`-feedback baseline) are packaged in `configs/revision/` and `scripts/run_tier2_revision_rtx4090.py` (`results/confirmatory_v2/`, keeping `prereg/lock.json` untouched).
+- **Model dependence & ceiling caveats:** `A0` truncates `50.17%` of outputs on `Phi-4-mini`, inflating gains over `A0`; on `Qwen2.5-3B` (stronger free baseline), `A2` exceeds placebo `A5` by `+1.99 pts` across 3 descriptive seeds. `A4` had `92.3%` (`132/143`) of its updates rejected by `LabelFreeGate` and is therefore not an unconstrained upper bound. The dual-human audit measures reference *precision*, not completeness, and the protocol freeze is a self-administered public git tag (`prereg-v1.0`, commit `a75825b`). Absolute fidelity remains moderate (~50% Macro-F1 for the best non-gated-gold arms).
 
 ---
 
@@ -149,7 +149,14 @@ uv run semstream run --study configs/study/confirmatory.yaml --model phi4-mini -
 # 5. Recompute confirmatory statistical tables, post-hoc ceiling, & figures from raw logs
 uv run python scripts/build_confirmatory_suite.py
 uv run python scripts/decode_profile_ceiling.py --out results_summary/confirmatory_v1/decode_profile_ceiling.json
+uv run python scripts/decode_profile_ceiling.py --v11   # verify 100.0% ceiling under v1.1 compiler
 uv run semstream report --study configs/study/confirmatory.yaml --out paper/generated
+
+# 6. Optional Tier-2 RTX 4090 revision package (0 USD API; writes to results/confirmatory_v2/)
+uv run python scripts/run_tier2_revision_rtx4090.py --phase 1   # list-enabled v1.1 A1 & A6
+uv run python scripts/run_tier2_revision_rtx4090.py --phase 2   # A6 on Qwen2.5-3B & SmolLM2-1.7B
+uv run python scripts/run_tier2_revision_rtx4090.py --phase 3   # ungated A4_ORACLE (6 seeds)
+uv run python scripts/run_tier2_revision_rtx4090.py --phase 4   # S=8 seeds (73,89) + A0-640 + self-refine
 ```
 
 ---

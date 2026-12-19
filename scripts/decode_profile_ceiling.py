@@ -81,6 +81,11 @@ def main() -> None:
     parser.add_argument("--dataset-dir", type=Path, default=Path("data/built/semstream_pairs_v1"))
     parser.add_argument("--shapes-dir", type=Path, default=Path("shapes"))
     parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument(
+        "--v11",
+        action="store_true",
+        help="Use the fixed v1.1 list-enabled decode profile (default: legacy v1.0 scalar mode).",
+    )
     args = parser.parse_args()
 
     records = {}
@@ -102,7 +107,12 @@ def main() -> None:
             rec = records[gold["entity_id"]]
             shape = rec["shape_id"]
             if shape not in schemas:
-                schemas[shape] = compile_shape(shape, profile="decode", shapes_dir=args.shapes_dir)
+                schemas[shape] = compile_shape(
+                    shape,
+                    profile="decode",
+                    shapes_dir=args.shapes_dir,
+                    legacy_scalar_decode=not args.v11,
+                )
             doc = gold["jsonld"]
             kept_doc = project(doc, schemas[shape], schemas[shape], dropped_keys)
             n_gold = sum(canonical_triples(doc).values())

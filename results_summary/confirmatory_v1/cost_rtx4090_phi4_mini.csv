@@ -1,11 +1,11 @@
-arm_id,n_rtx4090_seeds,wall_minutes,latency_s_per_ent_n3360,peak_vram_gb,energy_wh,note
-A0,1,66.12,1.181,7.82,329.79,
-A1,1,56.32,1.006,7.82,229.01,
-A2,6,65.92,1.177,11.59,321.82,
-A2G,5,59.21,1.057,11.6,293.22,
-A3,1,89.18,1.592,11.6,396.38,contiguous seed_67 only (seeds 23/37/41/53 resumed after pauses); excludes external teacher API spend (~$135-$140 total across 6 seeds)
-A4,5,120.27,2.148,11.91,586.46,
-A5,5,120.55,2.153,11.6,581.52,
-A6,6,30.44,0.544,7.79,144.87,replay inference only (amortized sequential wall time including A2 training: 96.3 min)
-BMAP,2,13.31,0.238,7.08,19.93,
-BRULES,2,0.06,0.001,2.61,0.02,
+arm_id,wall_min,latency_s_per_ent,energy_wh,amortized_wall_min,amortized_energy_wh,api_cost_usd_per_seed
+A0,66.1,1.18,329.8,,,0.00
+A1,56.3,1.01,229.0,,,0.00
+A2,65.9,1.18,321.8,,,0.00
+A2G,59.2,1.06,293.2,,,0.00
+A3,89.2,1.59,396.4,,,22-23 (warm cache)
+A4,120.3,2.15,586.5,,,0.00
+A5,120.6,2.15,581.5,,,0.00
+A6,30.4,0.54,144.9,96.4,466.7,0.00
+BMAP,13.3,0.24,19.9,,,0.00
+BRULES,0.1,0.0,0.0,,,0.00
