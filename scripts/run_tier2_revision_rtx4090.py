@@ -27,13 +27,13 @@ import json
 import os
 import shutil
 import subprocess
-import sys
 import time
 import zipfile
 from pathlib import Path
 from typing import Any
 
 from semstream.config import ArmConfig, ModelConfig, StudyConfig, load_yaml_config
+from semstream.eval.runner import evaluate_run_dir
 from semstream.generate.decode import extract_json_object
 from semstream.generate.model import LoadedSLM
 from semstream.generate.prompts import ShapePromptBuilder
@@ -49,10 +49,58 @@ REP_SEEDS_3 = [11, 23, 37]
 CORE_ARMS_S8 = ["A0", "A1", "A2", "A2G", "A5", "A6"]
 
 
+def _sanitize_partial_day(run_dir: Path) -> None:
+    """Truncate partial-day rows in entities.jsonl beyond state.json last_completed_day."""
+    if (run_dir / "DONE").exists():
+        return
+    ent_path = run_dir / "entities.jsonl"
+    if not ent_path.exists():
+        return
+    st_path = run_dir / "state.json"
+    day = 0
+    if st_path.exists():
+        day = int(json.loads(st_path.read_text(encoding="utf-8")).get("last_completed_day", 0))
+    lines = ent_path.read_text(encoding="utf-8").splitlines()
+    keep = day * 120
+    if len(lines) != keep:
+        ent_path.write_text(("\n".join(lines[:keep]) + "\n") if keep else "", encoding="utf-8")
+        print(f"  [CLEAN] {run_dir.name}: {len(lines)} -> {keep} lines (day {day})", flush=True)
+
+
+def _format_eval_line(label: str, eval_path: Path) -> str:
+    d = json.loads(eval_path.read_text(encoding="utf-8"))
+    fp = d["first_pass"]
+    v = fp["validity"]["validity_rate"] * 100
+    vc = fp["validity"]["validity_among_complete"] * 100
+    tr = fp["validity"]["truncation_rate"] * 100
+    pr = fp["fidelity"]["overall"]["macro_precision"] * 100
+    rc = fp["fidelity"]["overall"]["macro_recall"] * 100
+    f1 = fp["fidelity"]["overall"]["macro_f1"] * 100
+    gv = fp["gap"]["gap_over_valid"] * 100
+    kg = fp["downstream_kg_queries"]["macro_f1"] * 100
+    return (
+        f"  {label:30s} | Val={v:5.2f}% (comp={vc:6.2f}%, tr={tr:4.2f}%) "
+        f"| P={pr:5.2f} R={rc:5.2f} F1={f1:5.2f}% | Gap={gv:6.2f}% | KG={kg:5.2f}%"
+    )
+
+
+def _zip_has_eval(zpath: Path) -> bool:
+    if not zpath.exists():
+        return False
+    try:
+        with zipfile.ZipFile(zpath, "r") as zf:
+            return "eval_summary.json" in zf.namelist()
+    except zipfile.BadZipFile:
+        return False
+
+
 def _push_zip(backup_dir: Path, run_dir: Path, tag: str) -> None:
     if not (backup_dir / ".git").exists():
         return
     zpath = backup_dir / f"v2__{tag}.zip"
+    want_eval = (run_dir / "eval_summary.json").exists()
+    if zpath.exists() and (not want_eval or _zip_has_eval(zpath)):
+        return
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         for p in sorted(run_dir.rglob("*")):
             if p.is_file():
@@ -65,6 +113,7 @@ def _push_zip(backup_dir: Path, run_dir: Path, tag: str) -> None:
         ["git", "commit", "-m", f"DONE v2 {tag}"], cwd=backup_dir, check=False
     ).returncode
     if rc == 0:
+        subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=backup_dir, check=False)
         subprocess.run(["git", "push", "origin", "main"], cwd=backup_dir, check=False)
 
 
@@ -77,41 +126,61 @@ def _eval_and_mark(
     tag: str,
 ) -> None:
     if (run_dir / "DONE").exists() and not (run_dir / "eval_summary.json").exists():
-        subprocess.run(
-            [
-                sys.executable,
-                "-m",
-                "semstream.cli",
-                "eval",
-                "--run-dir",
-                str(run_dir),
-                "--gold",
-                str(dataset_dir / "stream_gold.jsonl"),
-                "--records",
-                str(dataset_dir / "stream_records.jsonl"),
-                "--shapes-dir",
-                str(shapes_dir),
-            ],
-            check=True,
+        print(f"  [EVAL] {tag} ...", flush=True)
+        evaluate_run_dir(
+            run_dir,
+            gold_path=dataset_dir / "stream_gold.jsonl",
+            records_path=dataset_dir / "stream_records.jsonl",
+            shapes_dir=shapes_dir,
         )
+        print(_format_eval_line(tag, run_dir / "eval_summary.json"), flush=True)
     if backup_dir is not None and (run_dir / "DONE").exists():
         _push_zip(backup_dir, run_dir, tag)
 
 
-def _copy_a2_adapters(
-    v1_root: Path, v2_root: Path, model_id: str, seed: int
+def _has_adapters(run_dir: Path) -> bool:
+    ad = run_dir / "adapters"
+    return (run_dir / "DONE").exists() and ad.exists() and any(ad.iterdir())
+
+
+def _ensure_a2_adapters(
+    *,
+    study_cfg: StudyConfig,
+    configs_dir: Path,
+    dataset_dir: Path,
+    shapes_dir: Path,
+    v1_root: Path,
+    v2_root: Path,
+    backup_dir: Path | None,
+    model_id: str,
+    seed: int,
 ) -> None:
-    """Copy existing A2 adapter checkpoints (without re-training!) so A6 can replay them."""
-    src = v1_root / model_id / "A2" / f"seed_{seed}"
+    """Ensure A2 adapters exist in v2 for A6 replay (copy from v1 or run A2 cleanly into v2)."""
     dst = v2_root / model_id / "A2" / f"seed_{seed}"
-    if dst.exists() and (dst / "DONE").exists():
+    if _has_adapters(dst):
         return
-    if not src.exists():
-        raise FileNotFoundError(
-            f"Missing A2 run at {src}; needed as replay source for A6 ({model_id}/seed_{seed})."
-        )
-    dst.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(src, dst, dirs_exist_ok=True)
+    src = v1_root / model_id / "A2" / f"seed_{seed}"
+    if _has_adapters(src):
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copytree(src, dst, dirs_exist_ok=True)
+        print(f"  [COPY-A2] {model_id}/A2/seed_{seed} copied from v1 to v2", flush=True)
+        return
+    print(
+        f"  [AUTO-A2] Missing adapters for {model_id}/A2/seed_{seed} in v1; "
+        "running A2 into v2 first...",
+        flush=True,
+    )
+    _run_one(
+        study_cfg=study_cfg,
+        arm_yaml=configs_dir / "arms/a2.yaml",
+        model_id=model_id,
+        seed=seed,
+        v2_root=v2_root,
+        configs_dir=configs_dir,
+        dataset_dir=dataset_dir,
+        shapes_dir=shapes_dir,
+        backup_dir=backup_dir,
+    )
 
 
 def _run_one(
@@ -133,7 +202,15 @@ def _run_one(
     tag = f"{model_id}__{arm_cfg.arm_id}__seed_{seed}"
     if (out_dir / "DONE").exists():
         print(f"[SKIP] {tag} already DONE", flush=True)
+        _eval_and_mark(
+            out_dir,
+            dataset_dir=dataset_dir,
+            shapes_dir=shapes_dir,
+            backup_dir=backup_dir,
+            tag=tag,
+        )
         return
+    _sanitize_partial_day(out_dir)
     t0 = time.time()
     print(f"[START] {tag}", flush=True)
     res = run_stream(
@@ -158,6 +235,7 @@ def _run_a0_maxtok_diag(
     dataset_dir: Path,
     shapes_dir: Path,
     v2_root: Path,
+    backup_dir: Path | None = None,
     max_new_tokens: int = 640,
     seed: int = 11,
 ) -> None:
@@ -175,7 +253,7 @@ def _run_a0_maxtok_diag(
         configs_dir=configs_dir,
         dataset_dir=dataset_dir,
         shapes_dir=shapes_dir,
-        backup_dir=None,
+        backup_dir=backup_dir,
     )
 
 
@@ -185,6 +263,7 @@ def _run_pyshacl_feedback_baseline(
     dataset_dir: Path,
     shapes_dir: Path,
     v2_root: Path,
+    backup_dir: Path | None = None,
     model_id: str = "phi4-mini",
     seed: int = 11,
     max_new_tokens: int = 320,
@@ -193,6 +272,8 @@ def _run_pyshacl_feedback_baseline(
     out_dir = v2_root / model_id / "SELF_REFINE_1T" / f"seed_{seed}"
     if (out_dir / "DONE").exists():
         print("[SKIP] SELF_REFINE_1T already DONE", flush=True)
+        if backup_dir is not None:
+            _push_zip(backup_dir, out_dir, f"{model_id}__SELF_REFINE_1T__seed_{seed}")
         return
     out_dir.mkdir(parents=True, exist_ok=True)
     set_global_seed(seed)
@@ -288,11 +369,100 @@ def _run_pyshacl_feedback_baseline(
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     (out_dir / "DONE").write_text(json.dumps(summary) + "\n", encoding="utf-8")
     print(f"[END] SELF_REFINE_1T: {summary}", flush=True)
+    if backup_dir is not None:
+        _push_zip(backup_dir, out_dir, f"{model_id}__SELF_REFINE_1T__seed_{seed}")
+
+
+def _build_phase_jobs(phase: str, configs_dir: Path) -> list[dict[str, Any]]:
+    jobs: list[dict[str, Any]] = []
+    if phase == "1":
+        for s in PRIMARY_SEEDS_6:
+            jobs.append({"model": "phi4-mini", "arm_yaml": configs_dir / "arms/a1.yaml", "seed": s})
+        for m in ("qwen25-3b", "smollm2-1.7b"):
+            for s in REP_SEEDS_3:
+                jobs.append({"model": m, "arm_yaml": configs_dir / "arms/a1.yaml", "seed": s})
+        for s in PRIMARY_SEEDS_6:
+            jobs.append(
+                {
+                    "model": "phi4-mini",
+                    "arm_yaml": configs_dir / "arms/a6.yaml",
+                    "seed": s,
+                    "copy_a2": True,
+                }
+            )
+    elif phase == "2":
+        for m in ("qwen25-3b", "smollm2-1.7b"):
+            for s in REP_SEEDS_3:
+                jobs.append(
+                    {
+                        "model": m,
+                        "arm_yaml": configs_dir / "arms/a6.yaml",
+                        "seed": s,
+                        "copy_a2": True,
+                    }
+                )
+    elif phase == "3":
+        for s in PRIMARY_SEEDS_6:
+            jobs.append(
+                {
+                    "model": "phi4-mini",
+                    "arm_yaml": configs_dir / "revision/arms/a4_oracle.yaml",
+                    "seed": s,
+                }
+            )
+    elif phase == "4":
+        for s in EXTRA_SEEDS_2:
+            for a in CORE_ARMS_S8:
+                jobs.append(
+                    {
+                        "model": "phi4-mini",
+                        "arm_yaml": configs_dir / f"arms/{a.lower()}.yaml",
+                        "seed": s,
+                    }
+                )
+    return jobs
+
+
+def _eval_all_done(
+    *,
+    v2_root: Path,
+    dataset_dir: Path,
+    shapes_dir: Path,
+    backup_dir: Path | None,
+) -> None:
+    print(f"=== Eval-only scan: {v2_root} ===", flush=True)
+    if not v2_root.exists():
+        print("  (directory does not exist yet)", flush=True)
+        return
+    done_dirs = sorted(d.parent for d in v2_root.rglob("DONE"))
+    for run_dir in done_dirs:
+        rel = run_dir.relative_to(v2_root).as_posix()
+        tag = rel.replace("/", "__")
+        if "SELF_REFINE_1T" in rel:
+            if backup_dir is not None:
+                _push_zip(backup_dir, run_dir, tag)
+            print(f"  [SELF_REFINE_1T] {rel} (DONE)", flush=True)
+            continue
+        _eval_and_mark(
+            run_dir,
+            dataset_dir=dataset_dir,
+            shapes_dir=shapes_dir,
+            backup_dir=backup_dir,
+            tag=tag,
+        )
+    print("\n=== SUMMARY OF ALL EVALUATED V2 RUNS (v1.1 list-enabled) ===", flush=True)
+    for ev in sorted(v2_root.rglob("eval_summary.json")):
+        rel = ev.parent.relative_to(v2_root).as_posix()
+        print(_format_eval_line(rel, ev), flush=True)
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run Tier-2 KBS revision experiments (0 USD API).")
-    parser.add_argument("--phase", type=int, choices=[1, 2, 3, 4], required=True)
+    parser.add_argument(
+        "--phase",
+        choices=["1", "2", "3", "4", "all", "eval-only"],
+        required=True,
+    )
     parser.add_argument("--configs-dir", type=Path, default=Path("configs"))
     parser.add_argument("--dataset-dir", type=Path, default=Path("data/built/semstream_pairs_v1"))
     parser.add_argument("--shapes-dir", type=Path, default=Path("shapes"))
@@ -302,6 +472,15 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
+    if args.phase == "eval-only":
+        _eval_all_done(
+            v2_root=args.v2_root,
+            dataset_dir=args.dataset_dir,
+            shapes_dir=args.shapes_dir,
+            backup_dir=args.backup_dir,
+        )
+        return
+
     study_raw = load_yaml_config(args.configs_dir / "study/confirmatory.yaml", StudyConfig).model_dump()
     study_raw["study_id"] = "confirmatory_v2"
     study_cfg = StudyConfig.model_validate(study_raw)
@@ -309,93 +488,61 @@ def main() -> None:
     # Confirm revision configs live strictly outside frozen protocol lock
     os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
-    jobs: list[dict[str, Any]] = []
-    if args.phase == 1:
-        for s in PRIMARY_SEEDS_6:
-            jobs.append({"model": "phi4-mini", "arm_yaml": args.configs_dir / "arms/a1.yaml", "seed": s})
-        for s in PRIMARY_SEEDS_6:
-            jobs.append(
-                {
-                    "model": "phi4-mini",
-                    "arm_yaml": args.configs_dir / "arms/a6.yaml",
-                    "seed": s,
-                    "copy_a2": True,
-                }
-            )
-        for m in ("qwen25-3b", "smollm2-1.7b"):
-            for s in REP_SEEDS_3:
-                jobs.append({"model": m, "arm_yaml": args.configs_dir / "arms/a1.yaml", "seed": s})
-    elif args.phase == 2:
-        for m in ("qwen25-3b", "smollm2-1.7b"):
-            for s in REP_SEEDS_3:
-                jobs.append(
-                    {
-                        "model": m,
-                        "arm_yaml": args.configs_dir / "arms/a6.yaml",
-                        "seed": s,
-                        "copy_a2": True,
-                    }
+    phases = ["1", "2", "3", "4"] if args.phase == "all" else [args.phase]
+    for ph in phases:
+        jobs = _build_phase_jobs(ph, args.configs_dir)
+        print(f"=== Tier-2 Phase {ph}: {len(jobs)} stream jobs ===", flush=True)
+        for j in jobs:
+            print(f"  - {j['model']} / {j['arm_yaml'].stem.upper()} / seed_{j['seed']}", flush=True)
+        if ph == "4":
+            print("  - phi4-mini / A0 max_new_tokens=640 diagnostic / seed_11", flush=True)
+            print("  - phi4-mini / SELF_REFINE_1T (pySHACL feedback) / seed_11", flush=True)
+        if args.dry_run:
+            continue
+
+        for j in jobs:
+            if j.get("copy_a2"):
+                _ensure_a2_adapters(
+                    study_cfg=study_cfg,
+                    configs_dir=args.configs_dir,
+                    dataset_dir=args.dataset_dir,
+                    shapes_dir=args.shapes_dir,
+                    v1_root=args.v1_root,
+                    v2_root=args.v2_root,
+                    backup_dir=args.backup_dir,
+                    model_id=j["model"],
+                    seed=j["seed"],
                 )
-    elif args.phase == 3:
-        for s in PRIMARY_SEEDS_6:
-            jobs.append(
-                {
-                    "model": "phi4-mini",
-                    "arm_yaml": args.configs_dir / "revision/arms/a4_oracle.yaml",
-                    "seed": s,
-                }
+            _run_one(
+                study_cfg=study_cfg,
+                arm_yaml=j["arm_yaml"],
+                model_id=j["model"],
+                seed=j["seed"],
+                v2_root=args.v2_root,
+                configs_dir=args.configs_dir,
+                dataset_dir=args.dataset_dir,
+                shapes_dir=args.shapes_dir,
+                backup_dir=args.backup_dir,
             )
-    elif args.phase == 4:
-        for s in EXTRA_SEEDS_2:
-            for a in CORE_ARMS_S8:
-                jobs.append(
-                    {
-                        "model": "phi4-mini",
-                        "arm_yaml": args.configs_dir / f"arms/{a.lower()}.yaml",
-                        "seed": s,
-                    }
-                )
 
-    print(f"=== Tier-2 Phase {args.phase}: {len(jobs)} stream jobs ===", flush=True)
-    for j in jobs:
-        print(f"  - {j['model']} / {j['arm_yaml'].stem.upper()} / seed_{j['seed']}", flush=True)
-    if args.phase == 4:
-        print("  - phi4-mini / A0 max_new_tokens=640 diagnostic / seed_11", flush=True)
-        print("  - phi4-mini / SELF_REFINE_1T (pySHACL feedback) / seed_11", flush=True)
-    if args.dry_run:
-        return
+        if ph == "4":
+            _run_a0_maxtok_diag(
+                study_cfg=study_cfg,
+                configs_dir=args.configs_dir,
+                dataset_dir=args.dataset_dir,
+                shapes_dir=args.shapes_dir,
+                v2_root=args.v2_root,
+                backup_dir=args.backup_dir,
+            )
+            _run_pyshacl_feedback_baseline(
+                configs_dir=args.configs_dir,
+                dataset_dir=args.dataset_dir,
+                shapes_dir=args.shapes_dir,
+                v2_root=args.v2_root,
+                backup_dir=args.backup_dir,
+            )
 
-    for j in jobs:
-        if j.get("copy_a2"):
-            _copy_a2_adapters(args.v1_root, args.v2_root, j["model"], j["seed"])
-        _run_one(
-            study_cfg=study_cfg,
-            arm_yaml=j["arm_yaml"],
-            model_id=j["model"],
-            seed=j["seed"],
-            v2_root=args.v2_root,
-            configs_dir=args.configs_dir,
-            dataset_dir=args.dataset_dir,
-            shapes_dir=args.shapes_dir,
-            backup_dir=args.backup_dir,
-        )
-
-    if args.phase == 4:
-        _run_a0_maxtok_diag(
-            study_cfg=study_cfg,
-            configs_dir=args.configs_dir,
-            dataset_dir=args.dataset_dir,
-            shapes_dir=args.shapes_dir,
-            v2_root=args.v2_root,
-        )
-        _run_pyshacl_feedback_baseline(
-            configs_dir=args.configs_dir,
-            dataset_dir=args.dataset_dir,
-            shapes_dir=args.shapes_dir,
-            v2_root=args.v2_root,
-        )
-
-    print(f"=== Tier-2 Phase {args.phase} COMPLETE ===", flush=True)
+        print(f"=== Tier-2 Phase {ph} COMPLETE ===", flush=True)
 
 
 if __name__ == "__main__":
