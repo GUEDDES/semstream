@@ -571,11 +571,25 @@ def main() -> None:
         txt = f"{ms[0]:.2f} $\\pm$ {ms[1]:.2f}"
         return f"\\textbf{{{txt}}}" if is_best else txt
 
+    arm_short = {
+        "A0": "Free",
+        "A1": "Constrain",
+        "A2": "Learn+LFG",
+        "A2G": "Learn+GoldG",
+        "A3": "Teacher",
+        "A4": "Gold+LFG",
+        "A5": "Placebo",
+        "A6": "Learn+Constr.",
+        "BMAP": "DSL map",
+        "BRULES": "Rules",
+    }
+
     for a in ARMS_10:
         st = arm_stats[a]
         no = a != "A4"
         gv_txt = f"{st['gv'][0]:.2f}" if st["v"][0] > 0 else "--"
-        label = f"\\texttt{{{a}}}" + ("$^\\dagger$" if a == "A4" else "")
+        dagger = "$^\\dagger$" if a == "A4" else ""
+        label = f"\\texttt{{{a}}}{dagger} ({arm_short[a]})"
         t6.append(
             f"{label} & {_cell(st['v'], no and abs(st['v'][0] - best_v) < 1e-6)} "
             f"& {_cell(st['mv'], no and abs(st['mv'][0] - best_mv) < 1e-6)} "
