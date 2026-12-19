@@ -45,7 +45,7 @@
 | `oa_jsonld_w3c` / `oa_shacl_w3c` / `oa_shacl_llm` | OpenAlex | 5 / 5 / 10 | W3C JSON-LD, SHACL & LLMs |
 | `oa_outlines_willard` / `oa_schemaorg_wdc` | OpenAlex | 5 / 5 | Outlines & WDC Schema.org |
 
-## 3. Retained & Verified References (50 entries)
+## 3. Retained & Verified References (62 entries)
 
 | Key | Year | Topic Section | Verification Source | URL |
 |---|---:|---|---|---|
@@ -88,7 +88,7 @@
 | `li2024drowzee` | 2024 | 3.5 | arXiv API | https://arxiv.org/abs/2405.00648 |
 | `cho2025mtnlp` | 2025 | 3.5 | arXiv API | https://arxiv.org/abs/2511.02108 |
 | `cho2025llmorph` | 2025 | 3.5 | arXiv API | https://arxiv.org/abs/2603.23611 |
-| `zhou2026lgmt` | 2026 | 3.5 | arXiv API | https://arxiv.org/abs/2605.23965 |
+| `zhou2026lgmt` | 2026 | 3.5 | CrossRef API (KBS 2026) | https://doi.org/10.1016/j.knosys.2026.116324 |
 | `hofer2024rml` | 2024 | 3.5 | OpenAlex API | https://ceur-ws.org/Vol-3718/paper6.pdf |
 | `freund2025mappingexample` | 2025 | 3.5 | OpenAlex API | https://ceur-ws.org/Vol-3999/paper5.pdf |
 | `meusel2015schemaerrors` | 2015 | 3.5, 5 | OpenAlex API | https://doi.org/10.1007/978-3-319-18818-8_10 |
@@ -105,6 +105,12 @@
 | `labragayo2018validating` | 2018 | 2.1, 3.2 | CrossRef API | https://doi.org/10.1007/978-3-031-79478-0 |
 | `cyganiak2014rdf11` | 2014 | 2.1 | W3C Recommendation | https://www.w3.org/TR/rdf11-concepts/ |
 | `harris2013sparql11` | 2013 | 2.2 | W3C Recommendation | https://www.w3.org/TR/sparql11-query/ |
+| `yang2025llmkgbsurvey` | 2025 | 1, 3.1 | CrossRef API | https://doi.org/10.1016/j.knosys.2025.113503 |
+| `ciatto2025llmoracles` | 2025 | 3.1 | CrossRef API | https://doi.org/10.1016/j.knosys.2024.112940 |
+| `fadda2026newsclaims` | 2026 | 3.1 | CrossRef API | https://doi.org/10.1016/j.knosys.2026.116890 |
+| `gueddes2026dynagraph` | 2026 | 3.1 | CrossRef API | https://doi.org/10.1007/s10586-026-06436-8 |
+| `li2026llmontology` | 2026 | 3.2 | CrossRef API | https://doi.org/10.1177/22104968261465514 |
+| `rao2026distillation` | 2026 | 3.4 | CrossRef API | https://doi.org/10.1016/j.knosys.2026.115382 |
 
 ## 4. Note on Novelty Claims
 
