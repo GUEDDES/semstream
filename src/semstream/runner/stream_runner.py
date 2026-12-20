@@ -414,6 +414,14 @@ def run_stream(
                     before_train=_before_train if isolated_qlora else None,
                     after_train=_after_train if isolated_qlora else None,
                 )
+                if slm is not None:
+                    if scheduler.active_adapter is not None:
+                        if str(scheduler.active_adapter) != str(
+                            getattr(slm, "active_adapter", None)
+                        ):
+                            slm.attach_lora_adapter(scheduler.active_adapter)
+                    elif getattr(slm, "active_adapter", None) is not None:
+                        slm.detach_adapter()
 
             # Atomic end-of-day checkpoint
             st_out: dict[str, Any] = {

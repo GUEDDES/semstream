@@ -323,6 +323,39 @@ def test_e11_resume_determinism_stream_order_and_baselines(
         r["adapter_id"] == a2_updates[0]["active_adapter_after"] for r in a6_rows if r["day"] >= 2
     )
 
+    # 4. NoGate (A4_ORACLE) with isolated_qlora=True must attach promoted adapter on reloaded SLM
+    monkeypatch.setattr(sched_mod, "train_qlora_isolated", fake_train)
+    arm_a4_oracle = ArmConfig(
+        arm_id="A4_ORACLE",
+        decoder="free",
+        materialize="shape_repair",
+        learning=LearningConfig(
+            targets="gold",
+            trigger=TriggerConfig(type="repaired_failures", threshold=4),
+            replay_ratio=0.20,
+            lora=LoraConfig(r=4, alpha=8, dropout=0.0, learning_rate=1e-4, epochs=1),
+            gate=GateConfig(type="none"),
+        ),
+    )
+    out_a4o = tmp_path / "runs" / "A4_ORACLE" / "seed_11"
+    run_stream(
+        study,
+        arm_a4_oracle,
+        model,
+        11,
+        out_a4o,
+        dataset_dir=ds_dir,
+        shapes_dir=SHAPES_DIR,
+        slm_factory=lambda _: _MockSLM(),
+        isolated_qlora=True,
+        enforce_prereg=False,
+    )
+    a4o_updates = read_jsonl(out_a4o / "updates.jsonl")
+    assert len(a4o_updates) >= 1
+    a4o_rows = read_jsonl(out_a4o / "entities.jsonl")
+    assert all(r["adapter_id"] is None for r in a4o_rows if r["day"] == 1)
+    assert all(r["adapter_id"] is not None for r in a4o_rows if r["day"] >= 2)
+
 
 def test_e17_prereg_lock_fails_on_single_char_edit_and_blocks_confirmatory(tmp_path: Path) -> None:
     # Copy minimal frozen config tree into tmp_path to test 1-character mutation safely
