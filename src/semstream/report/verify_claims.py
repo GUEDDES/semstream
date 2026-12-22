@@ -53,6 +53,9 @@ def verify_paper_claims(
     paper_dir = Path(paper_dir)
     num_path = numbers_tex or (paper_dir / "generated" / "numbers.tex")
     defined = _load_defined_macros(num_path)
+    if numbers_tex is None:
+        for extra_num in sorted((paper_dir / "generated").glob("numbers_*.tex")):
+            defined |= _load_defined_macros(extra_num)
     violations: list[ClaimViolation] = []
 
     if not num_path.exists():

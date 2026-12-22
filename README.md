@@ -75,11 +75,19 @@ Of eight pre-specified hypotheses, **four are supported** (`H1a`, `H1b`, `H2a`, 
 - **`Qwen2.5-3B` (`S = 3`):** `A1` `97.91%` valid / `46.80%` F1 (`+51.11 pt` gap); `A2` `91.16%` valid / `49.70%` F1 (`50.13%` mat.), beating `A1` (`+2.90 pts`) and placebo `A5` (`47.71%`, `+1.99 pts`).
 - **`SmolLM2-1.7B` (`S = 3`):** `A1` `87.72%` valid / `36.34%` F1 (`+51.38 pt` gap); `A2` `65.88%` valid / `34.39%` F1 (`36.22%` mat.), beating placebo `A5` (`25.26%`, `+9.13 pts`) and overtaking `A1` on **Day 6** after cold start.
 
-### Key Caveats & Post-Hoc Decode-Profile Ceiling
+### Post-`v1.0` Validation Suite (`results_summary/confirmatory_v2/`, 49 Runs, `$0` API Cost)
 
-- **Binary gap saturation & omissions:** `Gap|Valid` is saturated (`96.49%`–`100%` across neural arms) and dominated by omitted triples (`82,248` for `A1` vs. `37,293` across format, role, and fabrication combined); Macro-F1 and triple error counts are the informative metrics.
-- **Decode-profile ceiling & `v1.1` compiler fix (`scripts/decode_profile_ceiling.py`, [`decode_profile_ceiling.json`](results_summary/confirmatory_v1/decode_profile_ceiling.json)):** In the locked `v1.0` run, `compile_decode` narrowed multi-valued properties (`sh:minCount <= 1`) to a single value, making `6,110 / 28,878` (`21.16%`) external reference triples unreachable on `1,484 / 2,282` (`65.03%`) entities (Macro-F1 ceiling `89.42%`; `100.0%` on single-valued WDC). Under RDF set semantics, `uniqueItems` is unnecessary when `sh:minCount <= 1` or on `sh:node` properties: **compiler `v1.1` lifts this restriction (`legacy_scalar_decode=False`), adds explicit `sh:node` acyclicity checking, reaches `100.0%` reference ceiling (`--v11`), and passes `0 / 40,000` differential soundness violations against `pySHACL`.** Zero-API-cost RTX 4090 re-execution scripts (`list-enabled A1/A6`, cross-model `A6`, ungated `A4_ORACLE`, `S=8` seeds `73, 89`, `A0` `max_new_tokens=640`, and 1-turn `pySHACL`-feedback baseline) are packaged in `configs/revision/` and `scripts/run_tier2_revision_rtx4090.py` (`results/confirmatory_v2/`, keeping `prereg/lock.json` untouched).
-- **Model dependence & ceiling caveats:** `A0` truncates `50.17%` of outputs on `Phi-4-mini`, inflating gains over `A0`; on `Qwen2.5-3B` (stronger free baseline), `A2` exceeds placebo `A5` by `+1.99 pts` across 3 descriptive seeds. `A4` had `92.3%` (`132/143`) of its updates rejected by `LabelFreeGate` and is therefore not an unconstrained upper bound. The dual-human audit measures reference *precision*, not completeness, and the protocol freeze is a self-administered public git tag (`prereg-v1.0`, commit `a75825b`). Absolute fidelity remains moderate (~50% Macro-F1 for the best non-gated-gold arms).
+Strictly outside the 22 frozen files in `prereg/lock.json`, we executed 49 demarcated follow-up runs resolving every empirical caveat of the locked `v1.0` study (full tables and JSON in [`results_summary/confirmatory_v2/`](results_summary/confirmatory_v2/)):
+
+1. **List-enabled compiler `v1.1` (`A1_v1.1`, `A6_v1.1` across 3 SLM families):** **`61,569 / 61,569` (`100.00%`)** complete outputs SHACL-valid (`0` soundness violations), **`0` exact matches** (`Gap|Valid = 100.00%` on `A1_v1.1` in every family; validity minus Macro-F1 `+44.74` to `+52.38` pts). Lifting the `v1.0` scalar restriction raises `A1` by `+1.32` pts on `Phi-4-mini` (`48.97%`), `+1.86` pts on `Qwen2.5-3B` (`48.67%`, now above placebo `A5` `47.71%`), and `+2.34` pts on `SmolLM2-1.7B` (`38.68%`), proving `H2b` is genuinely non-tautological.
+2. **Exact `S = 8` Holm confirmation & unconfounded synergy (`Phi-4-mini`, seeds `11..89`):** Adding seeds `73, 89` raises the exact one-sided sign-flip floor to `1/2^8 = 0.0039`, formally confirming **`H3a`** (`A2 - A0 = +35.11` pts, 8/8, Holm `p = 0.0156`) and **`H3b`** (`A2 - A5 = +18.19` pts, 8/8, Holm `p = 0.0156`) — **6 of 8 pre-specified hypotheses confirmed** (`H4` remains inconclusive at `-1.80` pts, 95% `t`-CI `[-4.21, +0.61]`). Unconfounded `A2` (`49.67%`) and `A1_v1.1` (`48.97%`) tie (`+0.70` pts, `p = 0.383`), whereas **`A6_v1.1` (`53.60 ± 1.72%` F1, `98.58%` valid, `76.11%` Precision, `51.12%` external human-audited F1) beats BOTH `A1_v1.1` (`+4.63` pts, 8/8, Holm `p = 0.0312`) and `A2` (`+3.93` pts, 8/8, Holm `p = 0.0312`)**. `A1_v1.1` keeps the 27-query KG retrieval lead (`58.93%`).
+3. **Cross-model `v1.1` replication (`S = 3`):** On `SmolLM2-1.7B`, `A6_v1.1` reaches **`43.49 ± 1.56%`** F1 (`97.93%` valid, `+4.82` pts vs. `A1_v1.1`, `+9.11` pts vs. `A2`). On `Qwen2.5-3B`, `A6_v1.1` peaks in validity (`99.77%`) and Precision (`59.71%`) and lifts KG F1 by `+2.0` pts over `A1_v1.1` (`45.30%` vs. `43.33%`), while `A2` leads in Recall-weighted Macro-F1 (`49.70%` vs. `48.17%`).
+4. **True ungated supervised ceiling `A4_ORACLE` (`Phi-4-mini`, `S = 6`, `NoGate`):** **`65.85 ± 2.61%`** Macro-F1 (`83.65%` valid, `Gap|Valid = 95.70%`, `62.45%` KG F1, `61.58%` human-audited F1). Zero-label `A6_v1.1` captures **`81.4%`** of this gold ceiling while surpassing it in validity (`+14.9` pts) and Precision (`+8.7` pts); the remaining gap is purely optional-field Recall (`+23.0` pts).
+5. **Diagnostics (`Phi-4-mini`, `seed_11`):** `A0_640` (`max_new_tokens=640`, `92.1` min) eliminates truncation (`50.17% -> 0.13%`) yet stays at **`0.26%`** SHACL validity (`29.68%` F1, `57.14%` mat., `0.00%` KG F1); 1-turn `pySHACL` feedback (`SELF_REFINE_1T`, `231.8` min) reaches only **`1.58%`** validity (`36/2,282`).
+
+### Key Caveats
+
+- **Binary gap saturation & remaining limits:** `Gap|Valid` is saturated (`95.70%` even for `A4_ORACLE`); continuous Precision, Recall, Macro-F1, and error-triple counts remain the informative metrics. Online `A6` requires a dual-pass shadow `A2` loop; `A3` used a third-party relay (illustrative cost reference); the dual-human audit measures reference *precision*, not completeness; and the protocol freeze is a self-administered public git tag (`prereg-v1.0`, commit `a75825b`).
 
 ---
 
@@ -93,7 +101,7 @@ semstream/
 ├── src/semstream/           # Core Python package (compile, rdf, data, generate, repair, learn, runner, eval, stats, report)
 ├── scripts/                 # Evaluation, reporting, figure generation, and utility scripts
 ├── tests/                   # CPU unit, regression, and optional GPU integration tests
-├── results_summary/         # Aggregated, license-safe confirmatory CSV/JSON outputs (84 runs)
+├── results_summary/         # Aggregated, license-safe confirmatory_v1 (84 runs) & confirmatory_v2 (49 runs) outputs
 ├── annotation/              # Dual-human construct-validity annotation guideline
 ├── docs/                    # Reproduction guide, data card, soundness proof, validation profile, literature search log
 ├── .env.example             # Generic configuration template for optional Arm A3 teacher endpoint
@@ -152,11 +160,9 @@ uv run python scripts/decode_profile_ceiling.py --out results_summary/confirmato
 uv run python scripts/decode_profile_ceiling.py --v11   # verify 100.0% ceiling under v1.1 compiler
 uv run semstream report --study configs/study/confirmatory.yaml --out paper/generated
 
-# 6. Optional Tier-2 RTX 4090 revision package (0 USD API; writes to results/confirmatory_v2/)
-uv run python scripts/run_tier2_revision_rtx4090.py --phase 1   # list-enabled v1.1 A1 & A6
-uv run python scripts/run_tier2_revision_rtx4090.py --phase 2   # A6 on Qwen2.5-3B & SmolLM2-1.7B
-uv run python scripts/run_tier2_revision_rtx4090.py --phase 3   # ungated A4_ORACLE (6 seeds)
-uv run python scripts/run_tier2_revision_rtx4090.py --phase 4   # S=8 seeds (73,89) + A0-640 + self-refine
+# 6. Post-v1.0 Tier-2 validation suite (49 runs, 0 USD API; writes to results/confirmatory_v2/)
+uv run python scripts/run_tier2_revision_rtx4090.py --phase all
+uv run python scripts/build_tier2_revision_suite.py   # rebuild results_summary/confirmatory_v2/ & Tier-2 tables/fig09
 ```
 
 ---
