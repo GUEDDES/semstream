@@ -56,6 +56,11 @@ def _local(iri: rdflib.term.Node, namespace: str) -> str:
 def _context_coercion(ctx: dict[str, Any], key: str) -> Optional[str]:
     defn = ctx.get(key)
     if isinstance(defn, dict):
+        for bad_kw in ("@container", "@reverse", "@nest"):
+            if bad_kw in defn:
+                raise UnsupportedConstraint(
+                    f"{key}: unsupported JSON-LD context keyword {bad_kw!r} in pinned context"
+                )
         coerc = defn.get("@type")
         if isinstance(coerc, str):
             return coerc
@@ -117,13 +122,22 @@ def compile_shape_graph(
     forbidden_alias_keys = [k for kw, ks in aliases.items() if kw != "@type" for k in ks]
     id_keys = ["@id"] + aliases.get("@id", [])
 
-    # Collect all NodeShapes and their targeted classes
+    # Collect all NodeShapes and their distinct targeted classes
     shapes: dict[rdflib.term.Node, str] = {}
+    seen_classes: set[str] = set()
     for shape in shacl_graph.subjects(RDF.type, SH.NodeShape):
-        target = shacl_graph.value(shape, SH.targetClass)
-        if target is None:
-            raise UnsupportedConstraint(f"NodeShape without sh:targetClass: {shape}")
-        shapes[shape] = _local(target, namespace)
+        targets = list(shacl_graph.objects(shape, SH.targetClass))
+        if len(targets) != 1:
+            raise UnsupportedConstraint(
+                f"NodeShape must declare exactly one sh:targetClass: {shape}"
+            )
+        cls_name = _local(targets[0], namespace)
+        if cls_name in seen_classes:
+            raise UnsupportedConstraint(
+                f"Duplicate sh:targetClass {cls_name!r} across multiple NodeShapes"
+            )
+        seen_classes.add(cls_name)
+        shapes[shape] = cls_name
 
     targeted = sorted(set(shapes.values()))
     if root_class not in targeted:
@@ -182,6 +196,7 @@ def compile_shape_graph(
 
         defs["_any_node"] = {
             "type": "object",
+            "minProperties": 1,
             "propertyNames": {"anyOf": [{"const": "@type"}, {"pattern": PLAIN_KEY_PATTERN}]},
             "properties": node_props,
             "additionalProperties": {"$ref": "#/$defs/_any_value"},
@@ -343,12 +358,15 @@ def compile_shape_graph(
             raise UnsupportedConstraint(f"Open NodeShape outside compilable fragment: {shape}")
 
         ign = shacl_graph.value(shape, SH.ignoredProperties)
-        if ign is not None:
-            ign_set = set(Collection(shacl_graph, ign))
-            if not (ign_set <= {RDF.type}):
-                raise UnsupportedConstraint(
-                    f"NodeShape {shape} ignores properties beyond rdf:type: {ign_set}"
-                )
+        if ign is None:
+            raise UnsupportedConstraint(
+                f"NodeShape {shape}: sh:closed true requires sh:ignoredProperties ( rdf:type )"
+            )
+        ign_set = set(Collection(shacl_graph, ign))
+        if ign_set != {RDF.type}:
+            raise UnsupportedConstraint(
+                f"NodeShape {shape} sh:ignoredProperties must equal {{rdf:type}}, got {ign_set}"
+            )
 
         props: dict[str, Any] = {}
         required: list[str] = []

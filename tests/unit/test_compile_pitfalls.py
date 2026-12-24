@@ -294,3 +294,66 @@ def test_pitfall_10_multivalued_decode_rdf_set_soundness() -> None:
     g.parse(data=ttl_min2, format="turtle")
     with pytest.raises(UnsupportedConstraint, match="minCount=2"):
         compile_shape_graph(g, ctx, root_class="Thing", profile="decode")
+
+
+def test_pitfall_11_closed_requires_rdf_type_ignored_distinct_targets_context_hygiene() -> None:
+    ctx = {"@vocab": "http://schema.org/", "type": "@type", "id": "@id"}
+
+    # 1. sh:closed true without sh:ignoredProperties ( rdf:type ) would fail pySHACL on @type
+    ttl_no_ign = """
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix schema: <http://schema.org/> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+    schema:NoIgnShape a sh:NodeShape ;
+        sh:targetClass schema:Thing ;
+        sh:closed true ;
+        sh:property [
+            sh:path schema:name ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1
+        ] .
+    """
+    g1 = rdflib.Graph()
+    g1.parse(data=ttl_no_ign, format="turtle")
+    with pytest.raises(UnsupportedConstraint, match="ignoredProperties"):
+        compile_shape_graph(g1, ctx, root_class="Thing", profile="check")
+
+    # 2. Duplicate sh:targetClass across NodeShapes rejected
+    ttl_dup = """
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix schema: <http://schema.org/> .
+
+    schema:S1 a sh:NodeShape ;
+        sh:targetClass schema:Thing ; sh:closed true ; sh:ignoredProperties ( rdf:type ) .
+    schema:S2 a sh:NodeShape ;
+        sh:targetClass schema:Thing ; sh:closed true ; sh:ignoredProperties ( rdf:type ) .
+    """
+    g2 = rdflib.Graph()
+    g2.parse(data=ttl_dup, format="turtle")
+    with pytest.raises(UnsupportedConstraint, match="Duplicate sh:targetClass"):
+        compile_shape_graph(g2, ctx, root_class="Thing", profile="check")
+
+    # 3. Context term with @container/@reverse/@nest rejected
+    ttl_ok = """
+    @prefix sh: <http://www.w3.org/ns/shacl#> .
+    @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+    @prefix schema: <http://schema.org/> .
+    @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+    schema:S1 a sh:NodeShape ;
+        sh:targetClass schema:Thing ;
+        sh:closed true ;
+        sh:ignoredProperties ( rdf:type ) ;
+        sh:property [ sh:path schema:keywords ; sh:datatype xsd:string ; sh:maxCount 3 ] .
+    """
+    g3 = rdflib.Graph()
+    g3.parse(data=ttl_ok, format="turtle")
+    bad_ctx = {**ctx, "keywords": {"@id": "schema:keywords", "@container": "@list"}}
+    with pytest.raises(UnsupportedConstraint, match="@container"):
+        compile_shape_graph(g3, bad_ctx, root_class="Thing", profile="check")
+
+    # 4. Empty nested untyped object {} rejected in check profile (minProperties: 1)
+    v = _check_validator()
+    doc = _valid_product()
+    doc["brand"] = {}
+    assert not v.is_valid(doc)

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "semstream-study: Valid Is Not Faithful — Constraining, Repairing, or Learning SHACL Conformance for Knowledge Graph Construction from API Streams"
+title: "semstream-study: Valid Is Not Faithful — Constraining, Repairing, or Learning SHACL Conformance for Reliable Knowledge Graph Construction from API Streams"
 message: "If you use this code, SHACL shapes, compiler, or benchmark tooling, please cite this repository."
 type: software
 authors:
@@ -18,8 +18,8 @@ authors:
 repository-code: "https://github.com/GUEDDES/semstream"
 doi: "10.5281/zenodo.25384380"
 license: Apache-2.0
-version: "1.0.0"
-date-released: "2026-12-18"
+version: "1.1.0"
+date-released: "2026-12-23"
 keywords:
   - knowledge graph construction
   - SHACL
